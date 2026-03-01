@@ -31,7 +31,7 @@ jobs:
           cd frontend
           npm run build
         env:
-          NEXT_PUBLIC_API_URL: http://eduwala.in:3001/api
+          NEXT_PUBLIC_API_URL: https://eduwala.in/api
 
       - name: Prepare Deployment Package
         run: |
