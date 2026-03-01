@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'eduwala-backend',
-      cwd: './backend',
+      cwd: '/var/www/eduwala/backend',
       script: 'dist/main.js',
       exec_mode: 'cluster',
       instances: 1,
@@ -18,7 +18,7 @@ module.exports = {
     },
     {
       name: 'eduwala-frontend',
-      cwd: './frontend',
+      cwd: '/var/www/eduwala/frontend',
       script: 'npm',
       args: 'start',
       exec_mode: 'cluster',
