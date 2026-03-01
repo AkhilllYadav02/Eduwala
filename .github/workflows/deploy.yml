@@ -64,5 +64,7 @@ jobs:
             tar -xzf deployment.tar.gz
             rm deployment.tar.gz
             npm install -g pm2
+            export DATABASE_URL=${{ secrets.DATABASE_URL }}
+            export JWT_SECRET=${{ secrets.JWT_SECRET }}
             pm2 startOrReload ecosystem.config.js --env production
             pm2 save
