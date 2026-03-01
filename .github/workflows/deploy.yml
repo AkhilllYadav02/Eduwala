@@ -6,83 +6,46 @@ on:
       - main
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Install Backend Dependencies
-        run: npm install --prefix backend
-
+          node-version: "20"
+      
       - name: Build Backend
-        run: npm run build --prefix backend
-
-      - name: Install Frontend Dependencies
-        run: npm install --prefix frontend
+        run: |
+          npm ci --prefix backend
+          npm run build --prefix backend
 
       - name: Build Frontend
-        run: |
-          cd frontend
-          npm run build
         env:
           NEXT_PUBLIC_API_URL: https://eduwala.in/api
-
-      - name: Prepare Deployment Package
         run: |
-          mkdir -p deployment-package/backend
-          mkdir -p deployment-package/frontend
+          npm ci --prefix frontend
+          npm run build --prefix frontend
 
-          # Copy backend files
-          cp -r backend/dist deployment-package/backend/
-          cp -r backend/node_modules deployment-package/backend/
-          cp backend/package.json deployment-package/backend/
-          cp backend/package-lock.json deployment-package/backend/
+      - name: Upload to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "backend/dist,backend/node_modules,backend/package.json,frontend/.next,frontend/node_modules,frontend/package.json,frontend/public,ecosystem.config.js"
+          target: "/var/www/eduwala"
 
-          # Copy frontend files
-          cp -r frontend/.next deployment-package/frontend/
-          cp -r frontend/public deployment-package/frontend/
-          cp -r frontend/node_modules deployment-package/frontend/
-          cp frontend/package.json deployment-package/frontend/
-          cp frontend/package-lock.json deployment-package/frontend/
-          cp frontend/next.config.js deployment-package/frontend/
-
-          # Copy ecosystem config
-          cp ecosystem.config.js deployment-package/
-
-          # Create a tarball
-          cd deployment-package
-          tar -czf ../deployment.tar.gz .
-
-      - name: Deploy to VPS
-        uses: appleboy/ssh-action@master
+      - name: Install & Restart Services
+        uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            # Define project path on VPS
-            PROJECT_PATH="/var/www/eduwala"
-            
-            # Create project directory if it doesn't exist
-            mkdir -p $PROJECT_PATH
-            
-            # Upload the package
-            cat > $PROJECT_PATH/deployment.tar.gz
-            
-            # Unpack and deploy
-            cd $PROJECT_PATH
-            tar -xzf deployment.tar.gz
-            rm deployment.tar.gz
-            
-            # Ensure pm2 is installed and running
+            cd /var/www/eduwala
             npm install -g pm2
-            
-            # Start or reload the applications
             pm2 startOrReload ecosystem.config.js --env production
             pm2 save
