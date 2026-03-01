@@ -29,16 +29,31 @@ jobs:
           npm ci --prefix frontend
           npm run build --prefix frontend
 
-      - name: Upload to VPS
+      - name: Prepare Deployment Package
+        run: |
+          mkdir -p deployment-package/backend
+          mkdir -p deployment-package/frontend
+          cp -r backend/dist deployment-package/backend/
+          cp -r backend/node_modules deployment-package/backend/
+          cp backend/package.json deployment-package/backend/
+          cp -r frontend/.next deployment-package/frontend/
+          cp -r frontend/public deployment-package/frontend/
+          cp -r frontend/node_modules deployment-package/frontend/
+          cp frontend/package.json deployment-package/frontend/
+          cp ecosystem.config.js deployment-package/
+          cd deployment-package
+          tar -czf ../deployment.tar.gz .
+
+      - name: Upload Package to VPS
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: "backend/dist,backend/node_modules,backend/package.json,frontend/.next,frontend/node_modules,frontend/package.json,frontend/public,ecosystem.config.js"
+          source: "deployment.tar.gz"
           target: "/var/www/eduwala"
 
-      - name: Install & Restart Services
+      - name: Unpack and Deploy
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -46,6 +61,8 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
             cd /var/www/eduwala
+            tar -xzf deployment.tar.gz
+            rm deployment.tar.gz
             npm install -g pm2
             pm2 startOrReload ecosystem.config.js --env production
             pm2 save
