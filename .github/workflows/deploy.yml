@@ -1,4 +1,4 @@
-name: Deploy to Hostinger VPS
+name: Deploy to Hostinger VPS (PM2)
 
 on:
   push:
@@ -6,38 +6,59 @@ on:
       - main
 
 jobs:
-  build-and-push:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          node-version: '20'
 
-      - name: Build and push backend image
-        uses: docker/build-push-action@v4
-        with:
-                  context: ./backend
-                  file: ./backend/Dockerfile
-                  push: true
-                  tags: ${{ secrets.DOCKERHUB_USERNAME }}/eduwala-backend:latest
+      - name: Install Backend Dependencies
+        run: npm install --prefix backend
 
-      - name: Build and push frontend image
-        uses: docker/build-push-action@v4
-        with:
-                  context: ./frontend
-                  file: ./frontend/Dockerfile
-                  push: true
-                  tags: ${{ secrets.DOCKERHUB_USERNAME }}/eduwala-frontend:latest
+      - name: Build Backend
+        run: npm run build --prefix backend
 
-  deploy:
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    steps:
+      - name: Install Frontend Dependencies
+        run: npm install --prefix frontend
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:3001/api # This can be your production API URL
+
+      - name: Prepare Deployment Package
+        run: |
+          mkdir -p deployment-package/backend
+          mkdir -p deployment-package/frontend
+
+          # Copy backend files
+          cp -r backend/dist deployment-package/backend/
+          cp -r backend/node_modules deployment-package/backend/
+          cp backend/package.json deployment-package/backend/
+          cp backend/package-lock.json deployment-package/backend/
+
+          # Copy frontend files
+          cp -r frontend/.next deployment-package/frontend/
+          cp -r frontend/public deployment-package/frontend/
+          cp -r frontend/node_modules deployment-package/frontend/
+          cp frontend/package.json deployment-package/frontend/
+          cp frontend/package-lock.json deployment-package/frontend/
+          cp frontend/next.config.js deployment-package/frontend/
+
+          # Copy ecosystem config
+          cp ecosystem.config.js deployment-package/
+
+          # Create a tarball
+          cd deployment-package
+          tar -czf ../deployment.tar.gz .
+
       - name: Deploy to VPS
         uses: appleboy/ssh-action@master
         with:
@@ -45,6 +66,23 @@ jobs:
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd /path/to/your/project/on/vps
-            docker-compose pull
-            docker-compose up -d
+            # Define project path on VPS
+            PROJECT_PATH="/var/www/eduwala"
+            
+            # Create project directory if it doesn't exist
+            mkdir -p $PROJECT_PATH
+            
+            # Upload the package
+            cat > $PROJECT_PATH/deployment.tar.gz
+            
+            # Unpack and deploy
+            cd $PROJECT_PATH
+            tar -xzf deployment.tar.gz
+            rm deployment.tar.gz
+            
+            # Ensure pm2 is installed and running
+            npm install -g pm2
+            
+            # Start or reload the applications
+            pm2 startOrReload ecosystem.config.js --env production
+            pm2 save
