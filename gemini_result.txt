@@ -1,0 +1,26 @@
+API Call Failed. Status: 403 
+Details: {
+  "error": {
+    "code": 403,
+    "message": "Permission denied: Consumer 'api_key:AIzaSyAoFRZN6-iu9L_ca4kbMCPE7MFmCGdxPLo' has been suspended.",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "CONSUMER_SUSPENDED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "containerInfo": "api_key:AIzaSyAoFRZN6-iu9L_ca4kbMCPE7MFmCGdxPLo",
+          "consumer": "projects/733948401911",
+          "service": "generativelanguage.googleapis.com"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+        "locale": "en-US",
+        "message": "Permission denied: Consumer 'api_key:AIzaSyAoFRZN6-iu9L_ca4kbMCPE7MFmCGdxPLo' has been suspended."
+      }
+    ]
+  }
+}
+

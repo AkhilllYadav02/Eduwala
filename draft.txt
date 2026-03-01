@@ -1,0 +1,283 @@
+# EdTech Platform – Full Technical Draft (Future‑Ready)
+
+## 1. Project Overview
+
+A scalable EdTech web platform offering:
+
+* Category‑wise Video Courses
+* AI‑based Mock Tests (10‑minute adaptive tests using LLM API)
+* Online Counselling (future phase)
+* Secure Payments via Razorpay
+
+The system is designed to be **modular, cloud‑native, and AI‑ready**, allowing easy integration of future features like live classes, doubt‑solving bots, career guidance, analytics dashboards, and mobile apps.
+
+---
+
+## 2. Core Features (Phase‑1)
+
+### Student
+
+* User Registration & Login (Email/OTP + Social login – future)
+* Browse Courses (Category → Course → Module → Video)
+* Watch Video Courses (Progress tracking)
+* Attempt AI‑based Mock Test (10 mins)
+* View Test Results & AI Feedback
+* Razorpay Payment & Invoice
+
+### Admin
+
+* Course & Category Management
+* Video Upload (Cloud storage)
+* Mock Test Prompt Configuration
+* User & Payment Management
+* Basic Analytics Dashboard
+
+---
+
+## 3. Future Features (Architecture Ready)
+
+* Live Classes (WebRTC / Zoom SDK)
+* AI Career Counselling Chatbot
+* Personalized Learning Path
+* Subscription Plans
+* Referral & Affiliate System
+* Native Mobile Apps (React Native / Flutter)
+* Multi‑language Support
+
+---
+
+## 4. Recommended Tech Stack (Future‑Ready)
+
+### Frontend
+
+* **Framework:** Next.js (React, App Router)
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS
+* **State Management:** Zustand / Redux Toolkit
+* **Forms:** React Hook Form + Zod
+* **Video Player:** Video.js / Mux Player
+* **Auth:** NextAuth (JWT‑based)
+
+### Backend
+
+* **API:** Node.js + NestJS (Modular & Scalable)
+* **Auth:** JWT + Role‑based access
+* **Database:** PostgreSQL (Primary)
+* **ORM:** Prisma
+* **Cache:** Redis
+* **Queue:** BullMQ (Async jobs)
+
+### AI Layer
+
+* **LLM API:** OpenAI / Gemini / Claude
+* **AI Flow:**
+
+  * Prompt Templates stored in DB
+  * Student answers → LLM evaluation
+  * Score + Explanation + Improvement tips
+
+### Payments
+
+* **Gateway:** Razorpay
+* **Features:**
+
+  * One‑time payments
+  * Webhooks for payment confirmation
+  * Invoice generation
+
+### Storage & Infra
+
+* **Video Storage:** AWS S3 / Cloudflare R2
+* **CDN:** Cloudflare
+* **Hosting:**
+
+  * Frontend: Vercel
+  * Backend: AWS ECS / Railway
+* **CI/CD:** GitHub Actions
+
+---
+
+## 5. Frontend File Structure (Next.js)
+
+```
+frontend/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   ├── register/
+│   ├── dashboard/
+│   │   ├── page.tsx
+│   ├── courses/
+│   │   ├── page.tsx
+│   │   ├── [courseId]/
+│   │   │   ├── page.tsx
+│   ├── mock-test/
+│   │   ├── page.tsx
+│   ├── payment/
+│   │   ├── success/
+│   │   ├── failed/
+│   ├── admin/
+│   │   ├── dashboard/
+│   │   ├── courses/
+│   │   ├── users/
+│   └── layout.tsx
+│
+├── components/
+│   ├── common/
+│   ├── course/
+│   ├── mockTest/
+│   ├── ui/
+│
+├── hooks/
+├── lib/
+│   ├── api.ts
+│   ├── auth.ts
+│   ├── razorpay.ts
+│
+├── store/
+├── styles/
+├── types/
+├── utils/
+└── public/
+```
+
+---
+
+## 6. Backend High‑Level Structure
+
+```
+backend/
+├── src/
+│   ├── auth/
+│   ├── users/
+│   ├── courses/
+│   ├── videos/
+│   ├── mock-test/
+│   ├── ai-engine/
+│   ├── payments/
+│   ├── admin/
+│   └── common/
+├── prisma/
+├── config/
+└── main.ts
+```
+
+---
+
+## 7. AI Mock Test Flow
+
+1. User clicks **Start Test (10 mins)**
+2. Backend fetches question prompt
+3. LLM generates MCQs / subjective questions
+4. User submits answers
+5. AI evaluates:
+
+   * Score
+   * Strengths
+   * Weak areas
+   * Improvement tips
+6. Results stored for analytics
+
+---
+
+## 8. Estimated Production Cost (India)
+
+### If You Build In‑House
+
+* Development Cost: ₹0 (Time investment)
+* Infra (Monthly): ₹5,000 – ₹10,000
+
+### If Client Builds via Agency
+
+* MVP (Phase‑1): ₹4 – 6 Lakhs
+* Full Platform (AI + Counselling): ₹8 – 12 Lakhs
+
+---
+
+## 9. Pricing to Ask Client (If You Build)
+
+### Development Charges
+
+* MVP Build: ₹5 – 7 Lakhs
+  OR
+* Lower Cost + **Equity (5% – 10%)**
+
+### Suggested Equity Logic
+
+* 5% equity → ₹4–5L value
+* 10% equity → ₹8–10L value
+
+(Only accept equity if long‑term vision & traction exist)
+
+---
+
+## 10. Handover Notes for Developer
+
+* Code must be modular
+* All APIs versioned (v1)
+* AI prompts configurable via Admin
+* Payment & AI services must be isolated
+* Ready for mobile app expansion
+
+---
+
+## 11. Final Recommendation
+
+This stack ensures:
+
+* High scalability
+* Easy AI upgrades
+* Low future rewrite cost
+* Investor‑friendly architecture
+
+**This document can be directly shared with developers or investors.**
+
+
+
+
+
+
+
+
+
+
+
+
+
+I’ve created a **complete UX wireframe & user flow document** in the canvas.
+
+### What this gives you (practically useful)
+
+* ✅ **Page-by-page wireframe layouts**
+* ✅ Clear **UI hierarchy** (what goes top, middle, CTA)
+* ✅ Conversion-focused UX (mock test supports sales, not dominates)
+* ✅ Ready for **Figma design handoff**
+* ✅ Developers can map components directly
+
+### Key highlights
+
+* **Landing → Assessment → Result → Course → Payment → Learning** (clean funnel)
+* AI Mock Test is positioned as **diagnostic only**
+* Course pages are the **main visual priority**
+* Diagnostic Result page is designed as the **primary conversion engine**
+* Admin panel scope is realistic, not bloated
+
+### How you should use this
+
+* Share this doc with:
+
+  * UI/UX Designer (for Figma)
+  * Frontend Developer (Next.js pages)
+  * Backend Developer (API mapping)
+* Use it to **avoid scope creep** later
+
+---
+
+### Next recommended steps (choose one)
+
+1️⃣ **Figma wireframe checklist** (exact components per page)
+2️⃣ **High-conversion copy for each page**
+3️⃣ **Developer task breakdown (Sprint-wise)**
+4️⃣ **Investor slide: Product UX & funnel**
+
+Tell me what you want next 🚀

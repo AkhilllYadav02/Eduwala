@@ -1,0 +1,4 @@
+﻿app/(public)/mock-test/result/page.tsx(15,31): error TS2552: Cannot find name 'useSession'. Did you mean 'session'?
+app/(public)/mock-test/result/page.tsx(36,17): error TS2304: Cannot find name 'router'.
+app/(public)/mock-test/result/page.tsx(148,142): error TS2304: Cannot find name 'router'.
+app/(public)/mock-test/result/page.tsx(182,42): error TS2304: Cannot find name 'AlertCircle'.

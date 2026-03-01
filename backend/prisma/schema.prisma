@@ -1,0 +1,529 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String             @id @default(uuid())
+  email             String             @unique
+  password          String
+  name              String?
+  role              Role               @default(STUDENT)
+  careerGoal        String?
+  budgetRange       String?
+  targetLocation    String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  currentClass      String?
+  medium            String?
+  preferredLanguage String?
+  targetExam        String?
+  visitSource       String?            @default("direct") // Track where user came from: organic, direct, referral, social, paid, etc.
+  twoFactorEnabled  Boolean            @default(false)
+  twoFactorSecret   String?
+  twoFactorVerified Boolean            @default(false)
+  backupCodes       String[]
+  bookings          Booking[]
+  enrollments       Enrollment[]
+  testResults       TestResult[]
+  transactions      Transaction[]
+  topicMastery      UserTopicMastery[]
+  lastLogin         DateTime?
+  courseProgress    CourseProgress[]
+  videoProgress     VideoProgress[]
+  testimonials      Testimonial[]
+
+  chatSessions      ChatSession[]
+}
+
+model OtpCode {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+
+model ChatSession {
+  id        String        @id @default(uuid())
+  userId    String?
+  user      User?         @relation(fields: [userId], references: [id])
+  messages  ChatMessage[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  metadata  Json?         // To store session details like browser, location
+}
+
+model ChatMessage {
+  id        String      @id @default(uuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String      // 'user' or 'ai'
+  content   String
+  createdAt DateTime    @default(now())
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  courses     Course[]
+}
+
+model Course {
+  id           String          @id @default(uuid())
+  title        String
+  description  String
+  price        Float
+  category     String          // legacy freetext – use categoryId going forward
+  categoryId   String?
+  categoryRef  Category?       @relation(fields: [categoryId], references: [id])
+  thumbnail    String?
+  instructor   String
+  published    Boolean         @default(false)
+  isFeatured   Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  enrollments  Enrollment[]
+  modules      Module[]
+  sections     CourseSection[]
+  testResults  TestResult[]
+  transactions Transaction[]
+  progress     CourseProgress[]
+}
+
+model Module {
+  id       String  @id @default(uuid())
+  title    String
+  courseId String
+  course   Course  @relation(fields: [courseId], references: [id])
+  videos   Video[]
+}
+
+model Video {
+  id       String          @id @default(uuid())
+  title    String
+  url      String
+  moduleId String
+  module   Module          @relation(fields: [moduleId], references: [id])
+  progress VideoProgress[]
+}
+
+model CourseSection {
+  id          String   @id @default(uuid())
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  orderNumber Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lessons     Lesson[]
+
+  @@index([courseId])
+}
+
+model Lesson {
+  id          String        @id @default(uuid())
+  sectionId   String
+  section     CourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  title       String
+  videoUrl    String?
+  duration    Int?          // in seconds
+  isPreview   Boolean       @default(false)
+  orderNumber Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([sectionId])
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model MockTest {
+  id             String       @id @default(uuid())
+  title          String
+  category       String
+  description    String?
+  promptTemplate String?
+  createdAt      DateTime     @default(now())
+  results        TestResult[]
+  questions      Question[]
+}
+
+model TestResult {
+  id                   String             @id @default(uuid())
+  userId               String
+  testId               String
+  score                Int
+  total                Int
+  analysis             String?
+  metadata             Json?
+  createdAt            DateTime           @default(now())
+  adminNote            String?
+  recommendationStatus String             @default("PENDING")
+  suggestedCourseId    String?
+  suggestedCourse      Course?            @relation(fields: [suggestedCourseId], references: [id])
+  test                 MockTest           @relation(fields: [testId], references: [id])
+  user                 User               @relation(fields: [userId], references: [id])
+  details              TestResultDetail[]
+}
+
+model Transaction {
+  id                String   @id @default(uuid())
+  orderId           String
+  amount            Float
+  status            String   @default("PENDING")
+  razorpayPaymentId String?
+  userId            String
+  courseId          String?
+  createdAt         DateTime @default(now())
+  course            Course?  @relation(fields: [courseId], references: [id])
+  user              User     @relation(fields: [userId], references: [id])
+}
+
+model Coupon {
+  id           String    @id @default(uuid())
+  code         String    @unique
+  discountType String
+  value        Float
+  validUntil   DateTime?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+}
+
+model AIConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model VideoAsset {
+  id        String   @id @default(uuid())
+  title     String
+  url       String
+  platform  String   @default("CLOUDINARY")
+  size      Int?
+  duration  Int?
+  createdAt DateTime @default(now())
+}
+
+model Page {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  title          String
+  content        String
+  seoTitle       String?
+  seoDescription String?
+  isPublished    Boolean  @default(false)
+  updatedAt      DateTime @updatedAt
+}
+
+model Counsellor {
+  id        String    @id @default(uuid())
+  name      String
+  expertise String
+  bio       String?
+  available Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+}
+
+model Booking {
+  id           String     @id @default(uuid())
+  userId       String
+  counsellorId String
+  date         DateTime
+  status       String     @default("PENDING")
+  notes        String?
+  createdAt    DateTime   @default(now())
+  counsellor   Counsellor @relation(fields: [counsellorId], references: [id])
+  user         User       @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+  SUPER_ADMIN
+  ACADEMIC_ADMIN
+  MARKETING_MANAGER
+  SALES_TEAM
+  SUPPORT_TEAM
+}
+
+model Question {
+  id            String             @id @default(uuid())
+  testId        String
+  text          String
+  type          String             @default("MCQ") // MCQ, SUBJECTIVE
+  options       Json? // Array of strings for MCQ
+  correctAnswer String? // For MCQ, the correct option text or index
+  explanation   String?
+  topic         String?
+  difficulty    String             @default("MEDIUM") // EASY, MEDIUM, HARD
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  test          MockTest           @relation(fields: [testId], references: [id])
+  resultDetails TestResultDetail[]
+}
+
+model TestResultDetail {
+  id         String     @id @default(uuid())
+  resultId   String
+  questionId String
+  userAnswer String?
+  isCorrect  Boolean
+  timeTaken  Int? // In seconds
+  createdAt  DateTime   @default(now())
+  question   Question   @relation(fields: [questionId], references: [id])
+  result     TestResult @relation(fields: [resultId], references: [id])
+}
+
+model UserTopicMastery {
+  id                 String   @id @default(uuid())
+  userId             String
+  topic              String
+  masteryLevel       Int      @default(0) // 0-100 score
+  questionsAttempted Int      @default(0)
+  correctAttempts    Int      @default(0)
+  lastUpdated        DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, topic])
+}
+
+model CourseProgress {
+  id              String    @id @default(uuid())
+  userId          String
+  courseId        String
+  progressPercent Float     @default(0)
+  completedAt     DateTime?
+  lastActivity    DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id])
+  course          Course    @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model VideoProgress {
+  id              String    @id @default(uuid())
+  userId          String
+  videoId         String
+  progressPercent Float     @default(0)
+  completedAt     DateTime?
+  lastWatchedAt   DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id])
+  video           Video     @relation(fields: [videoId], references: [id])
+
+  @@unique([userId, videoId])
+}
+
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Blog {
+  id        String   @id @default(uuid())
+  title     String
+  slug      String   @unique
+  excerpt   String
+  content   String   @db.Text
+  category  String
+  author    String   @default("Admin")
+  images    String[] // Array of image URLs
+  thumbnail String? // Main featured image
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Audit Logging Model
+model AuditLog {
+  id         String   @id @default(uuid())
+  adminId    String // ID of admin who performed action
+  action     String // e.g., "CREATE_USER", "DELETE_COURSE", "UPDATE_COUPON"
+  resource   String // e.g., "User", "Course", "Coupon"
+  resourceId String // ID of the resource affected
+  changes    Json? // Before/after values {before: {}, after: {}}
+  ipAddress  String? // IP address of admin
+  userAgent  String? // Browser/device info
+  status     String   @default("SUCCESS") // SUCCESS or FAILED
+  details    String? // Additional context
+  createdAt  DateTime @default(now())
+
+  @@index([adminId])
+  @@index([createdAt])
+  @@index([resource])
+}
+
+// RBAC Models
+model Permission {
+  id              String           @id @default(uuid())
+  key             String           @unique // e.g. "manage:courses", "view:revenue"
+  description     String?
+  createdAt       DateTime         @default(now())
+  rolePermissions RolePermission[]
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  role         Role
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([role, permissionId])
+  @@index([role])
+}
+
+// Integrations Panel
+model Integration {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  dashboardUrl String?
+  apiKeyRef    String?  // Reference name of env var holding the API key (never store actual key)
+  isActive     Boolean  @default(true)
+  visibleToRole Role    @default(SUPER_ADMIN)
+  description  String?
+  icon         String?  // emoji or icon name
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Study Abroad Module Models
+model StudyAbroadDestination {
+  id                    String                  @id @default(uuid())
+  country               String                  @unique
+  description           String?                 @db.Text
+  image                 String?
+  fees                  String?
+  visaRequirements      String?                 @db.Text
+  scholarships          String?                 @db.Text
+  universities          Int                     @default(0) // Number of partner universities
+  isActive              Boolean                 @default(true)
+  displayOrder          Int                     @default(0)
+  programs              StudyAbroadProgram[]
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  StudyAbroadConversion StudyAbroadConversion[]
+}
+
+model StudyAbroadProgram {
+  id             String                 @id @default(uuid())
+  destinationId  String
+  destination    StudyAbroadDestination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  universityName String
+  programName    String
+  duration       String? // e.g., "2 Years"
+  fees           Float?
+  description    String?                @db.Text
+  requirements   String?                @db.Text
+  isActive       Boolean                @default(true)
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+}
+
+model StudyAbroadLead {
+  id                   String                  @id @default(uuid())
+  firstName            String
+  lastName             String
+  email                String
+  phoneNumber          String
+  preferredDestination String?
+  currentEducation     String? // High School, Bachelor's, Master's, etc.
+  targetExam           String? // IELTS, TOEFL, GRE, GMAT, etc.
+  budget               String? // Budget range
+  interestedIn         String? // Field of study
+  preferredCountries   String[] // Array of interested countries
+  status               String                  @default("NEW") // NEW, CONTACTED, QUALIFIED, LOST, CONVERTED
+  notes                String?                 @db.Text
+  userId               String? // Link to user if registered
+  assignedTo           String? // Admin ID assigned to this lead
+  lastFollowUp         DateTime?
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  conversions          StudyAbroadConversion[]
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model StudyAbroadConversion {
+  id             String                  @id @default(uuid())
+  leadId         String
+  lead           StudyAbroadLead         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  conversionType String // "ENROLLMENT", "CONSULTATION_BOOKED", "APPLICATION_SUBMITTED"
+  destinationId  String?
+  destination    StudyAbroadDestination? @relation(fields: [destinationId], references: [id])
+  notes          String?                 @db.Text
+  conversionDate DateTime                @default(now())
+  createdAt      DateTime                @default(now())
+
+  @@index([leadId])
+  @@index([destinationId])
+}
+
+// Contact Messages Model
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String   @db.Text
+  status    String   @default("NEW") // NEW, READ, REPLIED, ARCHIVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Testimonial {
+  id         String            @id @default(uuid())
+  userId     String
+  quote      String            @db.Text
+  rating     Int
+  status     TestimonialStatus @default(PENDING)
+  adminNote  String?           @db.Text
+  approvedBy String?
+  approvedAt DateTime?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum TestimonialStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}

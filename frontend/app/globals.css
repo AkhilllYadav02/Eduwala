@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+@plugin "tailwindcss-animate";
+
+@theme {
+  /* Typography System */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-jakarta);
+  --font-accent: var(--font-sora);
+  --font-mono: var(--font-mono);
+
+  /* EduWala Brand Colors - Production Ready */
+  /* Primary: Logic & Trust (LinkedIn/Coursera vibe) */
+  --color-ed-blue-primary: #4635B1;
+  --color-ed-blue-hover: #372a8e;
+  /* Darker shade of #4635B1 */
+  --color-ed-blue-light: #ECEAF9;
+  /* Light tint of #4635B1 */
+
+  /* Growth: Pathways & Opportunity */
+  --color-ed-green-growth: #2FDD92;
+  --color-ed-green-hover: #24b074;
+  /* Darker shade of #2FDD92 */
+  --color-ed-green-light: #EAFCF4;
+  /* Light tint of #2FDD92 */
+
+  /* Action: Vibrant CTAs (Mapped to Growth Green or Trust Blue now) */
+  --color-ed-accent-vibrant: #00D084;
+  /* Replaced Red with Green for consistency */
+  --color-ed-accent-hover: #00B872;
+  --color-ed-accent-light: #E6FFF7;
+
+  /* Neutral Palette - WCAG 2.1 Compliant */
+  --color-background: #F8FAFC;
+  --color-foreground: #1E293B;
+  /* 4.5:1 contrast ratio */
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  /* 7:1 contrast ratio */
+
+  /* Semantic Color Mapping */
+  --color-primary: var(--color-ed-blue-primary);
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-hover: var(--color-ed-blue-hover);
+
+  --color-accent: var(--color-ed-green-growth);
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-hover: var(--color-ed-green-hover);
+
+  --color-secondary: var(--color-ed-blue-primary);
+  --color-secondary-foreground: #FFFFFF;
+  --color-secondary-hover: var(--color-ed-blue-hover);
+
+  /* Success uses Growth Green */
+  --color-success: var(--color-ed-green-growth);
+  --color-success-foreground: #FFFFFF;
+
+  /* Info uses Primary Blue */
+  --color-info: var(--color-ed-blue-primary);
+  --color-info-foreground: #FFFFFF;
+
+  /* Warning uses Growth Green or Standard Yellow */
+  --color-warning: #FFA500;
+  --color-warning-foreground: #FFFFFF;
+
+  /* Destructive for errors */
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+
+  /* Card & UI Elements */
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-foreground);
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: var(--color-foreground);
+
+  --color-border: #E2E8F0;
+  --color-input: #E2E8F0;
+  --color-ring: var(--color-ed-blue-primary);
+
+  /* Selection Color - Custom Brand Touch */
+  --color-selection: var(--color-ed-blue-primary);
+  --color-selection-text: #FFFFFF;
+}
+
+@layer base {
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentColor);
+  }
+
+  /* Custom Selection Color - Brand Touch */
+  ::selection {
+    background-color: var(--color-selection);
+    color: var(--color-selection-text);
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-selection);
+    color: var(--color-selection-text);
+  }
+
+  /* Typography System */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    /* Premium EdTech look */
+  }
+
+  p,
+  li,
+  td {
+    line-height: 1.6;
+    /* Optimal readability for long content */
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  /* Action Buttons - The "Vibrancy" Rule */
+  .btn-primary {
+    background-color: var(--color-ed-accent-vibrant);
+    color: #FFFFFF;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-ed-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(255, 46, 99, 0.4);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-ed-blue-primary);
+    border: 2px solid var(--color-ed-blue-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-ed-blue-light);
+  }
+
+  /* Content Card - The "Clarity" Rule */
+  .content-card {
+    background: var(--color-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    border-top: 4px solid var(--color-ed-blue-primary);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .content-card:hover {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Skeleton Screen - AI Latency Feedback */
+  .skeleton {
+    background: linear-gradient(90deg,
+        var(--color-muted) 25%,
+        var(--color-ed-blue-light) 50%,
+        var(--color-muted) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+
+  @keyframes skeleton-pulse {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Glassmorphism Utility */
+  .glass {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-vibrant {
+    background: linear-gradient(135deg,
+        rgba(43, 89, 255, 0.1),
+        rgba(0, 208, 132, 0.1));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(43, 89, 255, 0.2);
+  }
+
+  /* Mesh Gradient Background */
+  .mesh-bg {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(43, 89, 255, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(0, 208, 132, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(255, 46, 99, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(43, 89, 255, 0.12) 0px, transparent 50%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 20px rgba(0, 208, 132, 0.3);
+  }
+
+  .text-glow-primary {
+    text-shadow: 0 0 20px rgba(70, 53, 177, 0.3);
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Typing Indicator Animation */
+@keyframes dot-flashing {
+  0% {
+    background-color: var(--color-primary);
+  }
+
+  50%,
+  100% {
+    background-color: rgba(70, 53, 177, 0.2);
+  }
+}
+
+.dot-flashing {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 5px;
+  background-color: var(--color-primary);
+  color: var(--color-primary);
+  animation: dot-flashing 1s infinite linear alternate;
+  animation-delay: 0.5s;
+}
+
+.dot-flashing::before,
+.dot-flashing::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+}
+
+.dot-flashing::before {
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 5px;
+  background-color: var(--color-primary);
+  color: var(--color-primary);
+  animation: dot-flashing 1s infinite alternate;
+  animation-delay: 0s;
+}
+
+.dot-flashing::after {
+  left: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 5px;
+  background-color: var(--color-primary);
+  color: var(--color-primary);
+  animation: dot-flashing 1s infinite alternate;
+  animation-delay: 1s;
+}

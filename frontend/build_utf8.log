@@ -1,0 +1,47 @@
+﻿
+> frontend@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 9.0s
+  Running TypeScript ...
+node.exe : Failed to compile.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed 
+    to compile.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+./app/admin/coupons/page.tsx:28:49
+Type error: Property 'getCoupons' does not exist on 
+type '{ getStats: () => Promise<any>; getUsers: () 
+=> Promise<any>; getCourses: () => Promise<any>; 
+getTransactions: () => Promise<any>; 
+getDiagnosticResults: () => Promise<...>; 
+approveRecommendation: (resultId: string, data: { 
+...; }) => Promise<...>; }'.
+
+[0m [90m 26 |[39m         [36mconst[39m 
+fetchCoupons [33m=[39m [36masync[39m () 
+[33m=>[39m {
+ [90m 27 |[39m             [36mtry[39m {
+[31m[1m>[22m[39m[90m 28 |[39m                 
+[36mconst[39m data [33m=[39m [36mawait[39m 
+adminService[33m.[39mgetCoupons()[33m;[39m
+ [90m    |[39m                                    
+             [31m[1m^[22m[39m
+ [90m 29 |[39m                 
+setCoupons(data)[33m;[39m
+ [90m 30 |[39m             } [36mcatch[39m 
+(error) {
+ [90m 31 |[39m                 
+console[33m.[39merror([32m"Failed to fetch 
+coupons"[39m[33m,[39m error)[33m;[39m[0m
+Next.js build worker exited with code: 1 and 
+signal: null

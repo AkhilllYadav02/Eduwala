@@ -1,0 +1,684 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+    Search, Trash2, Ban, MoreHorizontal, Plus, UserCog, Loader2,
+    ArrowUpDown, ArrowUp, ArrowDown, Shield, GraduationCap,
+    Megaphone, BadgeDollarSign, Headphones, Crown, User
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import adminService from "@/services/admin.service";
+import { toast } from "sonner";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AdvancedFilters } from "@/components/admin/FilterBar";
+import { ExportButton } from "@/components/admin/ExportData";
+import { Checkbox } from "@/components/ui/checkbox";
+
+// Define User Interface
+interface User {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    createdAt?: string;
+    careerGoal?: string;
+    targetExam?: string;
+    enrollmentCount?: number;
+    testsTaken?: number;
+    totalSpent?: number;
+    engagementScore?: number;
+    healthStatus?: 'ACTIVE' | 'AT_RISK' | 'INACTIVE';
+    lastActivityDate?: string;
+    learningStreak?: number;
+}
+
+// Skeleton loader for table rows
+function TableRowSkeleton() {
+    return (
+        <TableRow>
+            <TableCell className="w-12"><Skeleton className="h-4 w-4" /></TableCell>
+            <TableCell><Skeleton className="h-4 w-32" /></TableCell>
+            <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-40" /></TableCell>
+            <TableCell className="hidden lg:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
+            <TableCell className="hidden lg:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
+            <TableCell className="text-center hidden md:table-cell"><Skeleton className="h-6 w-8 mx-auto" /></TableCell>
+            <TableCell className="text-center hidden md:table-cell"><Skeleton className="h-6 w-8 mx-auto" /></TableCell>
+            <TableCell className="hidden xl:table-cell"><Skeleton className="h-4 w-20" /></TableCell>
+            <TableCell className="hidden sm:table-cell"><Skeleton className="h-6 w-16" /></TableCell>
+            <TableCell className="hidden lg:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
+            <TableCell className="hidden lg:table-cell"><Skeleton className="h-4 w-32" /></TableCell>
+            <TableCell className="hidden xl:table-cell"><Skeleton className="h-4 w-16" /></TableCell>
+            <TableCell className="hidden sm:table-cell"><Skeleton className="h-6 w-16" /></TableCell>
+            <TableCell className="text-right"><Skeleton className="h-8 w-8 ml-auto" /></TableCell>
+        </TableRow>
+    );
+}
+
+export default function UsersPage() {
+    const [users, setUsers] = useState<User[]>([]);
+    const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [filters, setFilters] = useState<Record<string, any>>({});
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize] = useState(20);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalItems, setTotalItems] = useState(0);
+    const [sortConfig, setSortConfig] = useState<{ key: string; direction: 'asc' | 'desc' }>({ key: 'createdAt', direction: 'desc' });
+
+    // Add User State
+    const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    // Edit User State
+    const [editingUser, setEditingUser] = useState<User | null>(null);
+    const [isEditUserOpen, setIsEditUserOpen] = useState(false);
+
+    // Selected Users State
+    const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
+
+    const handleSelectAll = (checked: boolean) => {
+        if (checked) {
+            setSelectedUsers(filteredUsers.map(u => u.id));
+        } else {
+            setSelectedUsers([]);
+        }
+    };
+
+    const handleSelectRow = (userId: string, checked: boolean) => {
+        if (checked) {
+            setSelectedUsers(prev => [...prev, userId]);
+        } else {
+            setSelectedUsers(prev => prev.filter(id => id !== userId));
+        }
+    };
+
+    const handleBulkDelete = async () => {
+        if (!confirm(`Are you sure you want to delete ${selectedUsers.length} users? This action cannot be undone.`)) return;
+        setIsLoading(true);
+        try {
+            await adminService.deleteBulkUsers(selectedUsers);
+            toast.success(`${selectedUsers.length} users deleted successfully`);
+            setSelectedUsers([]);
+            fetchUsers(currentPage);
+        } catch (error) {
+            toast.error("Failed to delete selected users");
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchUsers(currentPage);
+    }, [currentPage]);
+
+    useEffect(() => {
+        let filtered = users;
+
+        // Apply search filter
+        if (searchQuery) {
+            const lowerQuery = searchQuery.toLowerCase();
+            filtered = filtered.filter(user =>
+                user.name?.toLowerCase().includes(lowerQuery) ||
+                user.email?.toLowerCase().includes(lowerQuery) ||
+                user.role?.toLowerCase().includes(lowerQuery)
+            );
+        }
+
+        // Apply advanced filters
+        if (filters.status) {
+            filtered = filtered.filter(user => user.healthStatus === filters.status);
+        }
+
+        if (filters.dateFrom) {
+            filtered = filtered.filter(user =>
+                user.lastActivityDate && new Date(user.lastActivityDate) >= new Date(filters.dateFrom)
+            );
+        }
+
+        if (filters.dateTo) {
+            filtered = filtered.filter(user =>
+                user.lastActivityDate && new Date(user.lastActivityDate) <= new Date(filters.dateTo)
+            );
+        }
+
+        if (filters.minScore !== undefined && filters.minScore !== '') {
+            filtered = filtered.filter(user => (user.engagementScore || 0) >= parseInt(filters.minScore));
+        }
+
+        if (filters.maxScore !== undefined && filters.maxScore !== '') {
+            filtered = filtered.filter(user => (user.engagementScore || 0) <= parseInt(filters.maxScore));
+        }
+
+        setFilteredUsers(filtered);
+    }, [searchQuery, users, filters]);
+
+    const getSortedUsers = () => {
+        const sorted = [...filteredUsers].sort((a, b) => {
+            const aValue = a[sortConfig.key as keyof User];
+            const bValue = b[sortConfig.key as keyof User];
+
+            if (aValue === undefined || bValue === undefined) return 0;
+
+            if (typeof aValue === 'string') {
+                const comparison = aValue.localeCompare(bValue as string);
+                return sortConfig.direction === 'asc' ? comparison : -comparison;
+            }
+            if (typeof aValue === 'number') {
+                const numA = aValue as number;
+                const numB = bValue as number;
+                return sortConfig.direction === 'asc' ? numA - numB : numB - numA;
+            }
+            return 0;
+        });
+        return sorted;
+    };
+
+    const handleSort = (key: string) => {
+        setSortConfig(prev => ({
+            key,
+            direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc'
+        }));
+    };
+
+    const SortIcon = ({ columnKey }: { columnKey: string }) => {
+        if (sortConfig.key !== columnKey) return <ArrowUpDown className="h-4 w-4 opacity-40" />;
+        return sortConfig.direction === 'asc' ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />;
+    };
+
+    // Calculate engagement metrics from user activity
+    const calculateEngagementMetrics = (user: User): User => {
+        // Calculate engagement score (0-100) based on activity
+        const enrollmentScore = Math.min((user.enrollmentCount || 0) * 10, 40);
+        const testScore = Math.min((user.testsTaken || 0) * 5, 30);
+        const spendScore = Math.min((user.totalSpent || 0) / 100, 30); // Normalize spending
+        const engagementScore = Math.round(enrollmentScore + testScore + spendScore);
+
+        // Determine health status based on engagement and activity
+        let healthStatus: 'ACTIVE' | 'AT_RISK' | 'INACTIVE';
+        if (engagementScore >= 60) {
+            healthStatus = 'ACTIVE';
+        } else if (engagementScore >= 30) {
+            healthStatus = 'AT_RISK';
+        } else {
+            healthStatus = 'INACTIVE';
+        }
+
+        // Calculate learning streak (placeholder - would come from backend)
+        // For now, estimate based on enrollments and tests taken
+        const learningStreak = Math.round((user.enrollmentCount || 0) + (user.testsTaken || 0) / 2);
+
+        // Set last activity date to now (would come from backend)
+        const lastActivityDate = user.lastActivityDate || new Date().toISOString();
+
+        return {
+            ...user,
+            engagementScore: Math.min(engagementScore, 100),
+            healthStatus,
+            learningStreak,
+            lastActivityDate
+        };
+    };
+
+    const fetchUsers = async (page: number) => {
+        setIsLoading(true);
+        try {
+            const response = await adminService.getUsers(page, pageSize);
+            // Handle both old format (array) and new format (object with pagination)
+            if (Array.isArray(response)) {
+                const usersWithMetrics = response.map(calculateEngagementMetrics);
+                setUsers(usersWithMetrics);
+                setFilteredUsers(usersWithMetrics);
+                setTotalPages(1);
+                setTotalItems(usersWithMetrics.length);
+            } else {
+                const usersWithMetrics = response.data.map(calculateEngagementMetrics);
+                setUsers(usersWithMetrics);
+                setFilteredUsers(usersWithMetrics);
+                setTotalPages(response.pagination.totalPages);
+                setTotalItems(response.pagination.totalItems);
+            }
+        } catch (error) {
+            console.error("Failed to fetch users", error);
+            toast.error("Failed to load users.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleAddUser = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        const formData = new FormData(e.currentTarget);
+        const name = formData.get("name") as string;
+        const email = formData.get("email") as string;
+        const password = formData.get("password") as string;
+
+        try {
+            await adminService.createUser({ name, email, password });
+            toast.success("User created successfully");
+            setIsAddUserOpen(false);
+            fetchUsers(currentPage);
+        } catch (error: any) {
+            toast.error(error.response?.data?.message || "Failed to create user");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleUpdateRole = async (newRole: string) => {
+        if (!editingUser) return;
+        setIsSubmitting(true);
+        try {
+            await adminService.updateUserRole(editingUser.id, newRole);
+            toast.success("User role updated");
+            setIsEditUserOpen(false);
+            fetchUsers(currentPage);
+        } catch (error: any) {
+            toast.error("Failed to update role");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleDeleteUser = async (id: string) => {
+        if (!confirm("Are you sure you want to delete this user? This action cannot be undone.")) return;
+        try {
+            await adminService.deleteUser(id);
+            toast.success("User deleted successfully");
+            fetchUsers(currentPage);
+        } catch (error) {
+            toast.error("Failed to delete user");
+        }
+    };
+
+    return (
+        <div className="space-y-8">
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-[#0F172A]">User Management</h1>
+                    <p className="text-muted-foreground mt-2">Manage student access and roles.</p>
+                </div>
+                <div className="flex items-center gap-2">
+                    {selectedUsers.length > 0 && (
+                        <Button variant="destructive" onClick={handleBulkDelete}>
+                            <Trash2 className="h-4 w-4 mr-2" />
+                            Delete Selected ({selectedUsers.length})
+                        </Button>
+                    )}
+                    <ExportButton
+                        data={getSortedUsers()}
+                        filename="users"
+                        columns={['name', 'email', 'role', 'engagementScore', 'healthStatus', 'enrollmentCount', 'testsTaken', 'totalSpent']}
+                        columnLabels={{
+                            'name': 'Name',
+                            'email': 'Email',
+                            'role': 'Role',
+                            'engagementScore': 'Engagement Score',
+                            'healthStatus': 'Health Status',
+                            'enrollmentCount': 'Enrollments',
+                            'testsTaken': 'Tests Taken',
+                            'totalSpent': 'Total Spent'
+                        }}
+                    />
+                    <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
+                        <DialogTrigger asChild>
+                            <Button className="gap-2">
+                                <Plus className="h-4 w-4" /> Add User
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Add New User</DialogTitle>
+                                <DialogDescription>
+                                    Create a new user account. They will receive an email to verify their account.
+                                </DialogDescription>
+                            </DialogHeader>
+                            <form onSubmit={handleAddUser}>
+                                <div className="grid gap-4 py-4">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="name">Full Name</Label>
+                                        <Input id="name" name="name" required />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="email">Email</Label>
+                                        <Input id="email" name="email" type="email" required />
+                                    </div>
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="password">Password</Label>
+                                        <Input id="password" name="password" type="password" required />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit" disabled={isSubmitting}>
+                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create User"}
+                                    </Button>
+                                </DialogFooter>
+                            </form>
+                        </DialogContent>
+                    </Dialog>
+                </div>
+            </div>
+
+            <Card>
+                <CardHeader className="pb-4">
+                    <div className="flex items-center gap-4">
+                        <div className="relative flex-1 max-w-sm">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                type="search"
+                                placeholder="Search users by name, email or role..."
+                                className="pl-8"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                </CardHeader>
+                <div className="px-6 pb-4">
+                    <AdvancedFilters
+                        filters={filters}
+                        onFiltersChange={setFilters}
+                        status={[
+                            { label: 'Active', value: 'ACTIVE' },
+                            { label: 'At Risk', value: 'AT_RISK' },
+                            { label: 'Inactive', value: 'INACTIVE' }
+                        ]}
+                        dateRange={true}
+                        scoreRange={true}
+                    />
+                </div>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="w-12">
+                                    <Checkbox
+                                        checked={filteredUsers.length > 0 && selectedUsers.length === filteredUsers.length}
+                                        onCheckedChange={handleSelectAll}
+                                        aria-label="Select all"
+                                    />
+                                </TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100" onClick={() => handleSort('name')}>
+                                    <div className="flex items-center gap-2">
+                                        Name <SortIcon columnKey="name" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('email')}>
+                                    <div className="flex items-center gap-2">
+                                        Email <SortIcon columnKey="email" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="hidden lg:table-cell">Career Goal</TableHead>
+                                <TableHead className="hidden lg:table-cell">Target Exam</TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('enrollmentCount')}>
+                                    <div className="flex items-center gap-2">
+                                        Enrollments <SortIcon columnKey="enrollmentCount" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('testsTaken')}>
+                                    <div className="flex items-center gap-2">
+                                        Tests <SortIcon columnKey="testsTaken" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden xl:table-cell" onClick={() => handleSort('totalSpent')}>
+                                    <div className="flex items-center gap-2">
+                                        Spent <SortIcon columnKey="totalSpent" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="hidden sm:table-cell">Health</TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden lg:table-cell" onClick={() => handleSort('engagementScore')}>
+                                    <div className="flex items-center gap-2">
+                                        Engagement <SortIcon columnKey="engagementScore" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="hidden lg:table-cell">Last Activity</TableHead>
+                                <TableHead className="hidden xl:table-cell">Streak</TableHead>
+                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('role')}>
+                                    <div className="flex items-center gap-2">
+                                        Role <SortIcon columnKey="role" />
+                                    </div>
+                                </TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {isLoading ? (
+                                <>
+                                    {Array.from({ length: pageSize }).map((_, i) => (
+                                        <TableRowSkeleton key={i} />
+                                    ))}
+                                </>
+                            ) : filteredUsers.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={14} className="text-center h-24 text-muted-foreground">
+                                        No users found.
+                                    </TableCell>
+                                </TableRow>
+                            ) : (
+                                getSortedUsers().map((user) => (
+                                    <TableRow key={user.id}>
+                                        <TableCell>
+                                            <Checkbox
+                                                checked={selectedUsers.includes(user.id)}
+                                                onCheckedChange={(checked: boolean) => handleSelectRow(user.id, checked)}
+                                                aria-label={`Select ${user.name}`}
+                                            />
+                                        </TableCell>
+                                        <TableCell className="font-medium">{user.name || "N/A"}</TableCell>
+                                        <TableCell className="text-sm hidden sm:table-cell">{user.email}</TableCell>
+                                        <TableCell className="text-sm hidden lg:table-cell">{user.careerGoal || "-"}</TableCell>
+                                        <TableCell className="text-sm hidden lg:table-cell">{user.targetExam || "-"}</TableCell>
+                                        <TableCell className="text-center hidden md:table-cell">
+                                            <Badge variant="outline">{user.enrollmentCount || 0}</Badge>
+                                        </TableCell>
+                                        <TableCell className="text-center hidden md:table-cell">
+                                            <Badge variant="outline">{user.testsTaken || 0}</Badge>
+                                        </TableCell>
+                                        <TableCell className="font-medium hidden xl:table-cell">₹{(user.totalSpent || 0).toLocaleString()}</TableCell>
+                                        <TableCell className="hidden sm:table-cell">
+                                            <Badge
+                                                variant={
+                                                    user.healthStatus === 'ACTIVE' ? 'default' :
+                                                        user.healthStatus === 'AT_RISK' ? 'secondary' :
+                                                            'destructive'
+                                                }
+                                                className={
+                                                    user.healthStatus === 'ACTIVE' ? 'bg-green-100 text-green-800 hover:bg-green-100' :
+                                                        user.healthStatus === 'AT_RISK' ? 'bg-amber-100 text-amber-800 hover:bg-amber-100' :
+                                                            'bg-red-100 text-red-800 hover:bg-red-100'
+                                                }
+                                            >
+                                                {user.healthStatus || 'ACTIVE'}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="hidden lg:table-cell">
+                                            <div className="flex items-center gap-1 w-16">
+                                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                                    <div
+                                                        className={`h-2 rounded-full ${(user.engagementScore || 0) >= 75 ? 'bg-green-500' :
+                                                            (user.engagementScore || 0) >= 50 ? 'bg-blue-500' :
+                                                                'bg-amber-500'
+                                                            }`}
+                                                        style={{ width: `${user.engagementScore || 0}%` }}
+                                                    />
+                                                </div>
+                                                <span className="text-xs font-medium">{user.engagementScore || 0}%</span>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell className="text-sm hidden lg:table-cell">
+                                            {user.lastActivityDate ?
+                                                new Date(user.lastActivityDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                                                : '-'
+                                            }
+                                        </TableCell>
+                                        <TableCell className="text-center hidden xl:table-cell">
+                                            <Badge variant="outline" className="bg-purple-50 border-purple-200 text-purple-700">
+                                                {user.learningStreak || 0} days
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="hidden sm:table-cell">
+                                            <Badge variant={user.role === 'ADMIN' ? 'default' : 'secondary'}>
+                                                {user.role}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                    <Button variant="ghost" size="icon">
+                                                        <MoreHorizontal className="h-4 w-4" />
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end">
+                                                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                    <DropdownMenuItem onClick={() => {
+                                                        setEditingUser(user);
+                                                        setIsEditUserOpen(true);
+                                                    }}>
+                                                        <UserCog className="mr-2 h-4 w-4" /> Edit Role
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuSeparator />
+                                                    <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => handleDeleteUser(user.id)}>
+                                                        <Trash2 className="mr-2 h-4 w-4" /> Delete User
+                                                    </DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+                <div className="px-4 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div className="text-sm text-muted-foreground">
+                        Showing page <span className="font-medium">{currentPage}</span> of <span className="font-medium">{totalPages}</span> ({totalItems} total users)
+                    </div>
+                    <div className="flex gap-2">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                            disabled={currentPage === 1 || isLoading}
+                        >
+                            Previous
+                        </Button>
+                        <div className="flex items-center gap-2">
+                            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                <Button
+                                    key={page}
+                                    variant={currentPage === page ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setCurrentPage(page)}
+                                    disabled={isLoading}
+                                    className="w-8 h-8 p-0"
+                                >
+                                    {page}
+                                </Button>
+                            ))}
+                        </div>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                            disabled={currentPage === totalPages || isLoading}
+                        >
+                            Next
+                        </Button>
+                    </div>
+                </div>
+            </Card>
+
+            {/* Edit Role Dialog */}
+            <Dialog open={isEditUserOpen} onOpenChange={setIsEditUserOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Edit User Role</DialogTitle>
+                        <DialogDescription>
+                            Change the access level for {editingUser?.name}.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                            <Label>Role</Label>
+                            <Select
+                                defaultValue={editingUser?.role}
+                                onValueChange={(val) => handleUpdateRole(val)}
+                            >
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select role" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="STUDENT">
+                                        <div className="flex items-center gap-2">
+                                            <User className="h-4 w-4 text-blue-500" />
+                                            <span>Student</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="ADMIN">
+                                        <div className="flex items-center gap-2">
+                                            <Shield className="h-4 w-4 text-purple-500" />
+                                            <span>Admin</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="SUPER_ADMIN">
+                                        <div className="flex items-center gap-2">
+                                            <Crown className="h-4 w-4 text-amber-500" />
+                                            <span>Super Admin</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="ACADEMIC_ADMIN">
+                                        <div className="flex items-center gap-2">
+                                            <GraduationCap className="h-4 w-4 text-emerald-500" />
+                                            <span>Academic Admin</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="MARKETING_MANAGER">
+                                        <div className="flex items-center gap-2">
+                                            <Megaphone className="h-4 w-4 text-pink-500" />
+                                            <span>Marketing Manager</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="SALES_TEAM">
+                                        <div className="flex items-center gap-2">
+                                            <BadgeDollarSign className="h-4 w-4 text-orange-500" />
+                                            <span>Sales Team</span>
+                                        </div>
+                                    </SelectItem>
+                                    <SelectItem value="SUPPORT_TEAM">
+                                        <div className="flex items-center gap-2">
+                                            <Headphones className="h-4 w-4 text-indigo-500" />
+                                            <span>Support Team</span>
+                                        </div>
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
+        </div>
+    );
+}

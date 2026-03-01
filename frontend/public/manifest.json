@@ -1,0 +1,17 @@
+{
+    "name": "EduWala - AI-Powered Learning",
+    "short_name": "EduWala",
+    "description": "Stop guessing, start learning. Get personalized course recommendations with our AI-powered mock tests.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/logo.png",
+            "sizes": "192x192 512x512",
+            "type": "image/png"
+        }
+    ]
+}

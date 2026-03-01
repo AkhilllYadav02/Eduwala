@@ -1,0 +1,467 @@
+﻿
+> frontend@0.1.0 lint
+> eslint
+
+
+D:\Project\EduWala\frontend\app\(auth)\forgot-password\page.tsx
+   9:29  warning  'CardDescription' is defined but never used                      @typescript-eslint/no-unused-vars
+   9:58  warning  'CardHeader' is defined but never used                           @typescript-eslint/no-unused-vars
+   9:70  warning  'CardTitle' is defined but never used                            @typescript-eslint/no-unused-vars
+  34:25  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  71:47  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(auth)\login\page.tsx
+    7:20   warning  'fadeInLeft' is defined but never used                           @typescript-eslint/no-unused-vars
+    9:29   warning  'CardDescription' is defined but never used                      @typescript-eslint/no-unused-vars
+    9:58   warning  'CardHeader' is defined but never used                           @typescript-eslint/no-unused-vars
+    9:70   warning  'CardTitle' is defined but never used                            @typescript-eslint/no-unused-vars
+   12:10   warning  'GraduationCap' is defined but never used                        @typescript-eslint/no-unused-vars
+   44:48   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   52:18   warning  'error' is defined but never used                                @typescript-eslint/no-unused-vars
+  111:25   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  111:122  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  203:36   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(auth)\register\page.tsx
+    7:20   warning  'fadeInLeft' is defined but never used                           @typescript-eslint/no-unused-vars
+    9:29   warning  'CardDescription' is defined but never used                      @typescript-eslint/no-unused-vars
+    9:58   warning  'CardHeader' is defined but never used                           @typescript-eslint/no-unused-vars
+    9:70   warning  'CardTitle' is defined but never used                            @typescript-eslint/no-unused-vars
+   12:10   warning  'GraduationCap' is defined but never used                        @typescript-eslint/no-unused-vars
+   43:25   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  102:25   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  102:102  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(auth)\reset-password\page.tsx
+   9:29  warning  'CardDescription' is defined but never used  @typescript-eslint/no-unused-vars
+   9:46  warning  'CardFooter' is defined but never used       @typescript-eslint/no-unused-vars
+   9:58  warning  'CardHeader' is defined but never used       @typescript-eslint/no-unused-vars
+   9:70  warning  'CardTitle' is defined but never used        @typescript-eslint/no-unused-vars
+  44:25  error    Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\(public)\about\page.tsx
+   1:10   warning  'Button' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   3:8    warning  'Image' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  72:106  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  78:228  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  84:33   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\app\(public)\blog\page.tsx
+  3:20  warning  'User' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\(public)\contact\page.tsx
+  25:36  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(public)\courses\[id]\page.tsx
+    4:10  warning  'Badge' is defined but never used         @typescript-eslint/no-unused-vars
+   23:10  warning  'ICourse' is defined but never used       @typescript-eslint/no-unused-vars
+   23:19  warning  'IModule' is defined but never used       @typescript-eslint/no-unused-vars
+   23:28  warning  'IVideo' is defined but never used        @typescript-eslint/no-unused-vars
+   44:42  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   66:43  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   72:64  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  105:43  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  107:55  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  275:65  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  286:78  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\(public)\courses\page.tsx
+   4:53  warning  'CardTitle' is defined but never used     @typescript-eslint/no-unused-vars
+   8:8   warning  'Image' is defined but never used         @typescript-eslint/no-unused-vars
+  11:38  warning  'fadeIn' is defined but never used        @typescript-eslint/no-unused-vars
+  23:50  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:65  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\[testId]\page.tsx
+  11:29  warning  'setCurrentQuestion' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\page.tsx
+    9:8    warning  'adminService' is defined but never used                         @typescript-eslint/no-unused-vars
+   14:28   warning  'status' is assigned a value but never used                      @typescript-eslint/no-unused-vars
+   30:65   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  140:130  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\result\page.tsx
+    4:10  warning  'useRouter' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+    6:16  warning  'CardContent' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+    6:29  warning  'CardHeader' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+    6:41  warning  'CardTitle' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+    6:52  warning  'CardDescription' is defined but never used                                                                     @typescript-eslint/no-unused-vars
+    8:30  warning  'ArrowRight' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+    8:42  warning  'ShieldCheck' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+    8:55  warning  'Lock' is defined but never used                                                                                @typescript-eslint/no-unused-vars
+   17:42  error    Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+   47:8   warning  React Hook useEffect has a missing dependency: 'fetchResult'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   57:8   warning  React Hook useEffect has a missing dependency: 'fetchResult'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  182:42  error    'AlertCircle' is not defined                                                                                    react/jsx-no-undef
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\start\page.tsx
+    6:16  warning  'CardContent' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+    6:29  warning  'CardHeader' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+    6:41  warning  'CardTitle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+    7:10  warning  'Progress' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   40:25  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+   67:21  error    Error: Cannot access variable before it is declared
+
+`handleSubmit` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\start\page.tsx:67:21
+  65 |                 if (prev <= 1) {
+  66 |                     clearInterval(timer);
+> 67 |                     handleSubmit();
+     |                     ^^^^^^^^^^^^ `handleSubmit` accessed before it is declared
+  68 |                     return 0;
+  69 |                 }
+  70 |                 return prev - 1;
+
+D:\Project\EduWala\frontend\app\(public)\mock-test\start\page.tsx:81:5
+   79 |     };
+   80 |
+>  81 |     const handleSubmit = async () => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  82 |         if (isSubmitting || !session?.user?.id) return;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  83 |         setIsSubmitting(true);
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 103 |         }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 104 |     };
+      | ^^^^^^^ `handleSubmit` is declared here
+  105 |
+  106 |     const formatTime = (seconds: number) => {
+  107 |         const mins = Math.floor(seconds / 60);  react-hooks/immutability
+   75:8   warning  React Hook useEffect has a missing dependency: 'handleSubmit'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+  131:81  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(public)\privacy\page.tsx
+  2:18  warning  'Lock' is defined but never used      @typescript-eslint/no-unused-vars
+  2:24  warning  'FileText' is defined but never used  @typescript-eslint/no-unused-vars
+  2:34  warning  'Globe' is defined but never used     @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\(public)\terms\page.tsx
+   2:17   warning  'FileCheck' is defined but never used                            @typescript-eslint/no-unused-vars
+   2:28   warning  'AlertTriangle' is defined but never used                        @typescript-eslint/no-unused-vars
+   2:43   warning  'ShieldCheck' is defined but never used                          @typescript-eslint/no-unused-vars
+  56:149  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  66:65   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  66:95   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  66:101  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\(user)\dashboard\page.tsx
+    4:52  warning  'ChevronRight' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   52:8   warning  React Hook useEffect has a missing dependency: 'router'. Either include it or remove the dependency array                                                                                                                                                                                react-hooks/exhaustive-deps
+  262:49  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\app\(user)\my-learning\page.tsx
+  77:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\app\(user)\profile\page.tsx
+  7:10  warning  'Tabs' is defined but never used         @typescript-eslint/no-unused-vars
+  7:16  warning  'TabsContent' is defined but never used  @typescript-eslint/no-unused-vars
+  7:29  warning  'TabsList' is defined but never used     @typescript-eslint/no-unused-vars
+  7:39  warning  'TabsTrigger' is defined but never used  @typescript-eslint/no-unused-vars
+  8:34  warning  'AvatarImage' is defined but never used  @typescript-eslint/no-unused-vars
+  9:10  warning  'User' is defined but never used         @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\(user)\test-reports\page.tsx
+    3:16   warning  'CardContent' is defined but never used                          @typescript-eslint/no-unused-vars
+   11:44   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  100:45   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  100:120  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\admin\ai-diagnostic\[id]\page.tsx
+   18:42   error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   19:44   error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   34:51   error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  131:78   error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  131:107  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\admin\ai-diagnostic\page.tsx
+   3:16  warning  'Plus' is defined but never used          @typescript-eslint/no-unused-vars
+   3:22  warning  'Trash' is defined but never used         @typescript-eslint/no-unused-vars
+  17:44  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\admin\ai-settings\page.tsx
+  140:117  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  140:128  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  140:130  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  140:139  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\app\admin\counselling\page.tsx
+  3:41  warning  'CardTitle' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\admin\dashboard\page.tsx
+   16:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   17:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  111:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  139:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\admin\layout.tsx
+  12:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\app\admin\users\page.tsx
+  7:18  warning  'Trash2' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\app\admin\videos\page.tsx
+  3:10  warning  'useState' is defined but never used   @typescript-eslint/no-unused-vars
+  5:41  warning  'CardTitle' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\auth.config.ts
+  42:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  43:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  44:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  50:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  51:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  52:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\components\admin\AdminSidebar.tsx
+   96:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\admin\AdminSidebar.tsx:96:18
+  94 |             {/* Desktop Sidebar */}
+  95 |             <div className="hidden md:flex h-screen w-64 flex-col fixed left-0 top-0">
+> 96 |                 <SidebarContent />
+     |                  ^^^^^^^^^^^^^^ This component is created during render
+  97 |             </div>
+  98 |
+  99 |             {/* Mobile Trigger */}
+
+D:\Project\EduWala\frontend\components\admin\AdminSidebar.tsx:49:28
+  47 |     const [isOpen, setIsOpen] = useState(false);
+  48 |
+> 49 |     const SidebarContent = () => (
+     |                            ^^^^^^^
+> 50 |         <div className="h-full bg-[#0F172A] text-white flex flex-col border-r border-gray-800">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             <div className="p-4 border-b border-gray-800 flex items-center gap-2">
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 89 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 90 |     );
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <>                                 react-hooks/static-components
+  107:22  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\admin\AdminSidebar.tsx:107:22
+  105 |                 </SheetTrigger>
+  106 |                 <SheetContent side="left" className="p-0 border-r-gray-800 bg-[#0F172A] w-64">
+> 107 |                     <SidebarContent />
+      |                      ^^^^^^^^^^^^^^ This component is created during render
+  108 |                 </SheetContent>
+  109 |             </Sheet>
+  110 |         </>
+
+D:\Project\EduWala\frontend\components\admin\AdminSidebar.tsx:49:28
+  47 |     const [isOpen, setIsOpen] = useState(false);
+  48 |
+> 49 |     const SidebarContent = () => (
+     |                            ^^^^^^^
+> 50 |         <div className="h-full bg-[#0F172A] text-white flex flex-col border-r border-gray-800">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             <div className="p-4 border-b border-gray-800 flex items-center gap-2">
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 89 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 90 |     );
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <>  react-hooks/static-components
+
+D:\Project\EduWala\frontend\components\common\Navbar.tsx
+    8:10  warning  'GraduationCap' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+    8:56  warning  'User' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   98:22  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\common\Navbar.tsx:98:22
+   96 |                 {/* Desktop Nav */}
+   97 |                 <div className="hidden md:flex gap-8 items-center">
+>  98 |                     <NavLinks />
+      |                      ^^^^^^^^ This component is created during render
+   99 |                 </div>
+  100 |
+  101 |                 {/* Desktop Auth Logic */}
+
+D:\Project\EduWala\frontend\components\common\Navbar.tsx:38:22
+  36 |     ];
+  37 |
+> 38 |     const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         <>
+     | ^^^^^^^^^^
+> 40 |             {navItems.map((item) => {
+     ΓÇª
+     | ^^^^^^^^^^
+> 61 |         </>
+     | ^^^^^^^^^^
+> 62 |     );
+     | ^^^^^^ The component is created during render here
+  63 |
+  64 |     return (
+  65 |         <nav className={cn(                                                                                      react-hooks/static-components
+  169:34  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\common\Navbar.tsx:169:34
+  167 |
+  168 |                             <div className="flex flex-col gap-6">
+> 169 |                                 <NavLinks isMobile />
+      |                                  ^^^^^^^^ This component is created during render
+  170 |                             </div>
+  171 |                             <div className="flex flex-col gap-4 mt-auto">
+  172 |                                 {session ? (
+
+D:\Project\EduWala\frontend\components\common\Navbar.tsx:38:22
+  36 |     ];
+  37 |
+> 38 |     const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         <>
+     | ^^^^^^^^^^
+> 40 |             {navItems.map((item) => {
+     ΓÇª
+     | ^^^^^^^^^^
+> 61 |         </>
+     | ^^^^^^^^^^
+> 62 |     );
+     | ^^^^^^ The component is created during render here
+  63 |
+  64 |     return (
+  65 |         <nav className={cn(  react-hooks/static-components
+
+D:\Project\EduWala\frontend\components\marketing\AiFunnelSection.tsx
+  66:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\components\marketing\FAQSection.tsx
+  2:10  warning  'MessageCircleQuestion' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\components\marketing\HeroSection.tsx
+   4:10  warning  'Input' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   5:10  warning  'Search' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   6:8   warning  'Image' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  79:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  87:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\components\marketing\NewsletterSection.tsx
+   7:10  warning  'toast' is defined but never used         @typescript-eslint/no-unused-vars
+  31:25  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\components\marketing\StickyEnrollmentCard.tsx
+  5:24  warning  'Clock' is defined but never used     @typescript-eslint/no-unused-vars
+  5:31  warning  'BookOpen' is defined but never used  @typescript-eslint/no-unused-vars
+  5:41  warning  'User' is defined but never used      @typescript-eslint/no-unused-vars
+  5:47  warning  'Star' is defined but never used      @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\components\marketing\TestimonialCard.tsx
+  45:17  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  45:25  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\Project\EduWala\frontend\components\marketing\TestimonialsSection.tsx
+    3:16  warning  'Quote' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   55:45  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+   55:57  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+   81:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   91:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  116:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  138:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\Project\EduWala\frontend\components\ui\input.tsx
+  4:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+D:\Project\EduWala\frontend\components\ui\textarea.tsx
+  4:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+D:\Project\EduWala\frontend\components\user\UserSidebar.tsx
+   21:34  warning  'AvatarImage' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+  112:18  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\user\UserSidebar.tsx:112:18
+  110 |             {/* Desktop Sidebar */}
+  111 |             <div className="hidden md:flex h-screen w-60 flex-col fixed left-0 top-0 z-40">
+> 112 |                 <SidebarContent />
+      |                  ^^^^^^^^^^^^^^ This component is created during render
+  113 |             </div>
+  114 |
+  115 |             {/* Mobile Trigger */}
+
+D:\Project\EduWala\frontend\components\user\UserSidebar.tsx:40:28
+   38 |     };
+   39 |
+>  40 |     const SidebarContent = () => (
+      |                            ^^^^^^^
+>  41 |         <div className="h-full bg-white/80 backdrop-blur-xl flex flex-col border-r border-gray-100 shadow-[4px_0_24px_-12px_rgba(0,0,0,0.05)] relative z-50">
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  42 |             <div className="p-5 pb-3 flex items-center gap-3">
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 105 |         </div>
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 106 |     );
+      | ^^^^^^ The component is created during render here
+  107 |
+  108 |     return (
+  109 |         <>                                                react-hooks/static-components
+  124:22  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Project\EduWala\frontend\components\user\UserSidebar.tsx:124:22
+  122 |                 <SheetContent side="left" className="p-0 w-60 border-r-0">
+  123 |                     <div className="sr-only">Student Dashboard Navigation</div>
+> 124 |                     <SidebarContent />
+      |                      ^^^^^^^^^^^^^^ This component is created during render
+  125 |                 </SheetContent>
+  126 |             </Sheet>
+  127 |         </>
+
+D:\Project\EduWala\frontend\components\user\UserSidebar.tsx:40:28
+   38 |     };
+   39 |
+>  40 |     const SidebarContent = () => (
+      |                            ^^^^^^^
+>  41 |         <div className="h-full bg-white/80 backdrop-blur-xl flex flex-col border-r border-gray-100 shadow-[4px_0_24px_-12px_rgba(0,0,0,0.05)] relative z-50">
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  42 |             <div className="p-5 pb-3 flex items-center gap-3">
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 105 |         </div>
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 106 |     );
+      | ^^^^^^ The component is created during render here
+  107 |
+  108 |     return (
+  109 |         <>  react-hooks/static-components
+
+D:\Project\EduWala\frontend\lib\api.ts
+  17:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\proxy.js
+  37:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\services\admin.service.ts
+  29:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  44:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  59:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Project\EduWala\frontend\services\ai-config.service.ts
+  22:18  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Project\EduWala\frontend\services\public.service.ts
+  22:73  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+Γ£û 167 problems (76 errors, 91 warnings)
+

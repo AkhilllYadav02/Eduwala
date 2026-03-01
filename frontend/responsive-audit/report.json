@@ -1,0 +1,815 @@
+{
+  "testedAt": "2026-02-28T07:33:26.039Z",
+  "url": "http://127.0.0.1:3005",
+  "totalViewports": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile-320x568",
+        "width": 320,
+        "height": 568
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 133,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 33.34,
+          "rightOverflow": 638.66,
+          "rectWidth": 992
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[100px] rounded-full",
+          "leftOverflow": 180,
+          "rightOverflow": 0,
+          "rectWidth": 500
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 7.85,
+          "rightOverflow": 151.85,
+          "rectWidth": 479.71
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[80px] -z-10",
+          "leftOverflow": 97,
+          "rightOverflow": 0,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 80,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "absolute -top-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 flex flex-col items-center gap-1 border border-gray-50 a",
+          "leftOverflow": 0,
+          "rightOverflow": 60,
+          "rectWidth": 71.3
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "mobile-360x640",
+        "width": 360,
+        "height": 640
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 133,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 30.58,
+          "rightOverflow": 601.42,
+          "rectWidth": 992
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 151.85,
+          "rectWidth": 479.71
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[100px] rounded-full",
+          "leftOverflow": 140,
+          "rightOverflow": 0,
+          "rectWidth": 500
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 80,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "absolute -top-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 flex flex-col items-center gap-1 border border-gray-50 a",
+          "leftOverflow": 0,
+          "rightOverflow": 60,
+          "rectWidth": 71.3
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[80px] -z-10",
+          "leftOverflow": 57,
+          "rightOverflow": 0,
+          "rectWidth": 400
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "mobile-375x667",
+        "width": 375,
+        "height": 667
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 133,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 30.58,
+          "rightOverflow": 586.42,
+          "rectWidth": 992
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 151.85,
+          "rectWidth": 479.71
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[100px] rounded-full",
+          "leftOverflow": 125,
+          "rightOverflow": 0,
+          "rectWidth": 500
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 80,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "absolute -top-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 flex flex-col items-center gap-1 border border-gray-50 a",
+          "leftOverflow": 0,
+          "rightOverflow": 60,
+          "rectWidth": 71.3
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 44,
+          "rightOverflow": 0,
+          "rectWidth": 343
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "mobile-390x844",
+        "width": 390,
+        "height": 844
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 133,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 31.14,
+          "rightOverflow": 570.86,
+          "rectWidth": 992
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 151.85,
+          "rectWidth": 479.71
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[100px] rounded-full",
+          "leftOverflow": 110,
+          "rightOverflow": 0,
+          "rectWidth": 500
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 80,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "absolute -top-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 flex flex-col items-center gap-1 border border-gray-50 a",
+          "leftOverflow": 0,
+          "rightOverflow": 60,
+          "rectWidth": 71.3
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 44,
+          "rightOverflow": 0,
+          "rectWidth": 358
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "mobile-414x896",
+        "width": 414,
+        "height": 896
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 133,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 31.69,
+          "rightOverflow": 546.31,
+          "rectWidth": 992
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 149.2,
+          "rectWidth": 474.39
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[100px] rounded-full",
+          "leftOverflow": 86,
+          "rightOverflow": 0,
+          "rectWidth": 500
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 80,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "absolute -top-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 flex flex-col items-center gap-1 border border-gray-50 a",
+          "leftOverflow": 0,
+          "rightOverflow": 60,
+          "rectWidth": 71.3
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 44,
+          "rightOverflow": 0,
+          "rectWidth": 382
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "tablet-768x1024",
+        "width": 768,
+        "height": 1024
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 92,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 61.17,
+          "rightOverflow": 1154.83,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 123.87,
+          "rectWidth": 439.75
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 72,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        },
+        {
+          "tag": "p",
+          "className": "text-accent font-medium mb-1 uppercase tracking-wider text-xs",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "tablet-820x1180",
+        "width": 820,
+        "height": 1180
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 47,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.83,
+          "rightOverflow": 1101.17,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 97.87,
+          "rectWidth": 439.75
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 46,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 10,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "leftOverflow": 10,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        },
+        {
+          "tag": "p",
+          "className": "text-accent font-medium mb-1 uppercase tracking-wider text-xs",
+          "leftOverflow": 10,
+          "rightOverflow": 0,
+          "rectWidth": 348
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "laptop-1024x768",
+        "width": 1024,
+        "height": 768
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 95,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.27,
+          "rightOverflow": 897.73,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 123.87,
+          "rectWidth": 439.75
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-100/30 rounded-full blur-3xl -z-10",
+          "leftOverflow": 82.8,
+          "rightOverflow": 0,
+          "rectWidth": 561.59
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 72,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 476
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 476
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "laptop-1280x800",
+        "width": 1280,
+        "height": 800
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 60,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.82,
+          "rightOverflow": 641.18,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 121.22,
+          "rectWidth": 434.43
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-100/30 rounded-full blur-3xl -z-10",
+          "leftOverflow": 95.59,
+          "rightOverflow": 0,
+          "rectWidth": 715.19
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 72,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        },
+        {
+          "tag": "div",
+          "className": "space-y-4",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 604
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "leftOverflow": 36,
+          "rightOverflow": 0,
+          "rectWidth": 604
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "laptop-1366x768",
+        "width": 1366,
+        "height": 768
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 6,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.82,
+          "rightOverflow": 555.18,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 78.22,
+          "rectWidth": 434.43
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-100/30 rounded-full blur-3xl -z-10",
+          "leftOverflow": 52.59,
+          "rightOverflow": 0,
+          "rectWidth": 715.19
+        },
+        {
+          "tag": "div",
+          "className": "absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px]",
+          "leftOverflow": 29,
+          "rightOverflow": 0,
+          "rectWidth": 256
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "desktop-1440x900",
+        "width": 1440,
+        "height": 900
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 5,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.82,
+          "rightOverflow": 481.18,
+          "rectWidth": 1984
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 w-[400px] h-full bg-accent/10 -skew-x-12 translate-x-32",
+          "leftOverflow": 0,
+          "rightOverflow": 41.22,
+          "rectWidth": 434.43
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-100/30 rounded-full blur-3xl -z-10",
+          "leftOverflow": 15.59,
+          "rightOverflow": 0,
+          "rectWidth": 715.19
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "desktop-1920x1080",
+        "width": 1920,
+        "height": 1080
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 3,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 62.27,
+          "rightOverflow": 1.73,
+          "rectWidth": 1984
+        }
+      ],
+      "error": null
+    },
+    {
+      "viewport": {
+        "name": "ultrawide-2560x1440",
+        "width": 2560,
+        "height": 1440
+      },
+      "pass": true,
+      "horizontalOverflow": 0,
+      "totalOffenders": 5,
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl",
+          "leftOverflow": 150,
+          "rightOverflow": 0,
+          "rectWidth": 300
+        },
+        {
+          "tag": "div",
+          "className": "absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl",
+          "leftOverflow": 0,
+          "rightOverflow": 100,
+          "rectWidth": 400
+        },
+        {
+          "tag": "div",
+          "className": "animate-marquee flex items-center gap-8 md:gap-16 py-2",
+          "leftOverflow": 78.22,
+          "rightOverflow": 0,
+          "rectWidth": 2560
+        },
+        {
+          "tag": "div",
+          "className": "flex items-center justify-center grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300 tr",
+          "leftOverflow": 78.22,
+          "rightOverflow": 0,
+          "rectWidth": 18
+        },
+        {
+          "tag": "img",
+          "className": "object-contain",
+          "leftOverflow": 78.22,
+          "rightOverflow": 0,
+          "rectWidth": 18
+        }
+      ],
+      "error": null
+    }
+  ]
+}

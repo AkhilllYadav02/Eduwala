@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import { Inter, Poppins, Sora, Outfit, Roboto_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { cn } from "@/lib/utils";
+import { Providers } from "@/components/providers";
+import { AiChatWidget } from "@/components/ai/AiChatWidget";
+
+const fontInter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const fontPoppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["600"],
+  subsets: ["latin"],
+});
+
+const fontSora = Sora({
+  variable: "--font-sora",
+  weight: ["600", "700"],
+  subsets: ["latin"],
+});
+
+const fontOutfit = Outfit({
+  variable: "--font-outfit",
+  weight: ["700", "800", "900"],
+  subsets: ["latin"],
+});
+
+const fontJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  weight: ["700", "800"],
+  subsets: ["latin"],
+});
+
+const fontMono = Roboto_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+export const metadata: Metadata = {
+  title: "AI-Powered Learning & Mock Tests | EduWala",
+  description: "Stop guessing, start learning. Get personalized course recommendations with our AI-powered mock tests. Find your perfect course and start your free trial today!",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "EduWala",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased overflow-x-hidden no-scrollbar",
+          fontInter.variable,
+          fontPoppins.variable,
+          fontSora.variable,
+          fontOutfit.variable,
+          fontJakarta.variable,
+          fontMono.variable
+        )}
+      >
+        <Providers>
+          {children}
+          <AiChatWidget />
+        </Providers>
+      </body>
+    </html>
+  );
+}
