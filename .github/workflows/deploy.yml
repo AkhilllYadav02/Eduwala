@@ -36,6 +36,7 @@ jobs:
           cp -r backend/dist deployment-package/backend/
           cp -r backend/node_modules deployment-package/backend/
           cp backend/package.json deployment-package/backend/
+          cp -r backend/prisma deployment-package/backend/
           cp -r frontend/.next deployment-package/frontend/
           cp -r frontend/public deployment-package/frontend/
           cp -r frontend/node_modules deployment-package/frontend/
@@ -64,7 +65,8 @@ jobs:
             tar -xzf deployment.tar.gz
             rm deployment.tar.gz
             npm install -g pm2
-            export DATABASE_URL=${{ secrets.DATABASE_URL }}
-            export JWT_SECRET=${{ secrets.JWT_SECRET }}
+            cd /var/www/eduwala/backend
+            npx prisma migrate deploy
+            cd /var/www/eduwala
             pm2 startOrReload ecosystem.config.js --env production
             pm2 save
