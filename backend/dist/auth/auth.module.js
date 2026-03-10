@@ -19,13 +19,14 @@ const jwt_strategy_1 = require("./strategies/jwt.strategy");
 const _2fa_service_1 = require("./2fa.service");
 const roles_module_1 = require("../roles/roles.module");
 const otp_service_1 = require("./otp.service");
-const prisma_service_1 = require("../prisma.service");
+const prisma_module_1 = require("../prisma.module");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            prisma_module_1.PrismaModule,
             users_module_1.UsersModule,
             passport_1.PassportModule,
             mailer_module_1.MailerModule,
@@ -40,7 +41,7 @@ exports.AuthModule = AuthModule = __decorate([
                 inject: [config_1.ConfigService],
             }),
         ],
-        providers: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy, _2fa_service_1.TwoFactorService, otp_service_1.OtpService, prisma_service_1.PrismaService],
+        providers: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy, _2fa_service_1.TwoFactorService, otp_service_1.OtpService],
         controllers: [auth_controller_1.AuthController],
         exports: [auth_service_1.AuthService, _2fa_service_1.TwoFactorService, otp_service_1.OtpService],
     })

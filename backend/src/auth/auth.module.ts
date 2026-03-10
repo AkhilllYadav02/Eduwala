@@ -10,10 +10,12 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { TwoFactorService } from './2fa.service';
 import { RolesModule } from '../roles/roles.module';
 import { OtpService } from './otp.service';
+import { PrismaModule } from '../prisma.module';
 import { PrismaService } from '../prisma.service';
 
 @Module({
   imports: [
+    PrismaModule,
     UsersModule,
     PassportModule,
     MailerModule,
@@ -29,7 +31,7 @@ import { PrismaService } from '../prisma.service';
       inject: [ConfigService],
     }),
   ],
-  providers: [AuthService, JwtStrategy, TwoFactorService, OtpService, PrismaService],
+  providers: [AuthService, JwtStrategy, TwoFactorService, OtpService],
   controllers: [AuthController],
   exports: [AuthService, TwoFactorService, OtpService],
 })
