@@ -36,10 +36,33 @@ import { IntegrationsModule } from './integrations/integrations.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Integration } from './admin/entities/integration.entity';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    TypeOrmModule.forRootAsync({
+      useFactory: () => {
+        const databaseUrl = process.env.DATABASE_URL;
+        if (!databaseUrl) {
+          throw new Error('DATABASE_URL is not set in your environment variables.');
+        }
+
+        const url = new URL(databaseUrl);
+
+        return {
+          type: 'postgres',
+          host: url.hostname,
+          port: parseInt(url.port, 10) || 5432,
+          username: url.username,
+          password: url.password,
+          database: url.pathname.slice(1), // Remove leading '/'
+          entities: [Integration],
+          synchronize: true, // Set to false in production
+        };
+      },
+    }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 1000 }]),
     MockTestModule,
     AdminModule,

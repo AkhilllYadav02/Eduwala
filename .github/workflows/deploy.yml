@@ -22,25 +22,15 @@ jobs:
           npm ci --prefix backend
           npm run build --prefix backend
 
-      - name: Build Frontend
-        env:
-          NEXT_PUBLIC_API_URL: https://eduwala.in/api
-        run: |
-          npm ci --prefix frontend
-          npm run build --prefix frontend
+
 
       - name: Prepare Deployment Package
         run: |
           mkdir -p deployment-package/backend
-          mkdir -p deployment-package/frontend
           cp -r backend/dist deployment-package/backend/
           cp -r backend/node_modules deployment-package/backend/
           cp backend/package.json deployment-package/backend/
           cp -r backend/prisma deployment-package/backend/
-          cp -r frontend/.next deployment-package/frontend/
-          cp -r frontend/public deployment-package/frontend/
-          cp -r frontend/node_modules deployment-package/frontend/
-          cp frontend/package.json deployment-package/frontend/
           cp ecosystem.config.js deployment-package/
           cd deployment-package
           tar -czf ../deployment.tar.gz .

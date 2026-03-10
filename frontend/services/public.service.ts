@@ -40,15 +40,9 @@ const publicService = {
     },
 
     getCategories: async () => {
-        // Fetch all published courses to extract categories
-        const response = await api.get('/course?publishedOnly=true');
-        const courses = response.data;
-        if (Array.isArray(courses)) {
-            // Extract unique categories and map to format
-            const uniqueCategories = Array.from(new Set(courses.map((c: any) => c.category)));
-            return uniqueCategories;
-        }
-        return [];
+        // Call the dedicated categories endpoint
+        const response = await api.get('/categories');
+        return response.data;
     },
 
     subscribeToNewsletter: async (email: string) => {

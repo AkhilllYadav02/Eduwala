@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers";
 import { AiChatWidget } from "@/components/ai/AiChatWidget";
+import { Toaster } from "@/components/ui/sonner";
 
 const fontInter = Inter({
   variable: "--font-inter",
@@ -77,6 +78,7 @@ export default function RootLayout({
         <Providers>
           {children}
           <AiChatWidget />
+          <Toaster />
         </Providers>
       </body>
     </html>

@@ -1,9 +1,40 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
+import * as crypto from 'crypto';
+
+// Razorpay is a CommonJS module, so we use require
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const Razorpay = require('razorpay');
 
 @Injectable()
 export class PaymentService {
-  constructor(private prisma: PrismaService) {}
+  private razorpay: any;
+
+  constructor(private prisma: PrismaService) {
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (
+      keyId &&
+      keySecret &&
+      !keyId.includes('...') &&
+      keySecret !== 'your-secret'
+    ) {
+      this.razorpay = new Razorpay({
+        key_id: keyId,
+        key_secret: keySecret,
+      });
+    } else {
+      console.warn(
+        '[PaymentService] Razorpay keys not configured — order creation will be unavailable.',
+      );
+      this.razorpay = null;
+    }
+  }
 
   async findAll() {
     return this.prisma.transaction.findMany({
@@ -23,6 +54,118 @@ export class PaymentService {
         course: true,
       },
     });
+  }
+
+  /**
+   * Creates a Razorpay order and stores a PENDING transaction in the DB.
+   */
+  async createOrder(body: {
+    amount: number; // in INR (e.g., 499)
+    courseId?: string;
+    userId: string;
+    currency?: string;
+  }) {
+    if (!this.razorpay) {
+      throw new InternalServerErrorException(
+        'Payment gateway is not configured. Please contact support.',
+      );
+    }
+
+    const amountInPaise = Math.round(body.amount * 100); // Razorpay uses paise
+    const currency = body.currency || 'INR';
+
+    let razorpayOrder: any;
+    try {
+      razorpayOrder = await this.razorpay.orders.create({
+        amount: amountInPaise,
+        currency,
+        receipt: `rcpt_${Date.now()}`,
+      });
+    } catch (err: any) {
+      throw new InternalServerErrorException(
+        `Razorpay order creation failed: ${err?.error?.description || err.message}`,
+      );
+    }
+
+    // Store a PENDING transaction in the DB
+    const transaction = await this.prisma.transaction.create({
+      data: {
+        orderId: razorpayOrder.id,
+        amount: body.amount,
+        status: 'PENDING',
+        userId: body.userId,
+        courseId: body.courseId || null,
+      },
+    });
+
+    return {
+      orderId: razorpayOrder.id,
+      amount: razorpayOrder.amount,
+      currency: razorpayOrder.currency,
+      transactionId: transaction.id,
+      keyId: process.env.RAZORPAY_KEY_ID,
+    };
+  }
+
+  /**
+   * Verifies Razorpay payment signature and marks transaction as SUCCESS.
+   */
+  async verifyPayment(body: {
+    razorpayOrderId: string;
+    razorpayPaymentId: string;
+    razorpaySignature: string;
+    userId: string;
+    courseId?: string;
+  }) {
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (!keySecret || keySecret === 'your-secret') {
+      throw new InternalServerErrorException(
+        'Payment gateway is not configured.',
+      );
+    }
+
+    // Verify HMAC-SHA256 signature
+    const expectedSignature = crypto
+      .createHmac('sha256', keySecret)
+      .update(`${body.razorpayOrderId}|${body.razorpayPaymentId}`)
+      .digest('hex');
+
+    if (expectedSignature !== body.razorpaySignature) {
+      // Mark transaction as FAILED
+      await this.prisma.transaction.updateMany({
+        where: { orderId: body.razorpayOrderId },
+        data: { status: 'FAILED' },
+      });
+      throw new BadRequestException('Invalid payment signature — possible fraud attempt.');
+    }
+
+    // Mark transaction as SUCCESS
+    const transaction = await this.prisma.transaction.updateMany({
+      where: { orderId: body.razorpayOrderId },
+      data: {
+        status: 'SUCCESS',
+        razorpayPaymentId: body.razorpayPaymentId,
+      },
+    });
+
+    // Auto-enroll user in the course if courseId is present
+    if (body.courseId && body.userId) {
+      const existing = await this.prisma.enrollment.findFirst({
+        where: { userId: body.userId, courseId: body.courseId },
+      });
+      if (!existing) {
+        await this.prisma.enrollment.create({
+          data: { userId: body.userId, courseId: body.courseId },
+        });
+      }
+    }
+
+    return {
+      success: true,
+      message: 'Payment verified successfully.',
+      transaction,
+    };
   }
 
   async getPaymentHealth() {

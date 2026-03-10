@@ -3,6 +3,7 @@ import {
   UnauthorizedException,
   ConflictException,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
@@ -11,6 +12,7 @@ import { MailerService } from '../mailer/mailer.service';
 import { TwoFactorService } from './2fa.service';
 import { PrismaService } from '../prisma.service';
 import { RolesService } from '../roles/roles.service';
+import { OtpService } from './otp.service';
 
 @Injectable()
 export class AuthService {
@@ -21,7 +23,8 @@ export class AuthService {
     private twoFactorService: TwoFactorService,
     private prisma: PrismaService,
     private rolesService: RolesService,
-  ) {}
+    private otpService: OtpService,
+  ) { }
 
   async validateUser(email: string, pass: string): Promise<any> {
     console.log('🔍 [AUTH] Validating user:', email);
@@ -39,6 +42,10 @@ export class AuthService {
       passwordLength: user.password?.length,
     });
 
+    if (!user.password) {
+      console.log('❌ [AUTH] Staff user has no password set:', email);
+      return null;
+    }
     const isPasswordValid = await bcrypt.compare(pass, user.password);
     console.log('🔐 [AUTH] Password comparison result:', isPasswordValid);
 
@@ -303,7 +310,7 @@ export class AuthService {
    */
   async validatePassword(email: string, password: string): Promise<boolean> {
     const user = await this.usersService.findByEmail(email);
-    if (!user) {
+    if (!user || !user.password) {
       return false;
     }
     return await bcrypt.compare(password, user.password);
@@ -326,10 +333,85 @@ export class AuthService {
     return result;
   }
 
+  // ==================== Student Phone OTP ====================
+
+  /**
+   * Send OTP to a student's phone number.
+   * Creates the OTP record in DB and fires SMS (or console log in dev).
+   */
+  async sendStudentOtp(phone: string): Promise<{ message: string }> {
+    // Basic phone validation (10-digit Indian mobile)
+    const clean = phone.replace(/\D/g, '');
+    if (clean.length < 10) {
+      throw new BadRequestException('Invalid phone number');
+    }
+
+    await this.otpService.sendOtp(clean);
+
+    return { message: 'OTP sent successfully' };
+  }
+
+  /**
+   * Verify student OTP and issue JWT.
+   * Auto-creates a STUDENT account if first login.
+   */
+  async verifyStudentOtp(
+    phone: string,
+    code: string,
+  ): Promise<{ access_token: string; user: any }> {
+    const clean = phone.replace(/\D/g, '');
+    const valid = await this.otpService.verifyOtp(clean, code);
+
+    if (!valid) {
+      throw new UnauthorizedException('Invalid or expired OTP');
+    }
+
+    // Upsert student user by phone
+    let user = await this.prisma.user.findUnique({ where: { phone: clean } });
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          phone: clean,
+          role: 'STUDENT',
+          careerGoal: '',
+          budgetRange: '0-5000',
+          targetLocation: 'India',
+        },
+      });
+    }
+
+    // Update last login
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { lastLogin: new Date() },
+    });
+
+    const permissions = await this.rolesService.getPermissionsForRole(
+      user.role,
+    );
+    const payload = {
+      sub: user.id,
+      phone: user.phone,
+      role: user.role,
+      permissions,
+    };
+
+    return {
+      access_token: this.jwtService.sign(payload),
+      user: {
+        id: user.id,
+        phone: user.phone,
+        name: user.name,
+        role: user.role,
+        permissions,
+      },
+    };
+  }
+
   async forgotPassword(email: string) {
     const user = await this.usersService.findByEmail(email);
-    if (!user) {
-      throw new NotFoundException('User not found');
+    if (!user || !user.email) {
+      throw new NotFoundException('User not found or no email associated');
     }
 
     const payload = { email: user.email, sub: user.id };

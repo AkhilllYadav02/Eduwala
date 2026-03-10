@@ -636,7 +636,7 @@ export class MockTestService {
     }));
 
     return this.aiService.runHolisticJourneyAnalysis(
-      user.name || user.email,
+      user.name || user.email || 'Unknown User',
       historyData,
     );
   }

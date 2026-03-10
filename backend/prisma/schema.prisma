@@ -9,8 +9,9 @@ datasource db {
 
 model User {
   id                String             @id @default(uuid())
-  email             String             @unique
-  password          String
+  email             String?            @unique
+  phone             String?            @unique // Students identify by phone
+  password          String?            // Optional: staff have passwords, students do not
   name              String?
   role              Role               @default(STUDENT)
   careerGoal        String?
@@ -41,13 +42,14 @@ model User {
 }
 
 model OtpCode {
-  id        String   @id @default(uuid())
-  email     String
-  code      String
-  expiresAt DateTime
-  createdAt DateTime @default(now())
+  id             String   @id @default(uuid())
+  phone          String
+  code           String   // kept for fallback / dev-mode manual OTP
+  verificationId String?  // Message Central verificationId returned after sendOtp
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
 
-  @@index([email])
+  @@index([phone])
 }
 
 

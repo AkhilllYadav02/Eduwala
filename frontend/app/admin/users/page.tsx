@@ -275,14 +275,15 @@ export default function UsersPage() {
         const name = formData.get("name") as string;
         const email = formData.get("email") as string;
         const password = formData.get("password") as string;
+        const role = formData.get("role") as string;
 
         try {
-            await adminService.createUser({ name, email, password });
-            toast.success("User created successfully");
+            await adminService.createUser({ name, email, password, role });
+            toast.success(`Staff member created! Share password with them: ${password}`, { duration: 8000 });
             setIsAddUserOpen(false);
             fetchUsers(currentPage);
         } catch (error: any) {
-            toast.error(error.response?.data?.message || "Failed to create user");
+            toast.error(error.response?.data?.message || "Failed to create staff member");
         } finally {
             setIsSubmitting(false);
         }
@@ -346,14 +347,14 @@ export default function UsersPage() {
                     <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
                         <DialogTrigger asChild>
                             <Button className="gap-2">
-                                <Plus className="h-4 w-4" /> Add User
+                                <Plus className="h-4 w-4" /> Add Staff
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Add New User</DialogTitle>
+                                <DialogTitle>Add Staff Member</DialogTitle>
                                 <DialogDescription>
-                                    Create a new user account. They will receive an email to verify their account.
+                                    Create a staff account. Share the email and password with the team member so they can log in via the Staff tab on the login page.
                                 </DialogDescription>
                             </DialogHeader>
                             <form onSubmit={handleAddUser}>
@@ -367,13 +368,29 @@ export default function UsersPage() {
                                         <Input id="email" name="email" type="email" required />
                                     </div>
                                     <div className="grid gap-2">
+                                        <Label htmlFor="staff-role">Role</Label>
+                                        <Select name="role" defaultValue="SUPPORT_TEAM" required>
+                                            <SelectTrigger id="staff-role">
+                                                <SelectValue placeholder="Select role" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="ADMIN"><div className="flex items-center gap-2"><Shield className="h-4 w-4 text-purple-500" /><span>Admin</span></div></SelectItem>
+                                                <SelectItem value="ACADEMIC_ADMIN"><div className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-emerald-500" /><span>Academic Admin</span></div></SelectItem>
+                                                <SelectItem value="MARKETING_MANAGER"><div className="flex items-center gap-2"><Megaphone className="h-4 w-4 text-pink-500" /><span>Marketing Manager</span></div></SelectItem>
+                                                <SelectItem value="SALES_TEAM"><div className="flex items-center gap-2"><BadgeDollarSign className="h-4 w-4 text-orange-500" /><span>Sales Team</span></div></SelectItem>
+                                                <SelectItem value="SUPPORT_TEAM"><div className="flex items-center gap-2"><Headphones className="h-4 w-4 text-indigo-500" /><span>Support Team</span></div></SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="grid gap-2">
                                         <Label htmlFor="password">Password</Label>
-                                        <Input id="password" name="password" type="password" required />
+                                        <Input id="password" name="password" type="text" required placeholder="Set a password for this staff member" />
+                                        <p className="text-xs text-muted-foreground">This password will be shown once in a toast — share it with the staff member immediately.</p>
                                     </div>
                                 </div>
                                 <DialogFooter>
                                     <Button type="submit" disabled={isSubmitting}>
-                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create User"}
+                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Staff Member"}
                                     </Button>
                                 </DialogFooter>
                             </form>

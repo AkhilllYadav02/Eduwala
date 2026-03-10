@@ -15,7 +15,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService) { }
 
   @Public()
   @Post('login')
@@ -32,6 +32,22 @@ export class AuthController {
   @Post('register')
   async register(@Body() body: any) {
     return this.authService.register(body);
+  }
+
+  // ==================== Student Phone OTP Endpoints ====================
+
+  @Public()
+  @Post('student/send-otp')
+  @HttpCode(HttpStatus.OK)
+  async studentSendOtp(@Body() body: { phone: string }) {
+    return this.authService.sendStudentOtp(body.phone);
+  }
+
+  @Public()
+  @Post('student/verify-otp')
+  @HttpCode(HttpStatus.OK)
+  async studentVerifyOtp(@Body() body: { phone: string; code: string }) {
+    return this.authService.verifyStudentOtp(body.phone, body.code);
   }
 
   @Public()

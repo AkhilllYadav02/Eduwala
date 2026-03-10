@@ -1,136 +1,165 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import adminService from '@/services/admin.service';
-
-interface Integration {
-    id: string;
-    name: string;
-    slug: string;
-    dashboardUrl?: string;
-    apiKeyRef?: string;
-    description?: string;
-    icon?: string;
-    isActive: boolean;
-    visibleToRole: string;
-}
-
-const CATEGORY_MAP: Record<string, Integration[]> = {};
+"use client";
+import { useState, useEffect } from "react";
+import integrationsService from "@/services/integrations.service";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Toaster, toast } from "sonner";
 
 export default function IntegrationsPage() {
-    const [integrations, setIntegrations] = useState<Integration[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [toggling, setToggling] = useState<string | null>(null);
+  const [settings, setSettings] = useState({
+    razorpay_id: "",
+    razorpay_secret: "",
+    email_host: "",
+    email_port: "",
+    email_user: "",
+    email_pass: "",
+    openrouter_api_key: "",
+  });
 
-    const load = async () => {
-        try {
-            const data = await adminService.getIntegrations();
-            setIntegrations(data);
-        } finally {
-            setLoading(false);
-        }
+  useEffect(() => {
+    const fetchIntegrations = async () => {
+      try {
+        const data = await integrationsService.getIntegrations();
+        setSettings(data);
+      } catch (error) {
+        toast.error("Error fetching settings", {
+          description: "Could not load integration settings.",
+        });
+      }
     };
+    fetchIntegrations();
+  }, []);
 
-    useEffect(() => { load(); }, []);
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setSettings((prev) => ({ ...prev, [name]: value }));
+  };
 
-    const toggle = async (id: string) => {
-        setToggling(id);
-        try {
-            await adminService.toggleIntegration(id);
-            load();
-        } finally {
-            setToggling(null);
-        }
-    };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await integrationsService.updateIntegrations(settings);
+      toast.success("Settings Updated", {
+        description: "Integration settings have been saved successfully.",
+      });
+    } catch (error) {
+      toast.error("Error updating settings", {
+        description: "Could not save integration settings.",
+      });
+    }
+  };
 
-    // Group by category based on slug prefix
-    const groups = integrations.reduce((acc, item) => {
-        let group = 'Other';
-        if (['razorpay'].includes(item.slug)) group = '💳 Payments';
-        else if (['openai', 'gemini'].includes(item.slug)) group = '🤖 AI Services';
-        else if (['hostinger'].includes(item.slug)) group = '🖥 Hosting';
-        else if (['smtp'].includes(item.slug)) group = '📧 Email';
-        else if (['cloudinary'].includes(item.slug)) group = '☁️ Storage';
-        if (!acc[group]) acc[group] = [];
-        acc[group].push(item);
-        return acc;
-    }, {} as Record<string, Integration[]>);
-
-    if (loading) return <p className="p-6 text-gray-500">Loading integrations…</p>;
-
-    return (
-        <div className="p-6 space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-900">⚙️ System & Integrations</h1>
-                    <p className="text-sm text-gray-500 mt-1">Manage third-party services connected to EduWala</p>
+  return (
+    <>
+      <Toaster position="top-center" />
+      <div className="container mx-auto p-4">
+        <h1 className="text-2xl font-bold mb-4">Integration Management</h1>
+        <form onSubmit={handleSubmit}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Razorpay</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="razorpay_id">Key ID</Label>
+                  <Input
+                    id="razorpay_id"
+                    name="razorpay_id"
+                    value={settings.razorpay_id}
+                    onChange={handleChange}
+                    placeholder="rzp_live_..."
+                  />
                 </div>
-                <div className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                    🔒 Super Admin access only
+                <div className="space-y-2">
+                  <Label htmlFor="razorpay_secret">Key Secret</Label>
+                  <Input
+                    id="razorpay_secret"
+                    name="razorpay_secret"
+                    type="password"
+                    value={settings.razorpay_secret}
+                    onChange={handleChange}
+                    placeholder="****************"
+                  />
                 </div>
-            </div>
+              </CardContent>
+            </Card>
 
-            <div className="grid gap-6">
-                {Object.entries(groups).map(([groupName, items]) => (
-                    <div key={groupName}>
-                        <h2 className="text-sm font-semibold text-gray-600 mb-3">{groupName}</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {items.map(integration => (
-                                <div
-                                    key={integration.id}
-                                    className={`bg-white rounded-xl border p-5 space-y-3 transition-all ${integration.isActive ? 'border-gray-200' : 'border-gray-100 opacity-60'}`}
-                                >
-                                    <div className="flex items-start justify-between">
-                                        <div className="flex items-center gap-3">
-                                            <span className="text-2xl">{integration.icon || '🔗'}</span>
-                                            <div>
-                                                <p className="font-semibold text-gray-900 text-sm">{integration.name}</p>
-                                                {integration.description && (
-                                                    <p className="text-xs text-gray-500 mt-0.5">{integration.description}</p>
-                                                )}
-                                            </div>
-                                        </div>
-                                        {/* Active toggle */}
-                                        <button
-                                            onClick={() => toggle(integration.id)}
-                                            disabled={toggling === integration.id}
-                                            className={`relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${integration.isActive ? 'bg-indigo-600' : 'bg-gray-200'}`}
-                                        >
-                                            <span
-                                                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${integration.isActive ? 'translate-x-4' : 'translate-x-0'}`}
-                                            />
-                                        </button>
-                                    </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>Email (SMTP)</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email_host">Host</Label>
+                  <Input
+                    id="email_host"
+                    name="email_host"
+                    value={settings.email_host}
+                    onChange={handleChange}
+                    placeholder="smtp.example.com"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email_port">Port</Label>
+                  <Input
+                    id="email_port"
+                    name="email_port"
+                    value={settings.email_port}
+                    onChange={handleChange}
+                    placeholder="587"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email_user">Username</Label>
+                  <Input
+                    id="email_user"
+                    name="email_user"
+                    value={settings.email_user}
+                    onChange={handleChange}
+                    placeholder="user@example.com"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email_pass">Password</Label>
+                  <Input
+                    id="email_pass"
+                    name="email_pass"
+                    type="password"
+                    value={settings.email_pass}
+                    onChange={handleChange}
+                    placeholder="****************"
+                  />
+                </div>
+              </CardContent>
+            </Card>
 
-                                    {integration.apiKeyRef && (
-                                        <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 rounded px-2 py-1.5">
-                                            <span>🔑</span>
-                                            <code className="font-mono">{integration.apiKeyRef}</code>
-                                            <span className="text-gray-400">in .env.local</span>
-                                        </div>
-                                    )}
-
-                                    <div className="flex gap-2">
-                                        {integration.dashboardUrl && (
-                                            <a
-                                                href={integration.dashboardUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex-1 text-center text-xs px-3 py-1.5 bg-indigo-50 text-indigo-700 rounded-lg hover:bg-indigo-100 font-medium"
-                                            >
-                                                Open Dashboard ↗
-                                            </a>
-                                        )}
-                                        <span className={`text-xs px-2 py-1.5 rounded-lg font-medium ${integration.isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                                            {integration.isActive ? 'Active' : 'Disabled'}
-                                        </span>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+            <Card className="md:col-span-2">
+              <CardHeader>
+                <CardTitle>OpenRouter</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="openrouter_api_key">API Key</Label>
+                  <Input
+                    id="openrouter_api_key"
+                    name="openrouter_api_key"
+                    type="password"
+                    value={settings.openrouter_api_key}
+                    onChange={handleChange}
+                    placeholder="****************"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="mt-6 flex justify-end">
+            <Button type="submit">Save Changes</Button>
+          </div>
+        </form>
+      </div>
+    </>
+  );
 }

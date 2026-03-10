@@ -9,6 +9,8 @@ import { MailerModule } from '../mailer/mailer.module';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { TwoFactorService } from './2fa.service';
 import { RolesModule } from '../roles/roles.module';
+import { OtpService } from './otp.service';
+import { PrismaService } from '../prisma.service';
 
 @Module({
   imports: [
@@ -27,8 +29,8 @@ import { RolesModule } from '../roles/roles.module';
       inject: [ConfigService],
     }),
   ],
-  providers: [AuthService, JwtStrategy, TwoFactorService],
+  providers: [AuthService, JwtStrategy, TwoFactorService, OtpService, PrismaService],
   controllers: [AuthController],
-  exports: [AuthService, TwoFactorService],
+  exports: [AuthService, TwoFactorService, OtpService],
 })
-export class AuthModule {}
+export class AuthModule { }

@@ -203,8 +203,8 @@ const adminService = {
     },
 
     createUser: async (data: any) => {
-        // Reuse auth register for now as there is no specific admin-create-user endpoint
-        const response = await api.post('/auth/register', data);
+        // Dedicated admin create-user endpoint (supports any role)
+        const response = await api.post('/admin/users', data);
         return response.data;
     },
 

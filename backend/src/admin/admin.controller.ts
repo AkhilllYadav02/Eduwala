@@ -53,6 +53,27 @@ export class AdminController {
     return this.adminService.getUserDemographics();
   }
 
+  @Post('users')
+  @RequirePermissions('manage:users')
+  async createUser(
+    @Body() body: { email: string; password: string; name?: string; role?: string },
+    @Request() req: any,
+  ) {
+    const result = await this.adminService.createUser(body as any);
+
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.CREATE_USER,
+      resource: 'User',
+      resourceId: result.id,
+      changes: { after: { email: result.email, role: result.role } },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
+  }
+
   @Post('users/bulk-delete')
   @RequirePermissions('manage:users')
   async deleteBulkUsers(@Body() body: { ids: string[] }, @Request() req: any) {
@@ -118,5 +139,80 @@ export class AdminController {
   @RequirePermissions('view:users')
   getChurnAnalysis() {
     return this.adminService.getUserChurnAnalysis();
+  }
+
+  // ==================== Staff Provisioning (Super Admin / Admin) ====================
+
+  /**
+   * Create a staff member with email + password.
+   * Role must be non-STUDENT. Password is provided by the admin and shared with the staff member.
+   */
+  @Post('staff')
+  @RequirePermissions('manage:users')
+  async createStaff(
+    @Body()
+    body: {
+      name: string;
+      email: string;
+      password: string;
+      role: Role;
+    },
+    @Request() req: any,
+  ) {
+    const staffRoles: Role[] = [
+      Role.ADMIN,
+      Role.SUPER_ADMIN,
+      Role.ACADEMIC_ADMIN,
+      Role.MARKETING_MANAGER,
+      Role.SALES_TEAM,
+      Role.SUPPORT_TEAM,
+    ];
+
+    if (!staffRoles.includes(body.role)) {
+      throw new Error('Role must be a staff role (non-STUDENT)');
+    }
+
+    const result = await this.adminService.createUser(body);
+
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.CREATE_USER,
+      resource: 'User',
+      resourceId: result.id,
+      changes: { after: { email: result.email, role: result.role } },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
+  }
+
+  /**
+   * Reset a staff member's password.
+   * Restricted to SUPER_ADMIN only.
+   */
+  @Patch('staff/:id/reset-password')
+  @RequirePermissions('manage:users')
+  async resetStaffPassword(
+    @Param('id') id: string,
+    @Body() body: { newPassword: string },
+    @Request() req: any,
+  ) {
+    const result = await this.adminService.resetUserPassword(
+      id,
+      body.newPassword,
+    );
+
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.UPDATE_USER,
+      resource: 'User',
+      resourceId: id,
+      changes: { after: { passwordReset: true } },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
   }
 }
