@@ -1,62 +1,22 @@
-name: Deploy to Hostinger VPS (PM2)
-
+name: Deploy (PM2)
 on:
-  push:
-    branches:
-      - main
+ push:
+ branches: ["main"]
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      
-      - name: Build Backend
-        run: |
-          npm ci --prefix backend
-          npm run build --prefix backend
-
-
-
-      - name: Prepare Deployment Package
-        run: |
-          mkdir -p deployment-package/backend
-          cp -r backend/dist deployment-package/backend/
-          cp -r backend/node_modules deployment-package/backend/
-          cp backend/package.json deployment-package/backend/
-          cp -r backend/prisma deployment-package/backend/
-          cp ecosystem.config.js deployment-package/
-          cd deployment-package
-          tar -czf ../deployment.tar.gz .
-
-      - name: Upload Package to VPS
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: "deployment.tar.gz"
-          target: "/var/www/eduwala"
-
-      - name: Unpack and Deploy
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            cd /var/www/eduwala
-            tar -xzf deployment.tar.gz
-            rm deployment.tar.gz
-            npm install -g pm2
-            cd /var/www/eduwala/backend
-            npx prisma migrate deploy
-            cd /var/www/eduwala
-            pm2 startOrReload ecosystem.config.js --env production
-            pm2 save
+ deploy:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Deploy over SSH
+ uses: appleboy/ssh-action@v1.0.3
+ with:
+ host: ${{ secrets.VPS_HOST }}
+ username: ${{ secrets.VPS_USER }}
+ key: ${{ secrets.VPS_SSH_KEY }}
+ script: |
+ cd /var/www/eduwala
+ git pull
+ cd backend
+ npm ci
+ npm run build
+ pm2 reload ecosystem.config.js --update-env

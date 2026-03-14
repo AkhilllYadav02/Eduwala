@@ -51,7 +51,10 @@ export default withAuth(
           nextUrl.pathname.startsWith("/study-abroad") ||
           nextUrl.pathname.startsWith("/blog") ||
           nextUrl.pathname.startsWith("/privacy") ||
-          nextUrl.pathname.startsWith("/terms");
+          nextUrl.pathname.startsWith("/terms") ||
+          nextUrl.pathname.startsWith("/assets") ||
+          nextUrl.pathname.startsWith("/partners") ||
+          nextUrl.pathname.startsWith("/api/marketing");
 
         const isAuthRoute =
           nextUrl.pathname.startsWith("/login") ||
@@ -77,6 +80,6 @@ export default withAuth(
 // This configures the middleware to run on all paths except for specific ones.
 export const config = {
   matcher: [
-    "/((?!api/auth|_next/static|_next/image|favicon.ico|logo.svg|logo.png|manifest.json|robots.txt).*)",
+    "/((?!api/auth|_next/static|_next/image|favicon.ico|logo.svg|logo.png|manifest.json|robots.txt|assets|partners|api/marketing).*)",
   ],
 };

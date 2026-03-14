@@ -7,14 +7,14 @@ import publicService from "@/services/public.service";
 import { resolveImageUrl } from "@/utils/image";
 
 const defaultPartners = [
-    { name: "Google Cloud", logo: "/partners/google-cloud.svg" },
-    { name: "Microsoft", logo: "/partners/microsoft.svg" },
-    { name: "Amazon", logo: "/partners/amazon.svg" },
-    { name: "Meta", logo: "/partners/meta.svg" },
-    { name: "Adobe", logo: "/partners/adobe.svg" },
-    { name: "Salesforce", logo: "/partners/salesforce.svg" },
-    { name: "Intel", logo: "/partners/intel.svg" },
-    { name: "IBM", logo: "/partners/ibm.svg" },
+    { name: "Google Cloud", logo: "/partners/google-cloud.svg", color: "#4285F4" },
+    { name: "Microsoft", logo: "/partners/microsoft.svg", color: "#00A4EF" },
+    { name: "Amazon", logo: "/partners/amazon.svg", color: "#FF9900" },
+    { name: "Meta", logo: "/partners/meta.svg", color: "#0668E1" },
+    { name: "Adobe", logo: "/partners/adobe.svg", color: "#FF0000" },
+    { name: "Salesforce", logo: "/partners/salesforce.svg", color: "#00A1E0" },
+    { name: "Intel", logo: "/partners/intel.svg", color: "#0071C5" },
+    { name: "IBM", logo: "/partners/ibm.svg", color: "#052D84" },
 ];
 
 export function PartnersSection() {
@@ -61,19 +61,20 @@ export function PartnersSection() {
                 <div className="absolute inset-y-0 left-0 w-20 md:w-32 z-10 bg-gradient-to-r from-background to-transparent pointer-events-none" />
                 <div className="absolute inset-y-0 right-0 w-20 md:w-32 z-10 bg-gradient-to-l from-background to-transparent pointer-events-none" />
 
-                <div className="animate-marquee flex items-center gap-8 md:gap-16 py-2">
+                <div className="animate-marquee flex items-center gap-12 md:gap-20 py-4">
                     {allPartners.map((partner, index) => (
                         <div
                             key={`${partner.name}-${index}`}
-                            className="flex items-center justify-center grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300 transform hover:scale-110"
+                            className="flex items-center justify-center transition-all duration-300 transform hover:scale-110"
+                            style={{ color: (partner as any).color || "currentColor" }}
                         >
                             {partner.logo && typeof partner.logo === 'string' && (
                                 <Image
                                     src={resolveImageUrl(partner.logo)}
                                     alt={partner.name || "Partner"}
-                                    width={100}
-                                    height={30}
-                                    className="object-contain"
+                                    width={140}
+                                    height={48}
+                                    className="object-contain filter brightness-100 contrast-125"
                                     unoptimized={partner.logo.endsWith('.svg') || partner.logo.startsWith('/uploads/')}
                                 />
                             )}

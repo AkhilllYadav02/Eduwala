@@ -34,20 +34,71 @@ const features = [
     },
 ];
 
+const fallbackDestinations = [
+    {
+        id: 'usa',
+        country: 'USA',
+        image: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=2070&auto=format&fit=crop',
+        description: 'Home to some of the world\'s most prestigious universities and diverse cultural experiences.',
+        universities: 4000,
+        fees: '$20,000 - $50,000'
+    },
+    {
+        id: 'uk',
+        country: 'United Kingdom',
+        image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop',
+        description: 'Renowned for its academic excellence and rich history, offering world-class degree programs.',
+        universities: 160,
+        fees: '£10,000 - £30,000'
+    },
+    {
+        id: 'canada',
+        country: 'Canada',
+        image: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=2022&auto=format&fit=crop',
+        description: 'Outstanding quality of life and high-quality education in a welcoming, multicultural environment.',
+        universities: 96,
+        fees: '$15,000 - $35,000'
+    },
+    {
+        id: 'australia',
+        country: 'Australia',
+        image: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?q=80&w=2130&auto=format&fit=crop',
+        description: 'Popular for its vibrant lifestyle, amazing landscapes, and top-ranked educational institutions.',
+        universities: 43,
+        fees: '$20,000 - $45,000'
+    },
+    {
+        id: 'germany',
+        country: 'Germany',
+        image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=2070&auto=format&fit=crop',
+        description: 'World-class engineering and technology programs with many public universities offering free tuition.',
+        universities: 380,
+        fees: '€0 - €1,500'
+    }
+];
+
 export default function StudyAbroadPage() {
     const [dbDestinations, setDbDestinations] = useState<any[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         loadDestinations();
     }, []);
 
     const loadDestinations = async () => {
+        setIsLoading(true);
         try {
             const data = await studyAbroadService.getDestinations();
-            // Take only top 5 for the homepage
-            setDbDestinations(data?.slice(0, 5) || []);
+            if (data && data.length > 0) {
+                setDbDestinations(data.slice(0, 5));
+            } else {
+                setDbDestinations(fallbackDestinations);
+            }
         } catch (error) {
             console.error('Failed to load destinations:', error);
+            setDbDestinations(fallbackDestinations);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -92,18 +143,20 @@ export default function StudyAbroadPage() {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="relative"
                         >
-                            <div className="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-primary rounded-3xl blur-2xl opacity-25 animate-pulse" />
-                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-accent/20 bg-card">
+                            <div className="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-primary rounded-3xl blur-2xl opacity-20 animate-pulse" />
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-accent/20 bg-card aspect-[4/3] md:aspect-auto">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop"
+                                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
                                     alt="Students studying abroad"
-                                    width={2070}
-                                    height={1380}
-                                    className="w-full h-auto object-cover"
+                                    width={1200}
+                                    height={800}
+                                    className="w-full h-full object-cover"
+                                    priority
                                 />
-                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
-                                    <p className="font-heading font-bold text-lg">Trusted by 1000+ Students</p>
-                                    <p className="text-sm opacity-90">Join our community of global learners</p>
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                                <div className="absolute bottom-0 left-0 right-0 p-6 text-white z-20">
+                                    <p className="font-heading font-bold text-xl mb-1">Trusted by 1000+ Students</p>
+                                    <p className="text-sm opacity-90 font-medium">Join our community of global learners today</p>
                                 </div>
                             </div>
                         </motion.div>
@@ -160,9 +213,16 @@ export default function StudyAbroadPage() {
                     </div>
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {dbDestinations.map((dest, index) => (
-                            <DestinationCard key={dest.id} destination={dest} index={index} />
-                        ))}
+                        {isLoading ? (
+                            // Add loading state skeletons if needed, or just show fallback
+                            [1, 2, 3].map((i) => (
+                                <div key={i} className="aspect-[4/3] bg-muted animate-pulse rounded-2xl" />
+                            ))
+                        ) : (
+                            dbDestinations.map((dest, index) => (
+                                <DestinationCard key={dest.id} destination={dest} index={index} />
+                            ))
+                        )}
 
                         {/* CTA Card for Destinations */}
                         <motion.div
