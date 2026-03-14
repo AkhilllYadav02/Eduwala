@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 import Link from "next/link";
 import blogService, { type Blog } from "@/services/blog.service";
+import Image from "next/image";
+import { resolveImageUrl } from "@/utils/image";
 
 export default function BlogListingPage() {
     const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -52,62 +54,66 @@ export default function BlogListingPage() {
                 ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
                         {blogs.map((post) => (
-                            <Card key={post.id} className="overflow-hidden border-none shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-500 group rounded-sm bg-white flex flex-col">
-                                <div className="aspect-[16/10] relative overflow-hidden">
-                                    {/* Category Badge */}
-                                    <div className="absolute top-5 left-5 z-10">
-                                        <span className="bg-white/90 backdrop-blur px-4 py-1.5 rounded-sm text-[10px] font-black text-accent uppercase tracking-widest shadow-sm">
-                                            {post.category}
-                                        </span>
+                            <Link href={`/blog/${post.slug}`} key={post.id} className="block group">
+                                <Card className="overflow-hidden border-none shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-500 rounded-sm bg-white flex flex-col h-full">
+                                    <div className="aspect-[16/10] relative overflow-hidden">
+                                        {/* Category Badge */}
+                                        <div className="absolute top-5 left-5 z-10">
+                                            <span className="bg-white/90 backdrop-blur px-4 py-1.5 rounded-sm text-[10px] font-black text-accent uppercase tracking-widest shadow-sm">
+                                                {post.category}
+                                            </span>
+                                        </div>
+
+                                        {/* Image or Gradient */}
+                                        {post.thumbnail ? (
+                                            <Image
+                                                src={resolveImageUrl(post.thumbnail)}
+                                                alt={post.title}
+                                                width={400}
+                                                height={250}
+                                                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                            />
+                                        ) : (
+                                            <div className="absolute inset-0 bg-gradient-to-br from-primary to-slate-900 group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
+                                                <div className="w-full h-full flex items-center justify-center text-white/10 font-black text-4xl italic tracking-tighter opacity-20 group-hover:opacity-40 transition-opacity">
+                                                    EDUWALA BLOG
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
 
-                                    {/* Image or Gradient */}
-                                    {post.thumbnail ? (
-                                        <img
-                                            src={post.thumbnail}
-                                            alt={post.title}
-                                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                        />
-                                    ) : (
-                                        <div className="absolute inset-0 bg-gradient-to-br from-primary to-slate-900 group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
-                                            <div className="w-full h-full flex items-center justify-center text-white/10 font-black text-4xl italic tracking-tighter opacity-20 group-hover:opacity-40 transition-opacity">
-                                                EDUWALA BLOG
+                                    <CardContent className="p-8 flex-1">
+                                        <div className="flex items-center gap-4 text-xs font-bold text-gray-400 mb-4">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-2 w-2 rounded-full bg-accent" />
+                                                {post.author}
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Calendar className="h-3 w-3 text-accent" />
+                                                {new Date(post.createdAt).toLocaleDateString('en-US', {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric'
+                                                })}
                                             </div>
                                         </div>
-                                    )}
-                                </div>
+                                        <h3 className="text-xl font-black text-primary leading-tight mb-4 group-hover:text-accent transition-colors">
+                                            {post.title}
+                                        </h3>
+                                        <p className="text-sm text-gray-500 font-medium leading-relaxed line-clamp-3">
+                                            {post.excerpt}
+                                        </p>
+                                    </CardContent>
 
-                                <CardContent className="p-8 flex-1">
-                                    <div className="flex items-center gap-4 text-xs font-bold text-gray-400 mb-4">
-                                        <div className="flex items-center gap-2">
-                                            <div className="h-2 w-2 rounded-full bg-accent" />
-                                            {post.author}
+                                    <CardFooter className="p-8 pt-0 mt-auto">
+                                        <div className="w-full">
+                                            <Button variant="ghost" className="w-full p-0 h-auto justify-start font-black text-primary group-hover:text-accent flex items-center gap-2 text-sm uppercase tracking-widest bg-transparent hover:bg-transparent">
+                                                Read Analysis <span className="p-1.5 rounded-sm bg-accent/10 text-accent group-hover:translate-x-2 transition-transform duration-300">&rarr;</span>
+                                            </Button>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <Calendar className="h-3 w-3 text-accent" />
-                                            {new Date(post.createdAt).toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                day: 'numeric',
-                                                year: 'numeric'
-                                            })}
-                                        </div>
-                                    </div>
-                                    <h3 className="text-xl font-black text-primary leading-tight mb-4 group-hover:text-accent transition-colors cursor-pointer">
-                                        {post.title}
-                                    </h3>
-                                    <p className="text-sm text-gray-500 font-medium leading-relaxed line-clamp-3">
-                                        {post.excerpt}
-                                    </p>
-                                </CardContent>
-
-                                <CardFooter className="p-8 pt-0 mt-auto">
-                                    <Link href={`/blog/${post.slug}`} className="w-full">
-                                        <Button variant="ghost" className="w-full p-0 h-auto justify-start font-black text-primary hover:bg-transparent hover:text-accent group/btn flex items-center gap-2 text-sm uppercase tracking-widest">
-                                            Read Analysis <span className="p-1.5 rounded-sm bg-accent/10 text-accent group-hover/btn:translate-x-2 transition-transform duration-300">&rarr;</span>
-                                        </Button>
-                                    </Link>
-                                </CardFooter>
-                            </Card>
+                                    </CardFooter>
+                                </Card>
+                            </Link>
                         ))}
                     </div>
                 )}

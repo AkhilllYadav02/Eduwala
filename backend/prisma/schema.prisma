@@ -13,6 +13,7 @@ model User {
   phone             String?            @unique
   password          String?
   name              String?
+  image             String?
   role              Role               @default(STUDENT)
   careerGoal        String?
   budgetRange       String?
@@ -38,6 +39,7 @@ model User {
   transactions      Transaction[]
   topicMastery      UserTopicMastery[]
   videoProgress     VideoProgress[]
+  inquiries         CourseInquiry[]
 }
 
 model OtpCode {
@@ -88,6 +90,8 @@ model Course {
   categoryId   String?
   thumbnail    String?
   instructor   String
+  duration     String?
+  videoUrl     String?
   published    Boolean          @default(false)
   isFeatured   Boolean          @default(false)
   createdAt    DateTime         @default(now())
@@ -99,6 +103,7 @@ model Course {
   modules      Module[]
   testResults  TestResult[]
   transactions Transaction[]
+  inquiries    CourseInquiry[]
 }
 
 model Module {
@@ -526,4 +531,14 @@ enum TestimonialStatus {
   PENDING
   APPROVED
   REJECTED
+}
+
+model CourseInquiry {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String
+  data      Json
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  course    Course   @relation(fields: [courseId], references: [id])
 }

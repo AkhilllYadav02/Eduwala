@@ -9,10 +9,13 @@ import { Upload, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import adminService from "@/services/admin.service";
 
+import { resolveImageUrl } from "@/utils/image";
+
 interface ImageUploadProps {
     value: string;
     onChange: (val: string) => void;
     label: string;
+    hint?: string;
     placeholder?: string;
     className?: string;
 }
@@ -21,6 +24,7 @@ export function ImageUpload({
     value,
     onChange,
     label,
+    hint,
     placeholder = "Upload image...",
     className = ""
 }: ImageUploadProps) {
@@ -40,7 +44,8 @@ export function ImageUpload({
         setIsUploading(true);
         try {
             const result = await adminService.uploadImage(file);
-            onChange(result.url);
+            // Save ONLY the relative path (e.g., /uploads/image.png)
+            onChange(result.url); 
             toast.success("Image uploaded successfully");
         } catch (error) {
             console.error("Upload failed", error);
@@ -51,16 +56,12 @@ export function ImageUpload({
         }
     };
 
-    const getFullImageUrl = (path: string) => {
-        if (!path) return "";
-        if (path.startsWith("http")) return path;
-        // In local dev, prepend API base URL if needed
-        return `${process.env.NEXT_PUBLIC_BASE_API_URL || ''}${path}`;
-    };
-
     return (
         <div className={`space-y-2 ${className}`}>
-            <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">{label}</Label>
+            <div className="flex items-center justify-between">
+                <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">{label}</Label>
+                {hint && <span className="text-[10px] font-medium text-gray-400 italic">{hint}</span>}
+            </div>
             <div className="flex gap-3">
                 <div className="relative flex-1">
                     <Input
@@ -100,7 +101,7 @@ export function ImageUpload({
             {value && (
                 <div className="mt-2 p-3 rounded-lg bg-gray-50 border border-dashed border-gray-200 flex flex-col items-center gap-2">
                     <Image
-                        src={getFullImageUrl(value)}
+                        src={resolveImageUrl(value)}
                         alt="Preview"
                         width={200}
                         height={96}

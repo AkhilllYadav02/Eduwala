@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   title: "AI-Powered Learning & Mock Tests | EduWala",
   description: "Stop guessing, start learning. Get personalized course recommendations with our AI-powered mock tests. Find your perfect course and start your free trial today!",
   manifest: "/manifest.json",
+  other: {
+    "mobile-web-app-capable": "yes",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

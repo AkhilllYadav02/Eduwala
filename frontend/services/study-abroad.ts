@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+import api from './../lib/api';
 
 export interface StudyAbroadLeadData {
   firstName: string;
@@ -16,309 +16,115 @@ export interface StudyAbroadLeadData {
 export const studyAbroadService = {
   // Leads API
   createLead: async (data: StudyAbroadLeadData) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/leads`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to submit form');
-    }
-
-    return response.json();
+    const response = await api.post('/study-abroad/leads', data);
+    return response.data;
   },
 
   // Destinations API
   getDestinations: async () => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/destinations`);
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch destinations');
-    }
-
-    return response.json();
+    const response = await api.get('/study-abroad/destinations');
+    return response.data;
   },
 
   getDestinationById: async (id: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/destinations/${id}`);
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch destination');
-    }
-
-    return response.json();
+    const response = await api.get(`/study-abroad/destinations/${id}`);
+    return response.data;
   },
 
   getProgramsByDestination: async (destinationId: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/destinations/${destinationId}/programs`
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch programs');
-    }
-
-    return response.json();
+    const response = await api.get(`/study-abroad/destinations/${destinationId}/programs`);
+    return response.data;
   },
 
   getProgramById: async (id: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/programs/${id}`);
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch program');
-    }
-
-    return response.json();
+    const response = await api.get(`/study-abroad/programs/${id}`);
+    return response.data;
   },
 
   // Admin endpoints
-  getAllLeads: async (page = 1, status?: string, token?: string) => {
-    const params = new URLSearchParams({ page: page.toString() });
-    if (status) params.append('status', status);
-
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/leads?${params}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch leads');
-    }
-
-    return response.json();
+  getAllLeads: async (page = 1, status?: string) => {
+    const params = { page, status };
+    const response = await api.get('/study-abroad/admin/leads', { params });
+    return response.data;
   },
 
-  getLeadById: async (id: string, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/leads/${id}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch lead');
-    }
-
-    return response.json();
+  getLeadById: async (id: string) => {
+    const response = await api.get(`/study-abroad/admin/leads/${id}`);
+    return response.data;
   },
 
-  updateLead: async (id: string, data: Partial<any>, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/leads/${id}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to update lead');
-    }
-
-    return response.json();
+  updateLead: async (id: string, data: Partial<any>) => {
+    const response = await api.patch(`/study-abroad/admin/leads/${id}`, data);
+    return response.data;
   },
 
-  deleteLead: async (id: string, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/leads/${id}`, {
-      method: 'DELETE',
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to delete lead');
-    }
-
-    return response.json();
+  deleteLead: async (id: string) => {
+    const response = await api.delete(`/study-abroad/admin/leads/${id}`);
+    return response.data;
   },
 
-  getLeadStats: async (token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/leads-stats`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch leads stats');
-    }
-
-    return response.json();
+  getLeadStats: async () => {
+    const response = await api.get('/study-abroad/admin/leads-stats');
+    return response.data;
   },
 
   // Destinations Admin endpoints
-  createDestination: async (data: any, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/destinations`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(data),
+  createDestination: async (data: any) => {
+    const response = await api.post('/study-abroad/admin/destinations', data);
+    return response.data;
+  },
+
+  getAllDestinationsAdmin: async (includeInactive = false) => {
+    const response = await api.get('/study-abroad/admin/destinations', {
+      params: { includeInactive }
     });
-
-    if (!response.ok) {
-      throw new Error('Failed to create destination');
-    }
-
-    return response.json();
+    return response.data;
   },
 
-  getAllDestinations: async (includeInactive = false) => {
-    const params = new URLSearchParams({ includeInactive: includeInactive.toString() });
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/destinations?${params}`
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch destinations');
-    }
-
-    return response.json();
+  updateDestination: async (id: string, data: any) => {
+    const response = await api.patch(`/study-abroad/admin/destinations/${id}`, data);
+    return response.data;
   },
 
-  updateDestination: async (id: string, data: any, token?: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/destinations/${id}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify(data),
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to update destination');
-    }
-
-    return response.json();
+  deleteDestination: async (id: string) => {
+    const response = await api.delete(`/study-abroad/admin/destinations/${id}`);
+    return response.data;
   },
 
-  deleteDestination: async (id: string, token?: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/destinations/${id}`,
-      {
-        method: 'DELETE',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to delete destination');
-    }
-
-    return response.json();
+  getDestinationStats: async () => {
+    const response = await api.get('/study-abroad/admin/destination-stats');
+    return response.data;
   },
 
-  getDestinationStats: async (token?: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/destination-stats`,
-      {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch destination stats');
-    }
-
-    return response.json();
-  },
-
-  getLeadsByDestination: async (destinationId: string, token?: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/destinations/${destinationId}/leads`,
-      {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch leads for destination');
-    }
-
-    return response.json();
+  getLeadsByDestination: async (destinationId: string) => {
+    const response = await api.get(`/study-abroad/admin/destinations/${destinationId}/leads`);
+    return response.data;
   },
 
   // Programs Admin endpoints
-  createProgram: async (data: any, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/programs`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to create program');
-    }
-
-    return response.json();
+  createProgram: async (data: any) => {
+    const response = await api.post('/study-abroad/admin/programs', data);
+    return response.data;
   },
 
-  updateProgram: async (id: string, data: any, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/programs/${id}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to update program');
-    }
-
-    return response.json();
+  updateProgram: async (id: string, data: any) => {
+    const response = await api.patch(`/study-abroad/admin/programs/${id}`, data);
+    return response.data;
   },
 
-  deleteProgram: async (id: string, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/programs/${id}`, {
-      method: 'DELETE',
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to delete program');
-    }
-
-    return response.json();
+  deleteProgram: async (id: string) => {
+    const response = await api.delete(`/study-abroad/admin/programs/${id}`);
+    return response.data;
   },
 
   // Conversions endpoints
-  createConversion: async (data: any, token?: string) => {
-    const response = await fetch(`${API_BASE_URL}/study-abroad/admin/conversions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to create conversion');
-    }
-
-    return response.json();
+  createConversion: async (data: any) => {
+    const response = await api.post('/study-abroad/admin/conversions', data);
+    return response.data;
   },
 
-  getConversionsByLead: async (leadId: string, token?: string) => {
-    const response = await fetch(
-      `${API_BASE_URL}/study-abroad/admin/conversions/${leadId}`,
-      {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch conversions');
-    }
-
-    return response.json();
+  getConversionsByLead: async (leadId: string) => {
+    const response = await api.get(`/study-abroad/admin/conversions/${leadId}`);
+    return response.data;
   },
 };

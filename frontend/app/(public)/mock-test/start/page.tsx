@@ -39,7 +39,7 @@ function MockTestContent() {
 
     const selectedDurationMins = Math.max(
         5,
-        Number(searchParams.get("duration")) || 10
+        Number(searchParams?.get("duration")) || 10
     );
     const testDurationSecs = selectedDurationMins * 60;
     const initialBatchSize = selectedDurationMins >= 30 ? 10 : 5;
@@ -53,7 +53,7 @@ function MockTestContent() {
         if (status !== "authenticated" || !session?.user?.id || questions.length > 0 || isSubmitting) return;
 
         try {
-            const goal = searchParams.get("goal");
+            const goal = searchParams?.get("goal");
             const topic = goal === "exam"
                 ? "Exam Preparation"
                 : goal === "career"
@@ -128,7 +128,7 @@ function MockTestContent() {
         setIsLoadingMore(true);
 
         try {
-            const goal = searchParams.get("goal");
+            const goal = searchParams?.get("goal");
             const topic = goal === "exam"
                 ? "Exam Preparation"
                 : goal === "career"

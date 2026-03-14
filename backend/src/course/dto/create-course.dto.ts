@@ -27,6 +27,15 @@ export class CreateCourseDto {
   thumbnail?: string;
 
   @IsOptional()
+  @IsString()
+  duration?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsUrl()
+  videoUrl?: string;
+
+  @IsOptional()
   @IsBoolean()
   published?: boolean;
 }

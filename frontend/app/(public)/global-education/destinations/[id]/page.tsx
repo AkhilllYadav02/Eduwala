@@ -70,8 +70,9 @@ export default function DestinationDetailPage() {
                         src={destination.image}
                         alt={destination.country}
                         fill
-                        className="object-cover"
                         priority
+                        sizes="100vw"
+                        className="object-cover"
                     />
                 ) : (
                     <div className="w-full h-full bg-slate-800" />

@@ -41,10 +41,9 @@ interface Lead {
 }
 
 interface LeadsPageProps {
-  onRefreshStats?: () => void;
 }
 
-export default function LeadsPage({ onRefreshStats }: LeadsPageProps) {
+export default function LeadsPage({ }: LeadsPageProps) {
   const { data: session } = useSession();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
@@ -83,7 +82,7 @@ export default function LeadsPage({ onRefreshStats }: LeadsPageProps) {
       setUpdatingStatus(leadId);
       await studyAbroadService.updateLead(leadId, { status: newStatus }, token);
       fetchLeads();
-      onRefreshStats?.();
+
     } catch (error) {
       console.error('Failed to update lead:', error);
     } finally {
@@ -97,7 +96,7 @@ export default function LeadsPage({ onRefreshStats }: LeadsPageProps) {
     try {
       await studyAbroadService.deleteLead(leadId, token);
       fetchLeads();
-      onRefreshStats?.();
+
     } catch (error) {
       console.error('Failed to delete lead:', error);
     }

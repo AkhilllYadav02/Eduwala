@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { studyAbroadService } from '@/services/study-abroad';
 import LeadForm from '@/components/study-abroad/LeadForm';
 import DestinationCard from '@/components/study-abroad/DestinationCard';
+import Image from "next/image";
 
 const features = [
     {
@@ -93,9 +94,11 @@ export default function StudyAbroadPage() {
                         >
                             <div className="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-primary rounded-3xl blur-2xl opacity-25 animate-pulse" />
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-accent/20 bg-card">
-                                <img
+                                <Image
                                     src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop"
                                     alt="Students studying abroad"
+                                    width={2070}
+                                    height={1380}
                                     className="w-full h-auto object-cover"
                                 />
                                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">

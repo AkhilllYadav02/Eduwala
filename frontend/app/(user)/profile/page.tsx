@@ -133,21 +133,24 @@ export default function ProfilePage() {
         if (!file) return;
 
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("image", file); // The backend expects 'image'
 
         try {
             setIsUploading(true);
-            const response = await fetch("/api/user/avatar", {
-                method: "POST",
-                body: formData
-            });
+            const data = await userService.uploadAvatar(formData);
 
-            if (!response.ok) {
-                throw new Error("Failed to upload avatar");
+            // Backend returns a relative /uploads/... URL, prepend the backend API domain
+            const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+            const fullUrl = `${API_URL}${data.url}`;
+
+            // Update local DB via backend so it persists
+            if (session?.user?.id) {
+                await userService.updateProfile(session.user.id, { image: fullUrl });
             }
 
-            const { url } = await response.json();
-            await update({ image: url });
+            // Sync with NextAuth JWT
+            await update({ image: fullUrl });
+
             toast.success("Avatar updated successfully");
         } catch (error) {
             console.error("Failed to upload avatar", error);

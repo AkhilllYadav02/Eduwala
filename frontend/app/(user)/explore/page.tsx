@@ -11,6 +11,7 @@ import { studentService } from "@/services/student.service";
 import api from "@/lib/api";
 import Link from "next/link";
 import { Sparkles, Compass, AlertCircle, PlayCircle, Star, Target, BookOpen } from "lucide-react";
+import Image from "next/image";
 
 export default function ExploreRecommendations() {
     const { data: session, status } = useSession();
@@ -84,7 +85,7 @@ export default function ExploreRecommendations() {
 
             fetchRecommendations();
         }
-    }, [status, userId]);
+    }, [status, userId, router]);
 
     if (isLoading) {
         return (
@@ -156,7 +157,7 @@ export default function ExploreRecommendations() {
                                     </div>
                                     <h2 className="text-2xl md:text-3xl font-black leading-tight">Your Custom Path</h2>
                                     <p className="text-white/70 text-sm font-medium max-w-xl leading-relaxed">
-                                        Based on your recent diagnostic results, we've structured a roadmap targeting your weak points and bolstering your strengths.
+                                        Based on your recent diagnostic results, we&apos;ve structured a roadmap targeting your weak points and bolstering your strengths.
                                     </p>
                                 </div>
 
@@ -229,7 +230,7 @@ function CourseCard({ course, isTopMatch = false, layout = "vertical" }: { cours
                 <Card className="border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300 rounded-[16px] overflow-hidden flex bg-white h-32">
                     <div className="w-1/3 bg-gray-50 relative overflow-hidden shrink-0 h-full">
                         {course.thumbnail ? (
-                            <img src={course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
+                            <Image src={course.thumbnail} width={150} height={128} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center bg-primary/5">
                                 <BookOpen className="h-6 w-6 text-primary/20" />
@@ -257,7 +258,7 @@ function CourseCard({ course, isTopMatch = false, layout = "vertical" }: { cours
             <Card className="border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 rounded-[20px] overflow-hidden h-full flex flex-col bg-white">
                 <div className="h-36 w-full bg-gray-50 relative overflow-hidden shrink-0">
                     {course.thumbnail ? (
-                        <img src={course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
+                        <Image src={course.thumbnail} width={400} height={225} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center bg-primary/5">
                             <PlayCircle className="h-12 w-12 text-primary/20" />
@@ -287,7 +288,7 @@ function CourseCard({ course, isTopMatch = false, layout = "vertical" }: { cours
                             </p>
                         </div>
                         <div className="text-xs font-black text-gray-900">
-                            ₹{course.price}
+                            ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¹{course.price}
                         </div>
                     </div>
                 </CardContent>

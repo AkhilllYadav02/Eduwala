@@ -47,7 +47,9 @@ export default function LandingPageCMS() {
 
             if (settings.LANDING_PARTNERS) {
                 try {
-                    setPartners(JSON.parse(settings.LANDING_PARTNERS));
+                    // Attempt to fix malformed JSON that might use single quotes
+                    const partnersString = settings.LANDING_PARTNERS.replace(/'/g, '"');
+                    setPartners(JSON.parse(partnersString) || []);
                 } catch (e) {
                     console.error("Failed to parse partners", e);
                     setPartners([]);
@@ -56,7 +58,9 @@ export default function LandingPageCMS() {
 
             if (settings.LANDING_FAQS) {
                 try {
-                    setFaqs(JSON.parse(settings.LANDING_FAQS));
+                    // Attempt to fix malformed JSON that might use single quotes
+                    const faqsString = settings.LANDING_FAQS.replace(/'/g, '"');
+                    setFaqs(JSON.parse(faqsString) || []);
                 } catch (e) {
                     console.error("Failed to parse faqs", e);
                     setFaqs([]);
@@ -167,12 +171,16 @@ export default function LandingPageCMS() {
                         <CardContent className="p-8 space-y-8">
                             <div className="grid gap-8 md:grid-cols-2">
                                 <div className="space-y-4">
-                                    <ImageUpload
-                                        label="Main Brand Logo"
-                                        value={logoUrl}
-                                        onChange={setLogoUrl}
-                                        placeholder="/logo.png"
-                                    />
+                                    <div className="space-y-2">
+                                        <Label htmlFor="logoUrl" className="text-xs font-bold uppercase tracking-wider text-gray-400">Main Brand Logo</Label>
+                                        <Input
+                                            id="logoUrl"
+                                            value={logoUrl}
+                                            onChange={(e) => setLogoUrl(e.target.value)}
+                                            placeholder="/logo.png"
+                                            className="font-medium border-gray-200 rounded-lg h-11"
+                                        />
+                                    </div>
                                 </div>
                                 <div className="space-y-4">
                                     <div className="space-y-2">
@@ -224,7 +232,7 @@ export default function LandingPageCMS() {
                             <div className="grid gap-6">
                                 {partners.length === 0 && (
                                     <div className="text-center py-12 border-2 border-dashed rounded-2xl border-gray-100 italic text-muted-foreground">
-                                        No partners added yet. Click 'Add Partner' to start.
+                                        No partners added yet. Click &apos;Add Partner&apos; to start.
                                     </div>
                                 )}
                                 {partners.map((partner, idx) => (
@@ -287,7 +295,7 @@ export default function LandingPageCMS() {
                             <div className="space-y-6">
                                 {faqs.length === 0 && (
                                     <div className="text-center py-12 border-2 border-dashed rounded-2xl border-gray-100 italic text-muted-foreground">
-                                        No FAQs added. Click 'Add FAQ' to start.
+                                        No FAQs added. Click &apos;Add FAQ&apos; to start.
                                     </div>
                                 )}
                                 {faqs.map((faq, idx) => (

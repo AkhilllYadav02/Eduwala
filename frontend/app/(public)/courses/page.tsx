@@ -1,19 +1,23 @@
 "use client";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { BookOpen, Clock, Star, Search, Filter, Users, Sparkles, ChevronRight, Check } from "lucide-react";
+import { BookOpen, Clock, Star, Search, Filter, Users, Sparkles, Check } from "lucide-react";
 import Link from "next/link";
-import { fadeIn, fadeInUp, staggerContainer } from "@/lib/animations";
+import { fadeInUp, staggerContainer } from "@/lib/animations";
 import adminService from "@/services/admin.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useRouter, useSearchParams } from "next/navigation";
 
-export default function CoursesPage() {
+function CoursesContent() {
+    const searchParams = useSearchParams();
+    const router = useRouter();
     const [courses, setCourses] = useState<ICourse[]>([]);
     const [activeCategory, setActiveCategory] = useState("All");
+    const [searchQuery, setSearchQuery] = useState(searchParams?.get("search") || "");
 
     useEffect(() => {
         const fetchCourses = async () => {
@@ -39,11 +43,35 @@ export default function CoursesPage() {
         fetchCourses();
     }, []);
 
+    // Sync searchQuery with URL params
+    useEffect(() => {
+        const search = searchParams?.get("search");
+        if (search !== null && search !== undefined) {
+            setSearchQuery(search);
+        }
+    }, [searchParams]);
+
     // Filter Logic
     const filteredCourses = useMemo(() => {
-        if (activeCategory === "All") return courses;
-        return courses.filter(c => c.category === activeCategory);
-    }, [courses, activeCategory]);
+        let result = courses;
+
+        // Category Filter
+        if (activeCategory !== "All") {
+            result = result.filter(c => c.category === activeCategory);
+        }
+
+        // Search Filter
+        if (searchQuery.trim()) {
+            const query = searchQuery.toLowerCase().trim();
+            result = result.filter(c =>
+                c.title?.toLowerCase().includes(query) ||
+                c.instructor?.toLowerCase().includes(query) ||
+                (c.description && c.description.toLowerCase().includes(query))
+            );
+        }
+
+        return result;
+    }, [courses, activeCategory, searchQuery]);
 
     const categories = ["All", "Development", "Design", "Business", "Marketing", "Data Science"];
 
@@ -80,6 +108,8 @@ export default function CoursesPage() {
                             <Input
                                 className="border-none shadow-none focus-visible:ring-0 text-sm text-primary h-10 placeholder:text-gray-300 font-medium"
                                 placeholder="Search for a course (e.g., 'Python', 'React')"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
                             />
                             <Button className="rounded-sm px-6 h-10 bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-md shadow-accent/20 transition-transform active:scale-95">
                                 Search
@@ -188,7 +218,7 @@ export default function CoursesPage() {
 
                         <AnimatePresence mode="wait">
                             <motion.div
-                                key={activeCategory}
+                                key={activeCategory + searchQuery}
                                 initial="hidden"
                                 animate="show"
                                 exit="hidden"
@@ -197,7 +227,7 @@ export default function CoursesPage() {
                             >
                                 {filteredCourses.length === 0 ? (
                                     <div className="col-span-full py-20 text-center text-muted-foreground">
-                                        No courses found in this category.
+                                        No courses found matching your criteria.
                                     </div>
                                 ) : (
                                     filteredCourses.map((course, index) => (
@@ -205,7 +235,7 @@ export default function CoursesPage() {
                                             <Card className="overflow-hidden border-none shadow-[0_5px_15px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.1)] transition-all duration-500 group rounded-sm bg-white h-full hover:-translate-y-1">
                                                 <div className="aspect-[16/10] relative overflow-hidden">
                                                     {/* AI Badge for recommend */}
-                                                    {index <= 1 && activeCategory === "All" && (
+                                                    {index <= 1 && activeCategory === "All" && !searchQuery && (
                                                         <div className="absolute top-4 left-4 z-10">
                                                             <span className="bg-accent/90 backdrop-blur px-3 py-1 rounded-sm text-[9px] font-black text-white uppercase tracking-widest shadow-sm flex items-center gap-1">
                                                                 <Sparkles className="h-2.5 w-2.5" />
@@ -276,5 +306,13 @@ export default function CoursesPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function CoursesPage() {
+    return (
+        <Suspense fallback={<div>Loading Courses...</div>}>
+            <CoursesContent />
+        </Suspense>
     );
 }

@@ -7,10 +7,12 @@ import { Calendar, User, ArrowLeft, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import blogService, { type Blog } from "@/services/blog.service";
+import Image from "next/image";
+import { resolveImageUrl } from "@/utils/image";
 
 export default function BlogDetailPage() {
     const params = useParams();
-    const slug = params?.slug as string;
+    const slug = params?.id as string;
     const [blog, setBlog] = useState<Blog | null>(null);
     const [relatedBlogs, setRelatedBlogs] = useState<Blog[]>([]);
     const [loading, setLoading] = useState(true);
@@ -149,7 +151,7 @@ export default function BlogDetailPage() {
                     <div className="aspect-[21/9] rounded-sm overflow-hidden mb-12">
                         {blog.thumbnail ? (
                             <img
-                                src={blog.thumbnail}
+                                src={resolveImageUrl(blog.thumbnail)}
                                 alt={blog.title}
                                 className="w-full h-full object-cover"
                             />
@@ -174,10 +176,12 @@ export default function BlogDetailPage() {
                         {blog.images.length > 0 && (
                             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {blog.images.map((img, idx) => (
-                                    <img
+                                    <Image
                                         key={idx}
-                                        src={img}
+                                        src={resolveImageUrl(img)}
                                         alt={`${blog.title} - Image ${idx + 1}`}
+                                        width={700}
+                                        height={500}
                                         className="rounded-sm w-full h-auto object-cover"
                                     />
                                 ))}
@@ -197,7 +201,7 @@ export default function BlogDetailPage() {
                                         <div className="aspect-[16/9]">
                                             {relatedPost.thumbnail ? (
                                                 <img
-                                                    src={relatedPost.thumbnail}
+                                                    src={resolveImageUrl(relatedPost.thumbnail)}
                                                     alt={relatedPost.title}
                                                     className="w-full h-full object-cover"
                                                 />

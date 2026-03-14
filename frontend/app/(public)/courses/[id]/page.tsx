@@ -44,7 +44,7 @@ export default function CourseDetailsPage() {
     const params = useParams();
     const router = useRouter();
     const { data: session, status } = useSession();
-    const id = params.id as string;
+    const id = params?.id as string;
 
     const [course, setCourse] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(true);

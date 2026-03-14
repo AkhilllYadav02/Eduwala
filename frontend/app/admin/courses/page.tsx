@@ -216,7 +216,7 @@ export default function CoursesPage() {
                                         </TableCell>
                                         <TableCell>{course.instructor}</TableCell>
                                         <TableCell>{course._count?.enrollments || 0}</TableCell>
-                                        <TableCell>ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¹{course.price}</TableCell>
+                                        <TableCell>₹{course.price}</TableCell>
                                         <TableCell>
                                             <Badge
                                                 variant={course.isFeatured ? 'default' : 'outline'}

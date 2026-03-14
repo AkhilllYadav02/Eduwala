@@ -115,7 +115,7 @@ export default function StudyAbroadPage() {
         </TabsList>
 
         <TabsContent value="leads" className="space-y-4">
-          <LeadsPage onRefreshStats={fetchStats} />
+          <LeadsPage />
         </TabsContent>
 
         <TabsContent value="destinations" className="space-y-4">

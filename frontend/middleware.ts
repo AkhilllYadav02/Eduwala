@@ -1,66 +1,82 @@
-import NextAuth from "next-auth";
-import authConfig from "./auth.config";
+import { withAuth, type NextRequestWithAuth } from "next-auth/middleware";
+import { NextResponse } from "next/server";
 
-const { auth } = NextAuth(authConfig);
-
-export default auth((req) => {
+export default withAuth(
+  // `withAuth` augments your Request with the user's token.
+  function middleware(req: NextRequestWithAuth) {
+    const token = req.nextauth.token;
     const { nextUrl } = req;
-    const isLoggedIn = !!req.auth;
-
-    const isApiAuthRoute = nextUrl.pathname.startsWith("/api/auth");
-    const isPublicRoute =
-        nextUrl.pathname === "/" ||
-        nextUrl.pathname.startsWith("/courses") ||
-        nextUrl.pathname.startsWith("/mock-test") ||
-        nextUrl.pathname.startsWith("/about") ||
-        nextUrl.pathname.startsWith("/contact") ||
-        nextUrl.pathname.startsWith("/global-education") ||
-        nextUrl.pathname.startsWith("/study-abroad") || // Keep for backward compatibility if needed
-        nextUrl.pathname.startsWith("/blog") ||
-        nextUrl.pathname.startsWith("/privacy") ||
-        nextUrl.pathname.startsWith("/terms");
 
     const isAuthRoute =
-        nextUrl.pathname.startsWith("/login") ||
-        nextUrl.pathname.startsWith("/register");
+      nextUrl.pathname.startsWith("/login") ||
+      nextUrl.pathname.startsWith("/register") ||
+      nextUrl.pathname.startsWith("/forgot-password") ||
+      nextUrl.pathname.startsWith("/reset-password");
 
-    if (isApiAuthRoute) {
-        return;
+    // If the user is logged in and tries to access an auth page,
+    // redirect them to their appropriate dashboard.
+    if (token && isAuthRoute) {
+      const role = token?.role as string;
+      const adminRoles = [
+        "ADMIN",
+        "SUPER_ADMIN",
+        "ACADEMIC_ADMIN",
+        "MARKETING_MANAGER",
+        "SALES_TEAM",
+        "SUPPORT_TEAM",
+      ];
+
+      if (role && adminRoles.includes(role)) {
+        return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
+      }
+      return NextResponse.redirect(new URL("/dashboard", nextUrl));
     }
 
-    if (isAuthRoute) {
-        if (isLoggedIn) {
-            const role = (req.auth?.user as any)?.role;
-            const adminRoles = ["ADMIN", "SUPER_ADMIN", "ACADEMIC_ADMIN", "MARKETING_MANAGER", "SALES_TEAM", "SUPPORT_TEAM"];
+    // Let the request proceed normally
+    return NextResponse.next();
+  },
+  {
+    callbacks: {
+      authorized: ({ req, token }) => {
+        const { nextUrl } = req;
+        const isLoggedIn = !!token;
 
-            if (role && adminRoles.includes(role)) {
-                return Response.redirect(new URL("/admin/dashboard", nextUrl));
-            }
-            return Response.redirect(new URL("/dashboard", nextUrl));
+        const isPublicRoute =
+          nextUrl.pathname === "/" ||
+          nextUrl.pathname.startsWith("/courses") ||
+          nextUrl.pathname.startsWith("/mock-test") ||
+          nextUrl.pathname.startsWith("/about") ||
+          nextUrl.pathname.startsWith("/contact") ||
+          nextUrl.pathname.startsWith("/global-education") ||
+          nextUrl.pathname.startsWith("/study-abroad") ||
+          nextUrl.pathname.startsWith("/blog") ||
+          nextUrl.pathname.startsWith("/privacy") ||
+          nextUrl.pathname.startsWith("/terms");
+
+        const isAuthRoute =
+          nextUrl.pathname.startsWith("/login") ||
+          nextUrl.pathname.startsWith("/register") ||
+          nextUrl.pathname.startsWith("/forgot-password") ||
+          nextUrl.pathname.startsWith("/reset-password");
+
+        // Public routes and Auth Routes (unauthenticated) are accessible to everyone
+        if (isPublicRoute || isAuthRoute) {
+          return true;
         }
-        return;
-    }
 
-    if (!isLoggedIn && !isPublicRoute) {
-        // If it's an API route, return 401 JSON instead of redirecting
-        if (nextUrl.pathname.startsWith("/api/")) {
-            return Response.json({ message: "Unauthorized" }, { status: 401 });
-        }
+        // All other routes require authentication
+        return isLoggedIn;
+      },
+    },
+    pages: {
+      signIn: "/login",
+    },
+  }
+);
 
-        let callbackUrl = nextUrl.pathname;
-        if (nextUrl.search) {
-            callbackUrl += nextUrl.search;
-        }
-
-        const encodedCallbackUrl = encodeURIComponent(callbackUrl);
-
-        return Response.redirect(new URL(`/login?callbackUrl=${encodedCallbackUrl}`, nextUrl));
-    }
-
-    return;
-});
-
-// Optionally, don't invoke Middleware on some paths
+// This configures the middleware to run on all paths except for specific ones.
 export const config = {
-    matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
+  matcher: [
+    "/((?!api/auth|_next/static|_next/image|favicon.ico|logo.svg|logo.png|manifest.json|robots.txt).*)",
+  ],
 };

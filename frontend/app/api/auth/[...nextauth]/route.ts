@@ -1,12 +1,6 @@
-import { handlers } from "@/auth";
-import { NextRequest } from "next/server";
+import NextAuth from "next-auth";
+import { authConfig } from "@/auth.config";
 
-export const GET = async (req: NextRequest) => {
-    console.log("🔥 [DEBUG] GET /api/auth/[...nextauth] called");
-    return handlers.GET(req);
-};
+const handler = NextAuth(authConfig);
 
-export const POST = async (req: NextRequest) => {
-    console.log("🔥 [DEBUG] POST /api/auth/[...nextauth] called");
-    return handlers.POST(req);
-};
+export { handler as GET, handler as POST };

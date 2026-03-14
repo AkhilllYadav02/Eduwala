@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
                                         1. Introduction
                                     </h2>
                                     <p className="text-muted-foreground text-lg leading-relaxed font-medium pl-5">
-                                        This Privacy Policy explains how EduWala ("we," "us," or "our") collects, uses, and discloses information about you. This policy applies when you use our website, mobile applications, and other online products and services (collectively, our "Services"), or when you otherwise interact with us.
+                                        This Privacy Policy explains how EduWala (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, and discloses information about you. This policy applies when you use our website, mobile applications, and other online products and services (collectively, our &quot;Services&quot;), or when you otherwise interact with us.
                                     </p>
                                 </section>
 

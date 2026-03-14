@@ -4,6 +4,8 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button";
 import { PlayCircle, Clock, BookOpen, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { studentService, Enrollment } from "@/services/student.service";
 
@@ -74,7 +76,7 @@ export default function MyCoursesPage() {
                         <Card key={enrollment.id} className="border-none shadow-sm bg-white hover:shadow-md transition-all duration-300 rounded-xl overflow-hidden flex flex-col group border-b-2 border-transparent hover:border-accent/20">
                             <div className="h-32 bg-[#2D2B5A] flex items-center justify-center relative overflow-hidden shrink-0">
                                 {enrollment.course.thumbnail ? (
-                                    <img src={enrollment.course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={enrollment.course.title} />
+                                    <Image src={enrollment.course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={enrollment.course.title} width={300} height={128} />
                                 ) : (
                                     <div className="w-full h-full bg-gradient-to-br from-[#2D2B5A]/40 to-[#2D2B5A]/60 flex items-center justify-center">
                                         <PlayCircle className="h-8 w-8 text-white/20 group-hover:scale-105 transition-transform duration-700" />
@@ -118,10 +120,12 @@ export default function MyCoursesPage() {
                                 </div>
                             </CardContent>
                             <CardFooter className="p-4 pt-1">
-                                <Button size="sm" className="w-full bg-primary hover:bg-accent text-white h-9 rounded-lg text-xs font-bold shadow-md shadow-blue-900/10 transition-all gap-1.5 group/btn">
-                                    <PlayCircle className="h-3.5 w-3.5 group-hover/btn:scale-105 transition-transform" />
-                                    Resume
-                                </Button>
+                                <Link href={`/my-learning/${enrollment.course.id}`} className="w-full">
+                                    <Button size="sm" className="w-full bg-primary hover:bg-accent text-white h-9 rounded-lg text-xs font-bold shadow-md shadow-blue-900/10 transition-all gap-1.5 group/btn">
+                                        <PlayCircle className="h-3.5 w-3.5 group-hover/btn:scale-105 transition-transform" />
+                                        Resume
+                                    </Button>
+                                </Link>
                             </CardFooter>
                         </Card>
                     ))}

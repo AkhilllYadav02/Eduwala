@@ -44,15 +44,12 @@ export default function AdminDashboard() {
             setStats(statsData);
             setRecentActivity(activityData);
             setEngagement(engagementData);
-
-            // Initial revenue fetch
-            await fetchRevenueData();
         } catch (error) {
             console.error("Failed to fetch dashboard data", error);
         } finally {
             setIsLoading(false);
         }
-    }, [fetchRevenueData]);
+    }, []);
 
     useEffect(() => {
         fetchDashboardData();

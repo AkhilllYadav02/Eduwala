@@ -91,5 +91,20 @@ export const studentService = {
             console.error("Failed to fetch abroad courses", error);
             return [];
         }
+    },
+
+    async updateProfile(userId: string, data: any) {
+        const response = await api.patch(`/users/${userId}`, data);
+        return response.data;
+    },
+
+    async submitInquiry(courseId: string, data: any) {
+        const response = await api.post(`/course-inquiry`, { courseId, data });
+        return response.data;
+    },
+
+    async getCourseInquiries(courseId: string) {
+        const response = await api.get(`/course-inquiry/course/${courseId}`);
+        return response.data;
     }
 };

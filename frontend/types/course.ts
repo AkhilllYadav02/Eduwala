@@ -20,6 +20,8 @@ export interface ICourse {
     category: string;
     thumbnail?: string;
     instructor: string;
+    duration?: string;
+    videoUrl?: string;
     published: boolean;
     createdAt: string | Date;
     updatedAt: string | Date;

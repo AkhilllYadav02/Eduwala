@@ -51,7 +51,7 @@ export class BlogController {
   }
 
   @Get(':id')
-  @RequirePermissions('view:courses') // Assuming blog viewing by admin is course-related or general admin
+  @RequirePermissions('manage:blog')
   findOne(@Param('id') id: string) {
     return this.blogService.findOne(id);
   }

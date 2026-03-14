@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import adminService from '@/services/admin.service';
 import { ChevronDown, ChevronRight, Plus, Trash2, GripVertical, Eye, EyeOff, Pencil, Check, X } from 'lucide-react';
+import { VideoUpload } from './VideoUpload';
 
 interface Lesson {
     id: string;
     title: string;
     videoUrl?: string;
+    duration?: number;
     isPreview: boolean;
 }
 
@@ -30,7 +32,7 @@ export default function CourseSectionBuilder({ courseId }: Props) {
     const [editingSection, setEditingSection] = useState<string | null>(null);
     const [editingLesson, setEditingLesson] = useState<string | null>(null);
     const [sectionTitle, setSectionTitle] = useState('');
-    const [lessonForm, setLessonForm] = useState({ title: '', videoUrl: '', isPreview: false });
+    const [lessonForm, setLessonForm] = useState({ title: '', videoUrl: '', duration: 0, isPreview: false });
 
     const load = useCallback(async () => {
         try {
@@ -93,7 +95,12 @@ export default function CourseSectionBuilder({ courseId }: Props) {
 
     const startEditLesson = (l: Lesson) => {
         setEditingLesson(l.id);
-        setLessonForm({ title: l.title, videoUrl: l.videoUrl || '', isPreview: l.isPreview });
+        setLessonForm({ 
+            title: l.title, 
+            videoUrl: l.videoUrl || '', 
+            duration: l.duration || 0, 
+            isPreview: l.isPreview 
+        });
     };
 
     const saveLesson = async (id: string) => {
@@ -190,12 +197,22 @@ export default function CourseSectionBuilder({ courseId }: Props) {
                                                         value={lessonForm.title}
                                                         onChange={e => setLessonForm({ ...lessonForm, title: e.target.value })}
                                                     />
-                                                    <input
-                                                        className="w-full border rounded px-2 py-1 text-sm"
-                                                        placeholder="Video URL (optional)"
+                                                    <VideoUpload
+                                                        label="Lesson Video"
                                                         value={lessonForm.videoUrl}
-                                                        onChange={e => setLessonForm({ ...lessonForm, videoUrl: e.target.value })}
+                                                        onChange={(val: string) => setLessonForm({ ...lessonForm, videoUrl: val })}
+                                                        placeholder="Upload or enter video URL"
                                                     />
+                                                    <div className="grid gap-1">
+                                                        <label className="text-xs font-medium text-gray-700">Duration (seconds)</label>
+                                                        <input
+                                                            type="number"
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            placeholder="Duration in seconds"
+                                                            value={lessonForm.duration}
+                                                            onChange={e => setLessonForm({ ...lessonForm, duration: parseInt(e.target.value) || 0 })}
+                                                        />
+                                                    </div>
                                                     <div className="flex items-center gap-2">
                                                         <input
                                                             type="checkbox"
@@ -220,6 +237,9 @@ export default function CourseSectionBuilder({ courseId }: Props) {
                                                     )}
                                                     {lesson.videoUrl && (
                                                         <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">Video</span>
+                                                    )}
+                                                    {lesson.duration && (
+                                                        <span className="text-xs text-gray-500">{Math.floor(lesson.duration / 60)}m {lesson.duration % 60}s</span>
                                                     )}
                                                     <button onClick={() => startEditLesson(lesson)} className="p-1 text-gray-400 hover:text-indigo-600">
                                                         <Pencil className="w-3 h-3" />

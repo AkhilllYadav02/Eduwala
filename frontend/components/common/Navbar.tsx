@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Menu, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, LayoutDashboard, LogOut, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
@@ -28,7 +29,7 @@ const NavLinks = ({ isMobile = false, pathname }: { isMobile?: boolean; pathname
                     key={item.href}
                     href={item.href}
                     className={cn(
-                        "transition-all duration-300 py-2 md:py-0 font-bold text-sm",
+                        "transition-all duration-300 py-2 md:py-0 font-semibold text-[15px]",
                         isActive
                             ? "text-accent"
                             : "text-primary hover:text-accent",
@@ -57,11 +58,20 @@ const NavLinks = ({ isMobile = false, pathname }: { isMobile?: boolean; pathname
 
 export function Navbar() {
     const pathname = usePathname();
+    const router = useRouter();
     const { data: session, status } = useSession();
     const [scrolled, setScrolled] = useState(false);
     const [logoUrl, setLogoUrl] = useState<string | null>(null);
+    const [searchQuery, setSearchQuery] = useState("");
 
     const isAuthPage = pathname?.startsWith("/login") || pathname?.startsWith("/register");
+
+    const handleSearch = (e?: React.FormEvent) => {
+        e?.preventDefault();
+        if (searchQuery.trim()) {
+            router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+        }
+    };
 
     // Scroll listener for sticky effect logic
     useEffect(() => {
@@ -101,6 +111,7 @@ export function Navbar() {
                             src={resolveImageUrl(logoUrl, '/logo.png')}
                             alt="EduWala Logo"
                             fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
                             className="object-contain"
                             priority
                             unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
@@ -111,7 +122,22 @@ export function Navbar() {
 
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex gap-8 items-center">
+                <div className="hidden md:flex gap-8 items-center flex-1 justify-center">
+                    {pathname === "/" && (
+                        <form onSubmit={handleSearch} className="relative w-full max-w-md group">
+                            <Search
+                                className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-primary transition-colors cursor-pointer"
+                                onClick={() => handleSearch()}
+                            />
+                            <Input
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search courses, tests, and more..."
+                                className="pl-10 pr-4 h-11 w-full bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all rounded-xl"
+                            />
+                        </form>
+                    )}
                     <NavLinks pathname={pathname} />
                 </div>
 
@@ -122,7 +148,7 @@ export function Navbar() {
                     ) : session ? (
                         <div className="flex items-center gap-4">
                             <Link href="/dashboard">
-                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-sm px-6 h-11 flex items-center gap-2 shadow-lg shadow-primary/10">
+                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-semibold text-[15px] rounded-sm px-6 h-11 flex items-center gap-2 shadow-lg shadow-primary/10">
                                     <LayoutDashboard className="h-4 w-4" /> Dashboard
                                 </Button>
                             </Link>
@@ -138,12 +164,12 @@ export function Navbar() {
                     ) : (
                         <>
                             <Link href="/login">
-                                <Button variant="ghost" size="sm" className="text-primary font-bold hover:text-accent hover:bg-accent/10 rounded-sm px-6 transition-colors">
-                                    Log in
+                                <Button variant="ghost" size="sm" className="text-primary font-semibold text-[15px] hover:text-accent hover:bg-accent/10 rounded-sm px-6 transition-colors">
+                                    Student Login
                                 </Button>
                             </Link>
                             <Link href="/register">
-                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-sm px-8 h-11 shadow-lg shadow-primary/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-semibold text-[15px] rounded-sm px-8 h-11 shadow-lg shadow-primary/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
                                     Get Started
                                 </Button>
                             </Link>
@@ -159,7 +185,7 @@ export function Navbar() {
                                 <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="flex flex-col gap-8 pt-12 rounded-l-3xl border-none shadow-2xl">
+                        <SheetContent side="right" aria-describedby={undefined} className="flex flex-col gap-8 pt-12 rounded-l-3xl border-none shadow-2xl">
                             <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                             <Link href="/" className="flex items-center gap-2 font-black text-2xl mb-4 text-primary">
                                 <div className="relative h-10 w-32 flex items-center justify-start">
@@ -167,6 +193,7 @@ export function Navbar() {
                                         src={resolveImageUrl(logoUrl, '/logo.png')}
                                         alt="EduWala Logo"
                                         fill
+                                        sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-contain"
                                         unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
                                     />
@@ -174,6 +201,22 @@ export function Navbar() {
                             </Link>
 
 
+
+                            {pathname === "/" && (
+                                <form onSubmit={handleSearch} className="relative w-full group">
+                                    <Search
+                                        className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 group-focus-within:text-primary transition-colors"
+                                        onClick={() => handleSearch()}
+                                    />
+                                    <Input
+                                        type="search"
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        placeholder="Search..."
+                                        className="pl-10 pr-4 h-11 w-full bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all rounded-xl"
+                                    />
+                                </form>
+                            )}
 
                             <div className="flex flex-col gap-6">
                                 <NavLinks isMobile pathname={pathname} />
@@ -183,7 +226,7 @@ export function Navbar() {
                                     <>
                                         <SheetClose asChild>
                                             <Link href="/dashboard" className="w-full">
-                                                <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-bold shadow-lg flex items-center gap-2">
+                                                <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-semibold text-lg shadow-lg flex items-center gap-2">
                                                     <LayoutDashboard className="h-5 w-5" /> Dashboard
                                                 </Button>
                                             </Link>
@@ -191,35 +234,35 @@ export function Navbar() {
                                         <SheetClose asChild>
                                             <Button
                                                 variant="outline"
-                                                    className="w-full rounded-sm border-gray-100 text-destructive font-bold h-14"
-                                                    onClick={() => signOut()}
-                                                >
-                                                    <LogOut className="h-5 w-5 mr-2" /> Sign Out
+                                                className="w-full rounded-sm border-gray-100 text-destructive font-semibold text-lg h-14"
+                                                onClick={() => signOut()}
+                                            >
+                                                <LogOut className="h-5 w-5 mr-2" /> Sign Out
+                                            </Button>
+                                        </SheetClose>
+                                    </>
+                                ) : (
+                                    <>
+                                        <SheetClose asChild>
+                                            <Link href="/login" className="w-full">
+                                                <Button variant="outline" className="w-full rounded-sm border-gray-100 text-primary font-semibold text-lg h-14">
+                                                    Student Login
                                                 </Button>
-                                            </SheetClose>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <SheetClose asChild>
-                                                <Link href="/login" className="w-full">
-                                                    <Button variant="outline" className="w-full rounded-sm border-gray-100 text-primary font-bold h-14">
-                                                        Log in
-                                                    </Button>
-                                                </Link>
-                                            </SheetClose>
-                                            <SheetClose asChild>
-                                                <Link href="/register" className="w-full">
-                                                    <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-bold shadow-lg">
-                                                        Get Started
-                                                    </Button>
-                                                </Link>
-                                            </SheetClose>
-                                        </>
-                                    )}
-                                </div>
-                            </SheetContent>
-                        </Sheet>
-                    </div>
+                                            </Link>
+                                        </SheetClose>
+                                        <SheetClose asChild>
+                                            <Link href="/register" className="w-full">
+                                                <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-semibold text-lg shadow-lg">
+                                                    Get Started
+                                                </Button>
+                                            </Link>
+                                        </SheetClose>
+                                    </>
+                                )}
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </div>
             </div>
         </nav>
     );

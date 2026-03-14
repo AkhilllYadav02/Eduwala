@@ -9,7 +9,7 @@ import {
     ArrowUpDown, ArrowUp, ArrowDown, Shield, GraduationCap,
     Megaphone, BadgeDollarSign, Headphones, Crown, User
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import adminService from "@/services/admin.service";
 import { toast } from "sonner";
@@ -130,50 +130,35 @@ export default function UsersPage() {
         }
     };
 
+    const fetchUsers = useCallback(async (page: number) => {
+        setIsLoading(true);
+        try {
+            const response = await adminService.getUsers(page, pageSize);
+            // Handle both old format (array) and new format (object with pagination)
+            if (Array.isArray(response)) {
+                const usersWithMetrics = response.map(calculateEngagementMetrics);
+                setUsers(usersWithMetrics);
+                setFilteredUsers(usersWithMetrics);
+                setTotalPages(1);
+                setTotalItems(usersWithMetrics.length);
+            } else {
+                const usersWithMetrics = response.data.map(calculateEngagementMetrics);
+                setUsers(usersWithMetrics);
+                setFilteredUsers(usersWithMetrics);
+                setTotalPages(response.pagination.totalPages);
+                setTotalItems(response.pagination.totalItems);
+            }
+        } catch (error) {
+            console.error("Failed to fetch users", error);
+            toast.error("Failed to load users.");
+        } finally {
+            setIsLoading(false);
+        }
+    }, [pageSize]);
+
     useEffect(() => {
         fetchUsers(currentPage);
-    }, [currentPage]);
-
-    useEffect(() => {
-        let filtered = users;
-
-        // Apply search filter
-        if (searchQuery) {
-            const lowerQuery = searchQuery.toLowerCase();
-            filtered = filtered.filter(user =>
-                user.name?.toLowerCase().includes(lowerQuery) ||
-                user.email?.toLowerCase().includes(lowerQuery) ||
-                user.role?.toLowerCase().includes(lowerQuery)
-            );
-        }
-
-        // Apply advanced filters
-        if (filters.status) {
-            filtered = filtered.filter(user => user.healthStatus === filters.status);
-        }
-
-        if (filters.dateFrom) {
-            filtered = filtered.filter(user =>
-                user.lastActivityDate && new Date(user.lastActivityDate) >= new Date(filters.dateFrom)
-            );
-        }
-
-        if (filters.dateTo) {
-            filtered = filtered.filter(user =>
-                user.lastActivityDate && new Date(user.lastActivityDate) <= new Date(filters.dateTo)
-            );
-        }
-
-        if (filters.minScore !== undefined && filters.minScore !== '') {
-            filtered = filtered.filter(user => (user.engagementScore || 0) >= parseInt(filters.minScore));
-        }
-
-        if (filters.maxScore !== undefined && filters.maxScore !== '') {
-            filtered = filtered.filter(user => (user.engagementScore || 0) <= parseInt(filters.maxScore));
-        }
-
-        setFilteredUsers(filtered);
-    }, [searchQuery, users, filters]);
+    }, [currentPage, fetchUsers]);
 
     const getSortedUsers = () => {
         const sorted = [...filteredUsers].sort((a, b) => {
@@ -240,32 +225,6 @@ export default function UsersPage() {
             learningStreak,
             lastActivityDate
         };
-    };
-
-    const fetchUsers = async (page: number) => {
-        setIsLoading(true);
-        try {
-            const response = await adminService.getUsers(page, pageSize);
-            // Handle both old format (array) and new format (object with pagination)
-            if (Array.isArray(response)) {
-                const usersWithMetrics = response.map(calculateEngagementMetrics);
-                setUsers(usersWithMetrics);
-                setFilteredUsers(usersWithMetrics);
-                setTotalPages(1);
-                setTotalItems(usersWithMetrics.length);
-            } else {
-                const usersWithMetrics = response.data.map(calculateEngagementMetrics);
-                setUsers(usersWithMetrics);
-                setFilteredUsers(usersWithMetrics);
-                setTotalPages(response.pagination.totalPages);
-                setTotalItems(response.pagination.totalItems);
-            }
-        } catch (error) {
-            console.error("Failed to fetch users", error);
-            toast.error("Failed to load users.");
-        } finally {
-            setIsLoading(false);
-        }
     };
 
     const handleAddUser = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -385,7 +344,7 @@ export default function UsersPage() {
                                     <div className="grid gap-2">
                                         <Label htmlFor="password">Password</Label>
                                         <Input id="password" name="password" type="text" required placeholder="Set a password for this staff member" />
-                                        <p className="text-xs text-muted-foreground">This password will be shown once in a toast — share it with the staff member immediately.</p>
+                                        <p className="text-xs text-muted-foreground">This password will be shown once in a toast ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â share it with the staff member immediately.</p>
                                     </div>
                                 </div>
                                 <DialogFooter>
@@ -514,7 +473,7 @@ export default function UsersPage() {
                                         <TableCell className="text-center hidden md:table-cell">
                                             <Badge variant="outline">{user.testsTaken || 0}</Badge>
                                         </TableCell>
-                                        <TableCell className="font-medium hidden xl:table-cell">₹{(user.totalSpent || 0).toLocaleString()}</TableCell>
+                                        <TableCell className="font-medium hidden xl:table-cell">ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹{(user.totalSpent || 0).toLocaleString()}</TableCell>
                                         <TableCell className="hidden sm:table-cell">
                                             <Badge
                                                 variant={

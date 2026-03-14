@@ -1,18 +1,6 @@
-import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { PrismaClient } from "@prisma/client";
-import authConfig from "./auth.config";
-const prisma = new PrismaClient();
+import { getServerSession } from "next-auth/next";
+import { authConfig } from "./auth.config";
 
-export const {
-    handlers,
-    auth,
-    signIn,
-    signOut,
-} = NextAuth({
-    ...authConfig,
-    adapter: PrismaAdapter(prisma),
-    providers: [
-        ...authConfig.providers,
-    ],
-});
+export async function auth() {
+    return await getServerSession(authConfig);
+}

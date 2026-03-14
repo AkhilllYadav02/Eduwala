@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import Image from "next/image";
 
 export default function UserDashboard() {
     const { data: session, status } = useSession();
@@ -75,7 +76,7 @@ export default function UserDashboard() {
             };
             fetchDashboardData();
         }
-    }, [status, userId]);
+    }, [status, userId, router]);
 
     // Enhanced Mock Data for SVG Chart
     const activityPoints = [20, 45, 30, 80, 55, 90, 70];
@@ -149,10 +150,10 @@ export default function UserDashboard() {
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Dashboard</span>
                     </div>
                     <h1 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight leading-tight">
-                        Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">{session?.user?.name?.split(' ')[0] || 'Scholar'}</span>
+                        Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">{session?.user?.name?.split(' ')[0] || 'Scholar'}</span>!
                     </h1>
                     <p className="text-xs text-muted-foreground mt-1 font-medium max-w-lg">
-                        Check out your latest progress and recommendations below.
+                        It&apos;s great to see you again. Check out your latest progress and recommendations below.
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -285,7 +286,7 @@ export default function UserDashboard() {
                                     <div key={enrollment.id} className="group flex items-center gap-3 p-2.5 bg-white border border-gray-100 rounded-[16px] hover:shadow-sm hover:border-primary/20 transition-all duration-300 relative overflow-hidden">
                                         <div className="h-14 w-20 rounded-lg bg-gray-50 overflow-hidden relative shrink-0 shadow-sm">
                                             {enrollment.course.thumbnail ? (
-                                                <img src={enrollment.course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={enrollment.course.title} />
+                                                <Image src={enrollment.course.thumbnail} width={80} height={56} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={enrollment.course.title} />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center bg-primary/5">
                                                     <PlayCircle className="h-5 w-5 text-primary/20" />
@@ -355,14 +356,14 @@ export default function UserDashboard() {
                                         <Card className="border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 rounded-[16px] overflow-hidden h-full flex flex-col bg-white">
                                             <div className="h-32 w-full bg-gray-50 relative overflow-hidden shrink-0">
                                                 {course.thumbnail ? (
-                                                    <img src={course.thumbnail} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
+                                                    <Image src={course.thumbnail} width={400} height={225} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
                                                 ) : (
                                                     <div className="w-full h-full flex items-center justify-center bg-blue-50">
                                                         <Globe className="h-10 w-10 text-blue-200" />
                                                     </div>
                                                 )}
                                                 <div className="absolute top-2 right-2 bg-white/95 backdrop-blur-sm text-xs font-black px-2 py-1 rounded-md shadow-sm text-gray-900">
-                                                    ₹{course.price}
+                                                    ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¹{course.price}
                                                 </div>
                                             </div>
                                             <CardContent className="p-3 flex-1 flex flex-col">

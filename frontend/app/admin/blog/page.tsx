@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,7 @@ import { Plus, Edit, Trash2, Eye, EyeOff, FileText, Search, Loader2 } from "luci
 import blogService, { type Blog } from "@/services/blog.service";
 import { toast } from "sonner";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import { resolveImageUrl } from "@/utils/image";
 
 export default function AdminBlogPage() {
     const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -213,6 +215,7 @@ export default function AdminBlogPage() {
                                 <div className="space-y-6">
                                     <ImageUpload
                                         label="Thumbnail Image *"
+                                        hint="Recommended: 1280x720 (16:9)"
                                         value={formData.thumbnail}
                                         onChange={(val) => setFormData({ ...formData, thumbnail: val })}
                                         placeholder="Upload primary blog image"
@@ -223,10 +226,12 @@ export default function AdminBlogPage() {
                                         <div className="grid grid-cols-3 gap-3">
                                             {formData.images.map((img, idx) => (
                                                 <div key={idx} className="relative aspect-square rounded-xl bg-gray-100 group overflow-hidden border">
-                                                    <img
-                                                        src={img.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_API_URL || ''}${img}` : img}
+                                                    <Image
+                                                        src={resolveImageUrl(img)}
                                                         alt={`Gallery ${idx}`}
                                                         className="w-full h-full object-cover"
+                                                        width={100}
+                                                        height={100}
                                                     />
                                                     <button
                                                         type="button"
@@ -372,9 +377,12 @@ export default function AdminBlogPage() {
                                                 <div className="flex items-center gap-4 py-2">
                                                     {blog.thumbnail && (
                                                         <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0">
-                                                            <img
-                                                                src={blog.thumbnail.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_API_URL || ''}${blog.thumbnail}` : blog.thumbnail}
+                                                            <Image
+                                                                src={resolveImageUrl(blog.thumbnail)}
+                                                                alt={blog.title}
                                                                 className="w-full h-full object-cover"
+                                                                width={40}
+                                                                height={40}
                                                             />
                                                         </div>
                                                     )}

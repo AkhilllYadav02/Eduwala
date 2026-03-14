@@ -9,8 +9,11 @@ import publicService from "@/services/public.service";
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Map category names to icons and colors
-const getCategoryStyle = (category: string) => {
-    const lower = category.toLowerCase();
+const getCategoryStyle = (category: any) => {
+    const name = typeof category === 'string' ? category : (category?.name || '');
+    if (!name) return { icon: BookOpen, color: "text-gray-600", bg: "bg-gray-100" };
+
+    const lower = name.toLowerCase();
     if (lower.includes('design')) return { icon: Palette, color: "text-primary", bg: "bg-primary/10" };
     if (lower.includes('development') || lower.includes('web') || lower.includes('code')) return { icon: Code2, color: "text-accent", bg: "bg-accent/10" };
     if (lower.includes('marketing')) return { icon: Megaphone, color: "text-blue-600", bg: "bg-blue-100" };
@@ -23,15 +26,15 @@ const getCategoryStyle = (category: string) => {
 };
 
 export function CategorySection() {
-    const [categories, setCategories] = useState<string[]>([]);
+    const [categories, setCategories] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const data = await publicService.getCategories(); // This returns string[]
+                const data = await publicService.getCategories();
                 if (data && data.length > 0) {
-                    setCategories(data as string[]);
+                    setCategories(data);
                 } else {
                     // Fallback if no categories found in DB yet
                     setCategories(["Design", "Development", "Marketing", "Business", "Data Science", "Lifestyle"]);
@@ -78,14 +81,15 @@ export function CategorySection() {
                         ))
                     ) : (
                         categories.map((cat) => {
+                            const name = typeof cat === 'string' ? cat : (cat?.name || 'Category');
                             const style = getCategoryStyle(cat);
                             return (
-                                <motion.div key={cat} variants={fadeInUp}>
+                                <motion.div key={typeof cat === 'string' ? cat : cat.id} variants={fadeInUp}>
                                     <Card className="border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col items-center justify-center p-6 gap-4 group cursor-pointer hover:-translate-y-1 rounded-sm h-full">
                                         <div className={`h-12 w-12 rounded-sm ${style.bg} flex items-center justify-center transition-all duration-500 group-hover:scale-110`}>
                                             <style.icon className={`h-6 w-6 ${style.color}`} />
                                         </div>
-                                        <span className="font-bold text-primary text-sm group-hover:text-accent transition-colors text-center">{cat}</span>
+                                        <span className="font-bold text-primary text-sm group-hover:text-accent transition-colors text-center">{name}</span>
                                     </Card>
                                 </motion.div>
                             );

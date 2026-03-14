@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
     Table,
     TableBody,
@@ -42,11 +42,7 @@ export default function ContactMessagesPage() {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchMessages();
-    }, [page, statusFilter]);
-
-    const fetchMessages = async () => {
+    const fetchMessages = useCallback(async () => {
         try {
             setLoading(true);
             const data = await contactService.getAdminMessages(page, 10, statusFilter);
@@ -57,7 +53,11 @@ export default function ContactMessagesPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [page, statusFilter]);
+
+    useEffect(() => {
+        fetchMessages();
+    }, [fetchMessages]);
 
     const handleStatusChange = async (id: string, newStatus: string) => {
         try {
@@ -74,7 +74,7 @@ export default function ContactMessagesPage() {
     };
 
     const handleDelete = async (id: string) => {
-        if (!confirm('Are you sure you want to delete this message?')) return;
+        if (!window.confirm('Are you sure you want to delete this message?')) return;
         try {
             await contactService.deleteMessage(id);
             toast.success('Message deleted');

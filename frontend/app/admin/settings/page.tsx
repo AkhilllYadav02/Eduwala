@@ -277,7 +277,7 @@ export default function SettingsPage() {
                                     ? 'bg-green-100 text-green-800'
                                     : 'bg-gray-100 text-gray-800'
                                     }`}>
-                                    {twoFactorStatus?.twoFactorEnabled ? 'ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Enabled' : 'Not Enabled'}
+                                    {twoFactorStatus?.twoFactorEnabled ? '✔ Enabled' : 'Not Enabled'}
                                 </div>
                             </div>
 

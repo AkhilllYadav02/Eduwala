@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { BrainCircuit, User, ChevronLeft, CheckCircle, Send, BookOpen } from "lucide-react";
 
 export default function DiagnosticDetailPage() {
-    const { id } = useParams();
+    const { id } = useParams() as { id?: string };
     const router = useRouter();
     const [result, setResult] = useState<any>(null);
     const [courses, setCourses] = useState<any[]>([]);
@@ -128,7 +128,7 @@ export default function DiagnosticDetailPage() {
                             </div>
                             <div>
                                 <Label className="text-xs text-slate-500 uppercase font-bold">AI Skill Fit</Label>
-                                <p className="text-sm italic text-slate-600">"{result.metadata?.careerFit}"</p>
+                                <p className="text-sm italic text-slate-600">&quot;{result.metadata?.careerFit}&quot;</p>
                             </div>
                         </CardContent>
                     </Card>

@@ -8,6 +8,9 @@ import { existsSync, mkdirSync } from 'fs';
 @Module({
   imports: [
     MulterModule.register({
+      limits: {
+        fileSize: 500 * 1024 * 1024, // 500 MB
+      },
       storage: diskStorage({
         destination: (req, file, cb) => {
           const uploadPath = join(process.cwd(), 'public', 'uploads');
@@ -29,4 +32,4 @@ import { existsSync, mkdirSync } from 'fs';
   ],
   controllers: [UploadController],
 })
-export class UploadModule {}
+export class UploadModule { }

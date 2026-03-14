@@ -3,6 +3,7 @@ import api from "@/lib/api";
 export interface UserProfileUpdate {
     currentClass?: string;
     targetExam?: string;
+    image?: string;
     preferredLanguage?: string;
     medium?: string;
     careerGoal?: string;
@@ -11,6 +12,13 @@ export interface UserProfileUpdate {
 }
 
 export const userService = {
+    async uploadAvatar(formData: FormData) {
+        const response = await api.post('/upload/image', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        return response.data;
+    },
+
     async updateProfile(userId: string, data: UserProfileUpdate) {
         const response = await api.patch(`/users/${userId}`, data);
         return response.data;

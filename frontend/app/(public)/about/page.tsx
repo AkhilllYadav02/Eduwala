@@ -81,9 +81,11 @@ export default function AboutPage() {
                         </div>
                         <div className="lg:w-1/2 relative">
                             <div className="relative rounded-[40px] overflow-hidden shadow-2xl border-8 border-white">
-                                <img
+                                <Image
                                     src="/assets/faq-students.png"
                                     alt="Our Community"
+                                    width={500}
+                                    height={500}
                                     className="w-full h-auto"
                                 />
                             </div>

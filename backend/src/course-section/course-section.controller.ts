@@ -21,14 +21,14 @@ import { PermissionsGuard } from '../auth/guards/permissions.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { RequirePermissions } from '../auth/decorators/permissions.decorator';
 
-@Controller()
+@Controller('courses')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
 @Roles('ADMIN', 'SUPER_ADMIN', 'ACADEMIC_ADMIN')
 @RequirePermissions('view:courses')
 export class CourseSectionController {
   constructor(private readonly sectionService: CourseSectionService) {}
 
-  @Get('courses/:courseId/sections')
+  @Get(':courseId/sections')
   getSections(@Param('courseId') courseId: string) {
     return this.sectionService.findSectionsByCourse(courseId);
   }

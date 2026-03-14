@@ -23,6 +23,7 @@ import { StudyAbroadModule } from './study-abroad/study-abroad.module';
 import { TrafficModule } from './traffic/traffic.module';
 import { ContactModule } from './contact/contact.module';
 import { TestimonialModule } from './testimonial/testimonial.module';
+import { CourseInquiryModule } from './course-inquiry/course-inquiry.module';
 
 import { ConfigModule } from '@nestjs/config';
 import { MailerModule } from './mailer/mailer.module';
@@ -92,6 +93,7 @@ import { Integration } from './admin/entities/integration.entity';
     CourseSectionModule,
     RolesModule,
     IntegrationsModule,
+    CourseInquiryModule,
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'public'),
       serveRoot: '/',

@@ -297,7 +297,7 @@ export default function AuditLogsPage() {
                     {logs.length > 0 && (
                         <div className="flex items-center justify-between mt-6 border-t border-gray-200 pt-4">
                             <span className="text-sm text-gray-600">
-                                Page {currentPage} of {totalPages} • {logs.length} logs shown
+                                Page {currentPage} of {totalPages} Ã¢â‚¬Â¢ {logs.length} logs shown
                             </span>
                             <div className="flex gap-2">
                                 <Button

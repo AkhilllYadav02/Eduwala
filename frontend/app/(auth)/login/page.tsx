@@ -12,18 +12,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import logo from '@/public/logo.png';
 import {
-    Phone, Mail, Lock, Eye, EyeOff, Loader2, ArrowRight,
-    ArrowLeft, Sparkles, CheckCircle2, ShieldCheck, GraduationCap,
+    Mail, Lock, Eye, EyeOff, Loader2, ArrowRight,
+    ArrowLeft, Sparkles, CheckCircle2
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { fadeInUp, fadeIn } from '@/lib/animations';
 import TwoFactorVerification from '@/components/admin/TwoFactorVerification';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-
-type LoginTab = 'student' | 'staff';
-type StudentStep = 'phone' | 'otp';
-type StaffStep = 'credentials' | 'totp';
+type LoginStep = 'credentials' | 'totp';
 
 export default function LoginPage() {
     return (
@@ -35,10 +31,7 @@ export default function LoginPage() {
 
 function Login() {
     const searchParams = useSearchParams();
-    const defaultTab = (searchParams.get('tab') as LoginTab) || 'student';
-    const callbackUrl = searchParams.get('callbackUrl') || '/';
-
-    const [activeTab, setActiveTab] = useState<LoginTab>(defaultTab);
+    const callbackUrl = searchParams?.get('callbackUrl') || '/';
 
     return (
         <div className="flex min-h-screen w-full bg-background overflow-hidden font-sans">
@@ -61,7 +54,7 @@ function Login() {
                 <div className="relative z-10 flex flex-col items-center text-center p-12 max-w-xl">
                     <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mb-10">
                         <div className="relative h-20 w-48">
-                            <Image src={logo} alt="EduWala" fill className="object-contain invert brightness-0" priority />
+                            <Image src={logo} alt="EduWala" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain invert brightness-0" priority />
                         </div>
                     </motion.div>
 
@@ -116,20 +109,7 @@ function Login() {
                         <p className="text-muted-foreground font-medium text-lg">Sign in to your EduWala account.</p>
                     </div>
 
-                    {/* ── Tab Switcher ── */}
-                    {/* Hidden from UI as Staff Login should only be accessed via direct link */}
-
-                    <AnimatePresence mode="wait">
-                        {activeTab === 'student' ? (
-                            <motion.div key="student" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} transition={{ duration: 0.2 }}>
-                                <StudentOtpForm callbackUrl={callbackUrl} />
-                            </motion.div>
-                        ) : (
-                            <motion.div key="staff" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.2 }}>
-                                <StaffPasswordForm callbackUrl={callbackUrl} />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                    <UnifiedLoginForm callbackUrl={callbackUrl} />
                 </div>
             </motion.div>
         </div>
@@ -137,183 +117,15 @@ function Login() {
 }
 
 // ─────────────────────────────────────────────────
-// Tab Button
+// Unified Email + Password Form
 // ─────────────────────────────────────────────────
-function TabButton({ active, onClick, icon, label }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string }) {
-    return (
-        <button
-            type="button"
-            onClick={onClick}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all ${active
-                ? 'bg-white shadow-md text-primary'
-                : 'text-muted-foreground hover:text-primary'
-                }`}
-        >
-            {icon} {label}
-        </button>
-    );
-}
-
-// ─────────────────────────────────────────────────
-// Student OTP Form  (Phone → Send OTP → Verify)
-// ─────────────────────────────────────────────────
-function StudentOtpForm({ callbackUrl }: { callbackUrl: string }) {
-    const [step, setStep] = useState<StudentStep>('phone');
-    const [phone, setPhone] = useState('');
-    const [otp, setOtp] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-
-    async function handleSendOtp(e: React.FormEvent) {
-        e.preventDefault();
-        if (!/^\d{10}$/.test(phone)) {
-            toast.error('Please enter a valid 10-digit mobile number');
-            return;
-        }
-        setIsLoading(true);
-        try {
-            const res = await fetch(`${API_URL}/auth/student/send-otp`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone }),
-            });
-            if (!res.ok) {
-                const err = await res.json();
-                throw new Error(err.message || 'Failed to send OTP');
-            }
-            toast.success('OTP sent to your mobile number!');
-            setStep('otp');
-        } catch (err: any) {
-            toast.error(err.message || 'Failed to send OTP. Please try again.');
-        } finally {
-            setIsLoading(false);
-        }
-    }
-
-    async function handleVerifyOtp(e: React.FormEvent) {
-        e.preventDefault();
-        if (otp.length !== 6) {
-            toast.error('Please enter the 6-digit OTP');
-            return;
-        }
-        setIsLoading(true);
-        try {
-            const result = await signIn('otp-login', {
-                redirect: false,
-                phone,
-                code: otp,
-                callbackUrl,
-            });
-            if (result?.ok) {
-                toast.success('Login successful! Welcome back 🎉');
-                window.location.href = '/dashboard';
-            } else {
-                toast.error('Invalid or expired OTP. Please try again.');
-                setOtp('');
-            }
-        } catch {
-            toast.error('An unexpected error occurred.');
-        } finally {
-            setIsLoading(false);
-        }
-    }
-
-    return (
-        <Card className="border-none shadow-2xl shadow-primary/5 bg-white/80 backdrop-blur-xl rounded-3xl overflow-hidden">
-            <CardContent className="p-8">
-                <AnimatePresence mode="wait">
-                    {step === 'phone' ? (
-                        <motion.form key="phone-step" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={handleSendOtp} className="space-y-5">
-                            <div className="space-y-1 mb-6">
-                                <h3 className="text-xl font-bold text-primary">Enter your mobile number</h3>
-                                <p className="text-sm text-muted-foreground">We&apos;ll send a 6-digit OTP to verify your identity.</p>
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="phone" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">Mobile Number</Label>
-                                <div className="relative group">
-                                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                                    <div className="absolute left-12 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground border-r pr-3">+91</div>
-                                    <Input
-                                        id="phone"
-                                        type="tel"
-                                        placeholder="9876543210"
-                                        value={phone}
-                                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                                        required
-                                        maxLength={10}
-                                        className="h-14 pl-24 rounded-2xl border-muted bg-muted/30 focus:bg-white focus:border-primary/30 focus:ring-4 focus:ring-primary/5 transition-all text-base font-medium tracking-widest"
-                                    />
-                                </div>
-                            </div>
-                            <Button
-                                className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/95 text-white font-bold text-lg shadow-xl shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99] gap-2 mt-4"
-                                type="submit"
-                                disabled={isLoading || phone.length !== 10}
-                            >
-                                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Send OTP <ArrowRight className="h-5 w-5" /></>}
-                            </Button>
-                        </motion.form>
-                    ) : (
-                        <motion.form key="otp-step" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={handleVerifyOtp} className="space-y-5">
-                            <div className="space-y-1 mb-6">
-                                <h3 className="text-xl font-bold text-primary">Verify OTP</h3>
-                                <p className="text-sm text-muted-foreground">
-                                    Enter the 6-digit code sent to <span className="font-bold text-primary">+91 {phone}</span>
-                                </p>
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="otp" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">OTP Code</Label>
-                                <Input
-                                    id="otp"
-                                    type="text"
-                                    inputMode="numeric"
-                                    placeholder="_ _ _ _ _ _"
-                                    value={otp}
-                                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                    required
-                                    maxLength={6}
-                                    className="h-14 text-center rounded-2xl border-muted bg-muted/30 focus:bg-white focus:border-primary/30 focus:ring-4 focus:ring-primary/5 transition-all text-2xl font-bold tracking-[0.5em]"
-                                />
-                            </div>
-                            <Button
-                                className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/95 text-white font-bold text-lg shadow-xl shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99] gap-2 mt-4"
-                                type="submit"
-                                disabled={isLoading || otp.length !== 6}
-                            >
-                                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Verify &amp; Sign In <ArrowRight className="h-5 w-5" /></>}
-                            </Button>
-                            <button
-                                type="button"
-                                onClick={() => { setStep('phone'); setOtp(''); }}
-                                className="w-full text-sm text-muted-foreground hover:text-primary font-semibold transition-colors text-center mt-2"
-                            >
-                                ← Change mobile number
-                            </button>
-                        </motion.form>
-                    )}
-                </AnimatePresence>
-            </CardContent>
-            <CardFooter className="bg-muted/30 p-6 flex justify-center border-t border-muted/50">
-                <p className="text-sm font-semibold text-muted-foreground">
-                    New to EduWala?{' '}
-                    <Link href="/register" className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
-                        Sign Up Free
-                    </Link>
-                </p>
-            </CardFooter>
-        </Card>
-    );
-}
-
-// ─────────────────────────────────────────────────
-// Staff Email + Password Form
-// ─────────────────────────────────────────────────
-function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
-    const [staffStep, setStaffStep] = useState<StaffStep>('credentials');
+function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
+    const [loginStep, setLoginStep] = useState<LoginStep>('credentials');
     const [email, setEmail] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
-    async function handleStaffLogin(e: React.FormEvent<HTMLFormElement>) {
+    async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         setIsLoading(true);
         const target = e.target as typeof e.target & {
@@ -333,17 +145,24 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
             });
 
             if (result?.error === 'TOTPRequired') {
-                setStaffStep('totp');
+                setLoginStep('totp');
             } else if (result?.ok) {
                 toast.success('Login successful!');
+                // Check role to route properly
                 const sessionRes = await fetch('/api/auth/session');
                 if (sessionRes.ok) {
                     const sessionData = await sessionRes.json();
                     const role = sessionData?.user?.role;
                     const adminRoles = ['ADMIN', 'SUPER_ADMIN', 'ACADEMIC_ADMIN', 'MARKETING_MANAGER', 'SALES_TEAM', 'SUPPORT_TEAM'];
-                    window.location.href = role && adminRoles.includes(role) ? '/admin/dashboard' : '/dashboard';
+
+                    // If returning to a specific non-root URL, respect it unless role needs dashboard
+                    if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
+                        window.location.href = callbackUrl;
+                    } else {
+                        window.location.href = role && adminRoles.includes(role) ? '/admin/dashboard' : '/dashboard';
+                    }
                 } else {
-                    window.location.href = callbackUrl !== '/' ? callbackUrl : '/admin/dashboard';
+                    window.location.href = callbackUrl !== '/' && !callbackUrl.includes('login') ? callbackUrl : '/dashboard';
                 }
             } else {
                 toast.error('Invalid email or password. Please check your credentials.');
@@ -355,7 +174,7 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
         }
     }
 
-    if (staffStep === 'totp') {
+    if (loginStep === 'totp') {
         return (
             <Card className="border-none shadow-2xl shadow-primary/5 bg-white/80 backdrop-blur-xl rounded-3xl overflow-hidden">
                 <CardContent className="p-8">
@@ -368,21 +187,57 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
     return (
         <Card className="border-none shadow-2xl shadow-primary/5 bg-white/80 backdrop-blur-xl rounded-3xl overflow-hidden">
             <CardContent className="p-8">
-                <form onSubmit={handleStaffLogin} className="space-y-5">
+                <form onSubmit={handleLogin} className="space-y-5">
                     <div className="space-y-1 mb-6">
-                        <h3 className="text-xl font-bold text-primary">Staff Sign In</h3>
-                        <p className="text-sm text-muted-foreground">Use the credentials provided by your Super Admin.</p>
+                        <h3 className="text-xl font-bold text-primary">Student Sign In</h3>
+                        <p className="text-sm text-muted-foreground">Continue with your registered email.</p>
+                    </div>
+
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="w-full h-14 rounded-2xl border-muted bg-white hover:bg-muted/30 font-bold text-lg transition-all hover:scale-[1.01] active:scale-[0.99] gap-3"
+                        onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
+                    >
+                        <svg className="h-5 w-5" viewBox="0 0 24 24">
+                            <path
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                fill="#4285F4"
+                            />
+                            <path
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                fill="#34A853"
+                            />
+                            <path
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                                fill="#FBBC05"
+                            />
+                            <path
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                fill="#EA4335"
+                            />
+                        </svg>
+                        Continue with Google
+                    </Button>
+
+                    <div className="relative my-6">
+                        <div className="absolute inset-0 flex items-center">
+                            <span className="w-full border-t border-muted" />
+                        </div>
+                        <div className="relative flex justify-center text-xs uppercase">
+                            <span className="bg-background px-2 text-muted-foreground font-bold">Or continue with email</span>
+                        </div>
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="staff-email" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">Email Address</Label>
+                        <Label htmlFor="email" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">Email Address</Label>
                         <div className="relative group">
                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input
-                                id="staff-email"
+                                id="email"
                                 name="email"
                                 type="email"
-                                placeholder="staff@eduwala.in"
+                                placeholder="name@example.com"
                                 required
                                 className="h-14 pl-12 rounded-2xl border-muted bg-muted/30 focus:bg-white focus:border-primary/30 focus:ring-4 focus:ring-primary/5 transition-all text-base font-medium"
                             />
@@ -391,7 +246,7 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
 
                     <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                            <Label htmlFor="staff-password" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">Password</Label>
+                            <Label htmlFor="password" className="text-xs font-bold text-primary uppercase tracking-widest ml-1">Password</Label>
                             <Link href="/forgot-password" className="text-xs font-bold text-accent hover:text-accent-hover transition-colors">
                                 Forgot Password?
                             </Link>
@@ -399,7 +254,7 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
                         <div className="relative group">
                             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input
-                                id="staff-password"
+                                id="password"
                                 name="password"
                                 type={showPassword ? 'text' : 'password'}
                                 required
@@ -420,10 +275,18 @@ function StaffPasswordForm({ callbackUrl }: { callbackUrl: string }) {
                         type="submit"
                         disabled={isLoading}
                     >
-                        {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Sign In to Dashboard <ArrowRight className="h-5 w-5" /></>}
+                        {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Student Sign In <ArrowRight className="h-5 w-5" /></>}
                     </Button>
                 </form>
             </CardContent>
+            <CardFooter className="bg-muted/30 p-6 flex justify-center border-t border-muted/50">
+                <p className="text-sm font-semibold text-muted-foreground">
+                    New here?{' '}
+                    <Link href="/register" className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
+                        Create a Student Account
+                    </Link>
+                </p>
+            </CardFooter>
         </Card>
     );
 }

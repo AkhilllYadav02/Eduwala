@@ -43,7 +43,7 @@ export default function TermsPage() {
                                         1. Acceptance of Terms
                                     </h2>
                                     <p className="text-gray-500 text-lg leading-relaxed font-medium pl-5">
-                                        Welcome to EduWala ("we," "us," or "our"). By accessing our website and using our services, you agree to be bound by these Terms of Service ("Terms"). These Terms apply to all visitors, users, and others who access or use our platform. If you do not agree to these Terms, you may not use our services.
+                                        Welcome to EduWala (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). By accessing our website and using our services, you agree to be bound by these Terms of Service (&quot;Terms&quot;). These Terms apply to all visitors, users, and others who access or use our platform. If you do not agree to these Terms, you may not use our services.
                                     </p>
                                 </section>
 
@@ -111,7 +111,7 @@ export default function TermsPage() {
                                         7. Disclaimer of Warranties
                                     </h2>
                                     <p className="text-gray-500 text-lg leading-relaxed font-medium pl-5">
-                                        The services are provided on an "as is" and "as available" basis. We make no warranties, expressed or implied, regarding the reliability, accuracy, or availability of the platform. Your use of the service is at your sole risk.
+                                        The services are provided on an &quot;as is&quot; and &quot;as available&quot; basis. We make no warranties, expressed or implied, regarding the reliability, accuracy, or availability of the platform. Your use of the service is at your sole risk.
                                     </p>
                                 </section>
 

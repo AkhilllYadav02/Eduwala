@@ -245,7 +245,7 @@ export default function LeadForm({ className = "", variant = 'default', prefillD
                     <option value="">Select a country</option>
                     {dbDestinations.length > 0 ? (
                         dbDestinations.map((dest) => (
-                            <option key={dest.id} value={dest.id}>{dest.country}</option>
+                            <option key={dest.id} value={dest.country}>{dest.country}</option>
                         ))
                     ) : (
                         <>

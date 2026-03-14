@@ -13,10 +13,12 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, Save } from "lucide-react";
+import { Info, Loader2, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { VideoUpload } from "./VideoUpload";
 import adminService from "@/services/admin.service";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 interface CourseFormProps {
     initialData?: any;
@@ -33,6 +35,8 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         category: "",
         instructor: "",
         thumbnail: "",
+        duration: "",
+        videoUrl: "",
         published: false
     });
 
@@ -45,6 +49,8 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                 category: initialData.category || "Development",
                 instructor: initialData.instructor || "",
                 thumbnail: initialData.thumbnail || "",
+                duration: initialData.duration || "",
+                videoUrl: initialData.videoUrl || "",
                 published: initialData.published || false
             });
         }
@@ -90,6 +96,20 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl bg-white p-6 rounded-xl shadow-sm border">
+            {!isEditing && (
+                <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                    <div className="flex">
+                        <div className="flex-shrink-0">
+                            <Info className="h-5 w-5 text-blue-400" />
+                        </div>
+                        <div className="ml-3">
+                            <p className="text-sm text-blue-700">
+                                <strong>Tip:</strong> Create the course first with basic details and a thumbnail. You'll be able to upload videos and build the curriculum (sections & lessons) on the next step!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            )}
             <div className="grid gap-4">
                 <div className="grid gap-2">
                     <Label htmlFor="title">Course Title</Label>
@@ -162,13 +182,34 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                 </div>
 
                 <div className="grid gap-2">
-                    <Label htmlFor="thumbnail">Thumbnail URL</Label>
+                    <Label htmlFor="duration">Course Duration</Label>
                     <Input
-                        id="thumbnail"
-                        name="thumbnail"
-                        placeholder="https://example.com/image.jpg"
-                        value={formData.thumbnail}
+                        id="duration"
+                        name="duration"
+                        placeholder="e.g. 10h 30m"
+                        value={formData.duration}
                         onChange={handleChange}
+                    />
+                </div>
+
+
+
+                <div className="grid gap-2">
+                    <ImageUpload
+                        label="Course Thumbnail"
+                        hint="Recommended: 1280x720 (16:9)"
+                        value={formData.thumbnail}
+                        onChange={(val) => setFormData(prev => ({ ...prev, thumbnail: val }))}
+                        placeholder="Upload or enter thumbnail URL"
+                    />
+                </div>
+
+                <div className="grid gap-2">
+                    <VideoUpload
+                        label="Course Video"
+                        value={formData.videoUrl || ""}
+                        onChange={(val) => setFormData(prev => ({ ...prev, videoUrl: val }))}
+                        placeholder="Upload or enter video URL"
                     />
                 </div>
 

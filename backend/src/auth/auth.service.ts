@@ -446,4 +446,55 @@ export class AuthService {
       throw new UnauthorizedException('Invalid or expired token');
     }
   }
+
+  // ==================== Google OAuth ====================
+
+  /**
+   * Handle user login/signup via Google.
+   * Auto-assigns STUDENT role.
+   */
+  async googleLogin(data: {
+    email: string;
+    name: string;
+    image?: string;
+    googleId: string;
+  }) {
+    console.log('🌐 [AUTH] Google Login for:', data.email);
+
+    let user = await this.prisma.user.findUnique({
+      where: { email: data.email },
+    });
+
+    if (!user) {
+      console.log('🆕 [AUTH] Creating new student from Google:', data.email);
+      user = await this.prisma.user.create({
+        data: {
+          email: data.email,
+          name: data.name,
+          image: data.image,
+          role: 'STUDENT',
+          careerGoal: '',
+          budgetRange: '0-5000',
+          targetLocation: 'India',
+        },
+      });
+    } else {
+      console.log('🔄 [AUTH] Updating existing user from Google:', data.email);
+      // Update image if available and not set
+      if (data.image && !user.image) {
+        await this.prisma.user.update({
+          where: { id: user.id },
+          data: { image: data.image },
+        });
+      }
+    }
+
+    // Update last login
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { lastLogin: new Date() },
+    });
+
+    return this.login(user);
+  }
 }

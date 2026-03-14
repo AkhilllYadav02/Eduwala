@@ -1,9 +1,10 @@
 "use client";
 
 import CourseForm from "@/components/admin/CourseForm";
-import CourseSectionBuilder from "@/components/admin/CourseSectionBuilder";
+import { CourseInquiriesList } from "@/components/admin/CourseInquiriesList";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import adminService from "@/services/admin.service";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, Settings, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,9 +17,9 @@ export default function EditCoursePage() {
 
     useEffect(() => {
         const fetchCourse = async () => {
-            if (!params.id) return;
+            if (!params?.id) return;
             try {
-                const data = await adminService.getCourseById(params.id as string);
+                const data = await adminService.getCourseById(params?.id as string);
                 setCourse(data);
             } catch (error) {
                 console.error("Failed to fetch course", error);
@@ -28,7 +29,7 @@ export default function EditCoursePage() {
             }
         };
         fetchCourse();
-    }, [params.id]);
+    }, [params?.id]);
 
     if (isLoading) {
         return (
@@ -61,12 +62,26 @@ export default function EditCoursePage() {
                 </div>
             </div>
 
-            <CourseForm initialData={course} isEditing />
+            <Tabs defaultValue="settings" className="space-y-6">
+                <TabsList className="bg-white border border-gray-100 p-1 h-14 rounded-2xl shadow-sm">
+                    <TabsTrigger value="settings" className="rounded-xl px-8 h-full data-[state=active]:bg-primary data-[state=active]:text-white font-black text-xs uppercase tracking-widest transition-all gap-2">
+                        <Settings className="h-4 w-4" />
+                        Course Settings
+                    </TabsTrigger>
+                    <TabsTrigger value="inquiries" className="rounded-xl px-8 h-full data-[state=active]:bg-primary data-[state=active]:text-white font-black text-xs uppercase tracking-widest transition-all gap-2 relative">
+                        <MessageSquare className="h-4 w-4" />
+                        Inquiries
+                    </TabsTrigger>
+                </TabsList>
 
-            {/* Section Builder – appears below the main course form */}
-            <div className="bg-white rounded-xl border p-6">
-                <CourseSectionBuilder courseId={params.id as string} />
-            </div>
+                <TabsContent value="settings">
+                    <CourseForm initialData={course} isEditing />
+                </TabsContent>
+
+                <TabsContent value="inquiries">
+                    <CourseInquiriesList courseId={course.id} />
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }

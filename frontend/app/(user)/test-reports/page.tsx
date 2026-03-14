@@ -137,7 +137,7 @@ export default function DiagnosticsPage() {
                                                 </div>
                                             </div>
                                             <p className="text-xs text-gray-500 leading-relaxed font-medium italic">
-                                                "{report.analysisData?.summary || report.analysis || "Test analysis pending..."}"
+                                                &quot;{report.analysisData?.summary || report.analysis || "Test analysis pending..."}&quot;
                                             </p>
                                         </div>
 

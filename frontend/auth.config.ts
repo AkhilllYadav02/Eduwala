@@ -1,9 +1,11 @@
-import type { NextAuthConfig } from "next-auth";
+import { NextAuthOptions, Session, User, Account } from "next-auth";
+import { type JWT } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
-export default {
+export const authConfig: NextAuthOptions = {
     providers: [
         // ── Student login: Phone + OTP
         Credentials({
@@ -46,7 +48,7 @@ export default {
             },
         }),
 
-        // ── Staff login: Email + Password
+        // ── Unified login: Email + Password (Students & Staff)
         Credentials({
             id: "credentials",
             name: "Email & Password",
@@ -106,17 +108,74 @@ export default {
                 }
             },
         }),
+
+        // ── Google login: Restricted to STUDENT role
+        GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID!,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+            profile(profile) {
+                return {
+                    id: profile.sub,
+                    name: profile.name,
+                    email: profile.email,
+                    image: profile.picture,
+                    role: "STUDENT", // Default to STUDENT for Google logins
+                };
+            },
+        }),
     ],
     callbacks: {
-        async jwt({ token, user }) {
-            if (user) {
-                token.id = (user as any).id;
-                token.role = (user as any).role;
-                token.phone = (user as any).phone;
-                token.accessToken = (user as any).accessToken;
-                token.permissions = (user as any).permissions || [];
+        async signIn({ user, account, profile }) {
+            if (account?.provider === "google") {
+                try {
+                    // Send info to backend to create user if doesn't exist
+                    const response = await fetch(`${API_URL}/auth/google-callback`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            email: user.email,
+                            name: user.name,
+                            image: user.image,
+                            googleId: user.id,
+                        }),
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        // Attach accessToken to the user object so it can be picked up by the jwt callback
+                        (user as any).accessToken = data.access_token;
+                        (user as any).role = data.user.role;
+                        return true;
+                    }
+                    console.error("[Google Auth] Backend callback failed:", response.status);
+                    return false;
+                } catch (error) {
+                    console.error("[Google Auth] signIn callback error:", error);
+                    return false;
+                }
             }
-            if (token.accessToken && !token.permissions) {
+            return true;
+        },
+        async jwt({ token, user, trigger, session }) {
+            // Apply updates from `update()` calls from the frontend
+            if (trigger === "update" && session?.image) {
+                token.image = session.image;
+            }
+
+            if (user) {
+                token.id = user.id;
+                token.role = user.role;
+                token.phone = user.phone;
+                token.image = user.image;
+                token.accessToken = user.accessToken;
+                // If permissions are provided at login, use them.
+                // Otherwise, this will be undefined, and we'll fetch them below.
+                token.permissions = user.permissions;
+            }
+
+            // Fetch permissions if they are not already in the token.
+            // This runs once after login if permissions aren't in the initial user object.
+            if (token.accessToken && token.permissions === undefined) {
                 try {
                     const res = await fetch(`${API_URL}/auth/me`, {
                         headers: { Authorization: `Bearer ${token.accessToken}` },
@@ -124,20 +183,25 @@ export default {
                     if (res.ok) {
                         const me = await res.json();
                         token.permissions = me.permissions || [];
+                    } else {
+                        // On failure, set to empty array to prevent repeated fetches.
+                        token.permissions = [];
                     }
                 } catch {
+                    // On network error, also set to empty array.
                     token.permissions = [];
                 }
             }
             return token;
         },
         async session({ session, token }) {
-            if (token) {
-                (session.user as any).id = token.id;
-                (session.user as any).role = token.role;
-                (session.user as any).phone = token.phone;
-                (session.user as any).accessToken = token.accessToken;
-                (session.user as any).permissions = token.permissions || [];
+            if (token && session.user) {
+                session.user.id = token.id;
+                session.user.role = token.role;
+                session.user.phone = token.phone;
+                session.user.image = token.image as string;
+                session.user.accessToken = token.accessToken;
+                session.user.permissions = token.permissions || [];
             }
             return session;
         },
@@ -148,4 +212,4 @@ export default {
     session: {
         strategy: "jwt",
     },
-} satisfies NextAuthConfig;
+};

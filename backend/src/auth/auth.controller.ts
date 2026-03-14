@@ -34,6 +34,13 @@ export class AuthController {
     return this.authService.register(body);
   }
 
+  @Public()
+  @Post('google-callback')
+  @HttpCode(HttpStatus.OK)
+  async googleCallback(@Body() body: any) {
+    return this.authService.googleLogin(body);
+  }
+
   // ==================== Student Phone OTP Endpoints ====================
 
   @Public()
