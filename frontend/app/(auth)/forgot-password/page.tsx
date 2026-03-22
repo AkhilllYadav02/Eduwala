@@ -48,12 +48,12 @@ export default function ForgotPasswordPage() {
                 className="hidden lg:flex w-1/2 bg-primary relative items-center justify-center overflow-hidden"
             >
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2671&auto=format&fit=crop')] bg-cover bg-center opacity-30 mix-blend-overlay scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-accent/30" />
+                <div className="absolute inset-0 bg-linear-to-br from-primary via-primary/95 to-accent/30" />
 
                 <motion.div
                     animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.4, 0.2] }}
                     transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-                    className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-accent/20 rounded-full blur-[120px]"
+                    className="absolute bottom-[-10%] right-[-10%] w-150 h-150 bg-accent/20 rounded-full blur-[120px]"
                 />
 
                 <div className="relative z-10 flex flex-col items-center text-center p-12 max-w-xl">
