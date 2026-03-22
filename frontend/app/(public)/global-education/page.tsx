@@ -122,7 +122,7 @@ export default function StudyAbroadPage() {
                                 <span className="text-primary">Study Abroad with Confidence.</span>
                             </h1>
                             <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-xl">
-                                Don't just dream about studying abroad—make it a reality. We provide expert guidance on university selection, visa applications, and scholarships to ensure your journey is smooth and successful.
+                                Don&apos;t just dream about studying abroad—make it a reality. We provide expert guidance on university selection, visa applications, and scholarships to ensure your journey is smooth and successful.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <Button size="lg" className="rounded-full px-8 font-bold text-base h-12 shadow-lg hover:shadow-accent/40 transition-all hover:-translate-y-1 bg-accent text-white hover:bg-accent/90" asChild>
@@ -170,7 +170,7 @@ export default function StudyAbroadPage() {
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6">A Life-Changing Investment in Your Future</h2>
                         <p className="text-lg text-muted-foreground">
-                            Transform your future with international education. Here's how studying abroad can be a game-changer for your career and life.
+                            Transform your future with international education. Here&apos;s how studying abroad can be a game-changer for your career and life.
                         </p>
                     </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -255,7 +255,7 @@ export default function StudyAbroadPage() {
                             <div className="p-8 md:p-12 lg:p-16 text-white flex flex-col justify-center bg-primary">
                                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6">Get Your Free Study Abroad Consultation</h2>
                                 <p className="text-lg opacity-95 mb-8 leading-relaxed">
-                                    Your dream of studying abroad is closer than you think. Fill out this form for a no-obligation consultation with our experts. We'll help you create a personalized roadmap for success.
+                                    Your dream of studying abroad is closer than you think. Fill out this form for a no-obligation consultation with our experts. We&apos;ll help you create a personalized roadmap for success.
                                 </p>
                                 <ul className="space-y-4">
                                     {[

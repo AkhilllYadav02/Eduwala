@@ -69,7 +69,7 @@ export default function ForgotPasswordPage() {
                             <span className="text-accent underline decoration-accent/30 underline-offset-8">Password.</span>
                         </h1>
                         <p className="text-xl text-white/80 font-medium leading-relaxed max-w-md mx-auto">
-                            Don't worry! We'll help you securely recover access to your EduWala account.
+                            Don&apos;t worry! We&apos;ll help you securely recover access to your EduWala account.
                         </p>
                     </motion.div>
 
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
                                     </div>
                                     <h3 className="text-xl font-bold text-primary">Email Sent!</h3>
                                     <p className="text-sm text-muted-foreground font-medium">
-                                        If we find an account with that email, we'll send password reset instructions.
+                                        If we find an account with that email, we&apos;ll send password reset instructions.
                                     </p>
                                     <Button asChild className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/95 text-white font-bold text-lg shadow-xl shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99] gap-2 mt-4">
                                         <Link href="/login">Back to Login</Link>
@@ -166,7 +166,7 @@ export default function ForgotPasswordPage() {
                         </CardContent>
                         <CardFooter className="bg-muted/30 p-6 flex justify-center border-t border-muted/50">
                             <p className="text-sm font-semibold text-muted-foreground">
-                                Remember your password?{' '}
+                                Remember your password?&apos;{' '}
                                 <Link href="/login" className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
                                     Student Sign In
                                 </Link>

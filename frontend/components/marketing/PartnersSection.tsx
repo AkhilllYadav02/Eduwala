@@ -51,7 +51,7 @@ export function PartnersSection() {
                     <h2 className="text-lg md:text-xl font-bold text-foreground">Your Gateway to Top Tech Companies</h2>
                     <div className="h-1 w-10 bg-accent rounded-sm" />
                     <p className="text-muted-foreground text-xs max-w-md">
-                        We've partnered with industry leaders to ensure our curriculum meets the demands of the world's most innovative companies.
+                        We&apos;ve partnered with industry leaders to ensure our curriculum meets the demands of the world&apos;s most innovative companies.
                     </p>
                 </div>
             </div>

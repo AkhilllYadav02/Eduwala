@@ -259,7 +259,7 @@ function MockTestContent() {
                     <AlertCircle className="h-12 w-12 text-accent" />
                 </div>
                 <h2 className="text-3xl font-heading font-black text-primary tracking-tight">System Sync Interrupted</h2>
-                <p className="text-gray-400 font-sans font-medium mt-2 max-w-sm">We couldn't synchronize the question set. Please return to base.</p>
+                <p className="text-gray-400 font-sans font-medium mt-2 max-w-sm">We couldn&apos;t synchronize the question set. Please return to base.</p>
                 <Button onClick={() => router.push("/mock-test")} className="mt-10 bg-primary hover:bg-primary/90 text-white h-14 px-10 rounded-2xl font-black text-lg transition-all shadow-xl shadow-primary/20">
                     Back to Catalog
                 </Button>

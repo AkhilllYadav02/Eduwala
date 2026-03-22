@@ -268,8 +268,8 @@ export default function LeadForm({ className = "", variant = 'default', prefillD
                 >
                     <option value="">Select your current level</option>
                     <option value="High School">High School</option>
-                    <option value="Bachelor's">Bachelor's</option>
-                    <option value="Master's">Master's</option>
+                    <option value="Bachelor&apos;s">Bachelor&apos;s</option>
+                    <option value="Master&apos;s">Master&apos;s</option>
                     <option value="Other">Other</option>
                 </select>
             </div>

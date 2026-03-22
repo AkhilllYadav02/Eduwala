@@ -134,7 +134,7 @@ export function FAQSection() {
                     <p className="text-accent font-medium uppercase tracking-widest text-xs">Still have questions?</p>
                     <h2 className="text-xl md:text-2xl font-bold text-primary tracking-tight">Your Questions, Answered</h2>
                     <p className="text-muted-foreground text-sm max-w-lg mx-auto">
-                        We've compiled answers to the most common questions we receive to help you get started.
+                        We&apos;ve compiled answers to the most common questions we receive to help you get started.
                     </p>
                 </div>
 

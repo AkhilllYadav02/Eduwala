@@ -74,7 +74,7 @@ export function CourseInquiriesList({ courseId }: CourseInquiriesListProps) {
                         </CardHeader>
                         <CardContent className="p-6 space-y-4">
                             <div className="bg-gray-50/50 p-4 rounded-2xl border border-gray-100 italic text-sm font-medium text-primary/80">
-                                "{inquiry.data.message}"
+                                &ldquo;{inquiry.data.message}&rdquo;
                             </div>
                             
                             <div className="grid grid-cols-2 gap-4 pt-2">

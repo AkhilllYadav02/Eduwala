@@ -123,7 +123,7 @@ export function TwoFactorSetup({ isOpen, onOpenChange, onSetupComplete }: TwoFac
                     <div className="space-y-4">
                         <div className="bg-blue-50 p-4 rounded-lg">
                             <p className="text-sm text-gray-700">
-                                You'll need an authenticator app like Google Authenticator, Microsoft Authenticator, or Authy.
+                                You&apos;ll need an authenticator app like Google Authenticator, Microsoft Authenticator, or Authy.
                             </p>
                         </div>
                         <Button

@@ -16,12 +16,6 @@ export default function MockTestSetupPage() {
     const { data: session, status } = useSession();
     const [isLoading, setIsLoading] = useState(false);
 
-    // Redirect unauthenticated users to login
-    if (status === "unauthenticated") {
-        router.push("/login");
-        return null;
-    }
-
     // Form state
     const [formData, setFormData] = useState({
         currentClass: "",
@@ -29,6 +23,12 @@ export default function MockTestSetupPage() {
         preferredLanguage: "English",
         medium: "English",
     });
+
+    // Redirect unauthenticated users to login
+    if (status === "unauthenticated") {
+        router.push("/login");
+        return null;
+    }
 
     const handleSelectChange = (name: string, value: string) => {
         setFormData(prev => ({ ...prev, [name]: value }));

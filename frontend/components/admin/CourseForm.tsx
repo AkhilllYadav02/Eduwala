@@ -104,7 +104,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                         </div>
                         <div className="ml-3">
                             <p className="text-sm text-blue-700">
-                                <strong>Tip:</strong> Create the course first with basic details and a thumbnail. You'll be able to upload videos and build the curriculum (sections & lessons) on the next step!
+                                <strong>Tip:</strong> Create the course first with basic details and a thumbnail. You&apos;ll be able to upload videos and build the curriculum (sections & lessons) on the next step!
                             </p>
                         </div>
                     </div>

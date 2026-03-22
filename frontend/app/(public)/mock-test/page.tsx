@@ -108,7 +108,7 @@ export default function MockTestPage() {
                                 </div>
                                 <CardTitle className="text-xl md:text-2xl font-heading font-black text-primary mb-2">AI Career Aptitude Test</CardTitle>
                                 <CardDescription className="text-sm font-sans font-medium text-gray-500">
-                                    First, let's personalize your assessment. Select your primary goal and preferred test duration.
+                                    First, let&apos;s personalize your assessment. Select your primary goal and preferred test duration.
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-8">

@@ -63,7 +63,7 @@ export default function ContactPage() {
                             </div>
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight text-primary leading-tight">
                                 Ready to Start Your Journey?{" "}
-                                <span className="text-accent">Let's Talk.</span>
+                                <span className="text-accent">Let&apos;s Talk.</span>
                             </h1>
                             <p className="text-lg text-muted-foreground max-w-sm leading-relaxed">
                                 Whether you have questions about our courses, need guidance on your study plan, or just want to learn more, our team is here to help.
@@ -118,7 +118,7 @@ export default function ContactPage() {
                                     </div>
                                     <div className="space-y-2">
                                         <h2 className="text-2xl font-bold text-primary">Message Sent!</h2>
-                                        <p className="text-muted-foreground">Thank you for reaching out. We'll get back to you shortly.</p>
+                                        <p className="text-muted-foreground">Thank you for reaching out. We&apos;ll get back to you shortly.</p>
                                     </div>
                                     <Button
                                         onClick={() => setIsSuccess(false)}

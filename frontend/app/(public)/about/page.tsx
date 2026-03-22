@@ -22,7 +22,7 @@ export default function AboutPage() {
                             Your Personal AI Tutor for <span className="text-accent">Exam Success</span>
                         </h1>
                         <p className="max-w-[500px] mx-auto text-muted-foreground text-lg leading-relaxed">
-                            We believe every student deserves a personal tutor. That's why we built an AI-powered platform that adapts to your unique learning style, helping you conquer competitive exams with confidence.
+                            We believe every student deserves a personal tutor. That&apos;s why we built an AI-powered platform that adapts to your unique learning style, helping you conquer competitive exams with confidence.
                         </p>
                     </section>
 
@@ -75,7 +75,7 @@ export default function AboutPage() {
                                     Having faced the intense pressure of competitive exams themselves, our founders saw firsthand how traditional coaching can leave students behind. They dreamed of a world where every learner could get the personalized attention they deserve.
                                 </p>
                                 <p>
-                                    That dream is now a reality. By harnessing the power of <span className="text-accent font-bold underline decoration-accent/30 underline-offset-4">Generative AI</span>, we've built a platform that adapts to you. EduWala is more than just a tool—it's your personal study partner, dedicated to your success.
+                                    That dream is now a reality. By harnessing the power of <span className="text-accent font-bold underline decoration-accent/30 underline-offset-4">Generative AI</span>, we&apos;ve built a platform that adapts to you. EduWala is more than just a tool—it&apos;s your personal study partner, dedicated to your success.
                                 </p>
                             </div>
                         </div>

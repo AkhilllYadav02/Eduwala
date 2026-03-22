@@ -42,7 +42,7 @@ export function TestimonialCard({
             </div>
 
             <p className="text-foreground mb-6 leading-relaxed font-medium">
-                "{quote}"
+                &ldquo;{quote}&rdquo;
             </p>
 
             {outcome && (

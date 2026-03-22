@@ -169,7 +169,7 @@ export function TestimonialsSection() {
                                                 ))}
                                             </div>
                                             <p className="text-xs text-gray-600 italic leading-relaxed">
-                                                "{item.text}"
+                                                &ldquo;{item.text}&rdquo;
                                             </p>
                                             <div className="flex items-center gap-2 pt-1">
                                                 <div className="h-8 w-8 rounded-full bg-gray-200 flex-shrink-0 overflow-hidden relative border-2 border-white shadow-sm">
