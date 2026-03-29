@@ -254,7 +254,6 @@ export default function CoursesPage() {
                                         <TableCell className="text-sm">₹{course.price.toLocaleString("en-IN")}</TableCell>
                                         <TableCell className="space-y-1">
                                             <Input
-                                                size="sm"
                                                 type="number"
                                                 min={0}
                                                 value={pendingCredits[course.id] ?? 0}
