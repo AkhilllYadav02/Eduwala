@@ -16,6 +16,19 @@ module.exports = {
         // e.g., using 'pm2 set' or by adding them here and securing this file
       },
     },
-
+    {
+      name: 'eduwala-frontend',
+      cwd: '/var/www/eduwala/frontend',
+      script: 'npx',
+      args: 'serve -s build -l 3000',
+      exec_mode: 'fork',
+      instances: 1,
+      env: {
+        NODE_ENV: 'development',
+      },
+      env_production: {
+        NODE_ENV: 'production',
+      },
+    },
   ],
 };
