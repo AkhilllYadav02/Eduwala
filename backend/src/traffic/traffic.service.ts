@@ -25,14 +25,7 @@ export class TrafficService {
   constructor(private prisma: PrismaService) {}
 
   async getTrafficSourceMetrics(): Promise<TrafficMetrics[]> {
-    const adminRoles: Role[] = [
-      Role.SUPER_ADMIN,
-      Role.ADMIN,
-      Role.ACADEMIC_ADMIN,
-      Role.MARKETING_MANAGER,
-      Role.SALES_TEAM,
-      Role.SUPPORT_TEAM,
-    ];
+    const adminRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION];
 
     // Get visits by traffic source (excluding admin roles)
     const sources = await this.prisma.user.groupBy({
@@ -133,14 +126,7 @@ export class TrafficService {
   }
 
   async getTrafficTrends(): Promise<TrafficTrend[]> {
-    const adminRoles: Role[] = [
-      Role.SUPER_ADMIN,
-      Role.ADMIN,
-      Role.ACADEMIC_ADMIN,
-      Role.MARKETING_MANAGER,
-      Role.SALES_TEAM,
-      Role.SUPPORT_TEAM,
-    ];
+    const adminRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION];
 
     const trends: TrafficTrend[] = [];
     const now = new Date();

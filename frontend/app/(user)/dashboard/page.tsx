@@ -75,6 +75,10 @@ export default function UserDashboard() {
                 }
             };
             fetchDashboardData();
+
+            // Listen for credit updates
+            window.addEventListener("creditsUpdated", fetchDashboardData);
+            return () => window.removeEventListener("creditsUpdated", fetchDashboardData);
         }
     }, [status, userId, router]);
 

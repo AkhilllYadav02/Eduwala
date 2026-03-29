@@ -6,11 +6,7 @@ import { redirect } from "next/navigation";
 // All roles that are allowed into the admin panel
 const ADMIN_ROLES = [
     "ADMIN",
-    "SUPER_ADMIN",
-    "ACADEMIC_ADMIN",
     "MARKETING_MANAGER",
-    "SALES_TEAM",
-    "SUPPORT_TEAM",
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -33,7 +33,7 @@ export interface ICourse {
     rating?: number;
     reviews?: number;
     students?: number;
-    duration?: string;
+
     lessons?: number;
     originalPrice?: number;
     language?: string;

@@ -45,29 +45,9 @@ const ALL_PERMISSIONS = [
 ];
 
 // ─── Default Role → Permissions Matrix ─────────────────────────────────────────
-const DEFAULT_ROLE_MATRIX: Record<Role, string[]> = {
+const DEFAULT_ROLE_MATRIX: Partial<Record<Role, string[]>> = {
   STUDENT: [],
-  ADMIN: ALL_PERMISSIONS.map((p) => p.key).filter(
-    (k) =>
-      ![
-        'manage:integrations',
-        'manage:server',
-        'manage:ai',
-        'manage:payments',
-      ].includes(k),
-  ),
-  SUPER_ADMIN: ALL_PERMISSIONS.map((p) => p.key),
-  ACADEMIC_ADMIN: [
-    'manage:courses',
-    'view:courses',
-    'manage:categories',
-    'manage:quizzes',
-    'view:student_progress',
-    'manage:certificates',
-    'view:enrollments',
-    'manage:blog',
-    'manage:cms',
-  ],
+  ADMIN: ALL_PERMISSIONS.map((p) => p.key),
   MARKETING_MANAGER: [
     'view:courses',
     'view:enrollments',
@@ -79,25 +59,13 @@ const DEFAULT_ROLE_MATRIX: Record<Role, string[]> = {
     'view:conversion_rates',
     'view:course_performance',
     'view:traffic_source',
+    'manage:blog',
   ],
-  SALES_TEAM: [
+  INSTITUTION: [
+    'view:courses',
+    'manage:courses',
     'view:leads',
     'manage:leads',
-    'view:enrollments',
-    'manage:coupons',
-    'view:student_profile',
-    'view:payment_status',
-  ],
-  SUPPORT_TEAM: [
-    'view:student_profile',
-    'view:enrollments',
-    'manage:tickets',
-    'view:student_progress',
-    'view:payment_status',
-    'view:users',
-    'view:login_history',
-    'view:contact_messages',
-    'manage:contact_messages',
   ],
 };
 

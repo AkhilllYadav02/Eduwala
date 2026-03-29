@@ -25,21 +25,21 @@ export function usePermissions(): UsePermissionsReturn {
         [session],
     );
 
-    // ADMIN and SUPER_ADMIN bypass all permission checks
-    const isSuperAdmin = role === "ADMIN" || role === "SUPER_ADMIN";
+    // ADMIN bypasses all permission checks
+    const isAdmin = role === "ADMIN";
 
     const hasPermission = (key: string): boolean => {
-        if (isSuperAdmin) return true;
+        if (isAdmin) return true;
         return permissions.includes(key);
     };
 
     const hasAnyPermission = (...keys: string[]): boolean => {
-        if (isSuperAdmin) return true;
+        if (isAdmin) return true;
         return keys.some((k) => permissions.includes(k));
     };
 
     const hasAllPermissions = (...keys: string[]): boolean => {
-        if (isSuperAdmin) return true;
+        if (isAdmin) return true;
         return keys.every((k) => permissions.includes(k));
     };
 

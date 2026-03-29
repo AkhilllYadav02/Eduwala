@@ -15,13 +15,10 @@ interface RoleData {
 }
 
 const ROLE_LABELS: Record<string, string> = {
-    SUPER_ADMIN: '🔐 Super Admin',
-    ACADEMIC_ADMIN: '🎓 Academic Admin',
     MARKETING_MANAGER: '📢 Marketing Manager',
-    SALES_TEAM: '💰 Sales Team',
-    SUPPORT_TEAM: '🎧 Support Team',
     ADMIN: '⚙️ Admin',
     STUDENT: '👤 Student',
+    INSTITUTION: '🏛️ Institution',
 };
 
 export default function RolesPage() {
@@ -65,9 +62,9 @@ export default function RolesPage() {
     }, [selectedRole, roles]);
 
     const togglePerm = (key: string) => {
-        // ADMIN and SUPER_ADMIN have all permissions and cannot be modified via UI
+        // ADMIN has all permissions and cannot be modified via UI
         // STUDENT has no admin permissions
-        if (['STUDENT', 'ADMIN', 'SUPER_ADMIN'].includes(selectedRole)) return;
+        if (['STUDENT', 'ADMIN'].includes(selectedRole)) return;
 
         setCheckedPerms(prev => {
             const next = new Set(prev);
@@ -77,7 +74,7 @@ export default function RolesPage() {
     };
 
     const save = async () => {
-        if (['STUDENT', 'ADMIN', 'SUPER_ADMIN'].includes(selectedRole)) return;
+        if (['STUDENT', 'ADMIN'].includes(selectedRole)) return;
 
         setSaving(true);
         setMsg('');
@@ -104,7 +101,7 @@ export default function RolesPage() {
         return acc;
     }, {} as Record<string, Permission[]>);
 
-    const isReadonly = selectedRole === 'STUDENT' || selectedRole === 'SUPER_ADMIN' || selectedRole === 'ADMIN';
+    const isReadonly = selectedRole === 'STUDENT' || selectedRole === 'ADMIN';
 
     return (
         <div className="p-6 space-y-6">
@@ -140,7 +137,7 @@ export default function RolesPage() {
                                 <h2 className="text-base font-semibold">{ROLE_LABELS[selectedRole] || selectedRole}</h2>
                                 {isReadonly && (
                                     <p className="text-xs text-amber-600 mt-1">
-                                        {selectedRole === 'SUPER_ADMIN' || selectedRole === 'ADMIN'
+                                        {selectedRole === 'ADMIN'
                                             ? 'This role has all permissions by default and cannot be restricted.'
                                             : 'Student role has no admin permissions.'}
                                     </p>

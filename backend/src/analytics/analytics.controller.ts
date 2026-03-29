@@ -62,31 +62,31 @@ export class AnalyticsController {
   }
 
   @Get('revenue/detailed')
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN, Role.MARKETING_MANAGER)
+  @Roles(Role.ADMIN, Role.MARKETING_MANAGER)
   getDetailedRevenue() {
     return this.analyticsService.getDetailedRevenue();
   }
 
   @Get('financial')
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   getFinancialDashboard() {
     return this.analyticsService.getFinancialDashboard();
   }
 
   @Get('engagement')
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN, Role.MARKETING_MANAGER)
+  @Roles(Role.ADMIN, Role.MARKETING_MANAGER)
   getEngagementMetrics() {
     return this.analyticsService.getEngagementMetrics();
   }
 
   @Get('system')
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   getSystemHealth() {
     return this.analyticsService.getSystemHealth();
   }
 
   @Get('alerts')
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   getAlerts() {
     return this.analyticsService.getAlerts();
   }

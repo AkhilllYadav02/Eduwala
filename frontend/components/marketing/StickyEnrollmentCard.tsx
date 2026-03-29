@@ -43,7 +43,7 @@ export function StickyEnrollmentCard({
             className
         )}>
             <div className={cn(
-                "bg-white rounded-sm border border-gray-100 shadow-xl overflow-hidden p-6",
+                "bg-white rounded-xl border border-gray-100 shadow-xl overflow-hidden p-6",
                 isSticky ? "lg:fixed lg:top-24 lg:w-[380px] z-30 slide-in-bottom-4" : "relative"
             )}>
                 {/* Video Preview Placeholder */}

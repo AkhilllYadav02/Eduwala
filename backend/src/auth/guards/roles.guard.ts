@@ -34,9 +34,9 @@ export class RolesGuard implements CanActivate {
       requiredRoles,
     );
 
-    // SUPER_ADMIN always has access to all admin routes
-    if (user.role === Role.SUPER_ADMIN) {
-      console.log(`✅ [RolesGuard] Super Admin bypass`);
+    // ADMIN always has access to all admin routes
+    if (user.role === Role.ADMIN) {
+      console.log(`✅ [RolesGuard] Admin bypass`);
       return true;
     }
 

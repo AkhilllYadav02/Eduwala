@@ -10,11 +10,16 @@ import adminService from "@/services/admin.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+
+const statHighlights = [
+    { label: "Expert Instructors", value: "400+ mentors", icon: Users },
+    { label: "Career Success", value: "98% placement support", icon: Sparkles },
+    { label: "AI Guided", value: "Tailored for your goals", icon: Star },
+];
 
 function CoursesContent() {
     const searchParams = useSearchParams();
-    const router = useRouter();
     const [courses, setCourses] = useState<ICourse[]>([]);
     const [activeCategory, setActiveCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState(searchParams?.get("search") || "");
@@ -44,13 +49,6 @@ function CoursesContent() {
     }, []);
 
     // Sync searchQuery with URL params
-    useEffect(() => {
-        const search = searchParams?.get("search");
-        if (search !== null && search !== undefined) {
-            setSearchQuery(search);
-        }
-    }, [searchParams]);
-
     // Filter Logic
     const filteredCourses = useMemo(() => {
         let result = courses;
@@ -76,13 +74,14 @@ function CoursesContent() {
     const categories = ["All", "Development", "Design", "Business", "Marketing", "Data Science"];
 
     return (
-        <div className="min-h-screen bg-muted relative overflow-hidden">
-            {/* Background Accents */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+        <div className="min-h-screen bg-background relative overflow-hidden">
+            {/* Mesh Gradient Background */}
+            <div className="absolute inset-0 mesh-bg opacity-40 -z-10" />
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] -z-10 animate-pulse" />
+            <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10" />
 
             {/* Header Section */}
-            <div className="pt-16 pb-8 relative">
+            <div className="pt-24 pb-12 relative">
                 <motion.div
                     initial="initial"
                     animate="animate"
@@ -90,28 +89,48 @@ function CoursesContent() {
                     className="container px-4 md:px-6 text-center space-y-5"
                 >
                     <div className="space-y-3">
-                        <div className="inline-block px-3 py-1 rounded-sm bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest border border-accent/20">
+                        <div className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-[0.1em] border border-accent/20 shadow-sm">
                             Course Catalog
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-primary">
-                            Find Your Future: <span className="text-accent">Courses for Every Goal</span>
+                        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-primary">
+                            Find Your Future:{" "}
+                            <span className="text-gradient-brand italic">Courses for Every Goal</span>
                         </h1>
-                        <h2 className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                        <h2 className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
                             From data science to design, master in-demand skills with our expert-led courses. Start your learning journey today.
                         </h2>
                     </div>
 
+                    <div className="grid gap-4 sm:grid-cols-3 pt-6 mx-auto max-w-4xl">
+                        {statHighlights.map((stat) => (
+                            <div
+                                key={stat.label}
+                                className="rounded-2xl border border-[rgba(70,53,177,0.15)] bg-white/90 p-4 flex items-center gap-3 shadow-sm"
+                            >
+                                <div className="h-10 w-10 rounded-2xl flex items-center justify-center bg-[var(--color-ed-blue-light)] text-[var(--color-ed-blue-primary)]">
+                                    <stat.icon className="h-5 w-5" />
+                                </div>
+                                <div>
+                                    <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{stat.label}</p>
+                                    <p className="text-sm font-semibold text-primary">{stat.value}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
                     {/* Premium Search Bar */}
                     <div className="max-w-xl mx-auto relative z-20">
-                        <div className="relative flex items-center bg-white border border-gray-100 rounded-sm p-1.5 pr-1.5 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.1)] group focus-within:ring-2 focus-within:ring-accent/20 transition-all">
-                            <Search className="h-4 w-4 text-gray-300 ml-4 group-focus-within:text-accent transition-colors" />
+                        <div className="relative flex items-center bg-white/80 border border-[rgba(70,53,177,0.25)] rounded-3xl p-3 pr-2 shadow-[0_20px_50px_rgba(70,53,177,0.15)] focus-within:ring-4 focus-within:ring-accent/10 transition-all">
+                            <Search className="h-5 w-5 text-muted-foreground ml-4 group-focus-within:text-accent transition-colors" />
                             <Input
-                                className="border-none shadow-none focus-visible:ring-0 text-sm text-primary h-10 placeholder:text-gray-300 font-medium"
+                                className="border-none shadow-none focus-visible:ring-0 text-md text-primary h-12 placeholder:text-muted-foreground font-medium ml-3 bg-transparent"
                                 placeholder="Search for a course (e.g., 'Python', 'React')"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
-                            <Button className="rounded-sm px-6 h-10 bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-md shadow-accent/20 transition-transform active:scale-95">
+                            <Button
+                                className="rounded-2xl px-8 h-12 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white font-bold text-sm shadow-[0_15px_40px_rgba(0,208,132,0.35)] transition-all active:scale-95"
+                            >
                                 Search
                             </Button>
                         </div>
@@ -125,16 +144,16 @@ function CoursesContent() {
                     {/* Sidebar Filters */}
                     <aside className="lg:w-64 flex-shrink-0">
                         {/* Mobile Horizontal Scroll */}
-                        <div className="lg:hidden mb-6 overflow-x-auto pb-2 -mx-4 px-4 no-scrollbar flex gap-2">
+                        <div className="lg:hidden mb-6 overflow-x-auto pb-4 -mx-4 px-4 no-scrollbar flex gap-3">
                             {categories.map((cat) => (
                                 <button
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
                                     className={cn(
-                                        "px-4 py-2 rounded-sm text-xs font-bold whitespace-nowrap transition-all border",
+                                        "px-6 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-transform border",
                                         activeCategory === cat
-                                            ? "bg-primary text-white border-primary shadow-md"
-                                            : "bg-white text-muted-foreground border-gray-100"
+                                            ? "bg-gradient-to-r from-[var(--color-ed-blue-primary)] to-[var(--color-ed-green-growth)] text-white border-transparent shadow-[0_15px_40px_rgba(70,53,177,0.35)] transform scale-105"
+                                            : "bg-white text-muted-foreground border-gray-100 hover:border-[var(--color-ed-blue-primary)] hover:text-primary hover:scale-105"
                                     )}
                                 >
                                     {cat}
@@ -145,23 +164,25 @@ function CoursesContent() {
                         {/* Desktop Sidebar */}
                         <div className="hidden lg:block sticky top-24 space-y-8">
                             <div>
-                                <h3 className="text-sm font-black text-primary uppercase tracking-wider mb-4 border-b border-gray-100 pb-2">Category</h3>
-                                <div className="space-y-1">
+                                <h3 className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-6 border-b border-gray-100 pb-3 flex items-center justify-between">
+                                    Browse by <span className="text-accent underline decoration-accent/20 underline-offset-4">Category</span>
+                                </h3>
+                                <div className="space-y-1.5">
                                     {categories.map((cat) => (
                                         <button
                                             key={cat}
                                             onClick={() => setActiveCategory(cat)}
-                                            className={cn(
-                                                "w-full text-left px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 flex items-center justify-between group",
-                                                activeCategory === cat
-                                                    ? "bg-primary/5 text-primary font-bold shadow-sm"
-                                                    : "text-muted-foreground hover:bg-gray-50 hover:text-primary"
-                                            )}
-                                        >
+                                    className={cn(
+                                        "w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 flex items-center justify-between group",
+                                        activeCategory === cat
+                                            ? "bg-[var(--color-ed-blue-primary)]/10 text-[var(--color-ed-blue-primary)] shadow-[0_6px_20px_rgba(70,53,177,0.2)] ring-1 ring-[var(--color-ed-blue-primary)]/30"
+                                            : "text-muted-foreground hover:bg-white hover:text-primary hover:translate-x-1"
+                                    )}
+                                >
                                             {cat}
                                             {activeCategory === cat && (
                                                 <motion.div layoutId="activeCheck">
-                                                    <Check className="h-3.5 w-3.5 text-accent" />
+                                                    <Check className="h-4 w-4 text-accent" />
                                                 </motion.div>
                                             )}
                                         </button>
@@ -187,7 +208,10 @@ function CoursesContent() {
                                         <label className="text-xs font-bold text-gray-500">Level</label>
                                         <div className="flex flex-wrap gap-2">
                                             {["Beginner", "Intermediate", "Advanced"].map(lvl => (
-                                                <button key={lvl} className="px-2 py-1 bg-white border border-gray-100 rounded-md text-[10px] text-muted-foreground hover:border-primary/20 hover:text-primary transition-colors">
+                                                <button
+                                                    key={lvl}
+                                                    className="px-3 py-1.5 bg-white/80 border border-[rgba(70,53,177,0.25)] rounded-full text-[10px] font-semibold text-primary hover:border-[var(--color-ed-green-growth)] hover:text-[var(--color-ed-green-growth)] transition-colors"
+                                                >
                                                     {lvl}
                                                 </button>
                                             ))}
@@ -231,73 +255,76 @@ function CoursesContent() {
                                     </div>
                                 ) : (
                                     filteredCourses.map((course, index) => (
-                                        <motion.div key={course.id} variants={fadeInUp}>
-                                            <Card className="overflow-hidden border-none shadow-[0_5px_15px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.1)] transition-all duration-500 group rounded-sm bg-white h-full hover:-translate-y-1">
-                                                <div className="aspect-[16/10] relative overflow-hidden">
-                                                    {/* AI Badge for recommend */}
-                                                    {index <= 1 && activeCategory === "All" && !searchQuery && (
-                                                        <div className="absolute top-4 left-4 z-10">
-                                                            <span className="bg-accent/90 backdrop-blur px-3 py-1 rounded-sm text-[9px] font-black text-white uppercase tracking-widest shadow-sm flex items-center gap-1">
-                                                                <Sparkles className="h-2.5 w-2.5" />
-                                                                Recommended
-                                                            </span>
-                                                        </div>
-                                                    )}
-                                                    <div className="absolute top-4 right-4 z-10">
-                                                        <div className="bg-white/90 backdrop-blur px-2.5 py-0.5 rounded-sm text-[10px] font-black text-primary flex items-center gap-1 shadow-sm">
-                                                            <Star className="h-2.5 w-2.5 fill-accent text-accent" />
-                                                            {course.rating}
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Gradient Placeholder */}
-                                                    <div className="absolute inset-0 bg-gradient-to-br from-primary to-slate-900 group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
-                                                        {/* Normally Image here, fallback to icon */}
-                                                        <BookOpen className="h-12 w-12 text-white group-hover:rotate-12 transition-transform duration-700" />
-                                                    </div>
+                                <motion.div key={course.id} variants={fadeInUp}>
+                                    <Card className="flex flex-col h-full overflow-hidden rounded-[28px] border border-[rgba(70,53,177,0.12)] bg-white/90 shadow-[0_20px_60px_rgba(70,53,177,0.15)] transition-all duration-500 hover:-translate-y-1.5">
+                                        <div className="m-4 rounded-[26px] relative overflow-hidden aspect-[16/10] bg-[var(--color-ed-blue-primary)]">
+                                            {index <= 1 && activeCategory === "All" && !searchQuery && (
+                                                <div className="absolute top-4 left-4 z-10">
+                                                    <span className="bg-[var(--color-ed-green-growth)]/95 px-4 py-1.5 rounded-xl text-[9px] font-black text-white uppercase tracking-wider shadow-xl flex items-center gap-1.5">
+                                                        <Sparkles className="h-3 w-3" />
+                                                        Recommended
+                                                    </span>
                                                 </div>
+                                            )}
+                                            <div className="absolute top-4 right-4 z-10">
+                                                <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-primary flex items-center gap-1.5 shadow-md">
+                                                    <Star className="h-3 w-3 fill-[var(--color-ed-green-growth)]" />
+                                                    {course.rating}
+                                                </div>
+                                            </div>
+                                            <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-green-growth)] group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
+                                                <BookOpen className="h-14 w-14 text-white/40 group-hover:text-white/60 group-hover:rotate-12 transition-all duration-700" />
+                                            </div>
+                                        </div>
 
-                                                <CardHeader className="p-5 pb-2">
-                                                    <div className="flex items-center gap-2 mb-2">
-                                                        <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                                                            <Users className="h-2.5 w-2.5" />
-                                                        </div>
-                                                        <span className="text-[10px] font-bold text-gray-400 capitalize">{course.level}</span>
-                                                    </div>
-                                                    <Link href={`/courses/${course.id}`}>
-                                                        <h3 className="text-base font-black text-primary leading-tight group-hover:text-accent transition-colors cursor-pointer min-h-[2.5rem] line-clamp-2">
-                                                            {course.title}
-                                                        </h3>
-                                                    </Link>
-                                                    <p className="text-[11px] text-gray-400 font-medium py-1">By {course.instructor}</p>
-                                                </CardHeader>
+                                        <CardHeader className="px-6 pb-3 pt-0">
+                                            <div className="flex items-center gap-2 mb-2">
+                                                <div className="h-6 w-6 rounded-2xl bg-[var(--color-ed-green-light)] flex items-center justify-center text-[var(--color-ed-green-growth)]">
+                                                    <Users className="h-3 w-3" />
+                                                </div>
+                                                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">
+                                                    {course.level}
+                                                </span>
+                                            </div>
+                                            <Link href={`/courses/${course.id}`}>
+                                                <h3 className="text-xl font-bold text-primary tracking-tight leading-tight group-hover:text-accent transition-colors cursor-pointer min-h-[3rem] line-clamp-2">
+                                                    {course.title}
+                                                </h3>
+                                            </Link>
+                                            <p className="text-[12px] text-muted-foreground font-medium mt-2">By {course.instructor}</p>
+                                        </CardHeader>
 
-                                                <CardContent className="px-5 py-0">
-                                                    <div className="flex items-center gap-4 text-[11px] text-gray-400 border-t border-gray-50 pt-4">
-                                                        <div className="flex items-center gap-1.5">
-                                                            <Clock className="h-3 w-3 text-accent" />
-                                                            <span className="font-bold">{course.duration}</span>
-                                                        </div>
-                                                        <div className="flex items-center gap-1.5">
-                                                            <BookOpen className="h-3 w-3 text-accent" />
-                                                            <span className="font-bold">{course.lessons} Lessons</span>
-                                                        </div>
-                                                    </div>
-                                                </CardContent>
+                                        <CardContent className="px-6 py-0">
+                                            <div className="flex items-center gap-6 text-[12px] text-muted-foreground border-t border-[rgba(15,23,42,0.08)] pt-4 mt-3">
+                                                <div className="flex items-center gap-2">
+                                                    <Clock className="h-4 w-4 text-[var(--color-ed-green-growth)]" />
+                                                    <span className="font-semibold text-primary">{course.duration}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <BookOpen className="h-4 w-4 text-[var(--color-ed-blue-primary)]" />
+                                                    <span className="font-semibold text-primary">{course.lessons} Lessons</span>
+                                                </div>
+                                            </div>
+                                        </CardContent>
 
-                                                <CardFooter className="p-5 pt-4 flex items-center justify-between mt-auto">
-                                                    <div className="flex flex-col">
-                                                        <span className="text-[9px] font-black text-gray-300 uppercase tracking-widest">Price</span>
-                                                        <div className="font-black text-lg text-primary">{course.price}</div>
-                                                    </div>
-                                                    <Link href={`/courses/${course.id}`}>
-                                                        <Button size="sm" className="rounded-sm px-5 py-0 h-9 bg-accent hover:bg-accent-hover text-white font-bold shadow-md shadow-accent/20 transition-all text-xs">
-                                                            Enroll Now
-                                                        </Button>
-                                                    </Link>
-                                                </CardFooter>
-                                            </Card>
-                                        </motion.div>
+                                        <CardFooter className="px-6 pb-6 pt-4 flex items-center justify-between mt-auto bg-[rgba(255,255,255,0.85)] border-t border-[rgba(70,53,177,0.1)]">
+                                            <div>
+                                                <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-1">
+                                                    Investment
+                                                </p>
+                                                <div className="font-black text-2xl text-primary">{course.price}</div>
+                                            </div>
+                                            <Link href={`/courses/${course.id}`}>
+                                                <Button
+                                                    size="sm"
+                                                    className="rounded-2xl px-6 h-12 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white font-bold text-xs shadow-[0_20px_50px_rgba(0,208,132,0.35)] transition-all hover:scale-105 active:scale-95"
+                                                >
+                                                    Enroll Now
+                                                </Button>
+                                            </Link>
+                                        </CardFooter>
+                                    </Card>
+                                </motion.div>
                                     ))
                                 )}
                             </motion.div>

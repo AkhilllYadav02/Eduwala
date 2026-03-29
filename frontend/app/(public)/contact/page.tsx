@@ -49,8 +49,8 @@ export default function ContactPage() {
     return (
         <div className="min-h-screen bg-muted relative overflow-hidden">
             {/* Ambient Background Glows — on-brand purple + green */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/8 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[rgba(70,53,177,0.08)] rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[rgba(0,208,132,0.08)] rounded-full blur-[120px] -z-10" />
 
             <div className="container py-20 px-4 md:px-6 relative">
                 <div className="grid gap-16 lg:grid-cols-2 items-center">
@@ -58,7 +58,7 @@ export default function ContactPage() {
                     {/* ── Left: Contact Info ── */}
                     <div ref={leftRef} className="space-y-10">
                         <div className="space-y-4">
-                            <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-[10px] font-semibold uppercase tracking-widest border border-accent/20">
+                            <div className="inline-block px-3 py-1 rounded-full bg-[rgba(0,208,132,0.1)] text-accent text-[10px] font-semibold uppercase tracking-widest border border-[rgba(0,208,132,0.2)]">
                                 Connect With Us
                             </div>
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight text-primary leading-tight">
@@ -77,21 +77,21 @@ export default function ContactPage() {
                                     label: "Address",
                                     value: "Education Lane, Tech City, Bangalore",
                                     color: "text-primary",
-                                    bg: "bg-primary/10"
+                                    bg: "bg-[rgba(70,53,177,0.1)]"
                                 },
                                 {
                                     icon: Mail,
                                     label: "Email Support",
                                     value: "concierge@eduwala.com",
                                     color: "text-accent",
-                                    bg: "bg-accent/10"
+                                    bg: "bg-[rgba(0,208,132,0.1)]"
                                 },
                                 {
                                     icon: Phone,
                                     label: "Hotline",
                                     value: "+91 98765 43210",
                                     color: "text-primary",
-                                    bg: "bg-primary/10"
+                                    bg: "bg-[rgba(70,53,177,0.1)]"
                                 },
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-5 group">
@@ -109,7 +109,7 @@ export default function ContactPage() {
 
                     {/* ── Right: Contact Form ── */}
                     <div ref={rightRef} className="relative">
-                        <div className="absolute -inset-4 bg-gradient-to-br from-primary/8 to-accent/8 rounded-[40px] blur-3xl -z-10" />
+                        <div className="absolute -inset-4 bg-gradient-to-br from-[rgba(70,53,177,0.08)] to-[rgba(0,208,132,0.08)] rounded-[40px] blur-3xl -z-10" />
                         <div className="bg-white rounded-[32px] shadow-xl border border-gray-100 p-8 md:p-10 space-y-6">
                             {isSuccess ? (
                                 <div className="py-12 text-center space-y-6">
@@ -200,7 +200,7 @@ export default function ContactPage() {
                                         <Button
                                             type="submit"
                                             disabled={isSubmitting}
-                                            className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-semibold text-sm shadow-md shadow-primary/20 transition-all hover:scale-[1.01] active:scale-[0.99]"
+                                            className="w-full h-11 rounded-xl bg-primary hover:opacity-90 text-white font-semibold text-sm shadow-md shadow-[rgba(70,53,177,0.2)] transition-all hover:scale-[1.01] active:scale-[0.99]"
                                         >
                                             {isSubmitting ? "Sending..." : "Submit Inquiry"}
                                         </Button>

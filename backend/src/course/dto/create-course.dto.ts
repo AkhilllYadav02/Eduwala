@@ -16,6 +16,10 @@ export class CreateCourseDto {
   @IsNumber()
   price: number;
 
+  @IsOptional()
+  @IsNumber()
+  creditReward?: number;
+
   @IsString()
   category: string;
 
@@ -23,7 +27,7 @@ export class CreateCourseDto {
   instructor: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   thumbnail?: string;
 
   @IsOptional()
@@ -32,10 +36,21 @@ export class CreateCourseDto {
 
   @IsOptional()
   @IsString()
-  @IsUrl()
   videoUrl?: string;
 
   @IsOptional()
   @IsBoolean()
   published?: boolean;
+  
+  @IsOptional()
+  @IsString()
+  type?: string;
+
+  @IsOptional()
+  @IsString()
+  level?: string;
+
+  @IsOptional()
+  @IsString({ each: true })
+  highlights?: string[];
 }

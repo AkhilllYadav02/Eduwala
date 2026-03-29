@@ -48,7 +48,7 @@ export default function DestinationCard({ destination, index = 0 }: DestinationC
                     <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                             <MapPin className="h-4 w-4 text-accent" />
-                            <h3 className="text-2xl font-heading font-bold">{destination.country}</h3>
+                            <h3 className="text-2xl font-heading font-bold text-balance">{destination.country}</h3>
                         </div>
                         <ArrowRight className="h-5 w-5 text-accent opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-[-10px] group-hover:translate-x-0 duration-300" />
                     </div>

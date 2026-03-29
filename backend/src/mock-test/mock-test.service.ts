@@ -48,11 +48,25 @@ export class MockTestService {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
+    
+    console.log(`[MockTest] generateTest request for user ${userId}. Credits: ${user?.credits}`);
 
     if (!user) {
       throw new BadRequestException(
         'User profile not found. Please complete setup.',
       );
+    }
+
+    // Check for credits (Cost per test: 7 credits)
+    const testCost = 7;
+    if (user.credits < testCost) {
+      return {
+        success: false,
+        message: 'Insufficient Credits',
+        code: 'INSUFFICIENT_CREDITS',
+        required: testCost,
+        current: user.credits
+      };
     }
 
     // Check/Create the main Diagnostic Test entity
@@ -135,10 +149,18 @@ export class MockTestService {
     }
 
     console.log(`[MockTest] Saved ${savedQuestions.length} questions to database`);
+    
+    // Deduct credits (Cost per test: 7 credits)
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { credits: { decrement: 7 } }
+    });
+
     tracker.generated += savedQuestions.length;
     const remainingAfter = Math.max(tracker.cap - tracker.generated, 0);
 
     return {
+      success: true,
       testId: diagnosticTest.id,
       questions: savedQuestions.map((q) => ({
         id: q.id,

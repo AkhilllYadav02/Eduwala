@@ -27,10 +27,10 @@ export default function DestinationsPage() {
 
     return (
         <div className="min-h-screen bg-background text-foreground">
-            <section className="relative py-20 bg-muted/20 border-b border-primary/10">
+            <section className="relative py-20 bg-[rgba(249,250,251,0.2)] border-b border-[rgba(70,53,177,0.1)]">
                 <div className="container px-4 md:px-6">
                     <div className="text-center max-w-3xl mx-auto">
-                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-accent/20 bg-accent/10 text-accent mb-6">
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] text-accent mb-6">
                             <Globe2 className="w-4 h-4 mr-1" />
                             Explore the World
                         </div>

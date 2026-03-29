@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
-        heading: ["var(--font-outfit)", "ui-sans-serif", "system-ui"],
+        heading: ["var(--font-jakarta)", "ui-sans-serif", "system-ui"],
         accent: ["var(--font-sora)", "ui-sans-serif", "system-ui"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular"],
       },

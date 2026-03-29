@@ -50,7 +50,7 @@ export class AnalyticsService {
       this.prisma.user.count({
         where: {
           role: {
-            notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+            notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
           },
         },
       }),
@@ -154,7 +154,7 @@ export class AnalyticsService {
     const totalUsers = await this.prisma.user.count({
       where: {
         role: {
-          notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
         },
       },
     });
@@ -354,7 +354,7 @@ export class AnalyticsService {
     const totalUsers = await this.prisma.user.count({
       where: {
         role: {
-          notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
         },
       },
     });

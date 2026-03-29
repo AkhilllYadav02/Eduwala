@@ -25,14 +25,7 @@ class UpdateRolePermissionsDto {
 
 @Controller('admin/roles')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
-@Roles(
-  'ADMIN',
-  'SUPER_ADMIN',
-  'ACADEMIC_ADMIN',
-  'MARKETING_MANAGER',
-  'SALES_TEAM',
-  'SUPPORT_TEAM',
-)
+@Roles('ADMIN')
 @RequirePermissions('manage:roles')
 export class RolesController {
   constructor(

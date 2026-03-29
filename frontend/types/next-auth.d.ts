@@ -9,18 +9,19 @@ declare module "next-auth" {
     user: {
       id: string;
       role: string;
-      phone: string;
-      accessToken: string;
-      permissions: string[];
+      phone?: string;
+      accessToken?: string;
+      permissions?: string[];
     } & DefaultSession["user"];
+    accessToken?: string;
   }
 
   interface User extends DefaultUser {
     id: string;
     role: string;
-    phone: string;
-    accessToken: string;
-    permissions: string[];
+    phone?: string;
+    accessToken?: string;
+    permissions?: string[];
   }
 }
 
@@ -29,8 +30,8 @@ declare module "next-auth/jwt" {
   interface JWT extends NextAuthJWT {
     id: string;
     role: string;
-    phone: string;
-    accessToken: string;
-    permissions: string[];
+    phone?: string;
+    accessToken?: string;
+    permissions?: string[];
   }
 }

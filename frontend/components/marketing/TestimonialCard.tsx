@@ -21,7 +21,7 @@ export function TestimonialCard({
     return (
         <div
             className={cn(
-                "content-card p-8 hover:transform hover:scale-105 transition-all duration-300",
+                "content-card p-6 md:p-8 hover:transform hover:scale-105 transition-all duration-300",
                 "bg-white rounded-sm border-t-4 border-[var(--color-ed-blue-primary)]",
                 className
             )}
@@ -41,7 +41,7 @@ export function TestimonialCard({
                 </div>
             </div>
 
-            <p className="text-foreground mb-6 leading-relaxed font-medium">
+            <p className="text-foreground mb-6 leading-relaxed font-medium text-balance">
                 &ldquo;{quote}&rdquo;
             </p>
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, fadeIn } from "@/lib/animations";
 import { useState, useEffect } from "react";
+import { Building } from "lucide-react";
 import publicService from "@/services/public.service";
 
 export function HeroSection() {
@@ -36,7 +37,7 @@ export function HeroSection() {
     }, [settings.heading, settings.text]);
 
     return (
-        <section className="relative pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden bg-background">
+        <section className="relative pt-12 pb-16 md:pt-16 md:pb-20 overflow-hidden bg-background">
             {/* Background Blobs */}
             <motion.div
                 variants={fadeIn}
@@ -57,23 +58,32 @@ export function HeroSection() {
                 animate="show"
                 className="container relative z-10 grid gap-8 lg:grid-cols-2 lg:items-center"
             >
-                <div className="space-y-8 text-center sm:text-left">
-                    <motion.h1 variants={fadeInUp} className="text-2xl font-bold tracking-tight md:text-3xl text-primary leading-tight">
+                <div className="space-y-6 text-center sm:text-left max-w-2xl mx-auto sm:mx-0">
+                    <motion.h1 variants={fadeInUp} className="text-3xl font-black tracking-tight md:text-4xl text-primary leading-tight">
                         {settings.heading}
                     </motion.h1>
-                    <motion.p variants={fadeInUp} className="max-w-xl mx-auto sm:mx-0 text-muted-foreground text-base leading-relaxed">
+                    <motion.p variants={fadeInUp} className="max-w-xl mx-auto sm:mx-0 text-muted-foreground text-lg md:text-xl leading-relaxed">
                         {settings.text}
                     </motion.p>
 
                     <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start">
                         <Link href="/mock-test">
-                            <Button className="w-full sm:w-auto rounded-md px-6 h-10 bg-accent hover:bg-accent-hover text-white font-bold shadow-md hover:shadow-lg transition-all text-sm">
+                            <Button className="w-full sm:w-auto rounded-lg px-6 h-12 bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-xl shadow-[rgba(0,208,132,0.35)] transition-all">
                                 Start Free AI Mock Test
                             </Button>
                         </Link>
                         <Link href="/courses">
-                            <Button variant="outline" className="w-full sm:w-auto rounded-md px-6 h-10 font-bold border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all text-sm">
+                            <Button variant="outline" className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold border-2 border-primary text-primary hover:bg-primary/10 hover:text-primary-foreground transition-all text-sm">
                                 Explore Courses
+                            </Button>
+                        </Link>
+                        <Link href="/institution/register">
+                            <Button
+                                variant="ghost"
+                                className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold text-primary border border-primary/30 hover:bg-primary/10 hover:text-primary-foreground transition-all text-sm flex items-center gap-2"
+                            >
+                                <Building size={16} className="text-primary" />
+                                Add Institute
                             </Button>
                         </Link>
                     </motion.div>
@@ -86,7 +96,11 @@ export function HeroSection() {
                                 "/assets/avatars/user-3.jpg",
                                 "/assets/avatars/user-4.jpg"
                             ].map((src, i) => (
-                                <div key={i} className="h-8 w-8 rounded-full border-2 border-white bg-gray-200 overflow-hidden relative shadow-sm">
+                                <div
+                                    key={i}
+                                    className="h-8 w-8 rounded-full border-2 border-white overflow-hidden relative shadow-sm"
+                                    style={{ backgroundColor: "var(--color-muted)" }}
+                                >
                                     <Image
                                         src={src}
                                         alt={`User ${i + 1}`}
@@ -105,10 +119,16 @@ export function HeroSection() {
                 <motion.div variants={fadeInUp} className="relative mx-auto lg:ml-auto w-full max-w-md lg:max-w-lg">
                     <div className="relative">
                         {/* Main background card */}
-                        <div className="relative w-full aspect-square md:aspect-[4/5] bg-slate-100 rounded-2xl">
+                        <div
+                            className="relative w-full aspect-square md:aspect-[4/5] rounded-[32px] border border-[rgba(70,53,177,0.15)] overflow-hidden"
+                            style={{ backgroundColor: "var(--color-ed-blue-light)" }}
+                        >
                             {/* Blue organic shape */}
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="w-[80%] h-[90%] bg-sky-400 rounded-[4rem] -rotate-[15deg]"></div>
+                                <div
+                                    className="w-[78%] h-[88%] rounded-[46px] -rotate-[15deg] shadow-[0_30px_80px_rgba(0,0,0,0.25)]"
+                                    style={{ background: "linear-gradient(135deg, var(--color-ed-blue-primary), var(--color-ed-accent-vibrant))" }}
+                                ></div>
                             </div>
 
                             {/* Student image */}
@@ -129,30 +149,62 @@ export function HeroSection() {
                         {/* Floating UI Elements */}
 
                         {/* Lightning Icon */}
-                        <div className="absolute -top-5 -right-5 h-14 w-14 bg-white rounded-xl shadow-lg flex items-center justify-center text-green-400 z-20">
-                            <svg className="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+                        <div
+                            className="absolute -top-5 -right-5 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_25px_70px_rgba(0,0,0,0.25)]"
+                            style={{ backgroundColor: "var(--color-ed-green-light)" }}
+                        >
+                            <svg className="h-7 w-7 text-[var(--color-ed-green-growth)]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
                         </div>
 
                         {/* Book Icon */}
-                        <div className="absolute top-1/2 -left-6 transform -translate-y-1/2 h-14 w-14 bg-white rounded-xl shadow-lg flex items-center justify-center text-indigo-500 z-20">
-                            <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        <div
+                            className="absolute top-1/2 -left-6 transform -translate-y-1/2 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+                            style={{ backgroundColor: "var(--color-ed-blue-light)" }}
+                        >
+                            <svg className="h-7 w-7 text-[var(--color-ed-blue-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
                         </div>
 
                         {/* Users Badge */}
-                        <div className="absolute top-20 -right-8 bg-white p-3.5 rounded-xl shadow-lg flex items-center gap-4 border-t border-slate-100 z-20">
-                            <div className="flex-shrink-0 h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600 font-bold text-sm">5K+</div>
-                            <div>
-                                <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">Users</p>
-                                <p className="font-bold text-xs text-slate-800">Happy Students</p>
+                        <div
+                            className="absolute top-20 -right-8 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
+                            style={{ backgroundColor: "rgba(255, 255, 255, 0.96)" }}
+                        >
+                            <div
+                                className="flex-shrink-0 h-10 w-10 rounded-lg flex items-center justify-center text-sm font-bold"
+                                style={{
+                                    backgroundColor: "var(--color-ed-green-light)",
+                                    color: "var(--color-ed-green-growth)"
+                                }}
+                            >
+                                5K+
+                            </div>
+                            <div className="space-y-1">
+                                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Users</p>
+                                <p className="text-sm font-bold text-primary">Happy Students</p>
                             </div>
                         </div>
 
                         {/* Tutors Badge */}
-                        <div className="absolute bottom-20 -left-10 bg-white p-3.5 rounded-xl shadow-lg flex items-center gap-4 border-t border-slate-100 z-20">
-                            <div className="flex-shrink-0 h-10 w-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold text-sm">10+</div>
-                            <div>
-                                <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">Tutors</p>
-                                <p className="font-bold text-xs text-slate-800">Expert Instructors</p>
+                        <div
+                            className="absolute bottom-20 -left-10 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
+                            style={{ backgroundColor: "rgba(255, 255, 255, 0.96)" }}
+                        >
+                            <div
+                                className="flex-shrink-0 h-10 w-10 rounded-lg flex items-center justify-center text-sm font-bold"
+                                style={{
+                                    backgroundColor: "var(--color-ed-blue-light)",
+                                    color: "var(--color-ed-blue-primary)"
+                                }}
+                            >
+                                10+
+                            </div>
+                            <div className="space-y-1">
+                                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Tutors</p>
+                                <p className="text-sm font-bold text-primary">Expert Instructors</p>
                             </div>
                         </div>
                     </div>

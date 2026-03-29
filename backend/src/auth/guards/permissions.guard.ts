@@ -35,9 +35,9 @@ export class PermissionsGuard implements CanActivate {
     );
     console.log(`🔍 [PermissionsGuard] User permissions:`, user.permissions);
 
-    // SUPER_ADMIN always passes
-    if (user.role === 'SUPER_ADMIN') {
-      console.log(`✅ [PermissionsGuard] Super Admin bypass`);
+    // ADMIN always passes
+    if (user.role === 'ADMIN') {
+      console.log(`✅ [PermissionsGuard] Admin bypass`);
       return true;
     }
 

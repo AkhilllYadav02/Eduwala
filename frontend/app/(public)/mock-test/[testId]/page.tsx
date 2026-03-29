@@ -17,7 +17,7 @@ export default function MockTestInterface() {
             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-50/30 rounded-full blur-[120px] -z-10" />
 
             <div className="container max-w-4xl mx-auto space-y-10 relative z-10">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white/50 backdrop-blur-md p-6 rounded-[32px] border border-gray-100 shadow-sm">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[rgba(255,255,255,0.5)] backdrop-blur-md p-6 rounded-[32px] border border-gray-100 shadow-sm">
                     <div className="space-y-1">
                         <div className="inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest">
                             Active Assessment

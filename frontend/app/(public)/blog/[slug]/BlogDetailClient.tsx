@@ -1,67 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, User, ArrowLeft, Share2 } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import blogService, { type Blog } from "@/services/blog.service";
+import { type Blog } from "@/services/blog.service";
 import Image from "next/image";
 import { resolveImageUrl } from "@/utils/image";
 
-export default function BlogDetailPage() {
-    const params = useParams();
-    const slug = params?.id as string;
-    const [blog, setBlog] = useState<Blog | null>(null);
-    const [relatedBlogs, setRelatedBlogs] = useState<Blog[]>([]);
-    const [loading, setLoading] = useState(true);
+interface BlogDetailClientProps {
+    blog: Blog;
+    relatedBlogs: Blog[];
+}
 
-    useEffect(() => {
-        if (slug) {
-            loadBlog();
-        }
-    }, [slug]);
-
-    const loadBlog = async () => {
-        try {
-            const data = await blogService.getBlogBySlug(slug);
-            setBlog(data);
-
-            // Load related blogs from same category
-            const related = await blogService.getBlogsByCategory(data.category);
-            setRelatedBlogs(related.filter(b => b.id !== data.id).slice(0, 2));
-        } catch (error) {
-            console.error("Failed to load blog:", error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-muted flex items-center justify-center">
-                <div className="text-center text-gray-500">Loading...</div>
-            </div>
-        );
-    }
-
-    if (!blog) {
-        return (
-            <div className="min-h-screen bg-muted flex items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold text-primary mb-4">Post Not Found</h1>
-                    <Link href="/blog">
-                        <Button>
-                            <ArrowLeft className="mr-2 h-4 w-4" />
-                            Back to Blog
-                        </Button>
-                    </Link>
-                </div>
-            </div>
-        );
-    }
-
+export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClientProps) {
     const renderContent = (content: string) => {
         return content.split('\n').map((paragraph, index) => {
             // Handle headings
@@ -108,8 +60,8 @@ export default function BlogDetailPage() {
     return (
         <div className="min-h-screen bg-muted relative overflow-hidden">
             {/* Background Accents */}
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
 
             <div className="container py-12 px-4 md:px-6 relative">
                 {/* Back Button */}
@@ -120,7 +72,7 @@ export default function BlogDetailPage() {
 
                 {/* Article Header */}
                 <div className="max-w-4xl mx-auto mb-12">
-                    <div className="inline-block px-4 py-1.5 rounded-sm bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest border border-accent/20 mb-6">
+                    <div className="inline-block px-4 py-1.5 rounded-sm bg-[rgba(0,208,132,0.1)] text-accent text-[10px] font-bold uppercase tracking-widest border border-[rgba(0,208,132,0.2)] mb-6">
                         {blog.category}
                     </div>
 
@@ -148,16 +100,18 @@ export default function BlogDetailPage() {
                     </div>
 
                     {/* Featured Image */}
-                    <div className="aspect-[21/9] rounded-sm overflow-hidden mb-12">
+                    <div className="aspect-[21/9] rounded-sm overflow-hidden mb-12 relative">
                         {blog.thumbnail ? (
-                            <img
+                            <Image
                                 src={resolveImageUrl(blog.thumbnail)}
                                 alt={blog.title}
-                                className="w-full h-full object-cover"
+                                fill
+                                className="object-cover"
+                                priority
                             />
                         ) : (
                             <div className="w-full h-full bg-gradient-to-br from-primary to-slate-900 flex items-center justify-center">
-                                <div className="text-white/10 font-black text-6xl italic tracking-tighter opacity-20">
+                                <div className="text-[rgba(255,255,255,0.1)] font-black text-6xl italic tracking-tighter opacity-20">
                                     EDUWALA
                                 </div>
                             </div>
@@ -173,7 +127,7 @@ export default function BlogDetailPage() {
                         </div>
 
                         {/* Additional Images */}
-                        {blog.images.length > 0 && (
+                        {blog.images && blog.images.length > 0 && (
                             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {blog.images.map((img, idx) => (
                                     <Image
@@ -197,30 +151,31 @@ export default function BlogDetailPage() {
                         <div className="grid md:grid-cols-2 gap-6">
                             {relatedBlogs.map(relatedPost => (
                                 <Link href={`/blog/${relatedPost.slug}`} key={relatedPost.id}>
-                                    <Card className="border-none shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 rounded-sm bg-white overflow-hidden group">
-                                        <div className="aspect-[16/9]">
+                                    <Card className="border-none shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 rounded-sm bg-white overflow-hidden group h-full flex flex-col">
+                                        <div className="aspect-[16/9] relative">
                                             {relatedPost.thumbnail ? (
-                                                <img
+                                                <Image
                                                     src={resolveImageUrl(relatedPost.thumbnail)}
                                                     alt={relatedPost.title}
-                                                    className="w-full h-full object-cover"
+                                                    fill
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
                                             ) : (
                                                 <div className="w-full h-full bg-gradient-to-br from-primary to-slate-900 flex items-center justify-center">
-                                                    <div className="text-white/10 font-black text-3xl italic tracking-tighter opacity-20">
+                                                    <div className="text-[rgba(255,255,255,0.1)] font-black text-3xl italic tracking-tighter opacity-20">
                                                         EDUWALA
                                                     </div>
                                                 </div>
                                             )}
                                         </div>
-                                        <CardContent className="p-6">
+                                        <CardContent className="p-6 flex-1 flex flex-col">
                                             <div className="text-xs font-bold text-accent mb-2 uppercase tracking-widest">
                                                 {relatedPost.category}
                                             </div>
                                             <h3 className="text-xl font-black text-primary group-hover:text-accent transition-colors mb-2">
                                                 {relatedPost.title}
                                             </h3>
-                                            <p className="text-sm text-gray-500 line-clamp-2">{relatedPost.excerpt}</p>
+                                            <p className="text-sm text-gray-500 line-clamp-2 mt-auto">{relatedPost.excerpt}</p>
                                         </CardContent>
                                     </Card>
                                 </Link>

@@ -13,7 +13,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Info, Loader2, Save } from "lucide-react";
+import { Info, Loader2, Save, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { VideoUpload } from "./VideoUpload";
@@ -32,12 +32,15 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         title: "",
         description: "",
         price: 0,
-        category: "",
+        category: "Development",
         instructor: "",
         thumbnail: "",
         duration: "",
         videoUrl: "",
-        published: false
+        published: false,
+        type: "COURSE",
+        level: "Beginner",
+        highlights: [""]
     });
 
     useEffect(() => {
@@ -51,7 +54,10 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                 thumbnail: initialData.thumbnail || "",
                 duration: initialData.duration || "",
                 videoUrl: initialData.videoUrl || "",
-                published: initialData.published || false
+                published: initialData.published || false,
+                type: initialData.type || "COURSE",
+                level: initialData.level || "Beginner",
+                highlights: initialData.highlights || [""]
             });
         }
     }, [initialData]);
@@ -64,12 +70,21 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         }));
     };
 
-    const handleSelectChange = (value: string) => {
-        setFormData(prev => ({ ...prev, category: value }));
+    const addHighlight = () => {
+        setFormData(prev => ({ ...prev, highlights: [...prev.highlights, ""] }));
     };
 
-    const handleSwitchChange = (checked: boolean) => {
-        setFormData(prev => ({ ...prev, published: checked }));
+    const removeHighlight = (index: number) => {
+        setFormData(prev => ({
+            ...prev,
+            highlights: prev.highlights.filter((_, i) => i !== index)
+        }));
+    };
+
+    const updateHighlight = (index: number, value: string) => {
+        const newHighlights = [...formData.highlights];
+        newHighlights[index] = value;
+        setFormData(prev => ({ ...prev, highlights: newHighlights }));
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -110,9 +125,10 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     </div>
                 </div>
             )}
-            <div className="grid gap-4">
+            
+            <div className="grid gap-6">
                 <div className="grid gap-2">
-                    <Label htmlFor="title">Course Title</Label>
+                    <Label htmlFor="title" className="text-sm font-bold uppercase tracking-wider text-slate-500">Course Title</Label>
                     <Input
                         id="title"
                         name="title"
@@ -120,11 +136,12 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                         value={formData.title}
                         onChange={handleChange}
                         required
+                        className="h-11"
                     />
                 </div>
 
                 <div className="grid gap-2">
-                    <Label htmlFor="description">Description</Label>
+                    <Label htmlFor="description" className="text-sm font-bold uppercase tracking-wider text-slate-500">Description</Label>
                     <Textarea
                         id="description"
                         name="description"
@@ -132,13 +149,48 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                         value={formData.description}
                         onChange={handleChange}
                         required
-                        className="min-h-[100px]"
+                        className="min-h-[120px]"
                     />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="grid gap-2">
-                        <Label htmlFor="price">Price (₹)</Label>
+                        <Label htmlFor="type" className="text-sm font-bold uppercase tracking-wider text-slate-500">Course Type</Label>
+                        <Select
+                            value={formData.type}
+                            onValueChange={(val) => setFormData(p => ({ ...p, type: val }))}
+                        >
+                            <SelectTrigger className="h-11">
+                                <SelectValue placeholder="Select Type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="COURSE">Self-Paced Course</SelectItem>
+                                <SelectItem value="TEST_PREP">Test Preparation</SelectItem>
+                                <SelectItem value="CERTIFICATION">Certification Program</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="level" className="text-sm font-bold uppercase tracking-wider text-slate-500">Difficulty Level</Label>
+                        <Select
+                            value={formData.level}
+                            onValueChange={(val) => setFormData(p => ({ ...p, level: val }))}
+                        >
+                            <SelectTrigger className="h-11">
+                                <SelectValue placeholder="Select Level" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="Beginner">Beginner</SelectItem>
+                                <SelectItem value="Intermediate">Intermediate</SelectItem>
+                                <SelectItem value="Advanced">Advanced</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="price" className="text-sm font-bold uppercase tracking-wider text-slate-500">Price (₹)</Label>
                         <Input
                             id="price"
                             name="price"
@@ -147,15 +199,16 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                             value={formData.price}
                             onChange={handleChange}
                             required
+                            className="h-11 font-bold text-primary"
                         />
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="category">Category</Label>
+                        <Label htmlFor="category" className="text-sm font-bold uppercase tracking-wider text-slate-500">Category</Label>
                         <Select
                             value={formData.category}
-                            onValueChange={handleSelectChange}
+                            onValueChange={(val) => setFormData(p => ({ ...p, category: val }))}
                         >
-                            <SelectTrigger>
+                            <SelectTrigger className="h-11">
                                 <SelectValue placeholder="Select Category" />
                             </SelectTrigger>
                             <SelectContent>
@@ -169,32 +222,69 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     </div>
                 </div>
 
-                <div className="grid gap-2">
-                    <Label htmlFor="instructor">Instructor Name</Label>
-                    <Input
-                        id="instructor"
-                        name="instructor"
-                        placeholder="e.g. John Doe"
-                        value={formData.instructor}
-                        onChange={handleChange}
-                        required
-                    />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="instructor" className="text-sm font-bold uppercase tracking-wider text-slate-500">Instructor Name</Label>
+                        <Input
+                            id="instructor"
+                            name="instructor"
+                            placeholder="e.g. John Doe"
+                            value={formData.instructor}
+                            onChange={handleChange}
+                            required
+                            className="h-11"
+                        />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="duration" className="text-sm font-bold uppercase tracking-wider text-slate-500">Course Duration</Label>
+                        <Input
+                            id="duration"
+                            name="duration"
+                            placeholder="e.g. 10h 30m"
+                            value={formData.duration}
+                            onChange={handleChange}
+                            className="h-11"
+                        />
+                    </div>
                 </div>
 
-                <div className="grid gap-2">
-                    <Label htmlFor="duration">Course Duration</Label>
-                    <Input
-                        id="duration"
-                        name="duration"
-                        placeholder="e.g. 10h 30m"
-                        value={formData.duration}
-                        onChange={handleChange}
-                    />
+                <div className="grid gap-4 bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                    <Label className="text-sm font-bold uppercase tracking-wider text-slate-500">Course Highlights</Label>
+                    <div className="space-y-3">
+                        {formData.highlights.map((highlight, index) => (
+                            <div key={index} className="flex gap-2">
+                                <Input 
+                                    placeholder="e.g. 24/7 Support, Lifetime Access..."
+                                    value={highlight}
+                                    onChange={(e) => updateHighlight(index, e.target.value)}
+                                    className="flex-1 h-10 bg-white"
+                                />
+                                {formData.highlights.length > 1 && (
+                                    <Button 
+                                        type="button" 
+                                        variant="ghost" 
+                                        size="icon" 
+                                        onClick={() => removeHighlight(index)}
+                                        className="h-10 w-10 text-destructive hover:bg-destructive/10 hover:text-destructive rounded-lg"
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                    </Button>
+                                )}
+                            </div>
+                        ))}
+                        <Button 
+                            type="button" 
+                            variant="outline" 
+                            size="sm" 
+                            onClick={addHighlight}
+                            className="w-full h-10 border-dashed border-2 gap-2 text-muted-foreground hover:text-primary hover:border-primary/50 bg-white"
+                        >
+                            <Plus className="h-4 w-4" /> Add Highlight
+                        </Button>
+                    </div>
                 </div>
 
-
-
-                <div className="grid gap-2">
+                <div className="grid gap-4">
                     <ImageUpload
                         label="Course Thumbnail"
                         hint="Recommended: 1280x720 (16:9)"
@@ -204,7 +294,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     />
                 </div>
 
-                <div className="grid gap-2">
+                <div className="grid gap-4">
                     <VideoUpload
                         label="Course Video"
                         value={formData.videoUrl || ""}
@@ -213,32 +303,32 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     />
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg border p-4">
+                <div className="flex items-center justify-between rounded-xl border bg-slate-50/30 p-4">
                     <div className="space-y-0.5">
-                        <Label className="text-base">Publish Course</Label>
-                        <p className="text-sm text-muted-foreground">
+                        <Label className="text-base font-bold text-slate-700">Publish Course</Label>
+                        <p className="text-sm text-muted-foreground font-medium">
                             Make this course visible to students immediately.
                         </p>
                     </div>
                     <Switch
                         checked={formData.published}
-                        onCheckedChange={handleSwitchChange}
+                        onCheckedChange={(checked) => setFormData(prev => ({ ...prev, published: checked }))}
                     />
                 </div>
             </div>
 
-            <div className="flex justify-end gap-4 pt-4">
-                <Button variant="outline" type="button" onClick={() => router.back()}>
+            <div className="flex justify-end gap-4 pt-6 border-t">
+                <Button variant="outline" type="button" onClick={() => router.back()} className="h-11 px-8 rounded-xl font-bold uppercase tracking-wider text-xs">
                     Cancel
                 </Button>
-                <Button type="submit" disabled={isLoading} className="gap-2">
+                <Button type="submit" disabled={isLoading} className="h-11 px-10 rounded-xl font-bold uppercase tracking-wider text-xs gap-2 shadow-lg shadow-primary/20">
                     {isLoading ? (
                         <>
                             <Loader2 className="h-4 w-4 animate-spin" /> {isEditing ? "Updating..." : "Creating..."}
                         </>
                     ) : (
                         <>
-                            <Save className="h-4 w-4" /> {isEditing ? "Update Course" : "Create Course"}
+                            <Save className="h-4 w-4" /> {isEditing ? "Update Platform Course" : "Launch Platform Course"}
                         </>
                     )}
                 </Button>

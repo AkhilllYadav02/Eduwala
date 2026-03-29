@@ -51,6 +51,21 @@ const adminService = {
         return response.data;
     },
 
+    getInstitutions: async (page: number = 1, pageSize: number = 20) => {
+        const response = await api.get(`/admin/institutions?page=${page}&pageSize=${pageSize}`);
+        return response.data;
+    },
+
+    getInstitutionById: async (id: string) => {
+        const response = await api.get(`/admin/institutions/${id}`);
+        return response.data;
+    },
+
+    updateInstitutionProfile: async (id: string, data: any) => {
+        const response = await api.patch(`/admin/institutions/${id}/profile`, data);
+        return response.data;
+    },
+
     getUserDemographics: async () => {
         const response = await api.get('/admin/demographics');
         return response.data;
@@ -58,6 +73,16 @@ const adminService = {
 
     getCourses: async (publishedOnly = false) => {
         const response = await api.get(`/course?publishedOnly=${publishedOnly}`);
+        return response.data;
+    },
+
+    getPendingInstitutionCourses: async (page: number = 1, pageSize: number = 20) => {
+        const response = await api.get(`/admin/courses/pending-institutional?page=${page}&pageSize=${pageSize}`);
+        return response.data;
+    },
+
+    approveInstitutionCourse: async (id: string, data: { creditReward?: number; publish?: boolean }) => {
+        const response = await api.patch(`/admin/courses/${id}/approve`, data);
         return response.data;
     },
 
@@ -198,7 +223,12 @@ const adminService = {
     },
 
     updateUser: async (id: string, data: any) => {
-        const response = await api.patch(`/users/${id}`, data);
+        const response = await api.patch(`/admin/users/${id}`, data);
+        return response.data;
+    },
+
+    resetUserPassword: async (id: string, newPassword: string) => {
+        const response = await api.patch(`/admin/staff/${id}/reset-password`, { newPassword });
         return response.data;
     },
 
@@ -496,6 +526,18 @@ const adminService = {
         const response = await api.get('/traffic/trends');
         return response.data;
     },
+
+    // ─── Lead Management ────────────────────────────────────────────────────────
+    getAllLeads: async () => {
+        const response = await api.get('/lead/admin/all');
+        return response.data;
+    },
+
+    updateLeadStatus: async (id: string, status: string) => {
+        const response = await api.put(`/lead/admin/${id}/status`, { status });
+        return response.data;
+    },
 };
+
 
 export default adminService;

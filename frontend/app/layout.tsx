@@ -31,7 +31,7 @@ const fontOutfit = Outfit({
 
 const fontJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
-  weight: ["700", "800"],
+  weight: ["600", "700", "800"],
   subsets: ["latin"],
 });
 
@@ -66,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased overflow-x-hidden no-scrollbar",

@@ -10,7 +10,8 @@ import {
     User,
     LogOut,
     Menu,
-    Compass
+    Compass,
+    Wallet
 } from "lucide-react";
 import Image from "next/image";
 import logo from "@/public/logo.png";
@@ -25,6 +26,7 @@ const sidebarItems = [
     { icon: Compass, label: "Explore", href: "/explore" },
     { icon: BookOpen, label: "My Learning", href: "/my-learning" },
     { icon: FileText, label: "Test Reports", href: "/test-reports" },
+    { icon: Wallet, label: "Credits", href: "/credits" },
     { icon: User, label: "Profile", href: "/profile" },
 ];
 

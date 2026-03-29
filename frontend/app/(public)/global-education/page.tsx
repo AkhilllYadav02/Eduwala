@@ -113,11 +113,11 @@ export default function StudyAbroadPage() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.5 }}
                         >
-                            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-accent/20 bg-accent/10 text-accent mb-6">
+                            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] text-accent mb-6">
                                 <Globe2 className="w-4 h-4 mr-1" />
                                 Go Global with EduWala
                             </div>
-                            <h1 className="text-3xl md:text-4xl font-heading font-black tracking-tight mb-6">
+                            <h1 className="text-3xl md:text-4xl font-heading font-black tracking-tight mb-6 text-balance">
                                 Your Future, Unlocked. <br />
                                 <span className="text-primary">Study Abroad with Confidence.</span>
                             </h1>
@@ -125,12 +125,12 @@ export default function StudyAbroadPage() {
                                 Don&apos;t just dream about studying abroad—make it a reality. We provide expert guidance on university selection, visa applications, and scholarships to ensure your journey is smooth and successful.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4">
-                                <Button size="lg" className="rounded-full px-8 font-bold text-base h-12 shadow-lg hover:shadow-accent/40 transition-all hover:-translate-y-1 bg-accent text-white hover:bg-accent/90" asChild>
+                                <Button size="lg" className="rounded-full px-8 font-bold text-base h-12 shadow-lg hover:shadow-[rgba(0,208,132,0.4)] transition-all hover:-translate-y-1 bg-accent text-white hover:opacity-90" asChild>
                                     <Link href="#inquire">
                                         Start Your Journey <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </Button>
-                                <Button variant="outline" size="lg" className="rounded-full px-8 font-bold text-base h-12 border-2 hover:bg-primary/5 bg-transparent text-foreground border-primary hover:border-primary/70" asChild>
+                                <Button variant="outline" size="lg" className="rounded-full px-8 font-bold text-base h-12 border-2 hover:bg-[rgba(70,53,177,0.05)] bg-transparent text-foreground border-primary hover:border-[rgba(70,53,177,0.7)]" asChild>
                                     <Link href="/global-education/destinations">
                                         Explore Destinations
                                     </Link>
@@ -144,7 +144,7 @@ export default function StudyAbroadPage() {
                             className="relative"
                         >
                             <div className="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-primary rounded-3xl blur-2xl opacity-20 animate-pulse" />
-                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-accent/20 bg-card aspect-[4/3] md:aspect-auto">
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[rgba(0,208,132,0.2)] bg-card aspect-[4/3] md:aspect-auto">
                                 <Image
                                     src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
                                     alt="Students studying abroad"
@@ -165,10 +165,10 @@ export default function StudyAbroadPage() {
             </section>
 
             {/* Why Choose Us */}
-            <section className="py-20 bg-muted/30 border-y border-primary/10">
+            <section className="py-20 bg-[rgba(249,250,251,0.3)] border-y border-[rgba(70,53,177,0.1)]">
                 <div className="container px-4 md:px-6">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6">A Life-Changing Investment in Your Future</h2>
+                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6 text-balance">A Life-Changing Investment in Your Future</h2>
                         <p className="text-lg text-muted-foreground">
                             Transform your future with international education. Here&apos;s how studying abroad can be a game-changer for your career and life.
                         </p>
@@ -180,9 +180,9 @@ export default function StudyAbroadPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="content-card group h-full hover:shadow-lg hover:shadow-accent/20"
+                                className="content-card group h-full hover:shadow-lg hover:shadow-[rgba(0,208,132,0.2)]"
                             >
-                                <div className="w-12 h-12 bg-accent/15 rounded-xl shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-accent">
+                                <div className="w-12 h-12 bg-[rgba(0,208,132,0.15)] rounded-xl shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-accent">
                                     {feature.icon}
                                 </div>
                                 <h3 className="text-xl font-heading font-bold mb-2 group-hover:text-primary transition-colors">{feature.title}</h3>
@@ -200,7 +200,7 @@ export default function StudyAbroadPage() {
                 <div className="container px-4 md:px-6">
                     <div className="flex flex-col md:flex-row justify-between items-end mb-12">
                         <div className="max-w-2xl">
-                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6">Popular Destinations</h2>
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6 text-balance">Popular Destinations</h2>
                             <p className="text-lg text-muted-foreground">
                                 Explore the top countries chosen by students for their higher education.
                             </p>
@@ -229,15 +229,15 @@ export default function StudyAbroadPage() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.5, delay: 0.5 }}
-                            className="group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] bg-gradient-to-br from-accent via-primary to-primary/80 flex flex-col items-center justify-center text-center p-8 border border-accent/20 hover:border-accent transition-colors"
+                            className="group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] bg-gradient-to-br from-accent via-primary to-[rgba(70,53,177,0.8)] flex flex-col items-center justify-center text-center p-8 border border-[rgba(0,208,132,0.2)] hover:border-accent transition-colors"
                         >
                             <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none" />
-                            <div className="bg-white/20 p-4 rounded-full mb-4 backdrop-blur-sm group-hover:scale-110 transition-transform">
+                            <div className="bg-[rgba(255,255,255,0.2)] p-4 rounded-full mb-4 backdrop-blur-sm group-hover:scale-110 transition-transform">
                                 <Globe2 className="h-8 w-8 text-white" />
                             </div>
                             <h3 className="text-2xl font-heading font-bold text-white mb-2">More Countries</h3>
-                            <p className="text-white/90 mb-6 text-sm">We cover 20+ countries. Find the perfect match for your goals.</p>
-                            <Button className="bg-white text-accent hover:bg-white/90 font-bold rounded-full border-none shadow-lg shadow-accent/30 hover:shadow-lg hover:shadow-accent/50 transition-all hover:-translate-y-1" asChild>
+                            <p className="text-[rgba(255,255,255,0.9)] mb-6 text-sm">We cover 20+ countries. Find the perfect match for your goals.</p>
+                            <Button className="bg-white text-accent hover:bg-[rgba(255,255,255,0.9)] font-bold rounded-full border-none shadow-lg shadow-[rgba(0,208,132,0.3)] hover:shadow-lg hover:shadow-[rgba(0,208,132,0.5)] transition-all hover:-translate-y-1" asChild>
                                 <Link href="/global-education/destinations">
                                     Explore All
                                 </Link>
@@ -248,12 +248,12 @@ export default function StudyAbroadPage() {
             </section>
 
             {/* Lead Form Section */}
-            <section className="py-20 bg-muted/20" id="inquire">
+            <section className="py-20 bg-[rgba(249,250,251,0.2)]" id="inquire">
                 <div className="container px-4 md:px-6">
-                    <div className="bg-gradient-to-br from-primary via-primary to-primary/90 rounded-3xl overflow-hidden shadow-2xl border border-primary/30">
+                    <div className="bg-gradient-to-br from-primary via-primary to-[rgba(70,53,177,0.9)] rounded-3xl overflow-hidden shadow-2xl border border-[rgba(70,53,177,0.3)]">
                         <div className="grid lg:grid-cols-2">
                             <div className="p-8 md:p-12 lg:p-16 text-white flex flex-col justify-center bg-primary">
-                                <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6">Get Your Free Study Abroad Consultation</h2>
+                                <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight mb-6 text-balance">Get Your Free Study Abroad Consultation</h2>
                                 <p className="text-lg opacity-95 mb-8 leading-relaxed">
                                     Your dream of studying abroad is closer than you think. Fill out this form for a no-obligation consultation with our experts. We&apos;ll help you create a personalized roadmap for success.
                                 </p>

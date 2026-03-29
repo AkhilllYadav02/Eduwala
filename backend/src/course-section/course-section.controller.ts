@@ -23,7 +23,7 @@ import { RequirePermissions } from '../auth/decorators/permissions.decorator';
 
 @Controller('courses')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
-@Roles('ADMIN', 'SUPER_ADMIN', 'ACADEMIC_ADMIN')
+@Roles('ADMIN')
 @RequirePermissions('view:courses')
 export class CourseSectionController {
   constructor(private readonly sectionService: CourseSectionService) {}

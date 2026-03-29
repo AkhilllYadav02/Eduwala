@@ -141,7 +141,7 @@ export class PaymentService {
     }
 
     // Mark transaction as SUCCESS
-    const transaction = await this.prisma.transaction.updateMany({
+    const updatedTransaction = await this.prisma.transaction.updateMany({
       where: { orderId: body.razorpayOrderId },
       data: {
         status: 'SUCCESS',
@@ -149,7 +149,7 @@ export class PaymentService {
       },
     });
 
-    // Auto-enroll user in the course if courseId is present
+    // Handle course enrollment if payment is for a course
     if (body.courseId && body.userId) {
       const existing = await this.prisma.enrollment.findFirst({
         where: { userId: body.userId, courseId: body.courseId },
@@ -159,12 +159,35 @@ export class PaymentService {
           data: { userId: body.userId, courseId: body.courseId },
         });
       }
+    } 
+    // Handle credit recharge if courseId is NOT present (meaning it's a credit purchase)
+    else if (body.userId) {
+      // Find the transaction to get the original amount
+      const tx = await this.prisma.transaction.findFirst({
+        where: { orderId: body.razorpayOrderId }
+      });
+
+      if (tx) {
+        let creditsToAdd = 0;
+        const amount = Math.round(tx.amount);
+        
+        if (amount === 399) creditsToAdd = 400;
+        else if (amount === 599) creditsToAdd = 750;
+        else if (amount === 799) creditsToAdd = 1200;
+
+        if (creditsToAdd > 0) {
+          await this.prisma.user.update({
+            where: { id: body.userId },
+            data: { credits: { increment: creditsToAdd } }
+          });
+        }
+      }
     }
 
     return {
       success: true,
       message: 'Payment verified successfully.',
-      transaction,
+      transaction: updatedTransaction,
     };
   }
 

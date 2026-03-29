@@ -72,26 +72,20 @@ export default function MockTestPage() {
     return (
         <div className="min-h-screen bg-white relative overflow-hidden">
             {/* Background Blobs */}
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full blur-[120px] -z-10" />
 
             <div className="container py-16 md:py-20 px-4 md:px-6 relative z-10">
                 <div className="text-center space-y-5 mb-12">
-                    <div className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-[10px] font-accent font-bold uppercase tracking-[0.25em] border border-accent/20">
+                    <div className="inline-block px-4 py-1.5 rounded-full bg-[rgba(0,208,132,0.1)] text-accent text-[10px] font-accent font-bold uppercase tracking-[0.25em] border border-[rgba(0,208,132,0.2)]">
                         AI-Powered Assessment
                     </div>
-                    <h1 className="text-3xl md:text-4xl font-heading font-black tracking-tight text-primary leading-tight">
-                        {hasAttempted ? (
-                            "Your Report is Ready"
-                        ) : (
-                            <>
-                                Discover Your <span className="text-accent text-glow-accent">True Potential</span>
-                            </>
-                        )}
+                    <h1 className="text-3xl md:text-4xl font-heading font-black tracking-tight text-primary leading-tight text-balance">
+                        Discover Your <span className="text-accent text-glow-accent">True Potential</span>
                     </h1>
                     <p className="max-w-2xl mx-auto text-gray-500 font-sans font-medium text-base leading-relaxed">
                         {hasAttempted
-                            ? "You've completed the AI Diagnostic Test. Your personalized career and learning report is waiting for you in your dashboard."
+                            ? "You've already started your journey! Take another assessment to update your profile and see your growth trajectory in real-time."
                             : "Our AI-powered diagnostic test is the first step. In just 10 minutes, uncover your hidden strengths and get a data-driven recommendation for your ideal career path."}
                     </p>
                 </div>
@@ -100,15 +94,15 @@ export default function MockTestPage() {
                     {/* Test Card */}
                     <div className="relative group">
                         <div className="absolute -inset-4 bg-gradient-to-r from-accent to-blue-600 rounded-[50px] blur-2xl opacity-10 group-hover:opacity-20 transition-opacity duration-500" />
-                        <Card className="border-none shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] bg-white rounded-3xl relative overflow-hidden p-4 md:p-6">
+                        <Card className="border border-gray-100 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08),0_10px_10px_-5px_rgba(0,0,0,0.02)] bg-white rounded-3xl relative overflow-hidden p-4 md:p-6 transition-all duration-500">
                             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-primary" />
                             <CardHeader className="pb-6">
-                                <div className="h-16 w-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-5 shadow-sm border border-accent/10">
+                                <div className="h-16 w-16 bg-[rgba(0,208,132,0.1)] rounded-2xl flex items-center justify-center mb-5 shadow-sm border border-[rgba(0,208,132,0.1)]">
                                     <BrainCircuit className="h-8 w-8 text-accent" />
                                 </div>
                                 <CardTitle className="text-xl md:text-2xl font-heading font-black text-primary mb-2">AI Career Aptitude Test</CardTitle>
                                 <CardDescription className="text-sm font-sans font-medium text-gray-500">
-                                    First, let&apos;s personalize your assessment. Select your primary goal and preferred test duration.
+                                    Personalize your assessment. Select your primary goal and preferred test duration to begin.
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-8">
@@ -121,8 +115,8 @@ export default function MockTestPage() {
                                                 key={goal.id}
                                                 onClick={() => setSelectedGoal(goal.id)}
                                                 className={`p-5 rounded-2xl border text-left transition-all ${selectedGoal === goal.id
-                                                    ? "bg-accent/10 border-accent/30 ring-2 ring-accent shadow-lg shadow-accent/10"
-                                                    : "bg-muted/30 border-gray-100 hover:bg-accent/5"
+                                                    ? "bg-[rgba(0,208,132,0.1)] border-[rgba(0,208,132,0.3)] ring-2 ring-accent shadow-lg shadow-[rgba(0,208,132,0.1)]"
+                                                    : "bg-[rgba(249,250,251,0.3)] border-gray-100 hover:bg-[rgba(0,208,132,0.05)]"
                                                     }`}
                                             >
                                                 <div className="flex items-center justify-between">
@@ -142,8 +136,8 @@ export default function MockTestPage() {
                                                 key={duration.id}
                                                 onClick={() => setSelectedDuration(duration.time)}
                                                 className={`p-5 rounded-2xl border text-left transition-all ${selectedDuration === duration.time
-                                                    ? "bg-accent/10 border-accent/30 ring-2 ring-accent shadow-lg shadow-accent/10"
-                                                    : "bg-muted/30 border-gray-100 hover:bg-accent/5"
+                                                    ? "bg-[rgba(0,208,132,0.1)] border-[rgba(0,208,132,0.3)] ring-2 ring-accent shadow-lg shadow-[rgba(0,208,132,0.1)]"
+                                                    : "bg-[rgba(249,250,251,0.3)] border-gray-100 hover:bg-[rgba(0,208,132,0.05)]"
                                                     }`}
                                             >
                                                 <div className="flex items-center justify-between">
@@ -155,27 +149,28 @@ export default function MockTestPage() {
                                     </div>
                                 </div>
 
-                                <div className="pt-4">
+                                <div className="pt-4 space-y-3">
                                     {isLoggedIn ? (
-                                        hasAttempted ? (
-                                            <Link href="/dashboard">
-                                                <Button size="lg" className="w-full text-base h-12 bg-primary hover:bg-primary/95 text-white rounded-xl font-heading font-black shadow-lg shadow-primary/20 transition-all hover:scale-[1.02]">
-                                                    View My Report
-                                                </Button>
-                                            </Link>
-                                        ) : (
+                                        <>
                                             <Button
                                                 size="lg"
-                                                className="w-full text-base h-12 bg-accent hover:bg-accent/90 text-white rounded-xl font-heading font-black shadow-lg shadow-accent/20 transition-all hover:scale-[1.02] flex items-center gap-2"
+                                                className="w-full text-base h-12 bg-accent hover:opacity-90 text-white rounded-xl font-heading font-black shadow-lg shadow-[rgba(0,208,132,0.2)] transition-all hover:scale-[1.02] flex items-center gap-2"
                                                 disabled={!selectedGoal || !selectedDuration}
                                                 onClick={() => router.push(`/mock-test/start?goal=${selectedGoal}&duration=${selectedDuration}`)}
                                             >
-                                                Start My Assessment <ArrowRight className="h-4 w-4" />
+                                                {hasAttempted ? "Start New Assessment" : "Start My Assessment"} <ArrowRight className="h-4 w-4" />
                                             </Button>
-                                        )
+                                            {hasAttempted && (
+                                                <Link href="/test-reports" className="block">
+                                                    <Button variant="outline" size="lg" className="w-full text-xs h-10 border-indigo-100 text-indigo-600 rounded-xl font-bold transition-all">
+                                                        View Past Reports
+                                                    </Button>
+                                                </Link>
+                                            )}
+                                        </>
                                     ) : (
                                         <Link href={`/login?callbackUrl=/mock-test`}>
-                                            <Button size="lg" className="w-full text-base h-12 bg-accent hover:bg-accent/90 text-white rounded-xl font-heading font-black shadow-lg shadow-accent/20 transition-all hover:scale-[1.02]">
+                                            <Button size="lg" className="w-full text-base h-12 bg-accent hover:opacity-90 text-white rounded-xl font-heading font-black shadow-lg shadow-[rgba(0,208,132,0.2)] transition-all hover:scale-[1.02]">
                                                 Login to Start Assessment
                                             </Button>
                                         </Link>
@@ -188,16 +183,16 @@ export default function MockTestPage() {
                     {/* Features List */}
                     <div className="space-y-8">
                         <div className="space-y-3">
-                            <h3 className="text-2xl md:text-3xl font-heading font-black text-primary">How It <span className="text-accent">Works</span></h3>
-                            <p className="text-gray-500 font-sans font-medium text-base">A simple process for a powerful result.</p>
+                            <h3 className="text-2xl md:text-3xl font-heading font-black text-primary text-balance">How It <span className="text-accent">Works</span></h3>
+                            <p className="text-gray-500 font-sans font-medium text-base">A continuous journey of discovery and growth.</p>
                         </div>
                         <div className="space-y-4">
                             {[
-                                { title: "Your First & Only Baseline", desc: "To ensure the highest accuracy, the AI diagnostic can only be taken once. This single session establishes your unique academic and career baseline.", color: "bg-accent text-white", icon: Target },
-                                { title: "Secure & Permanent Profile", desc: "Your results are encrypted and saved permanently to your student profile, powering personalized recommendations for years to come.", color: "bg-primary text-white", icon: Shield },
-                                { title: "Uncover Hidden Talents", desc: "Our adaptive AI goes beyond simple scores. It analyzes how you answer to identify your natural talents and suggest career paths you may have never considered.", color: "bg-accent text-white", icon: Sparkles },
+                                { title: "Iterative Benchmarking", desc: "Take assessments regularly to track how your skills evolve. Our AI monitors your trajectory to ensure you're always on the right path.", color: "bg-accent text-white", icon: Target },
+                                { title: "Secure & Permanent Profile", desc: "Every result is saved permanently, allowing our Holistic Analysis engine to synthesize long-term growth strategies for you.", color: "bg-primary text-white", icon: Shield },
+                                { title: "Neural Journey Mapping", desc: "Our adaptive AI identifies natural talents over time, suggesting career pivots and learning milestones as you progress.", color: "bg-accent text-white", icon: Sparkles },
                             ].map((feature, i) => (
-                                <div key={i} className="flex gap-4 p-6 rounded-2xl bg-white border border-gray-50 shadow-sm hover:shadow-md transition-all group">
+                                <div key={i} className="flex gap-4 p-6 rounded-2xl bg-white border border-gray-100 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] hover:shadow-xl hover:shadow-blue-900/5 hover:-translate-y-1 transition-all duration-300 group">
                                     <div className={`h-10 w-10 rounded-xl ${feature.color} flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-all`}>
                                         <feature.icon className="h-5 w-5" />
                                     </div>

@@ -53,19 +53,30 @@ export function TwoFactorSetup({ isOpen, onOpenChange, onSetupComplete }: TwoFac
 
         setIsLoading(true);
         setError("");
-        try {
-            await adminService.verify2FASetup(
-                verificationCode.replace(/\s/g, ""),
-                backupCodes
-            );
-            toast.success("Two-factor authentication enabled successfully!");
-            setStep("complete");
-        } catch (err: any) {
-            setError(err.message || "Verification failed");
-            toast.error(err.message || "Failed to verify 2FA setup");
-        } finally {
-            setIsLoading(false);
+    const getErrorMessage = (error: any) => {
+        if (error?.response?.data?.message) {
+            return error.response.data.message;
         }
+        if (error?.message) {
+            return error.message;
+        }
+        return "Verification failed";
+    };
+
+    try {
+        await adminService.verify2FASetup(
+            verificationCode.replace(/\s/g, ""),
+            backupCodes
+        );
+        toast.success("Two-factor authentication enabled successfully!");
+        setStep("complete");
+    } catch (err: any) {
+        const errorMessage = getErrorMessage(err);
+        setError(errorMessage);
+        toast.error(errorMessage);
+    } finally {
+        setIsLoading(false);
+    }
     };
 
     const copyBackupCodes = () => {

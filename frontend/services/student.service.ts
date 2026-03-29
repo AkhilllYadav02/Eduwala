@@ -106,5 +106,15 @@ export const studentService = {
     async getCourseInquiries(courseId: string) {
         const response = await api.get(`/course-inquiry/course/${courseId}`);
         return response.data;
+    },
+
+    async getHolisticAnalysis(userId: string) {
+        const response = await api.get(`/mock-test/holistic-analysis?userId=${userId}`);
+        return response.data;
+    },
+
+    async createLead(data: { courseId: string; name: string; email: string; phone?: string; message?: string; source?: string }) {
+        const response = await api.post(`/lead`, data);
+        return response.data;
     }
 };

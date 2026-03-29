@@ -96,6 +96,51 @@ export default function AIDiagnosticPage() {
                 </TabsList>
 
                 <TabsContent value="results" className="space-y-4">
+                    {/* Quick Analytics Section */}
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                        <Card className="bg-slate-50 border-slate-200">
+                            <CardContent className="p-4">
+                                <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Diagnostics</div>
+                                <div className="text-2xl font-black text-slate-900">{results.length}</div>
+                            </CardContent>
+                        </Card>
+                        <Card className="bg-emerald-50 border-emerald-200">
+                            <CardContent className="p-4">
+                                <div className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-1">Avg Performance</div>
+                                <div className="text-2xl font-black text-emerald-900">
+                                    {results.length > 0 
+                                        ? Math.round(results.reduce((acc, curr) => acc + (curr.score || 0), 0) / results.length) 
+                                        : 0}%
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card className="bg-purple-50 border-purple-200">
+                            <CardContent className="p-4">
+                                <div className="text-[10px] font-black text-purple-400 uppercase tracking-widest mb-1">Conversion Rate</div>
+                                <div className="text-2xl font-black text-purple-900">
+                                    {results.length > 0 
+                                        ? Math.round((results.filter(r => r.recommendationStatus === "PUBLISHED").length / results.length) * 100) 
+                                        : 0}%
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card className="bg-amber-50 border-amber-200">
+                            <CardContent className="p-4">
+                                <div className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-1">Top Recommendation</div>
+                                <div className="text-sm font-black text-amber-900 truncate mt-1">
+                                    {(() => {
+                                        const counts: Record<string, number> = {};
+                                        results.forEach(r => {
+                                            const course = r.metadata?.suggestedCourse;
+                                            if (course) counts[course] = (counts[course] || 0) + 1;
+                                        });
+                                        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "None yet";
+                                    })()}
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+
                     <Card>
                         <CardHeader>
                             <CardTitle>AI Diagnostic Results</CardTitle>
@@ -108,6 +153,7 @@ export default function AIDiagnosticPage() {
                                         <tr>
                                             <th className="px-4 py-3">Student</th>
                                             <th className="px-4 py-3">Assessment Info</th>
+                                            <th className="px-4 py-3">Date & Time</th>
                                             <th className="px-4 py-3">Score</th>
                                             <th className="px-4 py-3">Status</th>
                                             <th className="px-4 py-3 text-right">Actions</th>
@@ -116,7 +162,7 @@ export default function AIDiagnosticPage() {
                                     <tbody className="divide-y">
                                         {results.length === 0 && !isLoading ? (
                                             <tr>
-                                                <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                                                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
                                                     No diagnostic results found yet.
                                                 </td>
                                             </tr>
@@ -130,6 +176,14 @@ export default function AIDiagnosticPage() {
                                                     <td className="px-4 py-4">
                                                         <div className="text-[10px] font-bold text-slate-400 uppercase mb-1">AI Suggestion</div>
                                                         <div className="font-medium text-purple-700">{res.metadata?.suggestedCourse || "N/A"}</div>
+                                                    </td>
+                                                    <td className="px-4 py-4">
+                                                        <div className="text-xs text-slate-600 font-medium">
+                                                            {new Date(res.createdAt).toLocaleDateString()}
+                                                        </div>
+                                                        <div className="text-[10px] text-slate-400">
+                                                            {new Date(res.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                        </div>
                                                     </td>
                                                     <td className="px-4 py-4">
                                                         <span className={`font-bold ${res.score >= 50 ? 'text-green-600' : 'text-amber-600'}`}>
@@ -153,7 +207,7 @@ export default function AIDiagnosticPage() {
                                         )}
                                         {isLoading && (
                                             <tr>
-                                                <td colSpan={5} className="px-4 py-8 text-center">
+                                                <td colSpan={6} className="px-4 py-8 text-center">
                                                     <div className="flex items-center justify-center gap-2 text-slate-500">
                                                         <RotateCcw className="h-4 w-4 animate-spin" /> Loading reports...
                                                     </div>

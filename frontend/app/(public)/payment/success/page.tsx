@@ -8,7 +8,7 @@ export default function PaymentSuccessPage() {
         <div className="min-h-screen bg-muted flex items-center justify-center p-4 relative overflow-hidden">
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--color-ed-green-light)]/50 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
 
             <div className="max-w-md w-full relative">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[var(--color-ed-green-growth)]/5 blur-3xl rounded-full -z-10" />

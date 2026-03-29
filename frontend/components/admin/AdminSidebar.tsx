@@ -41,100 +41,159 @@ interface SidebarItem {
     icon: any;
     label: string;
     href: string;
-    /** If set, this item is only shown when the user has this permission key */
     permission?: string;
-    /** Optional role allowlist for stricter route parity with backend guards */
     roles?: string[];
     submenu?: SidebarItem[];
+}
+
+interface NavSection {
+    label: string;
+    items: SidebarItem[];
 }
 
 // ── Role display labels ──────────────────────────────────────────────────────
 const ROLE_LABELS: Record<string, string> = {
     ADMIN: "Admin",
-    SUPER_ADMIN: "🔐 Super Admin",
-    ACADEMIC_ADMIN: "🎓 Academic Admin",
     MARKETING_MANAGER: "📢 Marketing",
-    SALES_TEAM: "💰 Sales",
-    SUPPORT_TEAM: "🎧 Support",
+    INSTITUTION: "🏫 Institution",
     STUDENT: "Student",
 };
 
-// ── Nav items with per-item permission gates ─────────────────────────────────
-const sidebarItems: SidebarItem[] = [
-    { icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" },
-    { icon: Users, label: "Users", href: "/admin/users", permission: "view:users" },
-    { icon: TrendingUp, label: "User Demographics", href: "/admin/user-demographics", permission: "view:users" },
-    { icon: Activity, label: "Churn Analysis", href: "/admin/churn-analysis", permission: "view:users" },
-    { icon: TrendingUp, label: "User Insights", href: "/admin/user-insights", permission: "view:users" },
-    { icon: Globe, label: "Traffic Source", href: "/admin/traffic-source", permission: "view:traffic_source" },
-    { icon: Activity, label: "Engagement", href: "/admin/engagement", permission: "view:marketing" },
+// ── Nav sections with per-item permission gates ──────────────────────────────
+const navSections: NavSection[] = [
     {
-        icon: BarChart2,
-        label: "Analytics",
-        href: "/admin/analytics",
-        permission: "view:revenue",
-        submenu: [
-            { icon: BookOpen, label: "Course Perf.", href: "/admin/course-analytics", permission: "view:course_performance" },
-            { icon: Activity, label: "Test Analytics", href: "/admin/test-analytics", permission: "view:revenue" },
-            { icon: TrendingUp, label: "Revenue", href: "/admin/revenue-insights", permission: "view:revenue" },
-            { icon: Activity, label: "Payment Health", href: "/admin/payments/health", permission: "manage:payments" },
-            { icon: HelpCircle, label: "Question Analysis", href: "/admin/questions/effectiveness", permission: "view:revenue" },
+        label: "Core & Insights",
+        items: [
+            { icon: LayoutDashboard, label: "Dashboard", href: "/admin/dashboard" },
+            {
+                icon: BarChart2,
+                label: "Analytics",
+                href: "/admin/analytics",
+                permission: "view:revenue",
+                submenu: [
+                    { icon: BookOpen, label: "Course Perf.", href: "/admin/course-analytics", permission: "view:course_performance" },
+                    { icon: Activity, label: "Test Analytics", href: "/admin/test-analytics", permission: "view:revenue" },
+                    { icon: TrendingUp, label: "Revenue", href: "/admin/revenue-insights", permission: "view:revenue" },
+                    { icon: Activity, label: "Payment Health", href: "/admin/payments/health", permission: "manage:payments" },
+                    { icon: HelpCircle, label: "Question Analysis", href: "/admin/questions/effectiveness", permission: "view:revenue" },
+                ],
+            },
+            { icon: Eye, label: "Audit Logs", href: "/admin/audit-logs", permission: "view:audit_logs" },
         ],
     },
     {
-        icon: BookOpen,
-        label: "Courses",
-        href: "/admin/courses",
-        permission: "view:courses",
-        submenu: [
-            { icon: BookOpen, label: "All Courses", href: "/admin/courses", permission: "view:courses" },
-            { icon: BookOpen, label: "Categories", href: "/admin/categories", permission: "manage:categories" },
-        ],
-    },
-    { icon: Video, label: "Videos", href: "/admin/videos", permission: "manage:courses" },
-    { icon: Globe, label: "Study Abroad", href: "/admin/study-abroad", permission: "manage:leads" },
-    { icon: FileText, label: "Blog", href: "/admin/blog", permission: "manage:blog" },
-    { icon: MessageSquareQuote, label: "Testimonials", href: "/admin/testimonials" },
-    {
-        icon: BrainCircuit,
-        label: "AI Management",
-        href: "/admin/ai-settings",
-        permission: "manage:ai",
-        submenu: [
-            { icon: Settings, label: "AI Settings", href: "/admin/ai-settings", permission: "manage:ai" },
-            { icon: MessageCircle, label: "AI Chat", href: "/admin/ai-chat", permission: "manage:ai" },
-            { icon: MessageCircle, label: "Chat Auditor", href: "/admin/ai-conversations", permission: "manage:ai", roles: ["ADMIN", "SUPER_ADMIN"] },
-            { icon: BrainCircuit, label: "AI Diagnostic", href: "/admin/ai-diagnostic", permission: "manage:ai" },
-        ],
-    },
-    { icon: CreditCard, label: "Payments", href: "/admin/payments", permission: "manage:payments" },
-    { icon: Ticket, label: "Coupons & Offers", href: "/admin/coupons", permission: "manage:coupons" },
-    {
-        icon: Headphones,
-        label: "Counselling",
-        href: "/admin/counselling",
-        permission: "view:student_progress",
-        submenu: [
-            { icon: Activity, label: "Performance", href: "/admin/counselling/performance", permission: "view:student_progress" },
+        label: "User Management",
+        items: [
+            { icon: Users, label: "Users", href: "/admin/users", permission: "view:users" },
+            { 
+                icon: TrendingUp, 
+                label: "User Lifecycle", 
+                href: "/admin/user-insights", 
+                permission: "view:users",
+                submenu: [
+                    { icon: TrendingUp, label: "Demographics", href: "/admin/user-demographics", permission: "view:users" },
+                    { icon: Activity, label: "Churn Analysis", href: "/admin/churn-analysis", permission: "view:users" },
+                    { icon: TrendingUp, label: "Insights", href: "/admin/user-insights", permission: "view:users" },
+                ]
+            },
+            { 
+                icon: Globe, 
+                label: "Traffic & Engagement", 
+                href: "/admin/traffic-source", 
+                permission: "view:traffic_source",
+                submenu: [
+                    { icon: Globe, label: "Sources", href: "/admin/traffic-source", permission: "view:traffic_source" },
+                    { icon: Activity, label: "Engagement", href: "/admin/engagement", permission: "view:marketing" },
+                ]
+            },
+            {
+                icon: GraduationCap,
+                label: "Institutions",
+                href: "/admin/institutions",
+                permission: "view:users",
+            },
         ],
     },
     {
-        icon: FileText,
-        label: "CMS",
-        href: "/admin/cms",
-        permission: "manage:cms",
-        submenu: [
-            { icon: FileText, label: "Static Pages", href: "/admin/cms", permission: "manage:cms" },
-            { icon: Sparkles, label: "Landing Page Analytics", href: "/admin/cms/landing-page", permission: "view:conversion_rates" },
+        label: "Academic & Content",
+        items: [
+            {
+                icon: BookOpen,
+                label: "Courses",
+                href: "/admin/courses",
+                permission: "view:courses",
+                submenu: [
+                    { icon: BookOpen, label: "All Courses", href: "/admin/courses", permission: "view:courses" },
+                    { icon: BookOpen, label: "Categories", href: "/admin/categories", permission: "manage:categories" },
+                    { icon: MessageSquareQuote, label: "Course Inquiries", href: "/admin/leads", permission: "manage:leads" },
+                ],
+
+            },
+            { icon: Video, label: "Library Assets", href: "/admin/videos", permission: "manage:courses" },
+            {
+                icon: Headphones,
+                label: "Counselling",
+                href: "/admin/counselling",
+                permission: "view:student_progress",
+                submenu: [
+                    { icon: Activity, label: "Mentoring Stats", href: "/admin/counselling/performance", permission: "view:student_progress" },
+                ],
+            },
         ],
     },
-    { icon: Mail, label: "Newsletter", href: "/admin/newsletter", permission: "manage:campaigns" },
-    { icon: Headphones, label: "Contact Messages", href: "/admin/contact-messages", permission: "view:contact_messages" },
-    { icon: Eye, label: "Audit Logs", href: "/admin/audit-logs", permission: "view:audit_logs" },
-    { icon: Activity, label: "Monitoring", href: "/admin/monitoring", permission: "view:monitoring" },
-    { icon: Settings, label: "Settings", href: "/admin/settings", permission: "manage:server" },
-    { icon: Shield, label: "Role Permissions", href: "/admin/roles", permission: "manage:roles" },
-    { icon: Settings, label: "Integrations", href: "/admin/integrations", permission: "manage:integrations" },
+    {
+        label: "AI Intelligence",
+        items: [
+            {
+                icon: BrainCircuit,
+                label: "AI Engine",
+                href: "/admin/ai-settings",
+                permission: "manage:ai",
+                submenu: [
+                    { icon: Settings, label: "Global Settings", href: "/admin/ai-settings", permission: "manage:ai" },
+                    { icon: BrainCircuit, label: "Diagnostic Pipeline", href: "/admin/ai-diagnostic", permission: "manage:ai" },
+                    { icon: MessageCircle, label: "AI Chat Console", href: "/admin/ai-chat", permission: "manage:ai" },
+                    { icon: MessageCircle, label: "Conversation Auditor", href: "/admin/ai-conversations", permission: "manage:ai", roles: ["ADMIN"] },
+                ],
+            },
+        ],
+    },
+    {
+        label: "Marketing & Growth",
+        items: [
+            { icon: FileText, label: "Blog", href: "/admin/blog", permission: "manage:blog" },
+            {
+                icon: FileText,
+                label: "Site Content (CMS)",
+                href: "/admin/cms",
+                permission: "manage:cms",
+                submenu: [
+                    { icon: FileText, label: "Static Pages", href: "/admin/cms", permission: "manage:cms" },
+                    { icon: Sparkles, label: "Landing Conversion", href: "/admin/cms/landing-page", permission: "view:conversion_rates" },
+                ],
+            },
+            { icon: Mail, label: "Email Campaigns", href: "/admin/newsletter", permission: "manage:campaigns" },
+            { icon: MessageSquareQuote, label: "User Reviews", href: "/admin/testimonials" },
+            { icon: Headphones, label: "Support Inbox", href: "/admin/contact-messages", permission: "view:contact_messages" },
+        ],
+    },
+    {
+        label: "Finance & Operations",
+        items: [
+            { icon: CreditCard, label: "Revenue & Payments", href: "/admin/payments", permission: "manage:payments" },
+            { icon: Ticket, label: "Offers & Coupons", href: "/admin/coupons", permission: "manage:coupons" },
+            { icon: Globe, label: "Study Abroad", href: "/admin/study-abroad", permission: "manage:leads" },
+        ],
+    },
+    {
+        label: "System & Governance",
+        items: [
+            { icon: Shield, label: "Role Permissions", href: "/admin/roles", permission: "manage:roles" },
+            { icon: Settings, label: "Integrations", href: "/admin/integrations", permission: "manage:integrations" },
+            { icon: Activity, label: "Server Status", href: "/admin/monitoring", permission: "view:monitoring" },
+            { icon: Settings, label: "Platform Settings", href: "/admin/settings", permission: "manage:server" },
+        ],
+    },
 ];
 
 export function AdminSidebar() {
@@ -150,21 +209,28 @@ export function AdminSidebar() {
     };
 
     // Build the filtered nav tree based on current user's permissions
-    const visibleItems = sidebarItems
-        .map((item): SidebarItem | null => {
-            if (item.roles && (!role || !item.roles.includes(role))) return null;
-            if (item.permission && !hasPermission(item.permission)) return null;
-            if (item.submenu) {
-                const visibleSub = item.submenu.filter(
-                    (sub) =>
-                        (!sub.permission || hasPermission(sub.permission)) &&
-                        (!sub.roles || (role ? sub.roles.includes(role) : false))
-                );
-                return { ...item, submenu: visibleSub };
-            }
-            return item;
+    const visibleSections = navSections
+        .map((section): NavSection | null => {
+            const filteredItems = section.items
+                .map((item): SidebarItem | null => {
+                    if (item.roles && (!role || !item.roles.includes(role))) return null;
+                    if (item.permission && !hasPermission(item.permission)) return null;
+                    if (item.submenu) {
+                        const visibleSub = item.submenu.filter(
+                            (sub) =>
+                                (!sub.permission || hasPermission(sub.permission)) &&
+                                (!sub.roles || (role ? sub.roles.includes(role) : false))
+                        );
+                        return { ...item, submenu: visibleSub };
+                    }
+                    return item;
+                })
+                .filter((item): item is SidebarItem => item !== null);
+
+            if (filteredItems.length === 0) return null;
+            return { ...section, items: filteredItems };
         })
-        .filter((item): item is SidebarItem => item !== null);
+        .filter((section): section is NavSection => section !== null);
 
     const renderItem = (item: SidebarItem, depth = 0) => {
         const isActive =
@@ -180,7 +246,7 @@ export function AdminSidebar() {
                         variant="ghost"
                         onClick={() => toggleMenu(item.href)}
                         className={cn(
-                            "w-full justify-between text-sm h-10 font-medium transition-all",
+                            "w-full justify-between text-sm h-10 font-medium transition-all text-left",
                             isActive
                                 ? "text-pink-400"
                                 : "text-gray-400 hover:text-white hover:bg-gray-800",
@@ -242,8 +308,19 @@ export function AdminSidebar() {
             </div>
 
             {/* Nav */}
-            <div className="flex-1 py-4 flex flex-col gap-1 px-2 overflow-y-auto">
-                {visibleItems.map((item) => renderItem(item))}
+            <div className="flex-1 py-4 flex flex-col gap-6 px-2 overflow-y-auto">
+                {visibleSections.map((section) => (
+                    <div key={section.label} className="space-y-1">
+                        <div className="px-4 mb-2">
+                            <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em]">
+                                {section.label}
+                            </h3>
+                        </div>
+                        <div className="space-y-1">
+                            {section.items.map((item) => renderItem(item))}
+                        </div>
+                    </div>
+                ))}
             </div>
 
             {/* Logout */}

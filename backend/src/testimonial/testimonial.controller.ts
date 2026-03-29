@@ -21,11 +21,7 @@ import { TestimonialService } from './testimonial.service';
 
 const ADMIN_ROLES: Role[] = [
   Role.ADMIN,
-  Role.SUPER_ADMIN,
-  Role.ACADEMIC_ADMIN,
   Role.MARKETING_MANAGER,
-  Role.SALES_TEAM,
-  Role.SUPPORT_TEAM,
 ];
 
 @Controller('testimonials')

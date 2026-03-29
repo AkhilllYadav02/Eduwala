@@ -52,12 +52,22 @@ export class TwoFactorService {
     console.log('   Token:', token);
 
     try {
+      const window = 4;
       const verified = speakeasy.totp.verify({
         secret: secret,
         encoding: 'base32',
         token: token,
-        window: 4, // Allow 4x30 second window for time drift
+        window: window, 
       }) as unknown as boolean;
+      
+      const currentTime = Math.floor(Date.now() / 1000);
+      const currentToken = speakeasy.totp({
+        secret: secret,
+        encoding: 'base32',
+      });
+      
+      console.log('   [TOTP Debug] Current step token:', currentToken);
+      console.log('   [TOTP Debug] Current timestamp:', currentTime);
       console.log('   Speakeasy result:', verified);
       return verified;
     } catch (error) {

@@ -7,15 +7,15 @@ export default function AboutPage() {
 
         <div className="min-h-screen bg-muted relative overflow-hidden">
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
 
             <div className="container py-24 px-4 md:px-6 relative">
 
                 <div className="max-w-5xl mx-auto space-y-24">
                     {/* Intro */}
                     <section className="text-center space-y-6 relative">
-                        <div className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-2 border border-accent/20">
+                        <div className="inline-block px-4 py-1.5 rounded-full bg-[rgba(0,208,132,0.1)] text-accent text-xs font-bold uppercase tracking-widest mb-2 border border-[rgba(0,208,132,0.2)]">
                             Our Story
                         </div>
                         <h1 className="text-3xl font-black tracking-tight md:text-4xl text-primary leading-tight">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                                 title: "Our Vision",
                                 desc: "A world where every learner is empowered by a personal AI tutor to achieve their full potential.",
                                 color: "text-accent",
-                                bg: "bg-accent/10"
+                                bg: "bg-[rgba(0,208,132,0.1)]"
                             },
                             {
                                 icon: Users,

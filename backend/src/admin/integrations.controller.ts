@@ -7,7 +7,7 @@ import { UpdateIntegrationsDto } from './dto/update-integrations.dto';
 
 @Controller('admin/integrations')
 @UseGuards(AuthGuard('jwt'), RolesGuard)
-@Roles('SUPER_ADMIN')
+@Roles('ADMIN')
 export class IntegrationsController {
   constructor(private readonly integrationsService: IntegrationsService) {}
 

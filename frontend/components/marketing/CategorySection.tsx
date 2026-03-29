@@ -8,21 +8,60 @@ import { useEffect, useState } from "react";
 import publicService from "@/services/public.service";
 import { Skeleton } from "@/components/ui/skeleton";
 
+const CATEGORY_PALETTE = [
+    {
+        predicate: (lower: string) => lower.includes("design"),
+        icon: Palette,
+        iconColor: "var(--color-ed-blue-primary)",
+        bgColor: "var(--color-ed-blue-light)",
+    },
+    {
+        predicate: (lower: string) =>
+            lower.includes("development") || lower.includes("web") || lower.includes("code"),
+        icon: Code2,
+        iconColor: "var(--color-ed-accent-vibrant)",
+        bgColor: "var(--color-ed-accent-light)",
+    },
+    {
+        predicate: (lower: string) => lower.includes("marketing"),
+        icon: Megaphone,
+        iconColor: "var(--color-ed-green-growth)",
+        bgColor: "var(--color-ed-green-light)",
+    },
+    {
+        predicate: (lower: string) => lower.includes("business"),
+        icon: LineChart,
+        iconColor: "var(--color-ed-green-growth)",
+        bgColor: "var(--color-ed-green-light)",
+    },
+    {
+        predicate: (lower: string) => lower.includes("data") || lower.includes("ai"),
+        icon: Database,
+        iconColor: "var(--color-ed-blue-primary)",
+        bgColor: "var(--color-ed-blue-light)",
+    },
+    {
+        predicate: (lower: string) => lower.includes("lifestyle"),
+        icon: Cpu,
+        iconColor: "var(--color-muted-foreground)",
+        bgColor: "var(--color-muted)",
+    },
+];
+
+const defaultCategoryStyle = {
+    icon: BookOpen,
+    iconColor: "var(--color-muted-foreground)",
+    bgColor: "var(--color-muted)",
+};
+
 // Map category names to icons and colors
 const getCategoryStyle = (category: any) => {
-    const name = typeof category === 'string' ? category : (category?.name || '');
-    if (!name) return { icon: BookOpen, color: "text-gray-600", bg: "bg-gray-100" };
+    const name = typeof category === "string" ? category : category?.name;
+    if (!name) return defaultCategoryStyle;
 
     const lower = name.toLowerCase();
-    if (lower.includes('design')) return { icon: Palette, color: "text-primary", bg: "bg-primary/10" };
-    if (lower.includes('development') || lower.includes('web') || lower.includes('code')) return { icon: Code2, color: "text-accent", bg: "bg-accent/10" };
-    if (lower.includes('marketing')) return { icon: Megaphone, color: "text-blue-600", bg: "bg-blue-100" };
-    if (lower.includes('business')) return { icon: LineChart, color: "text-green-600", bg: "bg-green-100" };
-    if (lower.includes('data') || lower.includes('ai')) return { icon: Database, color: "text-indigo-600", bg: "bg-indigo-100" };
-    if (lower.includes('lifestyle')) return { icon: Cpu, color: "text-teal-600", bg: "bg-teal-100" };
-
-    // Default
-    return { icon: BookOpen, color: "text-gray-600", bg: "bg-gray-100" };
+    const match = CATEGORY_PALETTE.find((entry) => entry.predicate(lower));
+    return match ?? defaultCategoryStyle;
 };
 
 export function CategorySection() {
@@ -81,15 +120,19 @@ export function CategorySection() {
                         ))
                     ) : (
                         categories.map((cat) => {
-                            const name = typeof cat === 'string' ? cat : (cat?.name || 'Category');
+                            const name = typeof cat === "string" ? cat : cat?.name || "Category";
                             const style = getCategoryStyle(cat);
+                            const IconElement = style.icon;
                             return (
-                                <motion.div key={typeof cat === 'string' ? cat : cat.id} variants={fadeInUp}>
-                                    <Card className="border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col items-center justify-center p-6 gap-4 group cursor-pointer hover:-translate-y-1 rounded-sm h-full">
-                                        <div className={`h-12 w-12 rounded-sm ${style.bg} flex items-center justify-center transition-all duration-500 group-hover:scale-110`}>
-                                            <style.icon className={`h-6 w-6 ${style.color}`} />
+                                <motion.div key={typeof cat === "string" ? cat : cat.id} variants={fadeInUp}>
+                                    <Card className="border border-[rgba(70,53,177,0.15)] bg-white shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col items-center justify-center p-6 gap-4 group cursor-pointer hover:-translate-y-1.5 rounded-3xl h-full">
+                                        <div
+                                            className="h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110"
+                                            style={{ backgroundColor: style.bgColor }}
+                                        >
+                                            <IconElement className="h-6 w-6" style={{ color: style.iconColor }} />
                                         </div>
-                                        <span className="font-bold text-primary text-sm group-hover:text-accent transition-colors text-center">{name}</span>
+                                        <span className="font-semibold text-primary text-sm group-hover:text-accent transition-colors text-center">{name}</span>
                                     </Card>
                                 </motion.div>
                             );

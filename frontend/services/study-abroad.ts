@@ -42,29 +42,40 @@ export const studyAbroadService = {
   },
 
   // Admin endpoints
-  getAllLeads: async (page = 1, status?: string) => {
+  getAllLeads: async (page = 1, status?: string, token?: string) => {
     const params = { page, status };
-    const response = await api.get('/study-abroad/admin/leads', { params });
+    const response = await api.get('/study-abroad/admin/leads', { 
+      params,
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     return response.data;
   },
 
-  getLeadById: async (id: string) => {
-    const response = await api.get(`/study-abroad/admin/leads/${id}`);
+  getLeadById: async (id: string, token?: string) => {
+    const response = await api.get(`/study-abroad/admin/leads/${id}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     return response.data;
   },
 
-  updateLead: async (id: string, data: Partial<any>) => {
-    const response = await api.patch(`/study-abroad/admin/leads/${id}`, data);
+  updateLead: async (id: string, data: Partial<any>, token?: string) => {
+    const response = await api.patch(`/study-abroad/admin/leads/${id}`, data, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     return response.data;
   },
 
-  deleteLead: async (id: string) => {
-    const response = await api.delete(`/study-abroad/admin/leads/${id}`);
+  deleteLead: async (id: string, token?: string) => {
+    const response = await api.delete(`/study-abroad/admin/leads/${id}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     return response.data;
   },
 
-  getLeadStats: async () => {
-    const response = await api.get('/study-abroad/admin/leads-stats');
+  getLeadStats: async (token?: string) => {
+    const response = await api.get('/study-abroad/admin/leads-stats', {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
     return response.data;
   },
 

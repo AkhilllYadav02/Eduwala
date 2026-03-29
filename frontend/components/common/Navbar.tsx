@@ -5,13 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Menu, LayoutDashboard, LogOut, Search } from "lucide-react";
+import { Menu, LayoutDashboard, LogOut, Search, ChevronDown, Building } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import publicService from "@/services/public.service";
 import { resolveImageUrl } from "@/utils/image";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navItems = [
     { label: "Courses", href: "/courses" },
@@ -64,7 +70,11 @@ export function Navbar() {
     const [logoUrl, setLogoUrl] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
 
-    const isAuthPage = pathname?.startsWith("/login") || pathname?.startsWith("/register");
+    const isAuthPage = 
+        pathname?.startsWith("/login") || 
+        pathname?.startsWith("/register") ||
+        pathname?.startsWith("/institution/login") ||
+        pathname?.startsWith("/institution/register");
 
     const handleSearch = (e?: React.FormEvent) => {
         e?.preventDefault();
@@ -101,8 +111,8 @@ export function Navbar() {
         <nav className={cn(
             "sticky top-0 z-50 w-full transition-all duration-500",
             scrolled
-                ? "bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-sm py-1"
-                : "bg-white/50 backdrop-blur-md border-b border-transparent py-2"
+                ? "bg-[rgba(255,255,255,0.9)] backdrop-blur-xl border-b border-gray-100 shadow-sm py-1"
+                : "bg-[rgba(255,255,255,0.5)] backdrop-blur-md border-b border-transparent py-2"
         )}>
             <div className="container flex items-center px-4 md:px-6 justify-between">
                 <Link href="/" className="flex items-center gap-2 font-black text-2xl mr-6 text-primary hover:scale-[1.05] transition-transform group">
@@ -134,7 +144,7 @@ export function Navbar() {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search courses, tests, and more..."
-                                className="pl-10 pr-4 h-11 w-full bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all rounded-xl"
+                                className="pl-10 pr-4 h-11 w-full bg-[rgba(249,250,251,0.5)] border-gray-100 focus:bg-white focus:ring-2 focus:ring-[rgba(70,53,177,0.1)] transition-all rounded-xl"
                             />
                         </form>
                     )}
@@ -147,8 +157,8 @@ export function Navbar() {
                         <div className="h-10 w-24 bg-gray-100 animate-pulse rounded-sm" />
                     ) : session ? (
                         <div className="flex items-center gap-4">
-                            <Link href="/dashboard">
-                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-semibold text-[15px] rounded-sm px-6 h-11 flex items-center gap-2 shadow-lg shadow-primary/10">
+                            <Link href={session.user.role === 'INSTITUTION' ? "/institution/dashboard" : "/dashboard"}>
+                                <Button size="sm" className="bg-primary hover:opacity-90 text-white font-semibold text-[15px] rounded-sm px-6 h-11 flex items-center gap-2 shadow-lg shadow-[rgba(70,53,177,0.1)]">
                                     <LayoutDashboard className="h-4 w-4" /> Dashboard
                                 </Button>
                             </Link>
@@ -163,13 +173,44 @@ export function Navbar() {
                         </div>
                     ) : (
                         <>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="sm" className="text-primary font-black text-[15px] hover:text-accent hover:bg-accent/5 rounded-full px-5 transition-all flex items-center gap-1.5 group">
+                                        For Institutions <ChevronDown size={14} className="mt-0.5 group-hover:rotate-180 transition-transform duration-300" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="bg-white border-gray-100 shadow-2xl rounded-2xl p-2 min-w-[240px] animate-in fade-in zoom-in-95 duration-200">
+                                    <DropdownMenuItem asChild className="focus:bg-primary/5 focus:text-primary cursor-pointer rounded-[1.2rem] p-4 mb-2 transition-all">
+                                        <Link href="/institution/login" className="flex items-center gap-4 w-full">
+                                            <div className="bg-primary/10 p-3 rounded-xl text-primary shadow-sm shadow-primary/5">
+                                                <LayoutDashboard size={22} />
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <span className="font-black text-[16px] tracking-tight">Partner Portal</span>
+                                                <span className="text-[11px] text-muted-foreground font-semibold tracking-wide">Manage your academic programs</span>
+                                            </div>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild className="focus:bg-accent/5 focus:text-accent cursor-pointer rounded-[1.2rem] p-4 transition-all">
+                                        <Link href="/institution/register" className="flex items-center gap-4 w-full">
+                                            <div className="bg-accent/10 p-3 rounded-xl text-accent shadow-sm shadow-accent/5">
+                                                <Building size={22} />
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <span className="font-black text-[16px] tracking-tight">Join Network</span>
+                                                <span className="text-[11px] text-muted-foreground font-semibold tracking-wide">Empower students globally</span>
+                                            </div>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                             <Link href="/login">
-                                <Button variant="ghost" size="sm" className="text-primary font-semibold text-[15px] hover:text-accent hover:bg-accent/10 rounded-sm px-6 transition-colors">
+                                <Button variant="ghost" size="sm" className="text-primary font-black text-[15px] hover:text-accent hover:bg-accent/5 rounded-full px-6 transition-all">
                                     Student Login
                                 </Button>
                             </Link>
                             <Link href="/register">
-                                <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-semibold text-[15px] rounded-sm px-8 h-11 shadow-lg shadow-primary/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                                <Button size="sm" className="bg-primary hover:bg-primary/95 text-white font-black text-[15px] rounded-full px-8 h-12 shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95">
                                     Get Started
                                 </Button>
                             </Link>
@@ -213,7 +254,7 @@ export function Navbar() {
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
                                         placeholder="Search..."
-                                        className="pl-10 pr-4 h-11 w-full bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all rounded-xl"
+                                        className="pl-10 pr-4 h-11 w-full bg-[rgba(249,250,251,0.5)] border-gray-100 focus:bg-white focus:ring-2 focus:ring-[rgba(70,53,177,0.1)] transition-all rounded-xl"
                                     />
                                 </form>
                             )}
@@ -225,8 +266,8 @@ export function Navbar() {
                                 {session ? (
                                     <>
                                         <SheetClose asChild>
-                                            <Link href="/dashboard" className="w-full">
-                                                <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-semibold text-lg shadow-lg flex items-center gap-2">
+                                            <Link href={session.user.role === 'INSTITUTION' ? "/institution/dashboard" : "/dashboard"} className="w-full">
+                                                <Button className="w-full rounded-sm bg-primary hover:opacity-90 h-14 font-semibold text-lg shadow-lg flex items-center gap-2">
                                                     <LayoutDashboard className="h-5 w-5" /> Dashboard
                                                 </Button>
                                             </Link>
@@ -250,9 +291,28 @@ export function Navbar() {
                                                 </Button>
                                             </Link>
                                         </SheetClose>
+                                        <div className="pt-8 border-t border-gray-100 mt-2">
+                                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-6 ml-2">For Institutions</p>
+                                            <div className="grid grid-cols-2 gap-4 pb-8">
+                                                <SheetClose asChild>
+                                                    <Link href="/institution/login">
+                                                        <Button variant="outline" className="w-full rounded-2xl border-primary/20 text-primary font-black h-16 text-md shadow-sm active:scale-95 transition-transform">
+                                                            Login
+                                                        </Button>
+                                                    </Link>
+                                                </SheetClose>
+                                                <SheetClose asChild>
+                                                    <Link href="/institution/register">
+                                                        <Button className="w-full rounded-2xl bg-primary hover:bg-primary/95 text-white font-black h-16 text-md shadow-xl shadow-primary/20 active:scale-95 transition-transform">
+                                                            Partner
+                                                        </Button>
+                                                    </Link>
+                                                </SheetClose>
+                                            </div>
+                                        </div>
                                         <SheetClose asChild>
                                             <Link href="/register" className="w-full">
-                                                <Button className="w-full rounded-sm bg-primary hover:bg-primary/90 h-14 font-semibold text-lg shadow-lg">
+                                                <Button className="w-full rounded-[1.5rem] bg-accent hover:bg-accent/95 h-16 font-black text-xl shadow-2xl shadow-accent/20 text-white">
                                                     Get Started
                                                 </Button>
                                             </Link>

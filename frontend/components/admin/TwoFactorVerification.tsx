@@ -36,6 +36,13 @@ function TwoFactorVerification({
             return;
         }
 
+        if (!tempToken) {
+            const message = "Verification session expired. Please go back and try again.";
+            setError(message);
+            toast.error(message);
+            return;
+        }
+
         setIsLoading(true);
         try {
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/auth/2fa/verify`, {

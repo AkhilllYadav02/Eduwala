@@ -210,9 +210,9 @@ export function AiChatWidget() {
             {isOpen && (
                 <Card className="w-[320px] md:w-[360px] h-[58vh] md:h-[52vh] min-h-[420px] max-h-[560px] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.25)] border-none rounded-2xl overflow-hidden flex flex-col bg-white animate-in slide-in-from-bottom-10 fade-in duration-500">
                     <CardHeader className="bg-primary p-4 flex flex-row items-center justify-between shrink-0 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -mr-12 -mt-12 blur-2xl" />
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-[rgba(255,255,255,0.05)] rounded-full -mr-12 -mt-12 blur-2xl" />
                         <div className="flex items-center gap-4 relative z-10">
-                            <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md shadow-inner border border-white/10">
+                            <div className="h-10 w-10 rounded-xl bg-[rgba(255,255,255,0.2)] flex items-center justify-center backdrop-blur-md shadow-inner border border-[rgba(255,255,255,0.1)]">
                                 <Bot className="h-5 w-5 text-white" />
                             </div>
                             <div>
@@ -221,16 +221,16 @@ export function AiChatWidget() {
                                 </CardTitle>
                                 <div className="flex items-center gap-1.5">
                                     <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                                    <p className="text-white/70 text-[10px] font-medium uppercase tracking-wide">Active</p>
+                                    <p className="text-[rgba(255,255,255,0.7)] text-[10px] font-medium uppercase tracking-wide">Active</p>
                                 </div>
                             </div>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="text-white hover:bg-white/10 rounded-full h-8 w-8 transition-transform active:scale-90">
+                        <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="text-white hover:bg-[rgba(255,255,255,0.1)] rounded-full h-8 w-8 transition-transform active:scale-90">
                             <X className="h-5 w-5" />
                         </Button>
                     </CardHeader>
 
-                    <CardContent className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50" ref={scrollRef}>
+                    <CardContent className="flex-1 overflow-y-auto p-4 space-y-4 bg-[rgba(249,250,251,0.5)]" ref={scrollRef}>
                         {messages.map((msg, i) => (
                             <div key={i} className={cn(
                                 "flex gap-3 max-w-[88%] animate-in fade-in slide-in-from-bottom-2 duration-300",
@@ -329,13 +329,13 @@ export function AiChatWidget() {
                                 placeholder="Ask me anything..."
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
-                                className="rounded-lg bg-gray-50 border-gray-200 focus-visible:ring-primary/20 h-10 text-sm font-medium transition-all focus:bg-white"
+                                className="rounded-lg bg-gray-50 border-gray-200 focus-visible:ring-[rgba(70,53,177,0.2)] h-10 text-sm font-medium transition-all focus:bg-white"
                             />
                             <Button
                                 type="submit"
                                 size="icon"
                                 disabled={isLoading || !inputValue.trim()}
-                                className="rounded-lg bg-primary hover:bg-primary/90 h-10 w-10 shrink-0 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-50"
+                                className="rounded-lg bg-primary hover:opacity-90 h-10 w-10 shrink-0 shadow-lg shadow-[rgba(70,53,177,0.2)] transition-all hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-50"
                             >
                                 <Send className="h-4 w-4" />
                             </Button>
@@ -354,7 +354,7 @@ export function AiChatWidget() {
                         : "bg-gradient-to-br from-primary via-primary to-accent"
                 )}
             >
-                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-[rgba(255,255,255,0.1)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 {isOpen ? (
                     <X className="h-7 w-7 text-white relative z-10" />
                 ) : (

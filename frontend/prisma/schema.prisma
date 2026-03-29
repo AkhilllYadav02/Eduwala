@@ -37,6 +37,9 @@ model User {
   videoProgress     VideoProgress[]
 
   chatSessions      ChatSession[]
+  institutionProfile InstitutionProfile?
+  managedCourses    Course[]           @relation("InstitutionCourses")
+  receivedLeads     Lead[]             @relation("InstitutionLeads")
 }
 
 model ChatSession {
@@ -87,6 +90,50 @@ model Course {
   testResults  TestResult[]
   transactions Transaction[]
   progress     CourseProgress[]
+  institutionId String?
+  institution   User?            @relation("InstitutionCourses", fields: [institutionId], references: [id])
+  shortDesc     String?
+  fullDesc      String?
+  studentsCount Int              @default(0)
+  rating        Float            @default(0)
+  mode          String?          @default("Online")
+  location      String?
+  status        String           @default("INACTIVE")
+  isApproved    Boolean          @default(false)
+  leads         Lead[]
+}
+
+model InstitutionProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instituteName   String
+  logo            String?
+  contactNumber   String?
+  email           String?
+  address         String?
+  banner          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Lead {
+  id            String   @id @default(uuid())
+  courseId      String
+  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  institutionId String
+  institution   User     @relation("InstitutionLeads", fields: [institutionId], references: [id], onDelete: Cascade)
+  name          String
+  phone         String
+  email         String
+  status        String   @default("NEW")
+  isForwarded   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([courseId])
+  @@index([institutionId])
+  @@index([status])
 }
 
 model Module {
@@ -249,11 +296,8 @@ model Booking {
 enum Role {
   STUDENT
   ADMIN
-  SUPER_ADMIN
-  ACADEMIC_ADMIN
   MARKETING_MANAGER
-  SALES_TEAM
-  SUPPORT_TEAM
+  INSTITUTION
 }
 
 model Question {
@@ -395,7 +439,7 @@ model Integration {
   dashboardUrl String?
   apiKeyRef    String?  // Reference name of env var holding the API key (never store actual key)
   isActive     Boolean  @default(true)
-  visibleToRole Role    @default(SUPER_ADMIN)
+  visibleToRole Role    @default(ADMIN)
   description  String?
   icon         String?  // emoji or icon name
   createdAt    DateTime @default(now())

@@ -25,6 +25,7 @@ const links = {
         { label: "Careers", href: "/careers" },
     ],
     Resources: [
+        { label: "Add Institute", href: "/institution/register" },
         { label: "Blog", href: "/blog" },
         { label: "Terms of Service", href: "/terms" },
         { label: "Privacy Policy", href: "/privacy" },
@@ -86,7 +87,7 @@ export function Footer() {
                                     key={label}
                                     href={href}
                                     aria-label={label}
-                                    className="h-9 w-9 rounded-sm bg-primary/5 flex items-center justify-center hover:bg-primary group transition-colors"
+                                    className="h-9 w-9 rounded-sm bg-[rgba(70,53,177,0.05)] flex items-center justify-center hover:bg-primary group transition-colors"
                                 >
                                     <Icon className="h-4 w-4 text-muted-foreground group-hover:text-white transition-colors" />
                                 </a>
@@ -128,7 +129,7 @@ export function Footer() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     disabled={loading}
-                                    className="bg-gray-50 border border-gray-200 rounded-sm px-4 py-2 text-xs flex-1 outline-none focus:ring-2 focus:ring-primary/20 transition-all disabled:opacity-50"
+                                    className="bg-gray-50 border border-gray-200 rounded-sm px-4 py-2 text-xs flex-1 outline-none focus:ring-2 focus:ring-[rgba(70,53,177,0.2)] transition-all disabled:opacity-50"
                                     placeholder="Your email"
                                     aria-label="Your email"
                                     required
@@ -136,7 +137,7 @@ export function Footer() {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="h-9 min-w-9 px-3 bg-primary rounded-sm flex items-center justify-center text-white hover:bg-primary/90 transition-colors shrink-0 disabled:opacity-50"
+                                    className="h-9 min-w-9 px-3 bg-primary rounded-sm flex items-center justify-center text-white hover:opacity-90 transition-colors shrink-0 disabled:opacity-50"
                                 >
                                     {loading ? "..." : "->"}
                                 </button>

@@ -9,42 +9,26 @@ async function main() {
 
     console.log('🌱 Starting database seeding...');
 
-    // 1. Seed Users for all Roles
     const users = [
-        {
-            email: 'superadmin@eduwala.com',
-            name: 'Super Admin',
-            role: Role.SUPER_ADMIN,
-        },
         {
             email: 'admin@eduwala.com',
             name: 'Primary Admin',
             role: Role.ADMIN,
         },
         {
-            email: 'academic@eduwala.com',
-            name: 'Academic Head',
-            role: Role.ACADEMIC_ADMIN,
-        },
-        {
             email: 'marketing@eduwala.com',
-            name: 'Marketing lead',
+            name: 'Marketing Lead',
             role: Role.MARKETING_MANAGER,
-        },
-        {
-            email: 'sales@eduwala.com',
-            name: 'Sales Executive',
-            role: Role.SALES_TEAM,
-        },
-        {
-            email: 'support@eduwala.com',
-            name: 'Support Agent',
-            role: Role.SUPPORT_TEAM,
         },
         {
             email: 'student@eduwala.com',
             name: 'Test Student',
             role: Role.STUDENT,
+        },
+        {
+            email: 'institution@eduwala.com',
+            name: 'Test Institution',
+            role: Role.INSTITUTION,
         },
     ];
 
@@ -93,7 +77,7 @@ async function main() {
             description: 'Payment gateway integration for processing course enrollments.',
             icon: '💳',
             apiKeyRef: 'RAZORPAY_KEY',
-            visibleToRole: Role.SUPER_ADMIN,
+            visibleToRole: Role.ADMIN,
         },
         {
             name: 'OpenAI',
@@ -109,7 +93,7 @@ async function main() {
             description: 'Image and video hosting and transformation.',
             icon: '☁️',
             apiKeyRef: 'CLOUDINARY_URL',
-            visibleToRole: Role.ACADEMIC_ADMIN,
+            visibleToRole: Role.ADMIN,
         },
         {
             name: 'SMTP Email',
@@ -125,7 +109,7 @@ async function main() {
             description: 'Web hosting and domain management.',
             icon: '🌐',
             apiKeyRef: 'HOSTINGER_API_TOKEN',
-            visibleToRole: Role.SUPER_ADMIN,
+            visibleToRole: Role.ADMIN,
         },
     ];
 

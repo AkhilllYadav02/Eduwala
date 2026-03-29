@@ -1,9 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, forwardRef, Inject } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
+import { LeadService } from '../lead/lead.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) { }
+  constructor(
+    private prisma: PrismaService,
+    private leadService: LeadService,
+  ) { }
 
   async create(data: any) {
     return this.prisma.user.create({
@@ -31,7 +35,8 @@ export class UsersService {
   }
 
   async getStudentStats(id: string) {
-    const [enrollmentsCount, testResultsCount, completedCoursesCount] = await Promise.all([
+    const [user, enrollmentsCount, testResultsCount, completedCoursesCount] = await Promise.all([
+      this.prisma.user.findUnique({ where: { id }, select: { credits: true } }),
       this.prisma.enrollment.count({ where: { userId: id } }),
       this.prisma.testResult.count({ where: { userId: id } }),
       this.prisma.courseProgress.count({
@@ -48,7 +53,7 @@ export class UsersService {
     return {
       currentCourses: enrollmentsCount,
       aiTestsTaken: testResultsCount,
-      certificationCredits: completedCoursesCount, // Now dynamic based on completed courses
+      certificationCredits: user?.credits || 0, 
       learningHours: 0, // Placeholder for future logic
     };
   }
@@ -141,6 +146,11 @@ export class UsersService {
     // Check if course exists
     const course = await this.prisma.course.findUnique({
       where: { id: courseId },
+      select: {
+        id: true,
+        institutionId: true,
+        creditReward: true,
+      },
     });
     if (!course) {
       throw new Error('Course not found');
@@ -158,11 +168,44 @@ export class UsersService {
       return existingEnrollment;
     }
 
-    return this.prisma.enrollment.create({
+    const enrollment = await this.prisma.enrollment.create({
       data: {
         userId,
         courseId,
       },
     });
+
+    if (course.creditReward && course.creditReward > 0) {
+      try {
+        await this.prisma.user.update({
+          where: { id: userId },
+          data: {
+            credits: { increment: course.creditReward },
+          },
+        });
+      } catch (error) {
+        console.error('Failed to credit user for course enrollment', error);
+      }
+    }
+
+    // Create a Lead if the course belongs to an institution
+    if (course.institutionId) {
+      try {
+        const user = await this.findOne(userId);
+        await this.leadService.create({
+          courseId,
+          name: user?.name || 'Anonymous Student',
+          email: user?.email || '',
+          phone: user?.phone || '',
+          source: 'ENROLLMENT',
+          status: 'NEW',
+        });
+      } catch (error) {
+        console.error('Failed to create lead during enrollment', error);
+        // Don't fail the enrollment if lead creation fails
+      }
+    }
+
+    return enrollment;
   }
 }

@@ -10,10 +10,8 @@ datasource db {
 model User {
   id                String             @id @default(uuid())
   email             String?            @unique
-  phone             String?            @unique
   password          String?
   name              String?
-  image             String?
   role              Role               @default(STUDENT)
   careerGoal        String?
   budgetRange       String?
@@ -24,14 +22,18 @@ model User {
   medium            String?
   preferredLanguage String?
   targetExam        String?
+  lastLogin         DateTime?
   visitSource       String?            @default("direct")
+  backupCodes       String[]
   twoFactorEnabled  Boolean            @default(false)
   twoFactorSecret   String?
   twoFactorVerified Boolean            @default(false)
-  backupCodes       String[]
-  lastLogin         DateTime?
+  credits           Int                @default(21)
+  image             String?
+  phone             String?            @unique
   bookings          Booking[]
   chatSessions      ChatSession[]
+  inquiries         CourseInquiry[]
   courseProgress    CourseProgress[]
   enrollments       Enrollment[]
   testResults       TestResult[]
@@ -39,15 +41,17 @@ model User {
   transactions      Transaction[]
   topicMastery      UserTopicMastery[]
   videoProgress     VideoProgress[]
-  inquiries         CourseInquiry[]
+  institutionProfile InstitutionProfile?
+  managedCourses    Course[]           @relation("InstitutionCourses")
+  receivedLeads     Lead[]             @relation("InstitutionLeads")
 }
 
 model OtpCode {
   id             String   @id @default(uuid())
-  phone          String
   code           String
   expiresAt      DateTime
   createdAt      DateTime @default(now())
+  phone          String
   verificationId String?
 
   @@index([phone])
@@ -60,7 +64,7 @@ model ChatSession {
   updatedAt DateTime      @updatedAt
   metadata  Json?
   messages  ChatMessage[]
-  user      User?         @relation(fields: [userId], references: [id])
+  user      User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model ChatMessage {
@@ -87,23 +91,74 @@ model Course {
   description  String
   price        Float
   category     String
-  categoryId   String?
   thumbnail    String?
   instructor   String
-  duration     String?
-  videoUrl     String?
   published    Boolean          @default(false)
-  isFeatured   Boolean          @default(false)
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
+  categoryId   String?
+  isFeatured   Boolean          @default(false)
+  duration     String?
+  videoUrl     String?
   categoryRef  Category?        @relation(fields: [categoryId], references: [id])
+  inquiries    CourseInquiry[]
   progress     CourseProgress[]
   sections     CourseSection[]
   enrollments  Enrollment[]
   modules      Module[]
   testResults  TestResult[]
   transactions Transaction[]
-  inquiries    CourseInquiry[]
+  institutionId String?
+  institution   User?            @relation("InstitutionCourses", fields: [institutionId], references: [id])
+  shortDesc     String?
+  fullDesc      String?
+  studentsCount Int              @default(0)
+  rating        Float            @default(0)
+  mode          String?          @default("Online")
+  location      String?
+  status        String           @default("INACTIVE")
+  isApproved    Boolean          @default(false)
+  creditReward  Int              @default(0)
+  type          String           @default("COURSE")
+  level         String?          @default("Beginner")
+  highlights    String[]
+  leads         Lead[]
+}
+
+model InstitutionProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instituteName   String
+  logo            String?
+  contactNumber   String?
+  email           String?
+  address         String?
+  banner          String?
+  description     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Lead {
+  id            String   @id @default(uuid())
+  courseId      String
+  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  institutionId String
+  institution   User     @relation("InstitutionLeads", fields: [institutionId], references: [id], onDelete: Cascade)
+  name          String
+  phone         String
+  email         String
+  status        String   @default("NEW")
+  isForwarded   Boolean  @default(false)
+  source        String?  @default("INQUIRY")
+  message       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([courseId])
+  @@index([institutionId])
+  @@index([status])
 }
 
 model Module {
@@ -158,7 +213,7 @@ model Enrollment {
   courseId  String
   createdAt DateTime @default(now())
   course    Course   @relation(fields: [courseId], references: [id])
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model MockTest {
@@ -186,7 +241,7 @@ model TestResult {
   suggestedCourseId    String?
   suggestedCourse      Course?            @relation(fields: [suggestedCourseId], references: [id])
   test                 MockTest           @relation(fields: [testId], references: [id])
-  user                 User               @relation(fields: [userId], references: [id])
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   details              TestResultDetail[]
 }
 
@@ -200,7 +255,7 @@ model Transaction {
   courseId          String?
   createdAt         DateTime @default(now())
   course            Course?  @relation(fields: [courseId], references: [id])
-  user              User     @relation(fields: [userId], references: [id])
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Coupon {
@@ -260,7 +315,7 @@ model Booking {
   notes        String?
   createdAt    DateTime   @default(now())
   counsellor   Counsellor @relation(fields: [counsellorId], references: [id])
-  user         User       @relation(fields: [userId], references: [id])
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Question {
@@ -299,7 +354,7 @@ model UserTopicMastery {
   questionsAttempted Int      @default(0)
   correctAttempts    Int      @default(0)
   lastUpdated        DateTime @default(now())
-  user               User     @relation(fields: [userId], references: [id])
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, topic])
 }
@@ -314,7 +369,7 @@ model CourseProgress {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   course          Course    @relation(fields: [courseId], references: [id])
-  user            User      @relation(fields: [userId], references: [id])
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, courseId])
 }
@@ -328,7 +383,7 @@ model VideoProgress {
   lastWatchedAt   DateTime  @default(now())
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
-  user            User      @relation(fields: [userId], references: [id])
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   video           Video     @relation(fields: [videoId], references: [id])
 
   @@unique([userId, videoId])
@@ -352,6 +407,8 @@ model Blog {
   images    String[]
   thumbnail String?
   published Boolean  @default(false)
+  seoTitle       String?
+  seoDescription String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -399,7 +456,7 @@ model Integration {
   dashboardUrl  String?
   apiKeyRef     String?
   isActive      Boolean  @default(true)
-  visibleToRole Role     @default(SUPER_ADMIN)
+  visibleToRole Role     @default(ADMIN)
   description   String?
   icon          String?
   createdAt     DateTime @default(now())
@@ -517,28 +574,25 @@ model integrations {
   value String
 }
 
-enum Role {
-  STUDENT
-  ADMIN
-  SUPER_ADMIN
-  ACADEMIC_ADMIN
-  MARKETING_MANAGER
-  SALES_TEAM
-  SUPPORT_TEAM
-}
-
-enum TestimonialStatus {
-  PENDING
-  APPROVED
-  REJECTED
-}
-
 model CourseInquiry {
   id        String   @id @default(uuid())
   userId    String
   courseId  String
   data      Json
   createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
   course    Course   @relation(fields: [courseId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+  MARKETING_MANAGER
+  INSTITUTION
+}
+
+enum TestimonialStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

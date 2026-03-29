@@ -120,10 +120,55 @@ function Login() {
 // Unified Email + Password Form
 // ─────────────────────────────────────────────────
 function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+    const adminRoles = ['ADMIN', 'MARKETING_MANAGER'];
+
     const [loginStep, setLoginStep] = useState<LoginStep>('credentials');
     const [email, setEmail] = useState('');
+    const [tempToken, setTempToken] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+
+    async function handlePostSignIn() {
+        toast.success('Login successful!');
+        const sessionRes = await fetch('/api/auth/session');
+        if (sessionRes.ok) {
+            const sessionData = await sessionRes.json();
+            const role = sessionData?.user?.role;
+
+            if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
+                window.location.href = callbackUrl;
+            } else {
+                window.location.href = role && adminRoles.includes(role)
+                    ? '/admin/dashboard'
+                    : '/dashboard';
+            }
+        } else {
+            window.location.href = callbackUrl !== '/' && !callbackUrl.includes('login')
+                ? callbackUrl
+                : '/dashboard';
+        }
+    }
+
+    async function finalizeWithToken(accessToken: string) {
+        const result = await signIn('credentials', {
+            redirect: false,
+            accessToken,
+        });
+
+        if (!result || result.error) {
+            toast.error('Unable to complete login. Please try again.');
+            return;
+        }
+
+        await handlePostSignIn();
+    }
+
+    async function handleTwoFactorComplete(accessToken: string) {
+        setTempToken('');
+        setLoginStep('credentials');
+        await finalizeWithToken(accessToken);
+    }
 
     async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -137,36 +182,31 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
         setEmail(emailVal);
 
         try {
-            const result = await signIn('credentials', {
-                redirect: false,
-                email: emailVal,
-                password,
-                callbackUrl,
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailVal, password }),
             });
 
-            if (result?.error === 'TOTPRequired') {
-                setLoginStep('totp');
-            } else if (result?.ok) {
-                toast.success('Login successful!');
-                // Check role to route properly
-                const sessionRes = await fetch('/api/auth/session');
-                if (sessionRes.ok) {
-                    const sessionData = await sessionRes.json();
-                    const role = sessionData?.user?.role;
-                    const adminRoles = ['ADMIN', 'SUPER_ADMIN', 'ACADEMIC_ADMIN', 'MARKETING_MANAGER', 'SALES_TEAM', 'SUPPORT_TEAM'];
-
-                    // If returning to a specific non-root URL, respect it unless role needs dashboard
-                    if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
-                        window.location.href = callbackUrl;
-                    } else {
-                        window.location.href = role && adminRoles.includes(role) ? '/admin/dashboard' : '/dashboard';
-                    }
-                } else {
-                    window.location.href = callbackUrl !== '/' && !callbackUrl.includes('login') ? callbackUrl : '/dashboard';
-                }
-            } else {
+            if (!response.ok) {
                 toast.error('Invalid email or password. Please check your credentials.');
+                return;
             }
+
+            const data = await response.json();
+            if (data.requiresTwoFactor) {
+                setTempToken(data.tempToken);
+                setLoginStep('totp');
+                toast.info('Two-factor authentication is enabled for this account. Please enter the code from your authenticator app.');
+                return;
+            }
+
+            if (data.access_token) {
+                await finalizeWithToken(data.access_token);
+                return;
+            }
+
+            toast.error('Invalid email or password. Please check your credentials.');
         } catch {
             toast.error('An unexpected error occurred.');
         } finally {
@@ -178,7 +218,16 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
         return (
             <Card className="border-none shadow-2xl shadow-primary/5 bg-white/80 backdrop-blur-xl rounded-3xl overflow-hidden">
                 <CardContent className="p-8">
-                    <TwoFactorVerification email={email} callbackUrl={callbackUrl} />
+                    <TwoFactorVerification
+                        email={email}
+                        tempToken={tempToken}
+                        callbackUrl={callbackUrl}
+                        onVerificationComplete={handleTwoFactorComplete}
+                        onCancel={() => {
+                            setLoginStep('credentials');
+                            setTempToken('');
+                        }}
+                    />
                 </CardContent>
             </Card>
         );

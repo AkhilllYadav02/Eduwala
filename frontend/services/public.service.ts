@@ -7,6 +7,11 @@ const publicService = {
         return response.data;
     },
 
+    getInstitutionalPrograms: async () => {
+        const response = await api.get('/course/public/showcase');
+        return response.data;
+    },
+
     getLandingSettings: async () => {
         const keys = [
             'LANDING_LOGO_URL',

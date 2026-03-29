@@ -3,7 +3,7 @@ import { type JWT } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:4000";
 
 export const authConfig: NextAuthOptions = {
     providers: [
@@ -180,14 +180,22 @@ export const authConfig: NextAuthOptions = {
                     const res = await fetch(`${API_URL}/auth/me`, {
                         headers: { Authorization: `Bearer ${token.accessToken}` },
                     });
+                    
                     if (res.ok) {
-                        const me = await res.json();
-                        token.permissions = me.permissions || [];
+                        const contentType = res.headers.get("content-type");
+                        if (contentType && contentType.includes("application/json")) {
+                            const me = await res.json();
+                            token.permissions = me.permissions || [];
+                        } else {
+                            console.error("[JWT Callback] Expected JSON from /auth/me, but got:", contentType);
+                            token.permissions = [];
+                        }
                     } else {
                         // On failure, set to empty array to prevent repeated fetches.
                         token.permissions = [];
                     }
-                } catch {
+                } catch (error) {
+                    console.error("[JWT Callback] error fetching permissions:", error);
                     // On network error, also set to empty array.
                     token.permissions = [];
                 }

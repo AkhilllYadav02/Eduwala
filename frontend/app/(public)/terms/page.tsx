@@ -6,13 +6,13 @@ export default function TermsPage() {
         <div className="min-h-screen bg-muted relative overflow-hidden">
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-50/50 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
 
             <div className="container py-24 px-4 md:px-6 relative">
                 <div className="max-w-4xl mx-auto space-y-12">
                     {/* Header */}
                     <div className="text-center space-y-6">
-                        <div className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest border border-accent/20">
+                        <div className="inline-block px-4 py-1.5 rounded-full bg-[rgba(0,208,132,0.1)] text-accent text-xs font-bold uppercase tracking-widest border border-[rgba(0,208,132,0.2)]">
                             Legal
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight text-primary">

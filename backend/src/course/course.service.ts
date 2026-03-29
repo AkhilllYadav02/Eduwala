@@ -11,14 +11,21 @@ export class CourseService {
     });
   }
 
-  findAll(publishedOnly = false, isFeatured = false) {
+  findAll(publishedOnly = false, isFeatured = false, institutionId?: string) {
     const where: any = {};
-    if (publishedOnly) where.published = true;
+    if (publishedOnly) {
+      where.published = true;
+      where.OR = [
+        { institutionId: null },
+        { isApproved: true },
+      ];
+    }
     if (isFeatured) where.isFeatured = true;
+    if (institutionId) where.institutionId = institutionId;
 
     return this.prisma.course.findMany({
       where,
-      include: { _count: { select: { enrollments: true } } },
+      include: { _count: { select: { enrollments: true, leads: true } } },
     });
   }
 
@@ -27,7 +34,8 @@ export class CourseService {
       where: { id },
       include: {
         modules: { include: { videos: true } },
-        _count: { select: { enrollments: true } },
+        institution: { select: { name: true, image: true, institutionProfile: true } },
+        _count: { select: { enrollments: true, leads: true } },
       },
     });
   }
@@ -103,9 +111,79 @@ export class CourseService {
       };
     });
   }
+  
+  async getInstitutionalShowcase() {
+    return this.prisma.course.findMany({
+      where: {
+        institutionId: { not: null },
+        published: true,
+        isApproved: true,
+      },
+      include: {
+        institution: {
+          select: {
+            name: true,
+            image: true,
+            institutionProfile: true
+          }
+        },
+        _count: {
+          select: { enrollments: true }
+        }
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 20
+    });
+  }
 
-  async getVideoEngagement() {
+  async getPendingInstitutionalCourses(page: number = 1, pageSize: number = 20) {
+    const skip = (page - 1) * pageSize;
+    const where = {
+      institutionId: { not: null },
+      isApproved: false,
+    };
+
+    const totalItems = await this.prisma.course.count({ where });
+
+    const courses = await this.prisma.course.findMany({
+      where,
+      include: {
+        institution: {
+          select: {
+            id: true,
+            name: true,
+            institutionProfile: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: pageSize,
+    });
+
+    return {
+      data: courses,
+      pagination: {
+        currentPage: page,
+        pageSize,
+        totalItems,
+        totalPages: Math.ceil(totalItems / pageSize),
+      },
+    };
+  }
+
+  async getVideoEngagement(institutionId?: string) {
+    const videoWhere: any = {};
+    if (institutionId) {
+      videoWhere.module = {
+        course: {
+          institutionId: institutionId,
+        },
+      };
+    }
+
     const videos = await this.prisma.video.findMany({
+      where: videoWhere,
       include: {
         module: {
           select: {

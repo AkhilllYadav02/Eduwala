@@ -40,7 +40,10 @@ export function FeaturedCourses() {
             try {
                 const data = await publicService.getFeaturedCourses();
                 if (Array.isArray(data)) {
-                    setCourses(data);
+                    const filtered = data.filter(
+                        (course) => course.published && (course.isApproved ?? true),
+                    );
+                    setCourses(filtered);
                 }
             } catch (error) {
                 console.error("Failed to fetch courses", error);
@@ -187,10 +190,15 @@ export function FeaturedCourses() {
                                 </CardContent>
 
                                 <CardFooter className="p-5 pt-0 flex items-center justify-between">
-                                    <div>
-                                        <p className="text-[10px] text-muted-foreground line-through font-medium">{"\\u20B9"}{(course.price * 1.5).toFixed(0)}</p>
-                                        <div className="font-bold text-lg text-primary">{"\\u20B9"}{course.price}</div>
-                                    </div>
+                                      <div>
+                                          <p className="text-[10px] text-muted-foreground line-through font-medium">{"\\u20B9"}{(course.price * 1.5).toFixed(0)}</p>
+                                          <div className="font-bold text-lg text-primary">{"\\u20B9"}{course.price}</div>
+                                          {course.creditReward > 0 && (
+                                              <p className="text-[11px] text-muted-foreground mt-1">
+                                                  Earn {course.creditReward} credits for mock tests.
+                                              </p>
+                                          )}
+                                      </div>
                                     <Link href={`/courses/${course.id}`}>
                                         <Button size="sm" className="rounded-sm h-9 text-xs font-bold bg-primary/5 text-primary hover:bg-primary hover:text-white shadow-none hover:shadow-lg transition-all">
                                             Join Now &rarr;

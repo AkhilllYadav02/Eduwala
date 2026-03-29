@@ -64,7 +64,7 @@ export class AiController {
    * GET /ai/conversations
    * List all chat sessions for auditing.
    */
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   @UseGuards(RolesGuard)
   @Get('conversations')
   async getConversations(
@@ -79,7 +79,7 @@ export class AiController {
    * GET /ai/conversations/:id
    * Get full messages for a specific session.
    */
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   @UseGuards(RolesGuard)
   @Get('conversations/:id')
   async getConversationDetails(@Req() req: any) {
@@ -93,7 +93,7 @@ export class AiController {
    * GET /ai/conversations/:id/related-ip
    * Get other sessions from same IP (if available).
    */
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   @UseGuards(RolesGuard)
   @Get('conversations/:id/related-ip')
   async getRelatedByIp(@Req() req: any) {
@@ -105,7 +105,7 @@ export class AiController {
    * GET /ai/conversations/related-ip/:id
    * Backward-compatible alias for same-IP session lookup.
    */
-  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @Roles(Role.ADMIN)
   @UseGuards(RolesGuard)
   @Get('conversations/related-ip/:id')
   async getRelatedByIpAlias(@Req() req: any) {

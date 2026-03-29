@@ -31,12 +31,12 @@ export default function BlogListingPage() {
     return (
         <div className="min-h-screen bg-muted relative overflow-hidden">
             {/* Background Accents */}
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
+            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
 
             <div className="container py-24 px-4 md:px-6 relative">
                 <div className="text-center space-y-6 mb-20">
-                    <div className="inline-block px-4 py-1.5 rounded-sm bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest border border-accent/20">
+                    <div className="inline-block px-4 py-1.5 rounded-sm bg-[rgba(0,208,132,0.1)] text-accent text-[10px] font-bold uppercase tracking-widest border border-[rgba(0,208,132,0.2)]">
                         Education & News
                     </div>
                     <h1 className="text-3xl md:text-5xl font-black tracking-tight text-primary">
@@ -59,7 +59,7 @@ export default function BlogListingPage() {
                                     <div className="aspect-[16/10] relative overflow-hidden">
                                         {/* Category Badge */}
                                         <div className="absolute top-5 left-5 z-10">
-                                            <span className="bg-white/90 backdrop-blur px-4 py-1.5 rounded-sm text-[10px] font-black text-accent uppercase tracking-widest shadow-sm">
+                                            <span className="bg-[rgba(255,255,255,0.9)] backdrop-blur px-4 py-1.5 rounded-sm text-[10px] font-black text-accent uppercase tracking-widest shadow-sm">
                                                 {post.category}
                                             </span>
                                         </div>
@@ -75,7 +75,7 @@ export default function BlogListingPage() {
                                             />
                                         ) : (
                                             <div className="absolute inset-0 bg-gradient-to-br from-primary to-slate-900 group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
-                                                <div className="w-full h-full flex items-center justify-center text-white/10 font-black text-4xl italic tracking-tighter opacity-20 group-hover:opacity-40 transition-opacity">
+                                                <div className="w-full h-full flex items-center justify-center text-[rgba(255,255,255,0.1)] font-black text-4xl italic tracking-tighter opacity-20 group-hover:opacity-40 transition-opacity">
                                                     EDUWALA BLOG
                                                 </div>
                                             </div>
@@ -108,7 +108,7 @@ export default function BlogListingPage() {
                                     <CardFooter className="p-8 pt-0 mt-auto">
                                         <div className="w-full">
                                             <Button variant="ghost" className="w-full p-0 h-auto justify-start font-black text-primary group-hover:text-accent flex items-center gap-2 text-sm uppercase tracking-widest bg-transparent hover:bg-transparent">
-                                                Read Analysis <span className="p-1.5 rounded-sm bg-accent/10 text-accent group-hover:translate-x-2 transition-transform duration-300">&rarr;</span>
+                                                Read Analysis <span className="p-1.5 rounded-sm bg-[rgba(0,208,132,0.1)] text-accent group-hover:translate-x-2 transition-transform duration-300">&rarr;</span>
                                             </Button>
                                         </div>
                                     </CardFooter>

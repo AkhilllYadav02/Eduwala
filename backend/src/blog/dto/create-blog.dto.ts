@@ -33,4 +33,12 @@ export class CreateBlogDto {
   @IsBoolean()
   @IsOptional()
   published?: boolean;
+
+  @IsString()
+  @IsOptional()
+  seoTitle?: string;
+
+  @IsString()
+  @IsOptional()
+  seoDescription?: string;
 }

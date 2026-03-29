@@ -9,7 +9,8 @@ const withPWA = withPWAInit({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverComponentsExternalPackages: ['@prisma/client', 'bcrypt'],
+  turbopack: {},
+  serverExternalPackages: ['@prisma/client', 'bcrypt'],
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [

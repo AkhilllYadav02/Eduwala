@@ -61,7 +61,7 @@ export default function MockTestSetupPage() {
     return (
         <div className="min-h-screen bg-muted relative flex items-center justify-center py-20 px-4 md:px-6 overflow-hidden">
             {/* Background Accents */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] -z-10" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-50/30 rounded-full blur-[120px] -z-10" />
 
             <Card className="max-w-xl w-full border-none shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] rounded-[40px] overflow-hidden bg-white animate-fade-in-up">
@@ -70,7 +70,7 @@ export default function MockTestSetupPage() {
                         <BrainCircuit className="h-32 w-32" />
                     </div>
                     <div className="relative z-10 space-y-4">
-                        <div className="inline-block px-3 py-1 rounded-full bg-accent/20 border border-accent/20 text-accent text-[10px] font-black uppercase tracking-widest">
+                        <div className="inline-block px-3 py-1 rounded-full bg-[rgba(0,208,132,0.2)] border border-[rgba(0,208,132,0.2)] text-accent text-[10px] font-black uppercase tracking-widest">
                             Step 1: Configuration
                         </div>
                         <CardTitle className="text-3xl font-black tracking-tight">Personalize Your <span className="text-accent">Test</span></CardTitle>
@@ -83,7 +83,7 @@ export default function MockTestSetupPage() {
                 <form onSubmit={handleSubmit}>
                     <CardHeader className="pt-10 px-10">
                         <div className="flex items-center gap-4 text-primary">
-                            <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                            <div className="h-10 w-10 rounded-xl bg-[rgba(0,208,132,0.1)] flex items-center justify-center">
                                 <UserCircle className="h-6 w-6 text-accent" />
                             </div>
                             <h3 className="font-black text-xl text-primary tracking-tight">Academic Profile</h3>
@@ -157,7 +157,7 @@ export default function MockTestSetupPage() {
                             </div>
                         </div>
 
-                        <div className="p-6 bg-accent/5 rounded-3xl border border-accent/10 flex gap-4">
+                        <div className="p-6 bg-[rgba(0,208,132,0.05)] rounded-3xl border border-[rgba(0,208,132,0.1)] flex gap-4">
                             <div className="h-6 w-6 rounded-full bg-accent flex items-center justify-center shrink-0 mt-0.5">
                                 <span className="text-white text-[10px] font-black">!</span>
                             </div>

@@ -13,6 +13,8 @@ import { OtpService } from './otp.service';
 import { PrismaModule } from '../prisma.module';
 import { PrismaService } from '../prisma.service';
 
+import { EncryptionService } from './encryption.service';
+
 @Module({
   imports: [
     PrismaModule,
@@ -31,8 +33,8 @@ import { PrismaService } from '../prisma.service';
       inject: [ConfigService],
     }),
   ],
-  providers: [AuthService, JwtStrategy, TwoFactorService, OtpService],
+  providers: [AuthService, JwtStrategy, TwoFactorService, OtpService, EncryptionService],
   controllers: [AuthController],
-  exports: [AuthService, TwoFactorService, OtpService],
+  exports: [AuthService, TwoFactorService, OtpService, EncryptionService],
 })
 export class AuthModule { }

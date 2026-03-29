@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import {
     Search, Trash2, Ban, MoreHorizontal, Plus, UserCog, Loader2,
     ArrowUpDown, ArrowUp, ArrowDown, Shield, GraduationCap,
-    Megaphone, BadgeDollarSign, Headphones, Crown, User
+    Megaphone, BadgeDollarSign, Headphones, Crown, User, Key, Save
 } from "lucide-react";
 import { useEffect, useState, useCallback } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -96,6 +96,8 @@ export default function UsersPage() {
     // Edit User State
     const [editingUser, setEditingUser] = useState<User | null>(null);
     const [isEditUserOpen, setIsEditUserOpen] = useState(false);
+    const [resetPasswordValue, setResetPasswordValue] = useState("");
+    const [isResettingPassword, setIsResettingPassword] = useState(false);
 
     // Selected Users State
     const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
@@ -238,13 +240,55 @@ export default function UsersPage() {
 
         try {
             await adminService.createUser({ name, email, password, role });
-            toast.success(`Staff member created! Share password with them: ${password}`, { duration: 8000 });
+            toast.success(`User created! Share password with them: ${password}`, { duration: 8000 });
             setIsAddUserOpen(false);
             fetchUsers(currentPage);
         } catch (error: any) {
-            toast.error(error.response?.data?.message || "Failed to create staff member");
+            toast.error(error.response?.data?.message || "Failed to create user");
         } finally {
             setIsSubmitting(false);
+        }
+    };
+
+    const handleEditUser = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!editingUser) return;
+        setIsSubmitting(true);
+        const formData = new FormData(e.currentTarget);
+        const name = formData.get("name") as string;
+        const email = formData.get("email") as string;
+        const role = formData.get("role") as string;
+
+        try {
+            await adminService.updateUser(editingUser.id, { name, email });
+            if (role !== editingUser.role) {
+                await adminService.updateUserRole(editingUser.id, role);
+            }
+            toast.success("User updated successfully");
+            setIsEditUserOpen(false);
+            fetchUsers(currentPage);
+        } catch (error: any) {
+            toast.error(error.response?.data?.message || "Failed to update user");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleResetPassword = async () => {
+        if (!editingUser || !resetPasswordValue) return;
+        if (resetPasswordValue.length < 6) {
+            toast.error("Password must be at least 6 characters long");
+            return;
+        }
+        setIsResettingPassword(true);
+        try {
+            await adminService.resetUserPassword(editingUser.id, resetPasswordValue);
+            toast.success("Password reset successfully. Share the new password with the user.");
+            setResetPasswordValue("");
+        } catch (error: any) {
+            toast.error(error.response?.data?.message || "Failed to reset password");
+        } finally {
+            setIsResettingPassword(false);
         }
     };
 
@@ -254,7 +298,6 @@ export default function UsersPage() {
         try {
             await adminService.updateUserRole(editingUser.id, newRole);
             toast.success("User role updated");
-            setIsEditUserOpen(false);
             fetchUsers(currentPage);
         } catch (error: any) {
             toast.error("Failed to update role");
@@ -279,7 +322,7 @@ export default function UsersPage() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-[#0F172A]">User Management</h1>
-                    <p className="text-muted-foreground mt-2">Manage student access and roles.</p>
+                    <p className="text-muted-foreground mt-2">Manage all users, including students and staff, and their roles.</p>
                 </div>
                 <div className="flex items-center gap-2">
                     {selectedUsers.length > 0 && (
@@ -328,16 +371,14 @@ export default function UsersPage() {
                                     </div>
                                     <div className="grid gap-2">
                                         <Label htmlFor="staff-role">Role</Label>
-                                        <Select name="role" defaultValue="SUPPORT_TEAM" required>
+                                        <Select name="role" defaultValue="ADMIN" required>
                                             <SelectTrigger id="staff-role">
                                                 <SelectValue placeholder="Select role" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="ADMIN"><div className="flex items-center gap-2"><Shield className="h-4 w-4 text-purple-500" /><span>Admin</span></div></SelectItem>
-                                                <SelectItem value="ACADEMIC_ADMIN"><div className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-emerald-500" /><span>Academic Admin</span></div></SelectItem>
                                                 <SelectItem value="MARKETING_MANAGER"><div className="flex items-center gap-2"><Megaphone className="h-4 w-4 text-pink-500" /><span>Marketing Manager</span></div></SelectItem>
-                                                <SelectItem value="SALES_TEAM"><div className="flex items-center gap-2"><BadgeDollarSign className="h-4 w-4 text-orange-500" /><span>Sales Team</span></div></SelectItem>
-                                                <SelectItem value="SUPPORT_TEAM"><div className="flex items-center gap-2"><Headphones className="h-4 w-4 text-indigo-500" /><span>Support Team</span></div></SelectItem>
+                                                <SelectItem value="INSTITUTION"><div className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-emerald-500" /><span>Institution</span></div></SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -587,72 +628,98 @@ export default function UsersPage() {
                 </div>
             </Card>
 
-            {/* Edit Role Dialog */}
             <Dialog open={isEditUserOpen} onOpenChange={setIsEditUserOpen}>
-                <DialogContent>
+                <DialogContent className="max-w-md">
                     <DialogHeader>
-                        <DialogTitle>Edit User Role</DialogTitle>
+                        <DialogTitle>Edit User</DialogTitle>
                         <DialogDescription>
-                            Change the access level for {editingUser?.name}.
+                            Update profile details and access level for this user.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="grid gap-4 py-4">
-                        <div className="grid gap-2">
-                            <Label>Role</Label>
-                            <Select
-                                defaultValue={editingUser?.role}
-                                onValueChange={(val) => handleUpdateRole(val)}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select role" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="STUDENT">
-                                        <div className="flex items-center gap-2">
-                                            <User className="h-4 w-4 text-blue-500" />
-                                            <span>Student</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="ADMIN">
-                                        <div className="flex items-center gap-2">
-                                            <Shield className="h-4 w-4 text-purple-500" />
-                                            <span>Admin</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="SUPER_ADMIN">
-                                        <div className="flex items-center gap-2">
-                                            <Crown className="h-4 w-4 text-amber-500" />
-                                            <span>Super Admin</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="ACADEMIC_ADMIN">
-                                        <div className="flex items-center gap-2">
-                                            <GraduationCap className="h-4 w-4 text-emerald-500" />
-                                            <span>Academic Admin</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="MARKETING_MANAGER">
-                                        <div className="flex items-center gap-2">
-                                            <Megaphone className="h-4 w-4 text-pink-500" />
-                                            <span>Marketing Manager</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="SALES_TEAM">
-                                        <div className="flex items-center gap-2">
-                                            <BadgeDollarSign className="h-4 w-4 text-orange-500" />
-                                            <span>Sales Team</span>
-                                        </div>
-                                    </SelectItem>
-                                    <SelectItem value="SUPPORT_TEAM">
-                                        <div className="flex items-center gap-2">
-                                            <Headphones className="h-4 w-4 text-indigo-500" />
-                                            <span>Support Team</span>
-                                        </div>
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
+                    <form onSubmit={handleEditUser} className="space-y-6">
+                        <div className="space-y-4">
+                            <div className="grid gap-2">
+                                <Label htmlFor="edit-name">Full Name</Label>
+                                <Input id="edit-name" name="name" defaultValue={editingUser?.name} required />
+                            </div>
+                            <div className="grid gap-2">
+                                <Label htmlFor="edit-email">Email Address</Label>
+                                <Input id="edit-email" name="email" type="email" defaultValue={editingUser?.email} required />
+                            </div>
+                            <div className="grid gap-2">
+                                <Label>Role</Label>
+                                <Select
+                                    name="role"
+                                    defaultValue={editingUser?.role}
+                                >
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="Select role" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="STUDENT">
+                                            <div className="flex items-center gap-2">
+                                                <User className="h-4 w-4 text-blue-500" />
+                                                <span>Student</span>
+                                            </div>
+                                        </SelectItem>
+                                        <SelectItem value="ADMIN">
+                                            <div className="flex items-center gap-2">
+                                                <Shield className="h-4 w-4 text-purple-500" />
+                                                <span>Admin</span>
+                                            </div>
+                                        </SelectItem>
+                                        <SelectItem value="MARKETING_MANAGER">
+                                            <div className="flex items-center gap-2">
+                                                <Megaphone className="h-4 w-4 text-pink-500" />
+                                                <span>Marketing Manager</span>
+                                            </div>
+                                        </SelectItem>
+                                        <SelectItem value="INSTITUTION">
+                                            <div className="flex items-center gap-2">
+                                                <GraduationCap className="h-4 w-4 text-emerald-500" />
+                                                <span>Institution</span>
+                                            </div>
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
                         </div>
-                    </div>
+
+                        <div className="pt-4 border-t">
+                            <h4 className="text-sm font-semibold mb-3 flex items-center gap-2 text-amber-600">
+                                <Key className="h-4 w-4" /> Reset Password
+                            </h4>
+                            <div className="flex gap-2">
+                                <Input
+                                    placeholder="Enter new password"
+                                    value={resetPasswordValue}
+                                    onChange={(e) => setResetPasswordValue(e.target.value)}
+                                    className="flex-1"
+                                />
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={handleResetPassword}
+                                    disabled={!resetPasswordValue || isResettingPassword}
+                                >
+                                    {isResettingPassword ? <Loader2 className="h-4 w-4 animate-spin" /> : "Reset"}
+                                </Button>
+                            </div>
+                            <p className="text-[10px] text-muted-foreground mt-1">
+                                Warning: This will immediately change the user's password.
+                            </p>
+                        </div>
+
+                        <DialogFooter>
+                            <Button type="button" variant="ghost" onClick={() => setIsEditUserOpen(false)}>
+                                Cancel
+                            </Button>
+                            <Button type="submit" disabled={isSubmitting} className="gap-2">
+                                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Save className="h-4 w-4" /> Save Changes</>}
+                            </Button>
+                        </DialogFooter>
+                    </form>
                 </DialogContent>
             </Dialog>
         </div>

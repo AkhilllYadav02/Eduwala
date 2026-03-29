@@ -11,6 +11,8 @@ interface Blog {
     images: string[];
     thumbnail?: string;
     published: boolean;
+    seoTitle?: string;
+    seoDescription?: string;
     createdAt: string;
     updatedAt: string;
 }
@@ -24,6 +26,8 @@ interface CreateBlogData {
     images?: string[];
     thumbnail?: string;
     published?: boolean;
+    seoTitle?: string;
+    seoDescription?: string;
 }
 
 const blogService = {

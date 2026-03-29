@@ -135,13 +135,36 @@ export class AdminController {
     return result;
   }
 
+  @Patch('users/:id')
+  @RequirePermissions('manage:users')
+  async updateUser(
+    @Param('id') id: string,
+    @Body() body: { name?: string; email?: string },
+    @Request() req: any,
+  ) {
+    const result = await this.adminService.updateUser(id, body);
+
+    // Log the action
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.UPDATE_USER,
+      resource: 'User',
+      resourceId: id,
+      changes: { after: body },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
+  }
+
   @Get('users/churn/analysis')
   @RequirePermissions('view:users')
   getChurnAnalysis() {
     return this.adminService.getUserChurnAnalysis();
   }
 
-  // ==================== Staff Provisioning (Super Admin / Admin) ====================
+  // ==================== Staff Provisioning (Admin) ====================
 
   /**
    * Create a staff member with email + password.
@@ -161,11 +184,7 @@ export class AdminController {
   ) {
     const staffRoles: Role[] = [
       Role.ADMIN,
-      Role.SUPER_ADMIN,
-      Role.ACADEMIC_ADMIN,
       Role.MARKETING_MANAGER,
-      Role.SALES_TEAM,
-      Role.SUPPORT_TEAM,
     ];
 
     if (!staffRoles.includes(body.role)) {
@@ -189,7 +208,7 @@ export class AdminController {
 
   /**
    * Reset a staff member's password.
-   * Restricted to SUPER_ADMIN only.
+   * Restricted to admins only.
    */
   @Patch('staff/:id/reset-password')
   @RequirePermissions('manage:users')
@@ -209,6 +228,82 @@ export class AdminController {
       resource: 'User',
       resourceId: id,
       changes: { after: { passwordReset: true } },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
+  }
+  @Get('institutions')
+  @RequirePermissions('view:users')
+  getInstitutions(@Query('page') page?: string, @Query('pageSize') pageSize?: string) {
+    return this.adminService.getAllInstitutions(
+      page ? parseInt(page) : 1,
+      pageSize ? parseInt(pageSize) : 20,
+    );
+  }
+
+  @Get('institutions/:id')
+  @RequirePermissions('view:users')
+  getInstitutionById(@Param('id') id: string) {
+    return this.adminService.getInstitutionByUserId(id);
+  }
+
+  @Patch('institutions/:id/profile')
+  @RequirePermissions('manage:users')
+  async updateInstitutionProfile(
+    @Param('id') id: string,
+    @Body() body: any,
+    @Request() req: any,
+  ) {
+    const result = await this.adminService.updateInstitutionProfile(id, body);
+
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.UPDATE_USER,
+      resource: 'InstitutionProfile',
+      resourceId: id,
+      changes: { after: body },
+      status: 'SUCCESS',
+      request: req,
+    });
+
+    return result;
+  }
+
+  @Get('courses/pending-institutional')
+  @RequirePermissions('view:courses')
+  getPendingInstitutionCourses(
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
+  ) {
+    return this.adminService.getPendingInstitutionCourses(
+      page ? parseInt(page) : 1,
+      pageSize ? parseInt(pageSize) : 20,
+    );
+  }
+
+  @Patch('courses/:id/approve')
+  @RequirePermissions('manage:courses')
+  async approveInstitutionCourse(
+    @Param('id') id: string,
+    @Body() body: { creditReward?: number; publish?: boolean },
+    @Request() req: any,
+  ) {
+    const result = await this.adminService.approveInstitutionCourse(id, body);
+
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.UPDATE_COURSE,
+      resource: 'Course',
+      resourceId: id,
+      changes: {
+        after: {
+          isApproved: true,
+          published: body.publish ?? true,
+          creditReward: body.creditReward,
+        },
+      },
       status: 'SUCCESS',
       request: req,
     });

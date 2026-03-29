@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Course" ADD COLUMN "creditReward" INTEGER NOT NULL DEFAULT 0;

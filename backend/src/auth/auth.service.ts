@@ -4,6 +4,7 @@ import {
   ConflictException,
   NotFoundException,
   BadRequestException,
+  HttpException,
 } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
@@ -142,8 +143,9 @@ export class AuthService {
       console.log('✅ [2FA] Verification result:', isValid);
 
       if (!isValid) {
-        // Return different error if in dev mode?
-        throw new UnauthorizedException(
+        console.warn('❌ [2FA] Verification failed for user:', user.email);
+        console.warn('   Server Time:', new Date().toISOString());
+        throw new BadRequestException(
           'Invalid 2FA code (Verification failed)',
         );
       }
@@ -186,6 +188,7 @@ export class AuthService {
    * Setup 2FA for a user
    */
   async setup2FA(userId: string, email: string) {
+    console.log('🔐 [2FA] Initiating setup for user:', email, 'ID:', userId);
     try {
       const { secret } = await this.twoFactorService.generateSecret(email);
       const qrCode = await this.twoFactorService.generateQRCode(secret, email);
@@ -240,7 +243,9 @@ export class AuthService {
       // Verify the TOTP code
       const isValid = this.twoFactorService.verifyToken(secret, totpCode);
       if (!isValid) {
-        throw new UnauthorizedException('Invalid verification code');
+        console.warn('❌ [2FA Setup] Verification failed for user ID:', userId);
+        console.warn('   Server Time:', new Date().toISOString());
+        throw new BadRequestException('Invalid verification code');
       }
 
       // Hash backup codes
@@ -265,10 +270,7 @@ export class AuthService {
 
       return { message: 'Two-factor authentication enabled successfully' };
     } catch (error) {
-      if (
-        error instanceof UnauthorizedException ||
-        error instanceof NotFoundException
-      ) {
+      if (error instanceof HttpException) {
         throw error;
       }
       throw new Error('Failed to setup 2FA');
@@ -322,12 +324,27 @@ export class AuthService {
       throw new ConflictException('Email already exists');
     }
 
-    const hashedPassword = await bcrypt.hash(data.password, 10);
-    const user = await this.usersService.create({
-      ...data,
-      role: 'STUDENT', // Force default role
+    const hashedPassword = data.password ? await bcrypt.hash(data.password, 10) : undefined;
+    
+    // Explicitly pick only User model fields to avoid Prisma errors
+    const userData = {
+      email: data.email,
+      name: data.name,
+      phone: data.phone,
+      role: data.role && ['STUDENT', 'INSTITUTION'].includes(data.role) ? data.role : 'STUDENT',
       password: hashedPassword,
-    });
+    };
+
+    const user = await this.usersService.create(userData);
+
+    if (userData.role === 'INSTITUTION') {
+      await this.prisma.institutionProfile.create({
+        data: {
+          userId: user.id,
+          instituteName: user.name || 'New Institution',
+        },
+      });
+    }
 
     const { password, ...result } = user;
     return result;

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Search, Plus, Edit, Trash, Video, LayoutList, LayoutGrid } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { useEffect, useState, useCallback } from "react";
 import adminService from "@/services/admin.service";
 import { CourseCardGrid } from "@/components/admin/CourseCardView";
@@ -24,6 +25,26 @@ interface Course {
         enrollments: number;
     };
     category?: string;
+    status?: string;
+    isApproved?: boolean;
+    creditReward?: number;
+}
+
+interface PendingInstitutionCourse {
+    id: string;
+    title: string;
+    status: string;
+    type?: string;
+    price: number;
+    createdAt: string;
+    creditReward?: number;
+    institution: {
+        id: string;
+        name?: string;
+        institutionProfile?: {
+            instituteName?: string;
+        };
+    };
 }
 
 export default function CoursesPage() {
@@ -33,6 +54,10 @@ export default function CoursesPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [filters, setFilters] = useState<Record<string, any>>({});
     const [viewMode, setViewMode] = useState<'table' | 'card'>('table');
+    const [pendingCourses, setPendingCourses] = useState<PendingInstitutionCourse[]>([]);
+    const [pendingLoading, setPendingLoading] = useState(true);
+    const [pendingCredits, setPendingCredits] = useState<Record<string, number>>({});
+    const [approvingCourseId, setApprovingCourseId] = useState<string | null>(null);
 
     const fetchCourses = useCallback(async () => {
         setIsLoading(true);
@@ -47,9 +72,30 @@ export default function CoursesPage() {
         }
     }, []);
 
+    const fetchPendingCourses = useCallback(async () => {
+        setPendingLoading(true);
+        try {
+            const response = await adminService.getPendingInstitutionCourses();
+            setPendingCourses(response.data || []);
+            const creditMap: Record<string, number> = {};
+            (response.data || []).forEach((course: PendingInstitutionCourse) => {
+                creditMap[course.id] = course.creditReward ?? 0;
+            });
+            setPendingCredits(creditMap);
+        } catch (error) {
+            console.error("Failed to fetch pending institutional courses", error);
+        } finally {
+            setPendingLoading(false);
+        }
+    }, []);
+
     useEffect(() => {
         fetchCourses();
     }, [fetchCourses]);
+
+    useEffect(() => {
+        fetchPendingCourses();
+    }, [fetchPendingCourses]);
 
     useEffect(() => {
         let filtered = courses;
@@ -110,10 +156,37 @@ export default function CoursesPage() {
         }
     };
 
+    const handlePendingCreditChange = (courseId: string, value: string) => {
+        const numeric = Number(value);
+        const sanitized = Number.isNaN(numeric) ? 0 : Math.max(0, numeric);
+        setPendingCredits(prev => ({ ...prev, [courseId]: sanitized }));
+    };
+
+    const handleApprovePending = async (courseId: string) => {
+        setApprovingCourseId(courseId);
+        try {
+            await adminService.approveInstitutionCourse(courseId, {
+                creditReward: pendingCredits[courseId] ?? 0,
+            });
+            toast.success("Course approved and published");
+            setPendingCourses(prev => prev.filter(course => course.id !== courseId));
+            setPendingCredits(prev => {
+                const next = { ...prev };
+                delete next[courseId];
+                return next;
+            });
+        } catch (error) {
+            console.error("Failed to approve institutional course", error);
+            toast.error("Failed to publish course");
+        } finally {
+            setApprovingCourseId(null);
+        }
+    };
+
     return (
         <div className="space-y-8">
             <div className="flex items-center justify-between">
-                <h1 className="text-3xl font-bold text-[#0F172A]">Course Management</h1>
+                <h1 className="text-3xl font-black text-[#0F172A] tracking-tight">Platform Course Directory</h1>
                 <div className="flex items-center gap-2">
                     <ExportButton
                         data={filteredCourses}
@@ -128,13 +201,94 @@ export default function CoursesPage() {
                         }}
                     />
                     <Link href="/admin/courses/new">
-                        <Button className="gap-2 bg-[#2D2B5A] hover:bg-[#1E1B4B]">
+                        <Button className="gap-2 bg-[#2D2B5A] hover:bg-[#1E1B4B] font-bold uppercase tracking-wider text-[10px] h-10 px-6 rounded-xl shadow-lg shadow-indigo-900/20">
                             <Plus className="h-4 w-4" />
-                            Create New Course
+                            Launch Platform Course
                         </Button>
                     </Link>
                 </div>
             </div>
+
+            <Card>
+                <CardHeader className="flex flex-wrap items-center justify-between gap-4 pb-4">
+                    <div className="space-y-1">
+                        <h2 className="text-lg font-black text-slate-900">Institutional Courses Awaiting Approval</h2>
+                        <p className="text-xs text-muted-foreground uppercase tracking-[0.3em]">Assign credits, approve, and publish them to the landing page.</p>
+                    </div>
+                    <Badge className="px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-[0.4em]">
+                        {pendingCourses.length} pending
+                    </Badge>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {pendingLoading ? (
+                        <div className="text-center py-6 text-sm text-muted-foreground">Loading pending submissions...</div>
+                    ) : pendingCourses.length === 0 ? (
+                        <div className="text-center py-6 text-sm text-muted-foreground">No institutional submissions awaiting approval.</div>
+                    ) : (
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Title</TableHead>
+                                    <TableHead>Institution</TableHead>
+                                    <TableHead>Price</TableHead>
+                                        <TableHead>Credits to Award</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead>Submitted</TableHead>
+                                    <TableHead className="text-right">Action</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {pendingCourses.map((course) => (
+                                    <TableRow key={course.id}>
+                                        <TableCell className="space-y-1 text-sm">
+                                            <div className="font-semibold">{course.title}</div>
+                                            <Badge variant="outline" className="text-[9px] uppercase tracking-[0.3em]">
+                                                {(course.type || "PROGRAM").toUpperCase()}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="text-sm">
+                                            {course.institution.institutionProfile?.instituteName ||
+                                                course.institution.name ||
+                                                "Institution"}
+                                        </TableCell>
+                                        <TableCell className="text-sm">₹{course.price.toLocaleString("en-IN")}</TableCell>
+                                        <TableCell className="space-y-1">
+                                            <Input
+                                                size="sm"
+                                                type="number"
+                                                min={0}
+                                                value={pendingCredits[course.id] ?? 0}
+                                                onChange={(e) => handlePendingCreditChange(course.id, e.target.value)}
+                                            />
+                                            <p className="text-[10px] text-muted-foreground">
+                                                Applied to user mock-test wallet when they enroll.
+                                            </p>
+                                        </TableCell>
+                                        <TableCell>
+                                            <Badge variant={course.status === "ACTIVE" ? "default" : "outline"} className="text-[10px] uppercase">
+                                                {course.status || "INACTIVE"}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="text-sm">
+                                            {new Date(course.createdAt).toLocaleDateString("en-IN")}
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                            <Button
+                                                size="sm"
+                                                className="text-[10px] font-black uppercase tracking-[0.3em]"
+                                                disabled={approvingCourseId === course.id}
+                                                onClick={() => handleApprovePending(course.id)}
+                                            >
+                                                {approvingCourseId === course.id ? "Approving..." : "Publish"}
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                </CardContent>
+            </Card>
 
             <Card>
                 <CardHeader className="pb-4">
@@ -196,6 +350,7 @@ export default function CoursesPage() {
                                 <TableRow>
                                     <TableHead>Title</TableHead>
                                     <TableHead>Instructor</TableHead>
+                                    <TableHead>Type</TableHead>
                                     <TableHead>Students</TableHead>
                                     <TableHead>Price</TableHead>
                                     <TableHead>Featured</TableHead>
@@ -215,6 +370,11 @@ export default function CoursesPage() {
                                             </div>
                                         </TableCell>
                                         <TableCell>{course.instructor}</TableCell>
+                                        <TableCell>
+                                            <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest bg-slate-50 border-slate-200">
+                                                {(course as any).type || 'COURSE'}
+                                            </Badge>
+                                        </TableCell>
                                         <TableCell>{course._count?.enrollments || 0}</TableCell>
                                         <TableCell>₹{course.price}</TableCell>
                                         <TableCell>

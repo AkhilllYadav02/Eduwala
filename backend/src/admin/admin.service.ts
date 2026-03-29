@@ -11,7 +11,7 @@ export class AdminService {
     const totalUsers = await this.prisma.user.count({
       where: {
         role: {
-          notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
         },
       },
     });
@@ -49,7 +49,7 @@ export class AdminService {
     const totalUsers = await this.prisma.user.count({
       where: {
         role: {
-          notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
         },
       },
     });
@@ -57,7 +57,7 @@ export class AdminService {
     const users = await this.prisma.user.findMany({
       where: {
         role: {
-          notIn: ['SUPER_ADMIN', 'ADMIN', 'ACADEMIC_ADMIN', 'MARKETING_MANAGER', 'SALES_TEAM', 'SUPPORT_TEAM'],
+          notIn: ['ADMIN', 'MARKETING_MANAGER'],
         },
       },
       select: {
@@ -188,7 +188,7 @@ export class AdminService {
   }
 
   async getUserDemographics() {
-    const adminRoles: Role[] = [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM];
+    const adminRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER];
     const whereClause = {
       role: {
         notIn: adminRoles,
@@ -269,6 +269,20 @@ export class AdminService {
     });
   }
 
+  async updateUser(id: string, data: { name?: string; email?: string }) {
+    return this.prisma.user.update({
+      where: { id },
+      data,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdAt: true,
+      },
+    });
+  }
+
   async createUser(data: {
     email: string;
     password: string;
@@ -311,6 +325,162 @@ export class AdminService {
   }
 
 
+  async getAllInstitutions(page: number = 1, pageSize: number = 20) {
+    const skip = (page - 1) * pageSize;
+
+    const totalInstitutions = await this.prisma.user.count({
+      where: { role: Role.INSTITUTION },
+    });
+
+    const institutions = await this.prisma.user.findMany({
+      where: { role: Role.INSTITUTION },
+      include: {
+        institutionProfile: true,
+        _count: {
+          select: {
+            managedCourses: true,
+            receivedLeads: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: pageSize,
+    });
+
+    return {
+      data: institutions.map((inst) => ({
+        id: inst.id,
+        email: inst.email,
+        name: inst.name,
+        role: inst.role,
+        createdAt: inst.createdAt,
+        profile: inst.institutionProfile,
+        courseCount: inst._count.managedCourses,
+        leadCount: inst._count.receivedLeads,
+      })),
+      pagination: {
+        currentPage: page,
+        pageSize,
+        totalItems: totalInstitutions,
+        totalPages: Math.ceil(totalInstitutions / pageSize),
+      },
+    };
+  }
+
+  async getPendingInstitutionCourses(page: number = 1, pageSize: number = 20) {
+    const skip = (page - 1) * pageSize;
+
+    const where = {
+      institutionId: { not: null },
+      isApproved: false,
+    };
+
+    const totalItems = await this.prisma.course.count({ where });
+
+    const courses = await this.prisma.course.findMany({
+      where,
+      include: {
+        institution: {
+          select: {
+            id: true,
+            name: true,
+            institutionProfile: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: pageSize,
+    });
+
+    return {
+      data: courses,
+      pagination: {
+        currentPage: page,
+        pageSize,
+        totalItems,
+        totalPages: Math.ceil(totalItems / pageSize),
+      },
+    };
+  }
+
+  async approveInstitutionCourse(
+    id: string,
+    payload: { creditReward?: number; publish?: boolean },
+  ) {
+    const course = await this.prisma.course.findUnique({
+      where: { id },
+    });
+
+    if (!course) {
+      throw new Error('Course not found');
+    }
+
+    if (!course.institutionId) {
+      throw new Error('Only institutional courses can be approved here');
+    }
+
+    const shouldPublish = payload.publish ?? true;
+    const updateData: any = {
+      isApproved: true,
+      published: shouldPublish,
+      status: shouldPublish ? 'ACTIVE' : 'INACTIVE',
+    };
+
+    if (payload.creditReward !== undefined) {
+      updateData.creditReward = payload.creditReward;
+    }
+
+    return this.prisma.course.update({
+      where: { id },
+      data: updateData,
+    });
+  }
+
+  async getInstitutionByUserId(userId: string) {
+    const institution = await this.prisma.user.findUnique({
+      where: { id: userId },
+      include: {
+        institutionProfile: true,
+        managedCourses: true,
+        _count: {
+          select: {
+            managedCourses: true,
+            receivedLeads: true,
+          },
+        },
+      },
+    });
+
+    if (!institution || institution.role !== Role.INSTITUTION) {
+      return null;
+    }
+
+    return institution;
+  }
+
+  async updateInstitutionProfile(userId: string, data: any) {
+    // Check if profile exists
+    const profile = await this.prisma.institutionProfile.findUnique({
+      where: { userId },
+    });
+
+    if (profile) {
+      return this.prisma.institutionProfile.update({
+        where: { userId },
+        data,
+      });
+    } else {
+      return this.prisma.institutionProfile.create({
+        data: {
+          ...data,
+          userId,
+        },
+      });
+    }
+  }
+
   async getUserChurnAnalysis() {
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000);
@@ -320,7 +490,7 @@ export class AdminService {
     const totalUsers = await this.prisma.user.count({
       where: {
         role: {
-          notIn: [Role.SUPER_ADMIN, Role.ADMIN, Role.ACADEMIC_ADMIN, Role.MARKETING_MANAGER, Role.SALES_TEAM, Role.SUPPORT_TEAM],
+          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
         },
       },
     });

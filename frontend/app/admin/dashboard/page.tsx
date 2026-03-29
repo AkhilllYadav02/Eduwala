@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, BookOpen, DollarSign, Activity, Globe, Sparkles, FileText } from "lucide-react";
+import { Users, BookOpen, DollarSign, Activity, Globe, Sparkles, FileText, BrainCircuit } from "lucide-react";
 import { useEffect, useState, useCallback } from "react";
 import adminService from "@/services/admin.service";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -17,6 +17,10 @@ export default function AdminDashboard() {
         totalStudyLeads: 0,
         featuredCourses: 0,
         totalCmsPages: 0
+    });
+    const [testStats, setTestStats] = useState({
+        totalTestsTaken: 0,
+        averageScore: 0
     });
     const [recentActivity, setRecentActivity] = useState<any[]>([]);
     const [revenueData, setRevenueData] = useState<any[]>([]);
@@ -36,14 +40,21 @@ export default function AdminDashboard() {
     const fetchDashboardData = useCallback(async () => {
         setIsLoading(true);
         try {
-            const [statsData, activityData, engagementData] = await Promise.all([
+            const [statsData, activityData, engagementData, testAnalyticsData] = await Promise.all([
                 adminService.getDashboardStats(),
                 adminService.getRecentActivity(),
-                adminService.getEngagementMetrics()
+                adminService.getEngagementMetrics(),
+                adminService.getTestAnalytics()
             ]);
             setStats(statsData);
             setRecentActivity(activityData);
             setEngagement(engagementData);
+            if (testAnalyticsData?.summary) {
+                setTestStats({
+                    totalTestsTaken: testAnalyticsData.summary.totalTestsTaken || 0,
+                    averageScore: testAnalyticsData.summary.averageScore || 0
+                });
+            }
         } catch (error) {
             console.error("Failed to fetch dashboard data", error);
         } finally {
@@ -73,7 +84,7 @@ export default function AdminDashboard() {
                 </div>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
                 {/* Total Revenue Card */}
                 <Card className="bg-emerald-50/80 border-emerald-200 shadow-sm hover:shadow-md transition-shadow group">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
@@ -102,6 +113,20 @@ export default function AdminDashboard() {
                     </CardContent>
                 </Card>
 
+                {/* AI Mock Tests Card - NEW */}
+                <Card className="bg-indigo-50/80 border-indigo-200 shadow-sm hover:shadow-md transition-shadow group">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
+                        <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Mock Tests</CardTitle>
+                        <div className="bg-indigo-100 p-1.5 rounded-lg text-indigo-600 group-hover:bg-indigo-200 transition-colors">
+                            <BrainCircuit className="h-4 w-4" />
+                        </div>
+                    </CardHeader>
+                    <CardContent className="p-4 pt-0">
+                        <div className="text-xl font-black text-[#0F172A]">{testStats.totalTestsTaken}</div>
+                        <p className="text-[10px] text-muted-foreground font-medium mt-1">Attempts (Avg {testStats.averageScore}%)</p>
+                    </CardContent>
+                </Card>
+
                 {/* Courses Card */}
                 <Card className="bg-purple-50/80 border-purple-200 shadow-sm hover:shadow-md transition-shadow group">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
@@ -116,7 +141,7 @@ export default function AdminDashboard() {
                     </CardContent>
                 </Card>
 
-                {/* Featured Courses Card - NEW */}
+                {/* Featured Courses Card */}
                 <Card className="bg-amber-50/80 border-amber-200 shadow-sm hover:shadow-md transition-shadow group">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
                         <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Featured</CardTitle>
@@ -130,11 +155,11 @@ export default function AdminDashboard() {
                     </CardContent>
                 </Card>
 
-                {/* CMS Pages Card - NEW */}
-                <Card className="bg-indigo-50/80 border-indigo-200 shadow-sm hover:shadow-md transition-shadow group">
+                {/* CMS Pages Card */}
+                <Card className="bg-slate-50/80 border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
                         <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">CMS Pages</CardTitle>
-                        <div className="bg-indigo-100 p-1.5 rounded-lg text-indigo-600 group-hover:bg-indigo-200 transition-colors">
+                        <div className="bg-slate-100 p-1.5 rounded-lg text-slate-600 group-hover:bg-slate-200 transition-colors">
                             <FileText className="h-4 w-4" />
                         </div>
                     </CardHeader>
@@ -159,10 +184,10 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Engagement Card */}
-                <Card className="bg-slate-50/80 border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                <Card className="bg-blue-50/50 border-blue-100 shadow-sm hover:shadow-md transition-shadow group">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1.5 p-4">
                         <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">DAU</CardTitle>
-                        <div className="bg-slate-200 p-1.5 rounded-lg text-slate-600 group-hover:bg-slate-300 transition-colors">
+                        <div className="bg-blue-100 p-1.5 rounded-lg text-blue-600 group-hover:bg-blue-200 transition-colors">
                             <Activity className="h-4 w-4" />
                         </div>
                     </CardHeader>

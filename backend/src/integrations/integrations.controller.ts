@@ -31,6 +31,30 @@ export class IntegrationsController {
     return this.integrationsService.findAll();
   }
 
+  @Get(':slug/config')
+  async getSecrets(@Param('slug') slug: string) {
+    return this.integrationsService.getSecrets(slug);
+  }
+
+  @Patch(':slug/config')
+  async updateSecrets(
+    @Param('slug') slug: string,
+    @Body() body: any,
+    @Request() req: any,
+  ) {
+    const result = await this.integrationsService.updateSecrets(slug, body);
+    await this.auditLogService.log({
+      adminId: req.user?.sub,
+      action: AuditAction.UPDATE_SETTINGS,
+      resource: 'IntegrationConfig',
+      resourceId: slug,
+      changes: { after: 'REDACTED' }, // Don't log actual secrets
+      status: 'SUCCESS',
+      request: req,
+    });
+    return result;
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.integrationsService.findOne(id);
