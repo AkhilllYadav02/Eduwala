@@ -217,12 +217,12 @@ export function TestimonialsSection() {
                                 loading="eager"
                             />
                         </div>
-                        <div className="absolute top-0 left-0 w-full h-full animate-bounce duration-[5000ms]">
+                        <div className="absolute top-0 left-0 w-full h-full">
                             <Image
                                 src="/assets/reviews-container.svg"
                                 alt="Reviews Visualization"
-                                width={280}
-                                height={280}
+                                width={120}
+                                height={120}
                                 className="object-contain translate-x-0 translate-y-4"
                                 loading="eager"
                             />

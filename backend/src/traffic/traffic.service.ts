@@ -25,7 +25,11 @@ export class TrafficService {
   constructor(private prisma: PrismaService) {}
 
   async getTrafficSourceMetrics(): Promise<TrafficMetrics[]> {
-    const adminRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION];
+    const adminRoles: Role[] = [
+      Role.ADMIN,
+      Role.MARKETING_MANAGER,
+      Role.INSTITUTION,
+    ];
 
     // Get visits by traffic source (excluding admin roles)
     const sources = await this.prisma.user.groupBy({
@@ -126,7 +130,11 @@ export class TrafficService {
   }
 
   async getTrafficTrends(): Promise<TrafficTrend[]> {
-    const adminRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION];
+    const adminRoles: Role[] = [
+      Role.ADMIN,
+      Role.MARKETING_MANAGER,
+      Role.INSTITUTION,
+    ];
 
     const trends: TrafficTrend[] = [];
     const now = new Date();
@@ -140,7 +148,9 @@ export class TrafficService {
       const dayEnd = new Date(dayStart);
       dayEnd.setHours(23, 59, 59, 999);
 
-      const dayOfWeek = dayStart.toLocaleDateString('en-US', { weekday: 'short' });
+      const dayOfWeek = dayStart.toLocaleDateString('en-US', {
+        weekday: 'short',
+      });
 
       // Count users by source for this day
       const sourceCount: Record<string, number> = {
@@ -166,8 +176,7 @@ export class TrafficService {
       });
 
       for (const sourceData of sources) {
-        const source =
-          (sourceData.visitSource || 'direct').toLowerCase() as keyof typeof sourceCount;
+        const source = (sourceData.visitSource || 'direct').toLowerCase();
         const count = sourceData._count as any;
         const allCount = (count._all as number) || 0;
         if (source in sourceCount && allCount > 0) {

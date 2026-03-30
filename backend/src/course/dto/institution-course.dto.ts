@@ -1,9 +1,4 @@
-import {
-  IsString,
-  IsNumber,
-  IsOptional,
-  IsUrl,
-} from 'class-validator';
+import { IsString, IsNumber, IsOptional, IsUrl } from 'class-validator';
 
 export class InstitutionCreateCourseDto {
   @IsString()
@@ -68,4 +63,6 @@ export class InstitutionCreateCourseDto {
 
 import { PartialType } from '@nestjs/mapped-types';
 
-export class InstitutionUpdateCourseDto extends PartialType(InstitutionCreateCourseDto) {}
+export class InstitutionUpdateCourseDto extends PartialType(
+  InstitutionCreateCourseDto,
+) {}

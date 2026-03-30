@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { studentService } from "@/services/student.service";
+import { userService } from "@/services/user.service";
 import adminService from "@/services/admin.service";
 import { ICourse } from "@/types/course";
 import { Loader2, ArrowLeft, PlayCircle, Info, CheckCircle2 } from "lucide-react";
@@ -32,20 +33,19 @@ export default function CoursePlayerPage() {
                 const data = await adminService.getCourseById(params.id as string);
                 setCourse(data);
                 
-                // Check if profile is complete
+                // Check if profile is complete by fetching user profile
                 if (session?.user?.id) {
-                    const userData = await studentService.getStats(session.user.id);
-                    // We check if basic fields are missing. For this demo, we'll check careerGoal or targetExam.
-                    // Since getStats doesn't return full profile, we'll fetch full profile.
-                    const profile = await studentService.updateProfile(session.user.id, {}); // Fetch profile with empty update or a new getProfile service
-                }
-                
-                // For now, let's fetch profile using a new service method if needed, 
-                // but studentService.updateProfile returns the updated user.
-                const profileResponse = await studentService.updateProfile(session?.user?.id as string, {});
-                
-                if (!profileResponse.careerGoal || !profileResponse.targetExam) {
-                    setShowDetailsForm(true);
+                    try {
+                        const profileResponse = await userService.getProfile(session.user.id);
+                        
+                        // Show form if critical profile fields are missing
+                        if (!profileResponse?.careerGoal || !profileResponse?.targetExam) {
+                            setShowDetailsForm(true);
+                        }
+                    } catch (profileError) {
+                        console.error("Failed to fetch profile, showing details form:", profileError);
+                        setShowDetailsForm(true);
+                    }
                 }
             } catch (error) {
                 console.error("Failed to fetch course details", error);

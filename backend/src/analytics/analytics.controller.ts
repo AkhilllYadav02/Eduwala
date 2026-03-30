@@ -84,10 +84,4 @@ export class AnalyticsController {
   getSystemHealth() {
     return this.analyticsService.getSystemHealth();
   }
-
-  @Get('alerts')
-  @Roles(Role.ADMIN)
-  getAlerts() {
-    return this.analyticsService.getAlerts();
-  }
 }

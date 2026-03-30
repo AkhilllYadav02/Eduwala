@@ -5,7 +5,7 @@ import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class AdminService {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   async getDashboardStats() {
     const totalUsers = await this.prisma.user.count({
@@ -206,20 +206,36 @@ export class AdminService {
       leadDestinations,
     ] = await Promise.all([
       this.prisma.user.count({ where: whereClause }),
-      this.prisma.user.groupBy({ by: ['careerGoal'], where: whereClause, _count: { _all: true } }),
-      this.prisma.user.groupBy({ by: ['targetExam'], where: whereClause, _count: { _all: true } }),
+      this.prisma.user.groupBy({
+        by: ['careerGoal'],
+        where: whereClause,
+        _count: { _all: true },
+      }),
+      this.prisma.user.groupBy({
+        by: ['targetExam'],
+        where: whereClause,
+        _count: { _all: true },
+      }),
       this.prisma.user.groupBy({
         by: ['currentClass'],
         where: whereClause,
         _count: { _all: true },
       }),
-      this.prisma.user.groupBy({ by: ['medium'], where: whereClause, _count: { _all: true } }),
+      this.prisma.user.groupBy({
+        by: ['medium'],
+        where: whereClause,
+        _count: { _all: true },
+      }),
       this.prisma.user.groupBy({
         by: ['targetLocation'],
         where: whereClause,
         _count: { _all: true },
       }),
-      this.prisma.user.groupBy({ by: ['budgetRange'], where: whereClause, _count: { _all: true } }),
+      this.prisma.user.groupBy({
+        by: ['budgetRange'],
+        where: whereClause,
+        _count: { _all: true },
+      }),
       this.prisma.studyAbroadLead.groupBy({
         by: ['preferredDestination'],
         _count: { _all: true },
@@ -294,7 +310,9 @@ export class AdminService {
       where: { email: data.email },
     });
     if (existing) {
-      throw new ConflictException(`User with email ${data.email} already exists`);
+      throw new ConflictException(
+        `User with email ${data.email} already exists`,
+      );
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -323,7 +341,6 @@ export class AdminService {
       select: { id: true, email: true, name: true, role: true },
     });
   }
-
 
   async getAllInstitutions(page: number = 1, pageSize: number = 20) {
     const skip = (page - 1) * pageSize;

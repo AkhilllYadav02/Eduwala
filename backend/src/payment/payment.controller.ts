@@ -17,7 +17,7 @@ import { Public } from '../auth/decorators/public.decorator';
 @Controller('payment')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
 export class PaymentController {
-  constructor(private readonly paymentService: PaymentService) { }
+  constructor(private readonly paymentService: PaymentService) {}
 
   /**
    * GET /payment

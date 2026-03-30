@@ -24,9 +24,7 @@ export class TestimonialService {
     }
 
     if (user.role !== Role.STUDENT) {
-      throw new UnauthorizedException(
-        'Only students can submit testimonials',
-      );
+      throw new UnauthorizedException('Only students can submit testimonials');
     }
 
     return this.prisma.testimonial.create({

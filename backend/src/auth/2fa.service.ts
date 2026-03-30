@@ -57,15 +57,15 @@ export class TwoFactorService {
         secret: secret,
         encoding: 'base32',
         token: token,
-        window: window, 
+        window: window,
       }) as unknown as boolean;
-      
+
       const currentTime = Math.floor(Date.now() / 1000);
       const currentToken = speakeasy.totp({
         secret: secret,
         encoding: 'base32',
       });
-      
+
       console.log('   [TOTP Debug] Current step token:', currentToken);
       console.log('   [TOTP Debug] Current timestamp:', currentTime);
       console.log('   Speakeasy result:', verified);

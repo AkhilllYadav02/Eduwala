@@ -26,9 +26,9 @@ export class LeadService {
 
   async findByInstitution(institutionId: string) {
     return this.prisma.lead.findMany({
-      where: { 
+      where: {
         institutionId,
-        status: { in: ['NEW', 'APPROVED'] } 
+        status: { in: ['NEW', 'APPROVED'] },
       },
       include: {
         course: {
@@ -38,7 +38,6 @@ export class LeadService {
       orderBy: { createdAt: 'desc' },
     });
   }
-
 
   async updateStatus(id: string, institutionId: string, status: string) {
     // Ensure the lead belongs to the institution
@@ -85,4 +84,3 @@ export class LeadService {
     });
   }
 }
-

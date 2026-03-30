@@ -32,4 +32,4 @@ import { existsSync, mkdirSync } from 'fs';
   ],
   controllers: [UploadController],
 })
-export class UploadModule { }
+export class UploadModule {}

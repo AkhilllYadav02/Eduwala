@@ -73,11 +73,14 @@ const institutionService = {
         return response.data;
     },
 
-    uploadImage: async (file: File) => {
+    uploadImage: async (token: string, file: File) => {
         const formData = new FormData();
         formData.append("image", file);
         const response = await axios.post(`${API_URL}/upload/image`, formData, {
-            headers: { "Content-Type": "multipart/form-data" }
+            headers: { 
+                "Content-Type": "multipart/form-data",
+                Authorization: `Bearer ${token}`
+            }
         });
         return response.data;
     }

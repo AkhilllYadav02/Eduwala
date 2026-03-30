@@ -15,7 +15,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) { }
+  constructor(private authService: AuthService) {}
 
   @Public()
   @Post('login')
@@ -115,7 +115,11 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Get('2fa/status')
   async get2FAStatus(@Request() req: any) {
-    return this.authService.check2FAStatus(req.user.id);
+    if (!req.user || !req.user.id) {
+      console.warn('❌ [AuthController] get2FAStatus called without valid req.user.id');
+      console.log('   Full req.user:', JSON.stringify(req.user));
+    }
+    return this.authService.check2FAStatus(req.user?.id);
   }
 
   /**

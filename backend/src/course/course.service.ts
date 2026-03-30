@@ -15,10 +15,7 @@ export class CourseService {
     const where: any = {};
     if (publishedOnly) {
       where.published = true;
-      where.OR = [
-        { institutionId: null },
-        { isApproved: true },
-      ];
+      where.OR = [{ institutionId: null }, { isApproved: true }];
     }
     if (isFeatured) where.isFeatured = true;
     if (institutionId) where.institutionId = institutionId;
@@ -34,7 +31,9 @@ export class CourseService {
       where: { id },
       include: {
         modules: { include: { videos: true } },
-        institution: { select: { name: true, image: true, institutionProfile: true } },
+        institution: {
+          select: { name: true, image: true, institutionProfile: true },
+        },
         _count: { select: { enrollments: true, leads: true } },
       },
     });
@@ -111,7 +110,7 @@ export class CourseService {
       };
     });
   }
-  
+
   async getInstitutionalShowcase() {
     return this.prisma.course.findMany({
       where: {
@@ -124,19 +123,22 @@ export class CourseService {
           select: {
             name: true,
             image: true,
-            institutionProfile: true
-          }
+            institutionProfile: true,
+          },
         },
         _count: {
-          select: { enrollments: true }
-        }
+          select: { enrollments: true },
+        },
       },
       orderBy: { createdAt: 'desc' },
-      take: 20
+      take: 20,
     });
   }
 
-  async getPendingInstitutionalCourses(page: number = 1, pageSize: number = 20) {
+  async getPendingInstitutionalCourses(
+    page: number = 1,
+    pageSize: number = 20,
+  ) {
     const skip = (page - 1) * pageSize;
     const where = {
       institutionId: { not: null },

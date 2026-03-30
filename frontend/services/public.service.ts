@@ -4,12 +4,14 @@ const publicService = {
     getFeaturedCourses: async () => {
         // Fetch published and featured courses.
         const response = await api.get('/course?publishedOnly=true&isFeatured=true');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getInstitutionalPrograms: async () => {
         const response = await api.get('/course/public/showcase');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getLandingSettings: async () => {
@@ -23,31 +25,37 @@ const publicService = {
         const response = await api.get('/settings');
         const settings = response.data;
         const landingSettings: Record<string, any> = {};
-        settings.forEach((s: any) => {
-            if (keys.includes(s.key)) {
-                if (s.key.includes('PARTNERS') || s.key.includes('FAQS')) {
-                    try {
-                        landingSettings[s.key] = JSON.parse(s.value);
-                    } catch {
-                        landingSettings[s.key] = [];
+
+        if (Array.isArray(settings)) {
+            settings.forEach((s: any) => {
+                if (keys.includes(s.key)) {
+                    if (s.key.includes('PARTNERS') || s.key.includes('FAQS')) {
+                        try {
+                            landingSettings[s.key] = JSON.parse(s.value);
+                        } catch {
+                            landingSettings[s.key] = [];
+                        }
+                    } else {
+                        landingSettings[s.key] = s.value;
                     }
-                } else {
-                    landingSettings[s.key] = s.value;
                 }
-            }
-        });
+            });
+        }
+
         return landingSettings;
     },
 
     getStats: async () => {
         const response = await api.get('/analytics/public-stats');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getCategories: async () => {
         // Call the dedicated categories endpoint
         const response = await api.get('/categories');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     subscribeToNewsletter: async (email: string) => {

@@ -1,4 +1,11 @@
-import { IsInt, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import {
+  IsInt,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  MinLength,
+} from 'class-validator';
 
 export class CreateTestimonialDto {
   @IsString()
@@ -11,4 +18,3 @@ export class CreateTestimonialDto {
   @Max(5)
   rating: number;
 }
-

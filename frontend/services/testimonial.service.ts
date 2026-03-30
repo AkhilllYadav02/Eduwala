@@ -26,13 +26,15 @@ export const testimonialService = {
 
     async getMine() {
         const response = await api.get("/testimonials/mine");
-        return response.data as TestimonialRecord[];
+        const data = response.data;
+        return (Array.isArray(data) ? data : []) as TestimonialRecord[];
     },
 
     async getAdmin(status?: TestimonialStatus | "ALL") {
         const query = status && status !== "ALL" ? `?status=${status}` : "";
         const response = await api.get(`/testimonials/admin${query}`);
-        return response.data as TestimonialRecord[];
+        const data = response.data;
+        return (Array.isArray(data) ? data : []) as TestimonialRecord[];
     },
 
     async updateStatus(id: string, data: { status: TestimonialStatus; adminNote?: string }) {
@@ -40,4 +42,3 @@ export const testimonialService = {
         return response.data as TestimonialRecord;
     }
 };
-

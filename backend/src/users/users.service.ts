@@ -7,7 +7,7 @@ export class UsersService {
   constructor(
     private prisma: PrismaService,
     private leadService: LeadService,
-  ) { }
+  ) {}
 
   async create(data: any) {
     return this.prisma.user.create({
@@ -35,25 +35,30 @@ export class UsersService {
   }
 
   async getStudentStats(id: string) {
-    const [user, enrollmentsCount, testResultsCount, completedCoursesCount] = await Promise.all([
-      this.prisma.user.findUnique({ where: { id }, select: { credits: true } }),
-      this.prisma.enrollment.count({ where: { userId: id } }),
-      this.prisma.testResult.count({ where: { userId: id } }),
-      this.prisma.courseProgress.count({
-        where: {
-          userId: id,
-          OR: [
-            { progressPercent: { gte: 100 } },
-            { completedAt: { not: null } }
-          ]
-        }
-      })
-    ]);
+    const [user, enrollmentsCount, testResultsCount, completedCoursesCount] =
+      await Promise.all([
+        this.prisma.user.findUnique({
+          where: { id },
+          select: { credits: true },
+        }),
+        this.prisma.enrollment.count({ where: { userId: id } }),
+        this.prisma.testResult.count({ where: { userId: id } }),
+        this.prisma.courseProgress.count({
+          where: {
+            userId: id,
+            OR: [
+              { progressPercent: { gte: 100 } },
+              { completedAt: { not: null } },
+            ],
+          },
+        }),
+      ]);
 
     return {
       currentCourses: enrollmentsCount,
       aiTestsTaken: testResultsCount,
-      certificationCredits: user?.credits || 0, 
+      certificationCredits: user?.credits || 0,
+      certificatesEarned: completedCoursesCount,
       learningHours: 0, // Placeholder for future logic
     };
   }
@@ -66,8 +71,8 @@ export class UsersService {
           include: {
             sections: {
               include: {
-                lessons: true
-              }
+                lessons: true,
+              },
             },
             progress: {
               where: { userId: id },

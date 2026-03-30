@@ -2,14 +2,14 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-    GraduationCap, 
-    ArrowRight, 
-    Building2, 
-    ChevronRight, 
-    Star, 
-    Clock, 
-    MapPin, 
+import {
+    GraduationCap,
+    ArrowRight,
+    Building2,
+    ChevronRight,
+    Star,
+    Clock,
+    MapPin,
     ExternalLink,
     ChevronLeft,
     Loader2
@@ -49,27 +49,27 @@ export function InstitutionalShowcase() {
             try {
                 const data = await publicService.getInstitutionalPrograms();
                 if (Array.isArray(data)) {
-                  const approvedPrograms = data.filter((course) => course.published && course.isApproved);
-                  // Group by institution
-                  const groupedMap = new Map();
-                  approvedPrograms.forEach(course => {
-                    const inst = course.institution;
-                    if (!inst) return;
-                    
-                    const instId = inst.id || inst.name;
-                    if (!groupedMap.has(instId)) {
-                      groupedMap.set(instId, {
-                        id: instId,
-                        name: inst.institutionProfile?.instituteName || inst.name,
-                        logo: inst.institutionProfile?.logo || inst.image,
-                        address: inst.institutionProfile?.address,
-                        description: inst.institutionProfile?.description,
-                        programs: []
-                      });
-                    }
-                    groupedMap.get(instId).programs.push(course);
-                  });
-                  setInstitutions(Array.from(groupedMap.values()));
+                    const approvedPrograms = data.filter((course) => course.published && course.isApproved);
+                    // Group by institution
+                    const groupedMap = new Map();
+                    approvedPrograms.forEach(course => {
+                        const inst = course.institution;
+                        if (!inst) return;
+
+                        const instId = inst.id || inst.name;
+                        if (!groupedMap.has(instId)) {
+                            groupedMap.set(instId, {
+                                id: instId,
+                                name: inst.institutionProfile?.instituteName || inst.name,
+                                logo: inst.institutionProfile?.logo || inst.image,
+                                address: inst.institutionProfile?.address,
+                                description: inst.institutionProfile?.description,
+                                programs: []
+                            });
+                        }
+                        groupedMap.get(instId).programs.push(course);
+                    });
+                    setInstitutions(Array.from(groupedMap.values()));
                 }
             } catch (error) {
                 console.error("Failed to fetch institutional programs", error);
@@ -112,7 +112,7 @@ export function InstitutionalShowcase() {
             <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/2 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
             <div className="container relative z-10">
-                <motion.div 
+                <motion.div
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true }}
@@ -129,16 +129,16 @@ export function InstitutionalShowcase() {
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-accent">Programs & Degrees.</span>
                         </motion.h2>
                     </div>
-                    
+
                     <motion.div variants={fadeInUp} className="flex items-center gap-3">
                         <div className="flex -space-x-3 mr-4">
                             {institutions.slice(0, 5).map((inst, i) => (
                                 <div key={i} className="h-10 w-10 rounded-full border-2 border-white bg-slate-50 flex items-center justify-center overflow-hidden shadow-sm">
-                                   {inst.logo ? (
-                                     <img src={inst.logo.startsWith('http') ? inst.logo : `${process.env.NEXT_PUBLIC_API_URL}${inst.logo}`} alt="" className="object-cover h-full w-full" />
-                                   ) : (
-                                     <Building2 size={16} className="text-slate-300" />
-                                   )}
+                                    {inst.logo ? (
+                                        <img src={inst.logo.startsWith('http') ? inst.logo : `${process.env.NEXT_PUBLIC_API_URL}${inst.logo}`} alt="" className="object-cover h-full w-full" />
+                                    ) : (
+                                        <Building2 size={16} className="text-slate-300" />
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -164,9 +164,9 @@ export function InstitutionalShowcase() {
                                         <div className="relative z-10 flex items-start justify-between">
                                             <div className="h-24 w-24 rounded-3xl bg-white border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
                                                 {currentInst.logo ? (
-                                                  <img src={currentInst.logo.startsWith('http') ? currentInst.logo : `${process.env.NEXT_PUBLIC_API_URL}${currentInst.logo}`} alt={currentInst.name} className="object-contain" />
+                                                    <img src={currentInst.logo.startsWith('http') ? currentInst.logo : `${process.env.NEXT_PUBLIC_API_URL}${currentInst.logo}`} alt={currentInst.name} className="object-contain" />
                                                 ) : (
-                                                  <Building2 size={40} className="text-slate-100" />
+                                                    <Building2 size={40} className="text-slate-100" />
                                                 )}
                                             </div>
                                             <Badge className="bg-white/20 backdrop-blur-md text-white border-none py-1.5 px-3 rounded-xl text-[9px] font-black uppercase tracking-widest">Campus verified</Badge>
@@ -204,18 +204,18 @@ export function InstitutionalShowcase() {
                                                 Explore Campus <ExternalLink size={14} />
                                             </Button>
                                             <div className="flex items-center gap-2">
-                                                <Button 
+                                                <Button
                                                     onClick={prev}
-                                                    size="icon" 
-                                                    variant="outline" 
+                                                    size="icon"
+                                                    variant="outline"
                                                     className="h-12 w-12 rounded-2xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
                                                 >
                                                     <ChevronLeft size={20} />
                                                 </Button>
-                                                <Button 
+                                                <Button
                                                     onClick={next}
-                                                    size="icon" 
-                                                    variant="outline" 
+                                                    size="icon"
+                                                    variant="outline"
                                                     className="h-12 w-12 rounded-2xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
                                                 >
                                                     <ChevronRight size={20} />
@@ -244,59 +244,59 @@ export function InstitutionalShowcase() {
                                     const programDescription = program.shortDesc || program.description;
                                     return (
                                         <Link key={program.id} href={`/courses/${program.id}`}>
-                                        <Card className="border border-slate-100 bg-white hover:border-primary/20 hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 rounded-[2rem] group/card">
-                                            <CardContent className="p-6 md:p-8 flex items-center gap-6">
-                                                <div className="relative h-20 w-20 md:h-24 md:w-24 rounded-2xl bg-slate-50 overflow-hidden flex-shrink-0 border border-slate-50 group-hover/card:scale-105 transition-transform duration-700">
-                                                    {program.thumbnail ? (
-                                                      <img src={program.thumbnail.startsWith('http') ? program.thumbnail : `${process.env.NEXT_PUBLIC_API_URL}${program.thumbnail}`} alt={program.title} className="object-cover h-full w-full" />
-                                                    ) : (
-                                                      <GraduationCap size={24} className="text-primary m-auto" />
-                                                    )}
-                                                </div>
-                                                <div className="flex-1 min-w-0 space-y-2">
-                                                    <div className="flex items-center gap-2">
-                                                        {program.category && (
-                                                            <>
-                                                                <Badge className="bg-accent/10 text-accent border-none py-0.5 px-2 rounded-lg text-[8px] font-black uppercase tracking-widest">{program.category}</Badge>
-                                                                {program.duration && <div className="h-1 w-1 rounded-full bg-slate-200" />}
-                                                            </>
-                                                        )}
-                                                        {program.duration && (
-                                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                                                                <Clock size={10} /> {program.duration}
-                                                            </p>
+                                            <Card className="border border-slate-100 bg-white hover:border-primary/20 hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 rounded-[2rem] group/card">
+                                                <CardContent className="p-6 md:p-8 flex items-center gap-6">
+                                                    <div className="relative h-20 w-20 md:h-24 md:w-24 rounded-2xl bg-slate-50 overflow-hidden flex-shrink-0 border border-slate-50 group-hover/card:scale-105 transition-transform duration-700">
+                                                        {program.thumbnail ? (
+                                                            <img src={program.thumbnail.startsWith('http') ? program.thumbnail : `${process.env.NEXT_PUBLIC_API_URL}${program.thumbnail}`} alt={program.title} className="object-cover h-full w-full" />
+                                                        ) : (
+                                                            <GraduationCap size={24} className="text-primary m-auto" />
                                                         )}
                                                     </div>
-                                                    <h4 className="text-lg font-black text-slate-900 tracking-tight group-hover/card:text-primary transition-colors truncate">{program.title}</h4>
-                                                    {programDescription && (
-                                                        <p className="text-xs text-slate-500 font-medium line-clamp-1">{programDescription}</p>
+                                                    <div className="flex-1 min-w-0 space-y-2">
+                                                        <div className="flex items-center gap-2">
+                                                            {program.category && (
+                                                                <>
+                                                                    <Badge className="bg-accent/10 text-accent border-none py-0.5 px-2 rounded-lg text-[8px] font-black uppercase tracking-widest">{program.category}</Badge>
+                                                                    {program.duration && <div className="h-1 w-1 rounded-full bg-slate-200" />}
+                                                                </>
+                                                            )}
+                                                            {program.duration && (
+                                                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                                                    <Clock size={10} /> {program.duration}
+                                                                </p>
+                                                            )}
+                                                        </div>
+                                                        <h4 className="text-lg font-black text-slate-900 tracking-tight group-hover/card:text-primary transition-colors truncate">{program.title}</h4>
+                                                        {programDescription && (
+                                                            <p className="text-xs text-slate-500 font-medium line-clamp-1">{programDescription}</p>
+                                                        )}
+                                                    </div>
+                                                    {showPrice && (
+                                                        <div className="hidden md:flex flex-col items-end gap-2 text-right">
+                                                            <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Fee</p>
+                                                            <p className="text-lg font-black text-slate-900 tracking-tighter">{formatCurrency(coursePrice)}</p>
+                                                            {program.creditReward > 0 && (
+                                                                <p className="text-[11px] text-slate-500">
+                                                                    Earn {program.creditReward} credits for mock tests.
+                                                                </p>
+                                                            )}
+                                                        </div>
                                                     )}
-                                                </div>
-                                                {showPrice && (
-                                                <div className="hidden md:flex flex-col items-end gap-2 text-right">
-                                                    <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest mb-1">Fee</p>
-                                                    <p className="text-lg font-black text-slate-900 tracking-tighter">{formatCurrency(coursePrice)}</p>
-                                                    {program.creditReward > 0 && (
-                                                        <p className="text-[11px] text-slate-500">
-                                                            Earn {program.creditReward} credits for mock tests.
-                                                        </p>
-                                                    )}
-                                                </div>
-                                                )}
-                                            </CardContent>
-                                        </Card>
-                                    </Link>
+                                                </CardContent>
+                                            </Card>
+                                        </Link>
                                     );
                                 })}
                             </motion.div>
                         </AnimatePresence>
-                        
+
                         <div className="pt-4 flex justify-center lg:justify-start">
-                           <Link href="/courses">
-                              <Button variant="ghost" className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 hover:bg-primary/10 h-12 px-8 rounded-2xl gap-3">
-                                Discover All Programs <ChevronRight size={16} />
-                              </Button>
-                           </Link>
+                            <Link href="/courses">
+                                <Button variant="ghost" className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 hover:bg-primary/10 h-12 px-8 rounded-2xl gap-3">
+                                    Discover All Programs <ChevronRight size={16} />
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </div>

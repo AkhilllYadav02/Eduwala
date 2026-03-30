@@ -70,14 +70,19 @@ export default function InstitutionProfile() {
 
         fetchProfile();
     }, [session]);
-
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
 
+        const accessToken = (session as any)?.user?.accessToken || (session as any)?.accessToken;
+        if (!accessToken) {
+            toast.error("Session expired, please login again");
+            return;
+        }
+
         setIsUploading(true);
         try {
-            const result = await institutionService.uploadImage(file);
+            const result = await institutionService.uploadImage(accessToken as string, file);
             setFormData(prev => ({ ...prev, logo: result.url }));
             toast.success("Identity logo updated");
         } catch (error) {
@@ -89,12 +94,16 @@ export default function InstitutionProfile() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const accessToken = (session as any)?.accessToken;
+        const accessToken = (session as any)?.user?.accessToken || (session as any)?.accessToken;
+        
+        if (!accessToken) {
+            toast.error("Security session missing. Please re-authenticate.");
+            return;
+        }
+
         setSaving(true);
         try {
-            if (accessToken) {
-                await institutionService.updateProfile(accessToken as string, formData);
-            }
+            await institutionService.updateProfile(accessToken as string, formData);
             toast.success("Core profile updated successfully");
         } catch (error) {
             toast.error("Failed to synchronize profile");

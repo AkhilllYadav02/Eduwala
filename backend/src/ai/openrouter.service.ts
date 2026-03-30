@@ -25,7 +25,9 @@ export class OpenRouterService {
   constructor(private configService: ConfigService) {
     const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
     if (!apiKey) {
-      this.logger.error('OPENROUTER_API_KEY not found in environment variables');
+      this.logger.error(
+        'OPENROUTER_API_KEY not found in environment variables',
+      );
       throw new Error('OPENROUTER_API_KEY is required');
     }
 
@@ -64,7 +66,7 @@ export class OpenRouterService {
 
       // Handle different response formats from OpenRouter SDK
       let textContent: string | null = null;
-      
+
       if ((response as any).content) {
         textContent = (response as any).content;
       } else if ((response as any).message?.content) {
@@ -111,7 +113,7 @@ Do NOT include any markdown code blocks or explanation, only the JSON object.`;
 
       // Handle different response formats from OpenRouter SDK
       let textContent: string | null = null;
-      
+
       if ((response as any).content) {
         textContent = (response as any).content;
       } else if ((response as any).message?.content) {
@@ -121,7 +123,10 @@ Do NOT include any markdown code blocks or explanation, only the JSON object.`;
       }
 
       if (!textContent) {
-        this.logger.error(`[JsonCompletion] Response structure:`, JSON.stringify(response, null, 2));
+        this.logger.error(
+          `[JsonCompletion] Response structure:`,
+          JSON.stringify(response, null, 2),
+        );
         throw new Error('No content in response - invalid structure');
       }
 
@@ -131,11 +136,14 @@ Do NOT include any markdown code blocks or explanation, only the JSON object.`;
         .replace(/```\n?/g, '')
         .trim();
 
-      this.logger.debug(`[JsonCompletion] Cleaned content: ${cleanedContent.substring(0, 100)}...`);
+      this.logger.debug(
+        `[JsonCompletion] Cleaned content: ${cleanedContent.substring(0, 100)}...`,
+      );
       const jsonResponse = JSON.parse(cleanedContent);
       return jsonResponse;
     } catch (error) {
-      this.logger.error(`[JsonCompletion] Error: ${error.message}`);
+      this.logger.error(`[JsonCompletion] JSON Parsing Error:`, error.message);
+      this.logger.error(`[JsonCompletion] Full error:`, error);
       throw error;
     }
   }
@@ -161,7 +169,7 @@ Do NOT include any markdown code blocks or explanation, only the JSON object.`;
 
       // Handle different response formats from OpenRouter SDK
       let textContent: string | null = null;
-      
+
       if ((response as any).content) {
         textContent = (response as any).content;
       } else if ((response as any).message?.content) {
@@ -247,10 +255,7 @@ Text: "${text}"`;
   /**
    * Summarize text
    */
-  async summarize(
-    text: string,
-    maxLength: number = 200,
-  ): Promise<string> {
+  async summarize(text: string, maxLength: number = 200): Promise<string> {
     try {
       const prompt = `Summarize the following text in maximum ${maxLength} characters:
 
@@ -268,10 +273,7 @@ ${text}`;
   /**
    * Translate text
    */
-  async translate(
-    text: string,
-    targetLanguage: string,
-  ): Promise<string> {
+  async translate(text: string, targetLanguage: string): Promise<string> {
     try {
       const prompt = `Translate the following text to ${targetLanguage}. Respond with ONLY the translated text, no explanations:
 
@@ -289,10 +291,7 @@ ${text}`;
   /**
    * Generate multiple variations of text
    */
-  async generateVariations(
-    text: string,
-    count: number = 3,
-  ): Promise<string[]> {
+  async generateVariations(text: string, count: number = 3): Promise<string[]> {
     try {
       const prompt = `Generate ${count} different variations/rewrites of the following text. 
 Return ONLY the variations separated by numbered lines (1. 2. 3. etc), no explanations:

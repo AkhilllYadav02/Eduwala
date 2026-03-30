@@ -16,12 +16,14 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     ]);
 
     const request = context.switchToHttp().getRequest();
-    console.log(`🛡️  [JwtAuthGuard] Checking route: ${request.method} ${request.url} (Public: ${isPublic})`);
+    console.log(
+      `🛡️  [JwtAuthGuard] Checking route: ${request.method} ${request.url} (Public: ${isPublic})`,
+    );
 
     if (isPublic) {
       return true;
     }
-    
+
     // Check Authorization header presence
     const authHeader = request.headers.authorization;
     if (!authHeader) {

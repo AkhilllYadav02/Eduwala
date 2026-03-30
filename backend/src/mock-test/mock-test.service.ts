@@ -12,7 +12,7 @@ export class MockTestService {
   constructor(
     private prisma: PrismaService,
     private aiService: AiService,
-  ) { }
+  ) {}
 
   private getCapByDuration(durationMinutes: number): number {
     if (durationMinutes <= 10) return 30;
@@ -48,8 +48,10 @@ export class MockTestService {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
-    
-    console.log(`[MockTest] generateTest request for user ${userId}. Credits: ${user?.credits}`);
+
+    console.log(
+      `[MockTest] generateTest request for user ${userId}. Credits: ${user?.credits}`,
+    );
 
     if (!user) {
       throw new BadRequestException(
@@ -65,7 +67,7 @@ export class MockTestService {
         message: 'Insufficient Credits',
         code: 'INSUFFICIENT_CREDITS',
         required: testCost,
-        current: user.credits
+        current: user.credits,
       };
     }
 
@@ -112,22 +114,49 @@ export class MockTestService {
     let generatedQuestions: any[] = [];
     try {
       console.log('[MockTest] Starting AI question generation...');
-      generatedQuestions = await this.aiService.generateMockTest(
+      const aiResponse = await this.aiService.generateMockTest(
         topic || user['targetExam'] || 'General Intelligence',
         difficulty || 'Medium',
         actualCount,
         userContext,
       );
-      console.log(`[MockTest] ✓ AI generated ${generatedQuestions.length} questions`);
+      
+      // Ensure response is an array
+      if (Array.isArray(aiResponse)) {
+        generatedQuestions = aiResponse;
+      } else if (aiResponse && typeof aiResponse === 'object') {
+        // Handle case where response is wrapped in an object
+        const responseObj = aiResponse as any;
+        if (Array.isArray(responseObj.questions)) {
+          generatedQuestions = responseObj.questions;
+        } else if (Array.isArray(responseObj.items)) {
+          generatedQuestions = responseObj.items;
+        } else if (Array.isArray(responseObj.data)) {
+          generatedQuestions = responseObj.data;
+        } else {
+          console.warn('[MockTest] AI response is not array-like:', aiResponse);
+          generatedQuestions = [];
+        }
+      } else {
+        console.warn('[MockTest] Unexpected AI response type:', typeof aiResponse);
+        generatedQuestions = [];
+      }
+      
+      console.log(
+        `[MockTest] ✓ AI generated ${generatedQuestions.length} questions`,
+      );
     } catch (e) {
       console.error('[MockTest] ✗ AI Generation error:', e.message);
-      console.error('[MockTest] Full error:', e);
+      console.error('[MockTest] Full error details:', e);
       generatedQuestions = [];
     }
 
     // If AI fails, log warning
-    if (generatedQuestions.length === 0) {
-      console.warn('[MockTest] No questions generated from AI, check API key and connection');
+    if (!Array.isArray(generatedQuestions) || generatedQuestions.length === 0) {
+      console.warn(
+        '[MockTest] No questions generated from AI, check API key and connection',
+      );
+      generatedQuestions = []; // Ensure it's an empty array
     }
 
     // Save questions to DB
@@ -148,12 +177,14 @@ export class MockTestService {
       savedQuestions.push(savedQ);
     }
 
-    console.log(`[MockTest] Saved ${savedQuestions.length} questions to database`);
-    
+    console.log(
+      `[MockTest] Saved ${savedQuestions.length} questions to database`,
+    );
+
     // Deduct credits (Cost per test: 7 credits)
     await this.prisma.user.update({
       where: { id: userId },
-      data: { credits: { decrement: 7 } }
+      data: { credits: { decrement: 7 } },
     });
 
     tracker.generated += savedQuestions.length;
@@ -303,14 +334,14 @@ export class MockTestService {
   async getUserHistory(userId: string) {
     const results = await (this.prisma.testResult as any).findMany({
       where: { userId },
-      include: { 
-        test: true, 
+      include: {
+        test: true,
         suggestedCourse: true,
         details: {
-          include: { question: true }
-        }
+          include: { question: true },
+        },
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
     });
 
     // Enrich with metadata analysis
@@ -436,11 +467,11 @@ export class MockTestService {
         averageScore:
           user.testResults.length > 0
             ? Math.round(
-              user.testResults.reduce(
-                (sum, t) => sum + (t.score / t.total) * 100,
-                0,
-              ) / user.testResults.length,
-            )
+                user.testResults.reduce(
+                  (sum, t) => sum + (t.score / t.total) * 100,
+                  0,
+                ) / user.testResults.length,
+              )
             : 0,
       }))
       .filter((u) => u.testsAttempted > 0)
@@ -551,7 +582,7 @@ export class MockTestService {
     const avgSuccessRate =
       totalQuestions > 0
         ? questionMetrics.reduce((sum, q) => sum + q.successRate, 0) /
-        totalQuestions
+          totalQuestions
         : 0;
 
     // Topics with average difficulty
@@ -622,7 +653,7 @@ export class MockTestService {
               0,
             ) /
               totalQuestions) *
-            100,
+              100,
           ) / 100,
       },
       questionMetrics,
@@ -645,7 +676,9 @@ export class MockTestService {
     });
 
     if (!user || user.testResults.length === 0) {
-      throw new BadRequestException('Insufficient test data for holistic analysis');
+      throw new BadRequestException(
+        'Insufficient test data for holistic analysis',
+      );
     }
 
     const historyData = user.testResults.map((r) => ({

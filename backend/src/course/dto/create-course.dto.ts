@@ -41,7 +41,7 @@ export class CreateCourseDto {
   @IsOptional()
   @IsBoolean()
   published?: boolean;
-  
+
   @IsOptional()
   @IsString()
   type?: string;

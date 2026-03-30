@@ -1,0 +1,1 @@
+﻿components/marketing/FeaturedCourses.tsx(181,44): error TS18048: 'course.creditReward' is possibly 'undefined'.

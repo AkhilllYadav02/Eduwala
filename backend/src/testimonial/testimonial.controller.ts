@@ -19,10 +19,7 @@ import { CreateTestimonialDto } from './dto/create-testimonial.dto';
 import { UpdateTestimonialStatusDto } from './dto/update-testimonial-status.dto';
 import { TestimonialService } from './testimonial.service';
 
-const ADMIN_ROLES: Role[] = [
-  Role.ADMIN,
-  Role.MARKETING_MANAGER,
-];
+const ADMIN_ROLES: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER];
 
 @Controller('testimonials')
 export class TestimonialController {
@@ -52,10 +49,7 @@ export class TestimonialController {
   @Roles(...ADMIN_ROLES)
   @Get('admin')
   getForAdmin(
-    @Query(
-      'status',
-      new ParseEnumPipe(TestimonialStatus, { optional: true }),
-    )
+    @Query('status', new ParseEnumPipe(TestimonialStatus, { optional: true }))
     status?: TestimonialStatus,
   ) {
     return this.testimonialService.getForAdmin(status);

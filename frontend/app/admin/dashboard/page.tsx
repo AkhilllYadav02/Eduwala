@@ -217,7 +217,7 @@ export default function AdminDashboard() {
                         </Select>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                        <div className="h-[250px] w-full mt-4">
+                        <div className="h-[300px] w-full mt-4 relative">
                             {revenueData.length > 0 ? (
                                 <ResponsiveContainer width="100%" height="100%">
                                     <AreaChart data={revenueData}>

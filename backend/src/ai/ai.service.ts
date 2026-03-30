@@ -171,13 +171,29 @@ Respond with this JSON structure:
         },
       });
 
-      const candidateArray = Array.isArray(result)
-        ? result
-        : Array.isArray((result as any)?.items)
-          ? (result as any).items
-          : Array.isArray((result as any)?.questions)
-            ? (result as any).questions
-            : [];
+      // Robustly extract array from various possible response formats
+      let candidateArray: any[] = [];
+      if (Array.isArray(result)) {
+        candidateArray = result;
+        this.logger.debug('[MockTestGen] Result is direct array');
+      } else if (result && typeof result === 'object') {
+        if (Array.isArray((result as any).questions)) {
+          candidateArray = (result as any).questions;
+          this.logger.debug('[MockTestGen] Result extracted from .questions');
+        } else if (Array.isArray((result as any).items)) {
+          candidateArray = (result as any).items;
+          this.logger.debug('[MockTestGen] Result extracted from .items');
+        } else if (Array.isArray((result as any).data)) {
+          candidateArray = (result as any).data;
+          this.logger.debug('[MockTestGen] Result extracted from .data');
+        } else {
+          this.logger.warn('[MockTestGen] Response object has no recognized array property', result);
+          candidateArray = [];
+        }
+      } else {
+        this.logger.warn('[MockTestGen] Unexpected result type:', typeof result);
+        candidateArray = [];
+      }
 
       const sanitized = candidateArray
         .filter(
@@ -312,7 +328,7 @@ Return ONLY valid JSON with no markdown:
       return result;
     } catch (error) {
       this.logger.error(`[DiagnosticPipeline] Failed: ${error.message}`);
-      
+
       // Generate intelligent fallback based on actual test performance
       const weakAreas: string[] = [];
       const strongAreas: string[] = [];
@@ -327,7 +343,10 @@ Return ONLY valid JSON with no markdown:
       avgTimePerQuestion /= testDetails.questionDetails.length || 1;
 
       // Group by topic
-      const topicStats: Record<string, { correct: number; total: number; avgTime: number }> = {};
+      const topicStats: Record<
+        string,
+        { correct: number; total: number; avgTime: number }
+      > = {};
       testDetails.questionDetails.forEach((q) => {
         if (!topicStats[q.topic]) {
           topicStats[q.topic] = { correct: 0, total: 0, avgTime: 0 };
@@ -350,9 +369,15 @@ Return ONLY valid JSON with no markdown:
       // Infer learning style
       let learningStyle = 'Analytical';
       if (correctCount / testDetails.questionDetails.length > 0.7) {
-        learningStyle = avgTimePerQuestion < 30 ? 'Fast Learner - Conceptual' : 'Thoughtful - Systematic';
+        learningStyle =
+          avgTimePerQuestion < 30
+            ? 'Fast Learner - Conceptual'
+            : 'Thoughtful - Systematic';
       } else {
-        learningStyle = avgTimePerQuestion > 60 ? 'Reflective Learner' : 'Practice-Based Learner';
+        learningStyle =
+          avgTimePerQuestion > 60
+            ? 'Reflective Learner'
+            : 'Practice-Based Learner';
       }
 
       // Fallback if no weak areas identified
@@ -360,7 +385,11 @@ Return ONLY valid JSON with no markdown:
         const failedTopics = Object.entries(topicStats)
           .filter(([, stats]) => stats.correct < stats.total)
           .map(([topic]) => `${topic}`);
-        weakAreas.push(...(failedTopics.length > 0 ? failedTopics : ['General Concept Clarity']));
+        weakAreas.push(
+          ...(failedTopics.length > 0
+            ? failedTopics
+            : ['General Concept Clarity']),
+        );
       }
 
       if (strongAreas.length === 0) {
@@ -369,8 +398,10 @@ Return ONLY valid JSON with no markdown:
 
       return {
         summary: `You scored ${score}/${total} (${percentage}%) on this test. Your performance indicates opportunities for growth, particularly in specific topic areas.`,
-        weakAreas: weakAreas.length > 0 ? weakAreas : ['Topic areas needing practice'],
-        strongAreas: strongAreas.length > 0 ? strongAreas : ['Foundational understanding'],
+        weakAreas:
+          weakAreas.length > 0 ? weakAreas : ['Topic areas needing practice'],
+        strongAreas:
+          strongAreas.length > 0 ? strongAreas : ['Foundational understanding'],
         learningStyle,
         recommendation: `Focus on structured practice in your weaker areas. Review the topics where you scored lower and consider remedial study sessions.`,
         suggestedCourse: availableCourses[0] ?? 'Foundational Course',
@@ -464,7 +495,9 @@ Your Analysis Strategy:
 Format the response in beautiful Markdown with clear headings and bullet points.`;
 
     try {
-      this.logger.log(`[HolisticJourney] Analyzing trajectory for ${userName}...`);
+      this.logger.log(
+        `[HolisticJourney] Analyzing trajectory for ${userName}...`,
+      );
       const response = await this.openRouter.generateCompletion(prompt, {
         temperature: 0.7,
         maxTokens: 2048,
@@ -472,7 +505,7 @@ Format the response in beautiful Markdown with clear headings and bullet points.
       return response;
     } catch (error) {
       this.logger.error(`[HolisticJourney] Failed: ${error.message}`);
-      return "Unable to synthesize your journey at this time. Keep taking tests to build a clearer profile!";
+      return 'Unable to synthesize your journey at this time. Keep taking tests to build a clearer profile!';
     }
   }
 
@@ -553,7 +586,10 @@ Format the response in beautiful Markdown with clear headings and bullet points.
     const knowledgeBase = kbConfig?.value ?? '';
 
     // Build message history for OpenRouter
-    const messages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }> = [
+    const messages: Array<{
+      role: 'user' | 'assistant' | 'system';
+      content: string;
+    }> = [
       {
         role: 'system',
         content: `${systemInstruction}\n\nKnowledge Base:\n${knowledgeBase}`,
@@ -668,9 +704,8 @@ Format the response in beautiful Markdown with clear headings and bullet points.
       return { ipAddress: null, sessions: [] };
     }
 
-    const ipAddress = (current.metadata as Record<string, unknown>).ipAddress as
-      | string
-      | undefined;
+    const ipAddress = (current.metadata as Record<string, unknown>)
+      .ipAddress as string | undefined;
 
     if (!ipAddress) {
       return { ipAddress: null, sessions: [] };
@@ -739,4 +774,3 @@ Format the response in beautiful Markdown with clear headings and bullet points.
     }
   }
 }
-

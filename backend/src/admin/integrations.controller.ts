@@ -17,7 +17,9 @@ export class IntegrationsController {
   }
 
   @Put()
-  async updateIntegrations(@Body() updateIntegrationsDto: UpdateIntegrationsDto) {
+  async updateIntegrations(
+    @Body() updateIntegrationsDto: UpdateIntegrationsDto,
+  ) {
     return this.integrationsService.updateIntegrations(updateIntegrationsDto);
   }
 }

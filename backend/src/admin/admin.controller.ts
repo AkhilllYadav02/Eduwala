@@ -17,6 +17,8 @@ import { PermissionsGuard } from '../auth/guards/permissions.guard';
 import { RequirePermissions } from '../auth/decorators/permissions.decorator';
 import { Role } from '@prisma/client';
 import { AuditLogService, AuditAction } from '../audit/audit-log.service';
+import { AnalyticsService } from '../analytics/analytics.service';
+import { Roles } from '../auth/decorators/roles.decorator';
 
 @Controller('admin')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
@@ -24,7 +26,8 @@ export class AdminController {
   constructor(
     private readonly adminService: AdminService,
     private readonly auditLogService: AuditLogService,
-  ) { }
+    private readonly analyticsService: AnalyticsService,
+  ) {}
 
   @Get('stats')
   @RequirePermissions('view:revenue')
@@ -56,7 +59,8 @@ export class AdminController {
   @Post('users')
   @RequirePermissions('manage:users')
   async createUser(
-    @Body() body: { email: string; password: string; name?: string; role?: string },
+    @Body()
+    body: { email: string; password: string; name?: string; role?: string },
     @Request() req: any,
   ) {
     const result = await this.adminService.createUser(body as any);
@@ -80,16 +84,18 @@ export class AdminController {
     const result = await this.adminService.deleteBulkUsers(body.ids);
 
     // Log the action for each deleted user
-    await Promise.all(body.ids.map(id =>
-      this.auditLogService.log({
-        adminId: req.user?.sub,
-        action: AuditAction.DELETE_USER,
-        resource: 'User',
-        resourceId: id,
-        status: 'SUCCESS',
-        request: req,
-      })
-    ));
+    await Promise.all(
+      body.ids.map((id) =>
+        this.auditLogService.log({
+          adminId: req.user?.sub,
+          action: AuditAction.DELETE_USER,
+          resource: 'User',
+          resourceId: id,
+          status: 'SUCCESS',
+          request: req,
+        }),
+      ),
+    );
 
     return result;
   }
@@ -182,10 +188,7 @@ export class AdminController {
     },
     @Request() req: any,
   ) {
-    const staffRoles: Role[] = [
-      Role.ADMIN,
-      Role.MARKETING_MANAGER,
-    ];
+    const staffRoles: Role[] = [Role.ADMIN, Role.MARKETING_MANAGER];
 
     if (!staffRoles.includes(body.role)) {
       throw new Error('Role must be a staff role (non-STUDENT)');
@@ -236,7 +239,10 @@ export class AdminController {
   }
   @Get('institutions')
   @RequirePermissions('view:users')
-  getInstitutions(@Query('page') page?: string, @Query('pageSize') pageSize?: string) {
+  getInstitutions(
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
+  ) {
     return this.adminService.getAllInstitutions(
       page ? parseInt(page) : 1,
       pageSize ? parseInt(pageSize) : 20,
@@ -309,5 +315,11 @@ export class AdminController {
     });
 
     return result;
+  }
+
+  @Get('alerts')
+  @Roles(Role.ADMIN)
+  getAlerts() {
+    return this.analyticsService.getAlerts();
   }
 }

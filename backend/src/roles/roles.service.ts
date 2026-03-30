@@ -40,8 +40,14 @@ const ALL_PERMISSIONS = [
   { key: 'view:course_performance', description: 'View enrollment stats' },
   { key: 'view:traffic_source', description: 'View traffic source data' },
   { key: 'view:login_history', description: 'View student login history' },
-  { key: 'view:contact_messages', description: 'View general contact inquiries' },
-  { key: 'manage:contact_messages', description: 'Update status/delete contact inquiries' },
+  {
+    key: 'view:contact_messages',
+    description: 'View general contact inquiries',
+  },
+  {
+    key: 'manage:contact_messages',
+    description: 'Update status/delete contact inquiries',
+  },
 ];
 
 // ─── Default Role → Permissions Matrix ─────────────────────────────────────────
@@ -61,17 +67,12 @@ const DEFAULT_ROLE_MATRIX: Partial<Record<Role, string[]>> = {
     'view:traffic_source',
     'manage:blog',
   ],
-  INSTITUTION: [
-    'view:courses',
-    'manage:courses',
-    'view:leads',
-    'manage:leads',
-  ],
+  INSTITUTION: ['view:courses', 'manage:courses', 'view:leads', 'manage:leads'],
 };
 
 @Injectable()
 export class RolesService implements OnModuleInit {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   // Seed default permissions + role mappings on startup
   async onModuleInit() {

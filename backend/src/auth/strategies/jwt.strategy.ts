@@ -11,9 +11,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private configService: ConfigService,
     private rolesService: RolesService,
   ) {
-    const secret = configService.get<string>('JWT_SECRET') || 'fallback_secret_change_me';
-    console.log('🔑 [JWT] Strategy initialized with secret (first 5 chars):', secret.substring(0, 5) + '...');
-    
+    const secret =
+      configService.get<string>('JWT_SECRET') || 'fallback_secret_change_me';
+    console.log(
+      '🔑 [JWT] Strategy initialized with secret (first 5 chars):',
+      secret.substring(0, 5) + '...',
+    );
+
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -22,12 +26,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: any) {
-    console.log('🔍 [JWT] Validating payload:', JSON.stringify({
-      sub: payload.sub,
-      email: payload.email,
-      role: payload.role,
-      exp: payload.exp ? new Date(payload.exp * 1000).toISOString() : 'none'
-    }));
+    console.log(
+      '🔍 [JWT] Validating payload:',
+      JSON.stringify({
+        sub: payload.sub,
+        email: payload.email,
+        role: payload.role,
+        exp: payload.exp ? new Date(payload.exp * 1000).toISOString() : 'none',
+      }),
+    );
 
     // Load permissions dynamically for the user's role
     let permissions: string[] = [];

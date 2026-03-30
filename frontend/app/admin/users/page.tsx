@@ -385,7 +385,7 @@ export default function UsersPage() {
                                     <div className="grid gap-2">
                                         <Label htmlFor="password">Password</Label>
                                         <Input id="password" name="password" type="text" required placeholder="Set a password for this staff member" />
-                                        <p className="text-xs text-muted-foreground">This password will be shown once in a toast ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â share it with the staff member immediately.</p>
+                                        <p className="text-xs text-muted-foreground">This password will be shown once in a toast — share it with the staff member immediately.</p>
                                     </div>
                                 </div>
                                 <DialogFooter>
@@ -514,7 +514,7 @@ export default function UsersPage() {
                                         <TableCell className="text-center hidden md:table-cell">
                                             <Badge variant="outline">{user.testsTaken || 0}</Badge>
                                         </TableCell>
-                                        <TableCell className="font-medium hidden xl:table-cell">ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹{(user.totalSpent || 0).toLocaleString()}</TableCell>
+                                        <TableCell className="font-medium hidden xl:table-cell">₹{(user.totalSpent || 0).toLocaleString()}</TableCell>
                                         <TableCell className="hidden sm:table-cell">
                                             <Badge
                                                 variant={

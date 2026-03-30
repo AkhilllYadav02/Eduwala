@@ -7,7 +7,7 @@ import { PrismaService } from '../prisma.service';
 import * as crypto from 'crypto';
 
 // Razorpay is a CommonJS module, so we use require
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+
 const Razorpay = require('razorpay');
 
 @Injectable()
@@ -137,7 +137,9 @@ export class PaymentService {
         where: { orderId: body.razorpayOrderId },
         data: { status: 'FAILED' },
       });
-      throw new BadRequestException('Invalid payment signature — possible fraud attempt.');
+      throw new BadRequestException(
+        'Invalid payment signature — possible fraud attempt.',
+      );
     }
 
     // Mark transaction as SUCCESS
@@ -159,18 +161,18 @@ export class PaymentService {
           data: { userId: body.userId, courseId: body.courseId },
         });
       }
-    } 
+    }
     // Handle credit recharge if courseId is NOT present (meaning it's a credit purchase)
     else if (body.userId) {
       // Find the transaction to get the original amount
       const tx = await this.prisma.transaction.findFirst({
-        where: { orderId: body.razorpayOrderId }
+        where: { orderId: body.razorpayOrderId },
       });
 
       if (tx) {
         let creditsToAdd = 0;
         const amount = Math.round(tx.amount);
-        
+
         if (amount === 399) creditsToAdd = 400;
         else if (amount === 599) creditsToAdd = 750;
         else if (amount === 799) creditsToAdd = 1200;
@@ -178,7 +180,7 @@ export class PaymentService {
         if (creditsToAdd > 0) {
           await this.prisma.user.update({
             where: { id: body.userId },
-            data: { credits: { increment: creditsToAdd } }
+            data: { credits: { increment: creditsToAdd } },
           });
         }
       }

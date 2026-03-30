@@ -23,7 +23,8 @@ export const studyAbroadService = {
   // Destinations API
   getDestinations: async () => {
     const response = await api.get('/study-abroad/destinations');
-    return response.data;
+    const data = response.data;
+    return Array.isArray(data) ? data : [];
   },
 
   getDestinationById: async (id: string) => {
@@ -33,7 +34,8 @@ export const studyAbroadService = {
 
   getProgramsByDestination: async (destinationId: string) => {
     const response = await api.get(`/study-abroad/destinations/${destinationId}/programs`);
-    return response.data;
+    const data = response.data;
+    return Array.isArray(data) ? data : [];
   },
 
   getProgramById: async (id: string) => {
@@ -48,7 +50,8 @@ export const studyAbroadService = {
       params,
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
-    return response.data;
+    const data = response.data;
+    return (data && typeof data === 'object') ? data : { leads: [], total: 0 };
   },
 
   getLeadById: async (id: string, token?: string) => {
@@ -76,7 +79,8 @@ export const studyAbroadService = {
     const response = await api.get('/study-abroad/admin/leads-stats', {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
-    return response.data;
+    const data = response.data;
+    return (data && typeof data === 'object') ? data : {};
   },
 
   // Destinations Admin endpoints
@@ -89,7 +93,8 @@ export const studyAbroadService = {
     const response = await api.get('/study-abroad/admin/destinations', {
       params: { includeInactive }
     });
-    return response.data;
+    const data = response.data;
+    return Array.isArray(data) ? data : [];
   },
 
   updateDestination: async (id: string, data: any) => {
@@ -104,12 +109,14 @@ export const studyAbroadService = {
 
   getDestinationStats: async () => {
     const response = await api.get('/study-abroad/admin/destination-stats');
-    return response.data;
+    const data = response.data;
+    return (data && typeof data === 'object') ? data : {};
   },
 
   getLeadsByDestination: async (destinationId: string) => {
     const response = await api.get(`/study-abroad/admin/destinations/${destinationId}/leads`);
-    return response.data;
+    const data = response.data;
+    return Array.isArray(data) ? data : [];
   },
 
   // Programs Admin endpoints
@@ -136,6 +143,7 @@ export const studyAbroadService = {
 
   getConversionsByLead: async (leadId: string) => {
     const response = await api.get(`/study-abroad/admin/conversions/${leadId}`);
-    return response.data;
+    const data = response.data;
+    return Array.isArray(data) ? data : [];
   },
 };

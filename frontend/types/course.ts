@@ -18,11 +18,24 @@ export interface ICourse {
     description: string;
     price: number;
     category: string;
-    thumbnail?: string;
+    thumbnail?: string | null;
     instructor: string;
     duration?: string;
     videoUrl?: string;
     published: boolean;
+    isFeatured?: boolean;
+    isApproved?: boolean;
+    creditReward?: number;
+    shortDesc?: string;
+    fullDesc?: string;
+    studentsCount?: number;
+    rating?: number;
+    mode?: string;
+    location?: string;
+    status?: string;
+    type?: string;
+    level?: string;
+    highlights?: string[];
     createdAt: string | Date;
     updatedAt: string | Date;
     modules?: IModule[];
@@ -30,14 +43,12 @@ export interface ICourse {
         enrollments: number;
     };
     // Properites not in DB but used in UI (mapped/mocked)
-    rating?: number;
     reviews?: number;
     students?: number;
 
     lessons?: number;
     originalPrice?: number;
     language?: string;
-    level?: string;
     whatYouWillLearn?: string[];
     curriculum?: {
         title: string;

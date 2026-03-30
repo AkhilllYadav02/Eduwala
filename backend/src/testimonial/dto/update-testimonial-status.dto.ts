@@ -10,4 +10,3 @@ export class UpdateTestimonialStatusDto {
   @MaxLength(500)
   adminNote?: string;
 }
-

@@ -12,7 +12,7 @@ import { Public } from '../auth/decorators/public.decorator';
 
 @Controller('mock-test')
 export class MockTestController {
-  constructor(private readonly mockTestService: MockTestService) { }
+  constructor(private readonly mockTestService: MockTestService) {}
 
   @Public()
   @Get('generate')

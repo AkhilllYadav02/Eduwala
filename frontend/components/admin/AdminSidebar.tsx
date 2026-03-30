@@ -308,7 +308,7 @@ export function AdminSidebar() {
             </div>
 
             {/* Nav */}
-            <div className="flex-1 py-4 flex flex-col gap-6 px-2 overflow-y-auto">
+            <div className="flex-1 py-4 pb-8 flex flex-col gap-6 px-2 overflow-y-auto custom-scrollbar">
                 {visibleSections.map((section) => (
                     <div key={section.label} className="space-y-1">
                         <div className="px-4 mb-2">

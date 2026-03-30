@@ -11,4 +11,4 @@ import { LeadModule } from '../lead/lead.module';
   providers: [UsersService],
   exports: [UsersService],
 })
-export class UsersModule { }
+export class UsersModule {}

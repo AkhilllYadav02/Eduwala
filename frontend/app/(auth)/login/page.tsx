@@ -177,7 +177,7 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             email: { value: string };
             password: { value: string };
         };
-        const emailVal = target.email.value;
+        const emailVal = (target.email.value || '').trim();
         const password = target.password.value;
         setEmail(emailVal);
 

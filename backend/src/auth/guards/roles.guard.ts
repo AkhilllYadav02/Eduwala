@@ -25,8 +25,10 @@ export class RolesGuard implements CanActivate {
 
     // Temporary fix for development: Grant STUDENT role for /testimonials/mine
     if (path === '/testimonials/mine' && user.role !== Role.STUDENT) {
-        console.log('⚠️ [RolesGuard] TEMPORARY: Granting STUDENT role for /testimonials/mine');
-        user.role = Role.STUDENT;
+      console.log(
+        '⚠️ [RolesGuard] TEMPORARY: Granting STUDENT role for /testimonials/mine',
+      );
+      user.role = Role.STUDENT;
     }
 
     console.log(

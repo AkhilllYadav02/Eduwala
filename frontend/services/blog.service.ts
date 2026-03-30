@@ -34,26 +34,29 @@ const blogService = {
     // Public endpoints
     getPublishedBlogs: async (): Promise<Blog[]> => {
         const response = await api.get('/blog');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
-    getBlogBySlug: async (slug: string): Promise<Blog> => {
+    getBlogBySlug: async (slug: string): Promise<Blog | null> => {
         const response = await api.get(`/blog/slug/${slug}`);
         return response.data;
     },
 
     getBlogsByCategory: async (category: string): Promise<Blog[]> => {
         const response = await api.get(`/blog/category/${category}`);
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     // Admin endpoints
     getAllBlogs: async (): Promise<Blog[]> => {
         const response = await api.get('/blog/admin/all');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
-    getBlogById: async (id: string): Promise<Blog> => {
+    getBlogById: async (id: string): Promise<Blog | null> => {
         const response = await api.get(`/blog/${id}`);
         return response.data;
     },

@@ -11,7 +11,12 @@ export class EncryptionService implements OnModuleInit {
     const secretKey = process.env.ENCRYPTION_KEY;
     const secretIv = process.env.ENCRYPTION_IV;
 
-    if (!secretKey || !secretIv || secretKey.length !== 64 || secretIv.length !== 32) {
+    if (
+      !secretKey ||
+      !secretIv ||
+      secretKey.length !== 64 ||
+      secretIv.length !== 32
+    ) {
       throw new Error(
         'ENCRYPTION_KEY (64 hex chars) and ENCRYPTION_IV (32 hex chars) must be set in environment variables.',
       );

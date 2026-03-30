@@ -20,6 +20,7 @@ export default function UserDashboard() {
         currentCourses: 0,
         aiTestsTaken: 0,
         certificationCredits: 0,
+        certificatesEarned: 0,
         learningHours: 0
     });
     const [courses, setCourses] = useState<Enrollment[]>([]);
@@ -89,6 +90,7 @@ export default function UserDashboard() {
 
     // Generate SVG path for smooth curve
     const getPath = (points: number[], width: number, height: number) => {
+        if (points.length < 2) return "";
         const stepX = width / (points.length - 1);
         const data = points.map((p, i) => ({ x: i * stepX, y: height - (p / maxVal) * height }));
 
@@ -112,7 +114,7 @@ export default function UserDashboard() {
         },
         {
             title: "Certificates Earned",
-            value: stats.certificationCredits.toString(),
+            value: (stats.certificatesEarned ?? 0).toString(),
             icon: Trophy,
             color: "text-amber-500",
             bg: "bg-amber-50/50",
@@ -120,22 +122,22 @@ export default function UserDashboard() {
             trend: "Top 5%"
         },
         {
+            title: "Credits / Skill Points",
+            value: (stats.certificationCredits ?? 0).toString(),
+            icon: Zap,
+            color: "text-purple-500",
+            bg: "bg-purple-50/50",
+            border: "border-purple-100",
+            trend: "Ready to use"
+        },
+        {
             title: "Learning Hours",
-            value: stats.learningHours.toString(),
+            value: (stats.learningHours ?? 0).toString(),
             icon: Clock,
             color: "text-emerald-500",
             bg: "bg-emerald-50/50",
             border: "border-emerald-100",
             trend: "+2.5h today"
-        },
-        {
-            title: "Skill Points",
-            value: (stats.aiTestsTaken * 150).toString(),
-            icon: Zap,
-            color: "text-purple-500",
-            bg: "bg-purple-50/50",
-            border: "border-purple-100",
-            trend: "+450 pts"
         },
     ];
 
@@ -144,7 +146,7 @@ export default function UserDashboard() {
             initial="initial"
             animate="animate"
             variants={staggerContainer}
-            className="space-y-5 p-4 md:p-6 max-w-[1400px] mx-auto"
+            className="space-y-5 p-4 md:p-6 max-w-350 mx-auto"
         >
             {/* Header Section */}
             <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10">
@@ -154,7 +156,7 @@ export default function UserDashboard() {
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Dashboard</span>
                     </div>
                     <h1 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight leading-tight">
-                        Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">{session?.user?.name?.split(' ')[0] || 'Scholar'}</span>!
+                        Welcome back, <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-blue-600">{session?.user?.name?.split(' ')[0] || 'Scholar'}</span>!
                     </h1>
                     <p className="text-xs text-muted-foreground mt-1 font-medium max-w-lg">
                         It&apos;s great to see you again. Check out your latest progress and recommendations below.
@@ -287,7 +289,7 @@ export default function UserDashboard() {
                                 [1, 2].map(i => <div key={i} className="h-16 bg-gray-50 animate-pulse rounded-xl" />)
                             ) : courses.length > 0 ? (
                                 courses.slice(0, 3).map((enrollment, index) => (
-                                    <div key={enrollment.id} className="group flex items-center gap-3 p-2.5 bg-white border border-gray-100 rounded-[16px] hover:shadow-sm hover:border-primary/20 transition-all duration-300 relative overflow-hidden">
+                                    <div key={enrollment.id} className="group flex items-center gap-3 p-2.5 bg-white border border-gray-100 rounded-2xl hover:shadow-sm hover:border-primary/20 transition-all duration-300 relative overflow-hidden">
                                         <div className="h-14 w-20 rounded-lg bg-gray-50 overflow-hidden relative shrink-0 shadow-sm">
                                             {enrollment.course.thumbnail ? (
                                                 <Image src={enrollment.course.thumbnail} width={80} height={56} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={enrollment.course.title} />
@@ -326,7 +328,7 @@ export default function UserDashboard() {
                                     </div>
                                 ))
                             ) : (
-                                <div className="text-center p-5 bg-white rounded-[16px] border border-dashed border-gray-200">
+                                <div className="text-center p-5 bg-white rounded-2xl border border-dashed border-gray-200">
                                     <div className="h-10 w-10 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
                                         <BookOpen className="h-5 w-5" />
                                     </div>
@@ -357,7 +359,7 @@ export default function UserDashboard() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {abroadCourses.slice(0, 4).map((course, index) => (
                                     <Link href={`/courses/${course.id}`} key={course.id} className="block group">
-                                        <Card className="border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 rounded-[16px] overflow-hidden h-full flex flex-col bg-white">
+                                        <Card className="border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 rounded-2xl overflow-hidden h-full flex flex-col bg-white">
                                             <div className="h-32 w-full bg-gray-50 relative overflow-hidden shrink-0">
                                                 {course.thumbnail ? (
                                                     <Image src={course.thumbnail} width={400} height={225} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={course.title} />
@@ -398,10 +400,10 @@ export default function UserDashboard() {
                 <div className="lg:col-span-4 space-y-5">
                     {/* Premium Card */}
                     <motion.div variants={fadeInUp}>
-                        <Card className="border-none shadow-lg shadow-blue-900/5 bg-gradient-to-br from-[#2D2B5A] to-[#1a1936] text-white rounded-[20px] overflow-hidden relative min-h-[220px] flex flex-col justify-between">
+                        <Card className="border-none shadow-lg shadow-blue-900/5 bg-linear-to-br from-[#2D2B5A] to-[#1a1936] text-white rounded-[20px] overflow-hidden relative min-h-55 flex flex-col justify-between">
                             {/* Abstract Shapes */}
                             <div className="absolute top-0 right-0 w-48 h-48 bg-primary/30 rounded-full blur-[50px] -mr-12 -mt-12 pointer-events-none" />
-                            <div className="absolute bottom-0 left-0 w-24 h-24 bg-purple-500/20 rounded-full blur-[40px] -ml-6 -mb-6 pointer-events-none" />
+                            <div className="absolute bottom-0 left-0 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl -ml-6 -mb-6 pointer-events-none" />
 
                             <CardContent className="p-5 relative z-10 h-full flex flex-col">
                                 <div className="flex items-center gap-2 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-2">

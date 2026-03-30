@@ -30,7 +30,10 @@ async function bootstrap() {
         /^http:\/\/localhost:\d+$/.test(origin) ||
         /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
 
-      callback(isLocalDevOrigin ? null : new Error('Not allowed by CORS'), isLocalDevOrigin);
+      callback(
+        isLocalDevOrigin ? null : new Error('Not allowed by CORS'),
+        isLocalDevOrigin,
+      );
     },
     credentials: true,
   });

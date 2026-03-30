@@ -25,7 +25,7 @@ export class AuthService {
     private prisma: PrismaService,
     private rolesService: RolesService,
     private otpService: OtpService,
-  ) { }
+  ) {}
 
   async validateUser(email: string, pass: string): Promise<any> {
     console.log('🔍 [AUTH] Validating user:', email);
@@ -102,11 +102,27 @@ export class AuthService {
    * Check 2FA status for a user
    */
   async check2FAStatus(userId: string) {
-    const user = await this.usersService.findOne(userId);
-    return {
-      twoFactorEnabled: user?.twoFactorEnabled || false,
-      message: user?.twoFactorEnabled ? '2FA is enabled' : '2FA is not enabled',
-    };
+    if (!userId) {
+      console.warn('⚠️ [AuthService] check2FAStatus called with missing userId');
+      return {
+        twoFactorEnabled: false,
+        message: '2FA status unavailable (missing user ID)',
+      };
+    }
+
+    try {
+      const user = await this.usersService.findOne(userId);
+      return {
+        twoFactorEnabled: user?.twoFactorEnabled || false,
+        message: user?.twoFactorEnabled ? '2FA is enabled' : '2FA is not enabled',
+      };
+    } catch (error) {
+      console.error('❌ [AuthService] Error checking 2FA status:', error);
+      return {
+        twoFactorEnabled: false,
+        message: '2FA status unavailable',
+      };
+    }
   }
 
   /**
@@ -145,9 +161,7 @@ export class AuthService {
       if (!isValid) {
         console.warn('❌ [2FA] Verification failed for user:', user.email);
         console.warn('   Server Time:', new Date().toISOString());
-        throw new BadRequestException(
-          'Invalid 2FA code (Verification failed)',
-        );
+        throw new BadRequestException('Invalid 2FA code (Verification failed)');
       }
 
       // Update user verification status
@@ -324,14 +338,19 @@ export class AuthService {
       throw new ConflictException('Email already exists');
     }
 
-    const hashedPassword = data.password ? await bcrypt.hash(data.password, 10) : undefined;
-    
+    const hashedPassword = data.password
+      ? await bcrypt.hash(data.password, 10)
+      : undefined;
+
     // Explicitly pick only User model fields to avoid Prisma errors
     const userData = {
       email: data.email,
       name: data.name,
       phone: data.phone,
-      role: data.role && ['STUDENT', 'INSTITUTION'].includes(data.role) ? data.role : 'STUDENT',
+      role:
+        data.role && ['STUDENT', 'INSTITUTION'].includes(data.role)
+          ? data.role
+          : 'STUDENT',
       password: hashedPassword,
     };
 

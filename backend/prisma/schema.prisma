@@ -28,7 +28,7 @@ model User {
   twoFactorEnabled  Boolean            @default(false)
   twoFactorSecret   String?
   twoFactorVerified Boolean            @default(false)
-  credits           Int                @default(21)
+  credits           Int                @default(0)
   image             String?
   phone             String?            @unique
   bookings          Booking[]

@@ -92,10 +92,7 @@ export class IntegrationsService implements OnModuleInit {
 
   async findAll(role?: Role) {
     return this.prisma.integration.findMany({
-      where:
-        role && role !== Role.ADMIN
-          ? { visibleToRole: role }
-          : undefined,
+      where: role && role !== Role.ADMIN ? { visibleToRole: role } : undefined,
       orderBy: { name: 'asc' },
     });
   }
@@ -138,7 +135,7 @@ export class IntegrationsService implements OnModuleInit {
     const integration = await this.findBySlug(slug);
     if (!integration.apiKeyRef) return {};
 
-    const keys = integration.apiKeyRef.split(',').map(k => k.trim());
+    const keys = integration.apiKeyRef.split(',').map((k) => k.trim());
     const secrets: Record<string, string> = {};
 
     for (const key of keys) {
@@ -163,7 +160,7 @@ export class IntegrationsService implements OnModuleInit {
     const integration = await this.findBySlug(slug);
     if (!integration.apiKeyRef) return { message: 'No secrets to update' };
 
-    const allowedKeys = integration.apiKeyRef.split(',').map(k => k.trim());
+    const allowedKeys = integration.apiKeyRef.split(',').map((k) => k.trim());
 
     for (const key of allowedKeys) {
       if (data[key] !== undefined && data[key] !== '') {

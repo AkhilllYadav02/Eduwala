@@ -3,47 +3,63 @@ import api from './../lib/api';
 const adminService = {
     checkApiHealth: async () => {
         const response = await api.get('/');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getDashboardStats: async () => {
         const response = await api.get('/analytics/stats');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getRecentActivity: async () => {
         const response = await api.get('/analytics/activity');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getRevenueAnalytics: async (days: number = 30) => {
         const response = await api.get(`/analytics/revenue?days=${days}`);
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getFinancialDashboard: async () => {
         const response = await api.get('/analytics/financial');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getEngagementMetrics: async () => {
         const response = await api.get('/analytics/engagement');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getSystemHealth: async () => {
         const response = await api.get('/analytics/system');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getAlerts: async () => {
-        const response = await api.get('/analytics/alerts');
-        return response.data;
+        try {
+            const response = await api.get('/admin/alerts');
+            const data = response.data;
+            if (Array.isArray(data)) return data;
+            if (data && typeof data === 'object' && Array.isArray(data.alerts)) return data.alerts;
+            return [];
+        } catch (error) {
+            console.error('❌ [AdminService] Error fetching alerts:', error);
+            return [];
+        }
     },
 
     getUsers: async (page: number = 1, pageSize: number = 20) => {
         const response = await api.get(`/admin/users?page=${page}&pageSize=${pageSize}`);
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : { users: [], total: 0 };
     },
 
     getUserById: async (id: string) => {
@@ -53,7 +69,8 @@ const adminService = {
 
     getInstitutions: async (page: number = 1, pageSize: number = 20) => {
         const response = await api.get(`/admin/institutions?page=${page}&pageSize=${pageSize}`);
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : { institutions: [], total: 0 };
     },
 
     getInstitutionById: async (id: string) => {
@@ -68,17 +85,20 @@ const adminService = {
 
     getUserDemographics: async () => {
         const response = await api.get('/admin/demographics');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getCourses: async (publishedOnly = false) => {
         const response = await api.get(`/course?publishedOnly=${publishedOnly}`);
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getPendingInstitutionCourses: async (page: number = 1, pageSize: number = 20) => {
         const response = await api.get(`/admin/courses/pending-institutional?page=${page}&pageSize=${pageSize}`);
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : { courses: [], total: 0 };
     },
 
     approveInstitutionCourse: async (id: string, data: { creditReward?: number; publish?: boolean }) => {
@@ -88,11 +108,13 @@ const adminService = {
 
     getCourseAnalytics: async () => {
         const response = await api.get('/course/admin/analytics');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
     getCourseVideoEngagement: async () => {
         const response = await api.get('/course/admin/video-engagement');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     createCourse: async (courseData: any) => {
@@ -102,32 +124,38 @@ const adminService = {
 
     getTransactions: async () => {
         const response = await api.get('/payment');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getPaymentHealth: async () => {
         const response = await api.get('/payment/admin/health');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getCounsellorPerformance: async () => {
         const response = await api.get('/counselling/admin/performance');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getQuestionEffectiveness: async () => {
         const response = await api.get('/mock-test/admin/question-effectiveness');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getDiagnosticResults: async () => {
         const response = await api.get('/mock-test/all-results');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getSettings: async () => {
         const response = await api.get('/settings');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     updateSetting: async (key: string, value: any) => {
@@ -142,7 +170,8 @@ const adminService = {
 
     getCoupons: async () => {
         const response = await api.get('/coupon');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     createCoupon: async (data: any) => {
@@ -172,7 +201,8 @@ const adminService = {
 
     getNewsletterSubscribers: async () => {
         const response = await api.get('/newsletter');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     addNewsletterSubscriber: async (email: string) => {
@@ -250,7 +280,8 @@ const adminService = {
 
     getVideos: async () => {
         const response = await api.get('/video-library');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     addVideo: async (data: any) => {
@@ -265,7 +296,8 @@ const adminService = {
 
     getCmsPages: async () => {
         const response = await api.get('/cms');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     createCmsPage: async (data: any) => {
@@ -285,47 +317,56 @@ const adminService = {
 
     getAnalyticsStats: async () => {
         const response = await api.get('/analytics/stats');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getAnalyticsActivity: async () => {
         const response = await api.get('/analytics/activity');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getAnalyticsRevenue: async (days: number = 30) => {
         const response = await api.get(`/analytics/revenue?days=${days}`);
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getUserInsights: async () => {
         const response = await api.get('/analytics/users');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getCoursePerformance: async () => {
         const response = await api.get('/analytics/courses');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getTestAnalytics: async () => {
         const response = await api.get('/mock-test/analytics');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getDetailedRevenue: async () => {
         const response = await api.get('/analytics/revenue/detailed');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getUserChurnAnalysis: async () => {
         const response = await api.get('/admin/users/churn/analysis');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     getCouponAnalytics: async () => {
         const response = await api.get('/coupon/admin/analytics');
-        return response.data;
+        const data = response.data;
+        return (data && typeof data === 'object') ? data : {};
     },
 
     sendNewsletter: async (data: { subject: string; content: string }) => {
@@ -360,8 +401,14 @@ const adminService = {
     },
 
     get2FAStatus: async () => {
-        const response = await api.get('/auth/2fa/status');
-        return response.data;
+        try {
+            const response = await api.get('/auth/2fa/status');
+            const data = response.data;
+            return (data && typeof data === 'object') ? data : {};
+        } catch (error) {
+            console.error('❌ [AdminService] Error fetching 2FA status:', error);
+            return { twoFactorEnabled: false };
+        }
     },
 
     // Landing Page CMS Methods
@@ -377,11 +424,13 @@ const adminService = {
         const settings = response.data;
         // Filter for landing page specific keys and format them
         const landingSettings: Record<string, string> = {};
-        settings.forEach((s: any) => {
-            if (keys.includes(s.key)) {
-                landingSettings[s.key] = s.value;
-            }
-        });
+        if (Array.isArray(settings)) {
+            settings.forEach((s: any) => {
+                if (keys.includes(s.key)) {
+                    landingSettings[s.key] = s.value;
+                }
+            });
+        }
         return landingSettings;
     },
 
@@ -415,7 +464,8 @@ const adminService = {
     // ─── Categories ────────────────────────────────────────────────────────────
     getCategories: async () => {
         const response = await api.get('/categories');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     createCategory: async (data: { name: string; description?: string }) => {
@@ -436,7 +486,8 @@ const adminService = {
     // ─── Course Sections ────────────────────────────────────────────────────────
     getCourseSections: async (courseId: string) => {
         const response = await api.get(`/courses/${courseId}/sections`);
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     createSection: async (data: { courseId: string; title: string; orderNumber?: number; isPublished?: boolean }) => {
@@ -457,7 +508,8 @@ const adminService = {
     // ─── Lessons ───────────────────────────────────────────────────────────────
     getSectionLessons: async (sectionId: string) => {
         const response = await api.get(`/sections/${sectionId}/lessons`);
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     createLesson: async (data: { sectionId: string; title: string; videoUrl?: string; duration?: number; isPreview?: boolean; orderNumber?: number }) => {
@@ -478,7 +530,8 @@ const adminService = {
     // ─── Role Management (RBAC) ────────────────────────────────────────────────
     getRoles: async () => {
         const response = await api.get('/admin/roles');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     updateRolePermissions: async (role: string, permissions: string[]) => {
@@ -494,7 +547,8 @@ const adminService = {
     // ─── Integrations ────────────────────────────────────────────────────────────
     getIntegrations: async () => {
         const response = await api.get('/admin/integrations');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     toggleIntegration: async (id: string) => {
@@ -519,18 +573,21 @@ const adminService = {
 
     getTrafficSources: async () => {
         const response = await api.get('/traffic/sources');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     getTrafficTrends: async () => {
         const response = await api.get('/traffic/trends');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     // ─── Lead Management ────────────────────────────────────────────────────────
     getAllLeads: async () => {
         const response = await api.get('/lead/admin/all');
-        return response.data;
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
     },
 
     updateLeadStatus: async (id: string, status: string) => {
@@ -538,6 +595,5 @@ const adminService = {
         return response.data;
     },
 };
-
 
 export default adminService;

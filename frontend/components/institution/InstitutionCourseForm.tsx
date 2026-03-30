@@ -91,7 +91,8 @@ export default function InstitutionCourseForm({ initialData, onSuccess, onCancel
 
         setIsUploading(true);
         try {
-            const result = await institutionService.uploadImage(file);
+            const accessToken = (session as any)?.user?.accessToken || (session as any)?.accessToken;
+            const result = await institutionService.uploadImage(accessToken as string, file);
             setFormData(prev => ({ ...prev, thumbnail: result.url }));
             toast.success("Banner uploaded");
         } catch (error) {

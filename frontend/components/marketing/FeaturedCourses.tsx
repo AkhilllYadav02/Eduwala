@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -9,25 +9,10 @@ import { useEffect, useState, useMemo } from "react";
 import publicService from "@/services/public.service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGsapFadeUp, useGsapStagger } from "@/hooks/useGsapAnimation";
-
-interface Course {
-    id: string;
-    title: string;
-    description: string;
-    price: number;
-    category: string;
-    thumbnail: string | null;
-    instructor: string;
-    published: boolean;
-    createdAt: string;
-    updatedAt: string;
-    _count?: {
-        enrollments: number;
-    };
-}
+import { ICourse } from "@/types/course";
 
 export function FeaturedCourses() {
-    const [courses, setCourses] = useState<Course[]>([]);
+    const [courses, setCourses] = useState<ICourse[]>([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("All Courses");
 
@@ -70,7 +55,7 @@ export function FeaturedCourses() {
     return (
         <section className="py-12 md:py-16 bg-muted/30 relative overflow-hidden">
             {/* Background decorative elements */}
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black_70%,transparent_100%)] opacity-30 pointer-events-none" />
+            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[20px_20px] mask-[radial-gradient(ellipse_60%_60%_at_50%_0%,black_70%,transparent_100%)] opacity-30 pointer-events-none" />
 
             <div className="container relative z-10">
                 <div ref={headerRef} className="text-center mb-8 space-y-3">
@@ -109,7 +94,7 @@ export function FeaturedCourses() {
                         // Loading Skeletons
                         [...Array(4)].map((_, i) => (
                             <div key={i} className="flex flex-col space-y-3">
-                                <Skeleton className="h-[220px] w-full rounded-2xl" />
+                                <Skeleton className="h-55 w-full rounded-2xl" />
                                 <div className="space-y-2 px-1">
                                     <Skeleton className="h-4 w-3/4" />
                                     <Skeleton className="h-4 w-1/2" />
@@ -127,7 +112,7 @@ export function FeaturedCourses() {
                     ) : (
                         filteredCourses.slice(0, 8).map((course) => (
                             <Card key={course.id} className="group border-none shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.12)] transition-all duration-500 rounded-sm overflow-hidden bg-white flex flex-col h-full hover:-translate-y-1">
-                                <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+                                <div className="relative aspect-4/3 overflow-hidden bg-gray-100">
                                     {/* Badge */}
                                     <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-md text-primary px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
                                         {course.category}
@@ -183,7 +168,7 @@ export function FeaturedCourses() {
                                         <div className="h-6 w-6 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-[10px] border border-primary/10">
                                             {course.instructor?.[0] || 'T'}
                                         </div>
-                                        <span className="font-medium truncate max-w-[120px]">
+                                        <span className="font-medium truncate max-w-30">
                                             {course.instructor || 'EduWala Instructor'}
                                         </span>
                                     </div>
@@ -191,9 +176,9 @@ export function FeaturedCourses() {
 
                                 <CardFooter className="p-5 pt-0 flex items-center justify-between">
                                       <div>
-                                          <p className="text-[10px] text-muted-foreground line-through font-medium">{"\\u20B9"}{(course.price * 1.5).toFixed(0)}</p>
-                                          <div className="font-bold text-lg text-primary">{"\\u20B9"}{course.price}</div>
-                                          {course.creditReward > 0 && (
+                                          <p className="text-[10px] text-muted-foreground line-through font-medium">{"\u20B9"}{(course.price * 1.5).toFixed(0)}</p>
+                                          <div className="font-bold text-lg text-primary">{"\u20B9"}{course.price}</div>
+                                          {(course.creditReward ?? 0) > 0 && (
                                               <p className="text-[11px] text-muted-foreground mt-1">
                                                   Earn {course.creditReward} credits for mock tests.
                                               </p>

@@ -35,8 +35,7 @@ export function NotificationBell() {
     const fetchAlerts = async () => {
         try {
             const data = await adminService.getAlerts();
-            // Handle different API responses
-            const formattedAlerts = Array.isArray(data) ? data : data.alerts || [];
+            const formattedAlerts = data;
 
             // Mock some initial alerts if none exist, just to show the UI works correctly
             if (formattedAlerts.length === 0) {
@@ -84,10 +83,10 @@ export function NotificationBell() {
 
     const getAlertIcon = (type: string) => {
         switch (type) {
-            case 'WARNING': return <div className="h-2 w-2 rounded-full bg-amber-500 flex-shrink-0" />;
-            case 'ERROR': return <div className="h-2 w-2 rounded-full bg-red-500 flex-shrink-0" />;
-            case 'SUCCESS': return <div className="h-2 w-2 rounded-full bg-green-500 flex-shrink-0" />;
-            default: return <div className="h-2 w-2 rounded-full bg-blue-500 flex-shrink-0" />;
+            case 'WARNING': return <div className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />;
+            case 'ERROR': return <div className="h-2 w-2 rounded-full bg-red-500 shrink-0" />;
+            case 'SUCCESS': return <div className="h-2 w-2 rounded-full bg-green-500 shrink-0" />;
+            default: return <div className="h-2 w-2 rounded-full bg-blue-500 shrink-0" />;
         }
     };
 
@@ -111,7 +110,7 @@ export function NotificationBell() {
                     </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <div className="max-h-[350px] overflow-y-auto">
+                <div className="max-h-87.5 overflow-y-auto">
                     {alerts.length === 0 ? (
                         <div className="p-4 text-center text-sm text-muted-foreground">
                             No new notifications
