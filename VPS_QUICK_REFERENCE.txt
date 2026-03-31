@@ -1,0 +1,266 @@
+# 🚀 VPS Deployment - Quick Reference Card
+
+**Print this or save it for quick reference during deployment!**
+
+---
+
+## What You Need
+
+```
+✓ VPS IP: ________________
+✓ SSH User: ______________
+✓ Domain: ________________
+✓ Database URL: __________
+✓ JWT Secret: ___________
+✓ NEXTAUTH Secret: ______
+✓ API Keys: 
+  - OpenRouter: _________
+  - Razorpay ID: ________
+  - Razorpay Secret: _____
+  - Google Client ID: ____
+  - Google Client Secret: ____
+  - Email: _______________
+  - Email Pass: __________
+```
+
+---
+
+## The 8 Steps
+
+```
+1. SSH: ssh root@YOUR_VPS_IP
+2. Setup: sudo bash /tmp/vps-deploy.sh
+3. Clone: cd /var/www/eduwala && git clone ...
+4. Config Backend: nano backend/.env (fill values)
+5. Config Frontend: nano frontend/.env.local (fill values)
+6. Build: cd backend && npm install && npm run build && npx prisma migrate deploy
+7. Start: pm2 start ecosystem.config.js && pm2 save
+8. SSL: sudo bash scripts/setup-nginx.sh your-domain.com
+```
+
+---
+
+## Critical Commands
+
+```bash
+# SSH in
+ssh root@your-vps-ip
+
+# Run setup
+sudo bash /tmp/vps-deploy.sh
+
+# Check status
+pm2 list
+
+# View logs
+pm2 logs eduwala-backend
+pm2 logs eduwala-frontend
+
+# Restart services
+pm2 restart ecosystem.config.js
+
+# Test endpoints
+curl https://api.your-domain.com/health
+curl https://your-domain.com
+```
+
+---
+
+## Common Issues & Fixes
+
+| Issue | Fix |
+|-------|-----|
+| **Port 3000/3001 in use** | `sudo fuser -k 3000/tcp` |
+| **Backend won't connect DB** | Check DATABASE_URL in .env |
+| **Frontend blank page** | Check NEXT_PUBLIC_API_URL in .env.local |
+| **502 Bad Gateway** | `pm2 restart ecosystem.config.js` |
+| **SSL certificate error** | Run: `sudo bash scripts/setup-nginx.sh your-domain.com` |
+| **Can't SSH** | Check IP, username, key permissions |
+
+---
+
+## File Paths to Remember
+
+```
+/var/www/eduwala/           ← Main app directory
+/var/www/eduwala/backend/   ← Backend (NestJS)
+/var/www/eduwala/frontend/  ← Frontend (Next.js)
+/etc/nginx/sites-available/ ← Nginx config
+/etc/letsencrypt/live/      ← SSL certs
+~/.pm2/                     ← PM2 logs & config
+```
+
+---
+
+## Verification Checklist (Copy & Check Off)
+
+```
+Pre-Deployment:
+☐ VPS provisioned
+☐ Domain DNS configured
+☐ All credentials gathered
+☐ Secrets generated
+
+Deployment:
+☐ SSH connected
+☐ vps-deploy.sh completed
+☐ Repository cloned
+☐ .env files configured
+☐ Backend built
+☐ Frontend built
+☐ Database migrations ran
+☐ Services started with PM2
+☐ Nginx configured with SSL
+
+Verification:
+☐ pm2 list shows both online
+☐ sudo nginx -t shows ok
+☐ curl https://your-domain.com works
+☐ curl https://api.your-domain.com/health works
+☐ pm2 logs show no errors
+☐ Certificate installed: sudo certbot certificates
+```
+
+---
+
+## Environment Variable Reference
+
+### Backend .env
+```
+DATABASE_URL=postgresql://user:pass@host:5432/db
+JWT_SECRET=<from openssl rand -base64 32>
+OPENROUTER_API_KEY=sk-or-v1-...
+RAZORPAY_KEY_ID=rzp_live_...
+RAZORPAY_KEY_SECRET=...
+EMAIL_USER=...@gmail.com
+EMAIL_PASS=...app-password...
+FRONTEND_URL=https://your-domain.com
+NODE_ENV=production
+PORT=3001
+```
+
+### Frontend .env.local
+```
+NEXT_PUBLIC_API_URL=https://api.your-domain.com
+NEXTAUTH_URL=https://your-domain.com
+NEXTAUTH_SECRET=<from openssl rand -base64 32>
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+```
+
+---
+
+## Generate Secrets (Run Locally)
+
+```bash
+# Generate JWT_SECRET
+openssl rand -base64 32
+
+# Generate NEXTAUTH_SECRET  
+openssl rand -base64 32
+
+# Copy output and paste into .env files
+```
+
+---
+
+## After Successful Deployment
+
+```bash
+# Setup auto-restart on reboot
+pm2 startup
+pm2 save
+
+# Backup database regularly
+pg_dump "$DATABASE_URL" > backup.sql
+
+# Monitor services
+pm2 monit
+
+# View service details
+pm2 info eduwala-backend
+pm2 info eduwala-frontend
+
+# Rotate logs
+pm2 install pm2-logrotate
+```
+
+---
+
+## Emergency Commands
+
+```bash
+# Stop everything
+pm2 kill
+
+# Restart everything
+pm2 start ecosystem.config.js --env production
+
+# View last 100 error lines
+pm2 logs eduwala-backend --lines 100 | grep error
+
+# Kill process on port
+sudo fuser -k 3001/tcp
+
+# Check all listening ports
+sudo netstat -tlnp
+
+# Restart Nginx
+sudo systemctl restart nginx
+
+# Test Nginx config
+sudo nginx -t
+```
+
+---
+
+## Documents Quick Index
+
+| Document | Use When |
+|----------|----------|
+| **VPS_DEPLOYMENT_READY.md** | Deploying for the first time |
+| **VPS_DEPLOYMENT_MANUAL.md** | Need detailed explanations |
+| **VPS_TROUBLESHOOTING.md** | Something is broken |
+| **VPS_DEPLOYMENT_CHECKLIST.md** | Verifying your setup |
+| **QUICK_DEPLOY_REFERENCE.md** | Want minimal docs |
+
+---
+
+## Estimated Times
+
+| Task | Time |
+|------|------|
+| Prepare credentials | 5 min |
+| SSH & run setup | 10 min |
+| Clone & configure | 5 min |
+| Build apps | 10 min |
+| Start services | 2 min |
+| Setup Nginx & SSL | 5 min |
+| **TOTAL** | **~45 min** |
+
+---
+
+## Success = This Works
+
+```bash
+# Backend responds
+curl https://api.your-domain.com/health
+
+# Frontend loads
+curl https://your-domain.com | head -20
+
+# Services running
+pm2 list  # Both show "online"
+
+# Database connected
+pm2 logs eduwala-backend | grep "connected"
+
+# No errors in logs
+pm2 logs | head -20  # No red error text
+```
+
+---
+
+**Save this card! Print it! Use it!**
+
+👉 **Start with: VPS_DEPLOYMENT_READY.md**
