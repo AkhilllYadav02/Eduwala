@@ -27,7 +27,9 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     // Check Authorization header presence
     const authHeader = request.headers.authorization;
     if (!authHeader) {
-      console.warn('❌ [JwtAuthGuard] Missing Authorization header');
+      console.warn(
+        `❌ [JwtAuthGuard] Missing Authorization header for: ${request.method} ${request.url}`,
+      );
     } else {
       console.log('📡 [JwtAuthGuard] Authorization header present');
     }

@@ -17,10 +17,20 @@ api.interceptors.request.use(
         const token = (session?.user as any)?.accessToken;
 
         if (token) {
-            console.log(`🚀 [API Request] ${config.method?.toUpperCase()} ${config.url} with token: ${token.substring(0, 10)}...`);
             config.headers.Authorization = `Bearer ${token}`;
         } else {
-            console.warn(`⚠️ [API Request] ${config.method?.toUpperCase()} ${config.url} - NO TOKEN FOUND IN SESSION`);
+            // Log which request is missing the token to help with debugging
+            const isProtectedRoute = config.url?.includes('admin') || 
+                                   config.url?.includes('analytics') || 
+                                   config.url?.includes('settings') && config.method !== 'get';
+
+            if (isProtectedRoute) {
+                console.warn(`🛑 [API Request Blocked?] ${config.method?.toUpperCase()} ${config.url} - PROTECTED ROUTE BUT NO TOKEN FOUND`);
+                // Note: We're not throwing an error here yet to avoid breaking parts of the app that depend on this
+                // but this log will now show up clearly in the browser console.
+            } else {
+                console.debug(`ℹ️ [API Request] ${config.method?.toUpperCase()} ${config.url} - making public request (no token)`);
+            }
         }
 
         return config;

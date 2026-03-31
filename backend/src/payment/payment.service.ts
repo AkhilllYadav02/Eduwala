@@ -29,8 +29,10 @@ export class PaymentService {
         key_secret: keySecret,
       });
     } else {
-      console.warn(
-        '[PaymentService] Razorpay keys not configured — order creation will be unavailable.',
+      // User says: currently we have not "razor pay details"
+      // Change console.warn to a simple log to keep things cleaner.
+      console.log(
+        'ℹ️ [PaymentService] Razorpay keys not found. Payment features disabled.',
       );
       this.razorpay = null;
     }
