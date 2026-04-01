@@ -5,21 +5,33 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Middleware
+  app.use(cookieParser());
+  
   // Security
   app.use(helmet());
+  
   app.enableCors({
     origin: (origin, callback) => {
-      const allowedOrigins = ['https://eduwala.vercel.app'];
+      // Get the formal frontend URL from environment
+      const frontendUrl = process.env.FRONTEND_URL;
+      const allowedOrigins = [
+        frontendUrl,
+        'https://eduwala.vercel.app' // Legacy/Internal
+      ].filter(Boolean);
 
+      // Allow requests with no origin (like mobile apps or curl)
       if (!origin) {
         callback(null, true);
         return;
       }
 
+      // Check if origin matches allowed origins
       if (allowedOrigins.includes(origin)) {
         callback(null, true);
         return;
@@ -30,12 +42,18 @@ async function bootstrap() {
         /^http:\/\/localhost:\d+$/.test(origin) ||
         /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
 
-      callback(
-        isLocalDevOrigin ? null : new Error('Not allowed by CORS'),
-        isLocalDevOrigin,
-      );
+      if (isLocalDevOrigin) {
+        callback(null, true);
+        return;
+      }
+
+      // If not allowed
+      console.warn(`🔒 [CORS] Blocked request from unauthorized origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'), false);
     },
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
+    allowedHeaders: 'Content-Type, Accept, Authorization, X-Requested-With',
   });
 
   // Validation
@@ -52,3 +70,4 @@ async function bootstrap() {
   console.log(`🚀 Backend is running on: http://127.0.0.1:${port}`);
 }
 bootstrap();
+

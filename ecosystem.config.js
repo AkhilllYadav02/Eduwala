@@ -50,12 +50,12 @@ module.exports = {
   deploy: {
     production: {
       user: 'deploy',
-      host: 'your-production-domain.com',
-      key: '/path/to/deployment/key.pem',
+      host: 'eduwala.in',
+      key: '~/.ssh/id_rsa',
       ref: 'origin/main',
       repo: 'https://github.com/AkhilllYadav02/EduWala.git',
       path: '/var/www/eduwala',
       'post-deploy': 'npm install && npm run build && pm2 startOrRestart ecosystem.config.js --env production',
     },
   },
-};
+};

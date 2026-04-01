@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { RolesService } from '../../roles/roles.service';
 import { Role } from '@prisma/client';
+import { Request } from 'express';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -13,17 +14,24 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   ) {
     const secret =
       configService.get<string>('JWT_SECRET') || 'fallback_secret_change_me';
-    console.log(
-      '🔑 [JWT] Strategy initialized with secret (first 5 chars):',
-      secret.substring(0, 5) + '...',
-    );
 
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        (request: Request) => {
+          // Fallback to cookies for production-level flexibility
+          return (
+            request?.cookies?.access_token ||
+            request?.cookies?.['next-auth.session-token'] ||
+            null
+          );
+        },
+      ]),
       ignoreExpiration: false,
       secretOrKey: secret,
     });
   }
+
 
   async validate(payload: any) {
     console.log(
