@@ -1,37 +1,26 @@
-name: Deploy (PM2)
+name: Deploy to VPS
+
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main  # change to master if that's your branch
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            set -e
-            cd /var/www/eduwala
-            git pull
-            
-            # Frontend Deployment
-            echo "Deploying frontend..."
+            cd /var/www/Eduwala2
+            git pull origin main
             cd frontend
-            npm ci
+            npm install
             npm run build
-            
-            # Backend Deployment
-            echo "Deploying backend..."
             cd ../backend
-            npm ci
-            npm run build
-            
-            # Restart services with PM2
-            echo "Restarting services..."
-            pm2 reload ecosystem.config.js --update-env
-            
-            echo "Deployment successful!"
+            npm install
+            pm2 restart all --update-env

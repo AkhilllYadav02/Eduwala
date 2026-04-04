@@ -352,6 +352,7 @@ export class AuthService {
           ? data.role
           : 'STUDENT',
       password: hashedPassword,
+      credits: 20,
     };
 
     const user = await this.usersService.create(userData);
@@ -412,6 +413,7 @@ export class AuthService {
           careerGoal: '',
           budgetRange: '0-5000',
           targetLocation: 'India',
+          credits: 20,
         },
       });
     }
@@ -512,6 +514,7 @@ export class AuthService {
           careerGoal: '',
           budgetRange: '0-5000',
           targetLocation: 'India',
+          credits: 20,
         },
       });
     } else {
