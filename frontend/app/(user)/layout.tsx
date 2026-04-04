@@ -1,6 +1,7 @@
 import { UserSidebar } from "@/components/user/UserSidebar";
 import { UserHeader } from "@/components/user/UserHeader";
 import { GraduationCap } from "lucide-react";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 export default function UserLayout({
     children,
@@ -9,6 +10,7 @@ export default function UserLayout({
 }) {
     return (
         <div className="flex min-h-screen bg-gray-50/50">
+            <GoogleAnalytics />
             <UserSidebar />
             
             {/* Desktop sidebar spacer */}

@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { InstitutionSidebar } from "@/components/institution/InstitutionSidebar";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 export default function InstitutionLayout({
     children,
@@ -35,6 +36,7 @@ export default function InstitutionLayout({
 
     return (
         <div className="min-h-screen bg-[#f8fafc] selection:bg-primary/10">
+            <GoogleAnalytics />
             <InstitutionSidebar />
             <main className="md:pl-64 pt-16 md:pt-0 min-h-screen">
                 <div className="p-4 md:p-10 animate-in fade-in slide-in-from-bottom-2 duration-700">

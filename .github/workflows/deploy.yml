@@ -3,7 +3,7 @@ name: Deploy to VPS
 on:
   push:
     branches:
-      - main  # change to master if that's your branch
+      - main
 
 jobs:
   deploy:
@@ -18,9 +18,10 @@ jobs:
           script: |
             cd /var/www/Eduwala2
             git pull origin main
-            cd frontend
+            cd backend
+            npm install
+            npx prisma migrate deploy
+            cd ../frontend
             npm install
             npm run build
-            cd ../backend
-            npm install
             pm2 restart all --update-env
