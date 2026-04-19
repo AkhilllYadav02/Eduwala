@@ -134,7 +134,11 @@ export function PartnerSection() {
                             <Link href="/institution/login" className="w-full sm:w-auto">
                                 <Button
                                     variant="outline"
-                                    className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/30 hover:border-white/60 hover:bg-white/10 text-white font-bold text-lg transition-all"
+                                    className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/30 
+                                    bg-black text-white 
+                                    hover:bg-white hover:text-black 
+                                    hover:border-white/60 
+                                    font-bold text-lg transition-all"
                                 >
                                     Portal Login
                                 </Button>

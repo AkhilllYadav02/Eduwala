@@ -1,6 +1,5 @@
 import { HeroSection } from "@/components/marketing/HeroSection";
 import { PartnersSection } from "@/components/marketing/PartnersSection";
-import { CategorySection } from "@/components/marketing/CategorySection";
 import { ValueProposition } from "@/components/marketing/ValueProposition";
 import { FeaturedCourses } from "@/components/marketing/FeaturedCourses";
 import { InstitutionalShowcase } from "@/components/marketing/InstitutionalShowcase";
@@ -20,11 +19,10 @@ export default function Home() {
       <PartnersSection />
       <InstitutionalShowcase />
       <FeaturedCourses />
-      <CategorySection />
       <TestimonialsSection />
       <ValueProposition />
       <StatsBanner />
-      <AiFunnelSection />
+      {/* <AiFunnelSection /> */}
       <PartnerSection />
       <FAQSection />
       <BlogSection />

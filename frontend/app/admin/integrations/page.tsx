@@ -110,8 +110,8 @@ function IntegrationCard({
             } ${isToggling ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:opacity-90"}`}
           >
             <span
-              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300 ${
-                integration.isActive ? "translate-x-5" : "translate-x-0.5"
+              className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300 ${
+                integration.isActive ? "translate-x-5" : "translate-x-0"
               }`}
             />
           </button>
