@@ -136,7 +136,57 @@ export class AiService {
       ? `Tailor these questions for a student with the following profile: ${userContext}. Ensure the difficulty and complexity align with their career goals.`
       : '';
 
-    const prompt = `You are an elite academic assessment designer. Generate a high-fidelity mock test with exactly ${count} questions about "${topic}".
+    const isCompetitive = userContext?.includes("JEE") || userContext?.includes("NEET");
+    
+    let prompt = "";
+    if (isCompetitive) {
+      const examName = "NEET";
+      prompt = `You are a NEET mock test generation engine.
+
+IMPORTANT:
+The provided syllabus JSON was extracted from an official NEET syllabus PDF. Even if variable names or labels mention "JEE", you MUST treat all data as NEET syllabus.
+
+Generate a NEET-level mock test strictly aligned with the provided syllabus JSON.
+
+Input:
+* Subject/Category: ${topic}
+* Selected Chapters: ${topic}
+* Syllabus Context: ${userContext} (Use ONLY provided JSON units/topics)
+
+🎯 QUESTION TYPE STRATEGY (NEET LEVEL):
+1. Physics: 70–80% NUMERICAL, 20–30% CONCEPTUAL. Moderate difficulty.
+2. Biology: 100% THEORY. NCERT-focused. Use Statement/Assertion-based questions.
+3. Physical Chemistry: 60–70% NUMERICAL, 30–40% CONCEPTUAL.
+4. Organic Chemistry: 80–90% CONCEPTUAL. Focus on reactions + products.
+5. Inorganic Chemistry: 90–100% THEORY. NCERT-based facts + trends.
+
+🔥 CORE RULES:
+* Match NEET exam level (avoid JEE-level complexity).
+* Be conceptually clear but slightly tricky.
+* Each question MUST map to subject, chapter, topic, and subtopic from the JSON.
+* Assign "difficulty": "EASY" or "MEDIUM" (Match ${difficulty}).
+* Identify correctOption (0-indexed).
+* Return ONLY valid JSON.
+
+Output format:
+{
+  "questions": [
+    {
+      "text": "Question text",
+      "options": ["A", "B", "C", "D"],
+      "correctOption": 0,
+      "difficulty": "EASY|MEDIUM",
+      "explanation": "NCERT-aligned logical breakdown",
+      "subject": "${topic}",
+      "chapter": "Chapter Name",
+      "topic": "Topic Name",
+      "subtopic": "Subtopic Name",
+      "type": "Numerical|Conceptual|Theory"
+    }
+  ]
+}`;
+    } else {
+      prompt = `You are an elite academic assessment designer. Generate a high-fidelity mock test with exactly ${count} questions about "${topic}".
 
 ${difficultyInstruction}
 ${contextInstruction}
@@ -162,6 +212,7 @@ JSON Schema:
     }
   ]
 }`;
+    }
 
     try {
       this.logger.log(
@@ -181,7 +232,11 @@ JSON Schema:
                 correctOption: { type: 'number' },
                 difficulty: { type: 'string', enum: ['EASY', 'MEDIUM', 'HARD'] },
                 explanation: { type: 'string' },
+                subject: { type: 'string' },
+                chapter: { type: 'string' },
                 topic: { type: 'string' },
+                subtopic: { type: 'string' },
+                type: { type: 'string' },
               },
             },
           },
@@ -237,7 +292,11 @@ JSON Schema:
             options: paddedOptions,
             correctOption: boundedCorrect,
             explanation: String(q.explanation ?? 'No explanation provided'),
+            subject: String(q.subject ?? topic),
+            chapter: String(q.chapter ?? 'General'),
             topic: String(q.topic ?? topic),
+            subtopic: String(q.subtopic ?? 'General'),
+            type: String(q.type ?? 'Conceptual'),
             difficulty: String(q.difficulty ?? 'MEDIUM').toUpperCase(),
           };
         })

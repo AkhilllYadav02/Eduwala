@@ -14,9 +14,21 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 
-const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12"];
-const BOARDS = ["CBSE", "ICSE"];
-const SUBJECTS = ["Science", "Mathematics", "Social Science", "English", "Hindi"];
+const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "NEET 2026"];
+const BOARDS_BY_CLASS: Record<string, string[]> = {
+    "Class 9": ["CBSE", "ICSE"],
+    "Class 10": ["CBSE", "ICSE"],
+    "Class 11": ["CBSE", "ICSE"],
+    "Class 12": ["CBSE", "ICSE"],
+    "NEET 2026": ["NCERT"],
+};
+const SUBJECTS_BY_CLASS: Record<string, string[]> = {
+    "Class 9": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+    "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+    "Class 11": ["Physics", "Chemistry", "Mathematics", "Biology"],
+    "Class 12": ["Physics", "Chemistry", "Mathematics", "Biology"],
+    "NEET 2026": ["Physics", "Biology", "Physical Chemistry", "Organic Chemistry", "Inorganic Chemistry"],
+};
 const DIFFICULTIES = ["Easy", "Mixed", "Medium", "Hard"];
 
 // Scale of 5, 10, 15... 50
@@ -29,7 +41,7 @@ export default function MockTestPage() {
     const { data: session, status } = useSession();
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(true);
-    
+
     // Form State
     const [selectedClass, setSelectedClass] = useState<string>("");
     const [selectedBoard, setSelectedBoard] = useState<string>("");
@@ -38,6 +50,16 @@ export default function MockTestPage() {
     const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
     const [selectedDifficulty, setSelectedDifficulty] = useState<string>("Mixed");
     const [numberOfQuestions, setNumberOfQuestions] = useState<string>("10");
+
+    // Get subjects based on class
+    const availableSubjects = selectedClass ? SUBJECTS_BY_CLASS[selectedClass] : [];
+
+    // Reset subject when class changes if it's no longer valid
+    useEffect(() => {
+        if (selectedSubject && !availableSubjects.includes(selectedSubject)) {
+            setSelectedSubject("");
+        }
+    }, [selectedClass, availableSubjects, selectedSubject]);
     const [duration, setDuration] = useState<string>("30");
 
     const [isFetchingChapters, setIsFetchingChapters] = useState(false);
@@ -99,9 +121,9 @@ export default function MockTestPage() {
     }, [selectedClass, selectedBoard, selectedSubject]);
 
     const handleChapterToggle = (chapter: string) => {
-        setSelectedChapters(prev => 
-            prev.includes(chapter) 
-                ? prev.filter(c => c !== chapter) 
+        setSelectedChapters(prev =>
+            prev.includes(chapter)
+                ? prev.filter(c => c !== chapter)
                 : [...prev, chapter]
         );
     };
@@ -158,7 +180,7 @@ export default function MockTestPage() {
                         <div className="absolute -inset-4 bg-gradient-to-r from-accent to-blue-600 rounded-[50px] blur-2xl opacity-10 group-hover:opacity-20 transition-opacity duration-500" />
                         <Card className="border border-gray-100 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08),0_10px_10px_-5px_rgba(0,0,0,0.02)] bg-white rounded-3xl relative overflow-hidden p-4 md:p-8 transition-all duration-500">
                             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent to-primary" />
-                            
+
                             <CardHeader className="pb-8 px-0">
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="h-12 w-12 bg-[rgba(0,208,132,0.1)] rounded-2xl flex items-center justify-center shadow-sm border border-[rgba(0,208,132,0.1)]">
@@ -201,9 +223,13 @@ export default function MockTestPage() {
                                                 <SelectValue placeholder="Select Board" />
                                             </SelectTrigger>
                                             <SelectContent className="rounded-xl">
-                                                {BOARDS.map((b) => (
-                                                    <SelectItem key={b} value={b} className="rounded-lg">{b}</SelectItem>
-                                                ))}
+                                                {selectedClass && BOARDS_BY_CLASS[selectedClass] ? (
+                                                    BOARDS_BY_CLASS[selectedClass].map((b) => (
+                                                        <SelectItem key={b} value={b} className="rounded-lg">{b}</SelectItem>
+                                                    ))
+                                                ) : (
+                                                    <SelectItem value="none" disabled>Select class first</SelectItem>
+                                                )}
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -217,9 +243,13 @@ export default function MockTestPage() {
                                                 <SelectValue placeholder="Select Subject" />
                                             </SelectTrigger>
                                             <SelectContent className="rounded-xl">
-                                                {SUBJECTS.map((s) => (
-                                                    <SelectItem key={s} value={s} className="rounded-lg">{s}</SelectItem>
-                                                ))}
+                                                {availableSubjects.length > 0 ? (
+                                                    availableSubjects.map((s) => (
+                                                        <SelectItem key={s} value={s} className="rounded-lg">{s}</SelectItem>
+                                                    ))
+                                                ) : (
+                                                    <SelectItem value="none" disabled>Select class first</SelectItem>
+                                                )}
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -238,24 +268,23 @@ export default function MockTestPage() {
                                             </div>
                                         )}
                                     </div>
-                                    
-                                    <div className={`min-h-[120px] p-6 rounded-2xl border-2 border-dashed transition-all duration-300 ${
-                                        availableChapters.length > 0 
-                                            ? "border-accent/20 bg-accent/[0.02]" 
-                                            : "border-gray-100 bg-gray-50/30"
-                                    }`}>
+
+                                    <div className={`min-h-[120px] p-6 rounded-2xl border-2 border-dashed transition-all duration-300 ${availableChapters.length > 0
+                                        ? "border-accent/20 bg-accent/[0.02]"
+                                        : "border-gray-100 bg-gray-50/30"
+                                        }`}>
                                         {availableChapters.length > 0 ? (
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                 {availableChapters.map((chapter) => (
                                                     <div key={chapter} className="flex items-center space-x-3 p-3 rounded-xl border border-transparent hover:border-accent/10 hover:bg-white transition-all">
-                                                        <Checkbox 
-                                                            id={chapter} 
+                                                        <Checkbox
+                                                            id={chapter}
                                                             checked={selectedChapters.includes(chapter)}
                                                             onCheckedChange={() => handleChapterToggle(chapter)}
                                                             className="data-[state=checked]:bg-accent data-[state=checked]:border-accent rounded-md"
                                                         />
-                                                        <Label 
-                                                            htmlFor={chapter} 
+                                                        <Label
+                                                            htmlFor={chapter}
                                                             className="text-sm font-medium text-gray-700 cursor-pointer select-none leading-tight"
                                                         >
                                                             {chapter}
@@ -267,8 +296,8 @@ export default function MockTestPage() {
                                             <div className="h-full flex flex-col items-center justify-center text-center space-y-2 opacity-50">
                                                 <BookOpen className="h-8 w-8 text-gray-300" />
                                                 <p className="text-sm font-medium text-gray-400">
-                                                    {selectedClass && selectedBoard && selectedSubject 
-                                                        ? "Fetching curriculum data..." 
+                                                    {selectedClass && selectedBoard && selectedSubject
+                                                        ? "Fetching curriculum data..."
                                                         : "Select Class, Board, and Subject to load chapters"}
                                                 </p>
                                             </div>

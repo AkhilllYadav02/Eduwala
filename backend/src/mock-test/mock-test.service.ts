@@ -113,12 +113,45 @@ export class MockTestService {
         ? `${metadata.subject}${metadata.chapters ? `: ${metadata.chapters}` : ''}`
         : (topic || user['targetExam'] || 'General Intelligence');
 
+      // Load relevant syllabus data if competitive
+      let contextualSyllabus = '';
+      if (metadata?.className === 'NEET 2026') {
+        try {
+          const fs = require('fs');
+          const path = require('path');
+          const possiblePaths = [
+            path.join(process.cwd(), 'constants/syllabus.json'),
+            path.join(process.cwd(), 'frontend/constants/syllabus.json'),
+          ];
+          const syllabusPath = possiblePaths.find(p => fs.existsSync(p));
+          if (syllabusPath) {
+            const fullSyllabus = JSON.parse(fs.readFileSync(syllabusPath, 'utf8'));
+            const subjectData = metadata.subject === 'Physics' ? fullSyllabus.Physics :
+                               metadata.subject === 'Biology' ? fullSyllabus.Biology :
+                               fullSyllabus.Chemistry?.[metadata.subject || ''] || fullSyllabus.Chemistry;
+            
+            // Filter only selected chapters to save tokens
+            const selectedChapters = metadata.chapters?.split(',').map(c => c.trim()) || [];
+            const filteredData: Record<string, any> = {};
+            selectedChapters.forEach(chapter => {
+              if (subjectData && subjectData[chapter]) {
+                filteredData[chapter] = subjectData[chapter];
+              }
+            });
+            
+            contextualSyllabus = JSON.stringify(filteredData);
+          }
+        } catch (err) {
+          console.error('[MockTest] Error loading syllabus for context:', err);
+        }
+      }
+
       console.log(`[MockTest] Starting AI question generation for topic: ${aiTopic}...`);
       const aiResponse = await this.aiService.generateMockTest(
         aiTopic,
         difficulty || 'Medium',
         actualCount,
-        userContext,
+        contextualSyllabus || userContext,
       );
       
       // Ensure response is an array

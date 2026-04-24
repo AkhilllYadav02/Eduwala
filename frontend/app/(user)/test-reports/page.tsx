@@ -3,13 +3,13 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { 
-    BrainCircuit, 
-    TrendingUp, 
-    ChevronRight, 
-    Calendar, 
-    AlertCircle, 
-    Zap, 
+import {
+    BrainCircuit,
+    TrendingUp,
+    ChevronRight,
+    Calendar,
+    AlertCircle,
+    Zap,
     Sparkles,
     Star,
     ArrowRight,
@@ -26,15 +26,15 @@ import { useRouter } from "next/navigation";
 import { studentService } from "@/services/student.service";
 import { toast } from "sonner";
 import { HolisticAnalysis } from "@/components/student/HolisticAnalysis";
-import { 
-    BarChart, 
-    Bar, 
-    XAxis, 
-    YAxis, 
-    CartesianGrid, 
-    Tooltip, 
-    ResponsiveContainer, 
-    Cell 
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer,
+    Cell
 } from "recharts";
 
 interface TestReport {
@@ -132,7 +132,7 @@ export default function DiagnosticsPage() {
                             </p>
                         </div>
                         <div className="flex items-center gap-3">
-                            <Button 
+                            <Button
                                 onClick={handleInitializeFreshScan}
                                 className="bg-primary hover:bg-primary/90 text-white rounded-2xl h-14 px-8 font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]"
                             >
@@ -150,7 +150,7 @@ export default function DiagnosticsPage() {
                         { label: "Avg Mastery", value: `${avgScore}%`, icon: Target, color: "text-emerald-500", bg: "bg-emerald-50" },
                         { label: "Tests Taken", value: reports.length, icon: History, color: "text-blue-500", bg: "bg-blue-50" },
                         { label: "Total Questions", value: totalQuestions, icon: BrainCircuit, color: "text-purple-500", bg: "bg-purple-50" },
-                        { label: "Rank Percentile", value: "94th", icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-50" },
+                        // { label: "Rank Percentile", value: "94th", icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-50" },
                     ].map((stat, i) => (
                         <Card key={i} className="border-none shadow-[0_10px_30px_-5px_rgba(0,0,0,0.05)] rounded-[32px] p-6 bg-white transition-all hover:translate-y-[-4px]">
                             <div className="flex items-center gap-4">
@@ -183,7 +183,7 @@ export default function DiagnosticsPage() {
                                             {latestReport.score >= 80 ? 'Elite' : latestReport.score >= 50 ? 'Stable' : 'Growing'}
                                         </Badge>
                                     </div>
-                                    <Button 
+                                    <Button
                                         onClick={() => router.push(`/test-reports/${latestReport.id}`)}
                                         className="mt-12 bg-white text-primary hover:bg-accent hover:text-white rounded-2xl h-12 font-black text-[10px] uppercase tracking-widest transition-all w-full"
                                     >
@@ -198,7 +198,7 @@ export default function DiagnosticsPage() {
                                         </div>
                                         <h3 className="text-3xl font-black text-primary tracking-tight">{latestReport.test?.title || "Assessment Session"}</h3>
                                     </div>
-                                    
+
                                     <p className="text-gray-500 font-medium italic border-l-4 border-accent/20 pl-6 text-sm md:text-base leading-relaxed">
                                         &quot;{latestReport.analysisData?.summary || latestReport.analysis || "Neural analysis processing complete."}&quot;
                                     </p>
@@ -219,7 +219,7 @@ export default function DiagnosticsPage() {
                                                 <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Duration</span>
                                             </div>
                                             <p className="text-lg font-black text-primary">
-                                                {Math.floor((latestReport.details?.reduce((s, d) => s + d.timeTaken, 0) || 0) / 60)}m { (latestReport.details?.reduce((s, d) => s + d.timeTaken, 0) || 0) % 60}s
+                                                {Math.floor((latestReport.details?.reduce((s, d) => s + d.timeTaken, 0) || 0) / 60)}m {(latestReport.details?.reduce((s, d) => s + d.timeTaken, 0) || 0) % 60}s
                                             </p>
                                         </div>
                                     </div>
