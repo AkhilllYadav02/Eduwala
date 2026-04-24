@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 
 const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12"];
-const BOARDS = ["CBSE", "ICSE", "State Board"];
+const BOARDS = ["CBSE", "ICSE"];
 const SUBJECTS = ["Science", "Mathematics", "Social Science", "English", "Hindi"];
 const DIFFICULTIES = ["Easy", "Mixed", "Medium", "Hard"];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
@@ -59,8 +59,8 @@ export default function DetailedReportPage() {
         setIsMounted(true);
     }, []);
 
-    const fetchResult = async () => {
-        if (!params.id) return;
+    const fetchResult = useCallback(async () => {
+        if (!params || !params.id) return;
 
         try {
             const response = await axios.get(`${API_URL}/mock-test/result/${params.id}`);
@@ -72,11 +72,11 @@ export default function DetailedReportPage() {
         } finally {
             setIsLoading(false);
         }
-    };
+    }, [params, router]);
 
     useEffect(() => {
-        if (params.id) fetchResult();
-    }, [params.id]);
+        fetchResult();
+    }, [fetchResult]);
 
     const analytics = useMemo(() => {
         if (!result) return null;
@@ -100,12 +100,16 @@ export default function DetailedReportPage() {
         });
         const topicData = Array.from(topicMap.values()).map(d => ({
             name: d.name,
-            score: Math.round((d.correct / d.total) * 100),
+            score: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0,
             display: `${d.correct}/${d.total}`
         })).sort((a, b) => b.score - a.score);
 
         // Difficulty Data
-        const diffMap = { EASY: { c: 0, t: 0 }, MEDIUM: { c: 0, t: 0 }, HARD: { c: 0, t: 0 } };
+        const diffMap: { [key: string]: { c: number, t: number } } = { 
+            EASY: { c: 0, t: 0 }, 
+            MEDIUM: { c: 0, t: 0 }, 
+            HARD: { c: 0, t: 0 } 
+        };
         details.forEach((d: any) => {
             let diff = (d.question?.difficulty || "MEDIUM").toUpperCase();
             // Handle legacy or non-standard difficulty labels
@@ -117,9 +121,9 @@ export default function DetailedReportPage() {
             if (d.isCorrect) diffMap[diff].c++;
         });
         const difficultyData = [
-            { name: "Easy", score: diffMap.EASY.t ? Math.round((diffMap.EASY.c / diffMap.EASY.t) * 100) : 0, correct: diffMap.EASY.c, total: diffMap.EASY.t },
-            { name: "Medium", score: diffMap.MEDIUM.t ? Math.round((diffMap.MEDIUM.c / diffMap.MEDIUM.t) * 100) : 0, correct: diffMap.MEDIUM.c, total: diffMap.MEDIUM.t },
-            { name: "Hard", score: diffMap.HARD.t ? Math.round((diffMap.HARD.c / diffMap.HARD.t) * 100) : 0, correct: diffMap.HARD.c, total: diffMap.HARD.t },
+            { name: "Easy", score: diffMap["EASY"].t ? Math.round((diffMap["EASY"].c / diffMap["EASY"].t) * 100) : 0, correct: diffMap["EASY"].c, total: diffMap["EASY"].t },
+            { name: "Medium", score: diffMap["MEDIUM"].t ? Math.round((diffMap["MEDIUM"].c / diffMap["MEDIUM"].t) * 100) : 0, correct: diffMap["MEDIUM"].c, total: diffMap["MEDIUM"].t },
+            { name: "Hard", score: diffMap["HARD"].t ? Math.round((diffMap["HARD"].c / diffMap["HARD"].t) * 100) : 0, correct: diffMap["HARD"].c, total: diffMap["HARD"].t },
         ];
 
         // Time Data
@@ -279,7 +283,7 @@ export default function DetailedReportPage() {
                                             contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', padding: '12px' }}
                                         />
                                         <Bar dataKey="score" radius={[0, 8, 8, 0]} barSize={24}>
-                                            {analytics.topicData.map((entry, index) => (
+                                            {analytics.topicData.map((entry: any, index: number) => (
                                                 <Cell key={`cell-${index}`} fill={entry.score >= 80 ? "#10B981" : entry.score >= 50 ? "#6366F1" : "#F43F5E"} />
                                             ))}
                                         </Bar>
@@ -357,7 +361,7 @@ export default function DetailedReportPage() {
                                             }}
                                         />
                                         <Bar dataKey="time" radius={[4, 4, 4, 4]} barSize={20}>
-                                            {analytics.timeData.map((entry, index) => (
+                                            {analytics.timeData.map((entry: any, index: number) => (
                                                 <Cell key={`cell-${index}`} fill={entry.status === 'correct' ? "#10B981" : entry.status === 'wrong' ? "#F43F5E" : "#94a3b8"} />
                                             ))}
                                         </Bar>
@@ -399,7 +403,8 @@ export default function DetailedReportPage() {
                                                     <div className="px-6 pb-8 space-y-6 animate-in slide-in-from-top-4 duration-500">
                                                         <div className="space-y-3">
                                                             {(detail.question?.options || []).map((opt: string, i: number) => {
-                                                                const isCorrect = opt === (detail.question?.correctAnswer || detail.question?.correct_answer);
+                                                                const correctAnswerText = (detail.question?.correctAnswer || detail.question?.correct_answer || "").trim();
+                                                                const isCorrect = opt.trim() === correctAnswerText;
                                                                 const isUserChoice = opt === detail.userAnswer;
                                                                 return (
                                                                     <div key={i} className={`p-4 rounded-2xl border flex items-center justify-between text-[13px] transition-all

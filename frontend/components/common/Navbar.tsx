@@ -222,18 +222,20 @@ export function Navbar() {
                         </SheetTrigger>
                         <SheetContent side="right" aria-describedby={undefined} className="flex flex-col gap-8 pt-12 rounded-l-3xl border-none shadow-2xl">
                             <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                            <Link href="/" className="flex items-center gap-2 font-black text-2xl mb-4 text-primary">
-                                <div className="relative h-10 w-32 flex items-center justify-start">
-                                    <Image
-                                        src={resolveImageUrl(logoUrl, '/logo.png')}
-                                        alt="EduWala Logo"
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, 50vw"
-                                        className="object-contain"
-                                        unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
-                                    />
-                                </div>
-                            </Link>
+                            <SheetClose asChild>
+                                <Link href="/" className="flex items-center gap-2 font-black text-2xl mb-4 text-primary">
+                                    <div className="relative h-10 w-32 flex items-center justify-start">
+                                        <Image
+                                            src={resolveImageUrl(logoUrl, '/logo.png')}
+                                            alt="EduWala Logo"
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                            className="object-contain"
+                                            unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
+                                        />
+                                    </div>
+                                </Link>
+                            </SheetClose>
 
 
 

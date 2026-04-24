@@ -295,7 +295,7 @@ export function AdminSidebar() {
     const sidebarContent = (
         <div className="h-full bg-[#0F172A] text-white flex flex-col border-r border-gray-800">
             {/* Header */}
-            <div className="p-4 border-b border-gray-800 flex items-center gap-3">
+            <Link href="/" className="p-4 border-b border-gray-800 flex items-center gap-3 hover:bg-gray-800/50 transition-colors cursor-pointer">
                 <GraduationCap className="h-6 w-6 text-pink-500 shrink-0" />
                 <div className="min-w-0">
                     <span className="font-bold text-sm tracking-tight block">EduAdmin</span>
@@ -305,7 +305,7 @@ export function AdminSidebar() {
                         </span>
                     )}
                 </div>
-            </div>
+            </Link>
 
             {/* Nav */}
             <div className="flex-1 py-4 pb-8 flex flex-col gap-6 px-2 overflow-y-auto custom-scrollbar">

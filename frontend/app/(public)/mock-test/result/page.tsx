@@ -106,7 +106,11 @@ export default function MockTestResultPage() {
         })).sort((a, b) => b.score - a.score);
 
         // Difficulty Data
-        const diffMap = { EASY: { c: 0, t: 0 }, MEDIUM: { c: 0, t: 0 }, HARD: { c: 0, t: 0 } };
+        const diffMap: { [key: string]: { c: number, t: number } } = { 
+            EASY: { c: 0, t: 0 }, 
+            MEDIUM: { c: 0, t: 0 }, 
+            HARD: { c: 0, t: 0 } 
+        };
         details.forEach((d: any) => {
             const diff = (d.question?.difficulty || "MEDIUM").toUpperCase();
             if (diffMap[diff]) {
@@ -115,9 +119,9 @@ export default function MockTestResultPage() {
             }
         });
         const difficultyData = [
-            { name: "Easy", score: diffMap.EASY.t ? Math.round((diffMap.EASY.c / diffMap.EASY.t) * 100) : 0, correct: diffMap.EASY.c, total: diffMap.EASY.t },
-            { name: "Medium", score: diffMap.MEDIUM.t ? Math.round((diffMap.MEDIUM.c / diffMap.MEDIUM.t) * 100) : 0, correct: diffMap.MEDIUM.c, total: diffMap.MEDIUM.t },
-            { name: "Hard", score: diffMap.HARD.t ? Math.round((diffMap.HARD.c / diffMap.HARD.t) * 100) : 0, correct: diffMap.HARD.c, total: diffMap.HARD.t },
+            { name: "Easy", score: diffMap["EASY"].t ? Math.round((diffMap["EASY"].c / diffMap["EASY"].t) * 100) : 0, correct: diffMap["EASY"].c, total: diffMap["EASY"].t },
+            { name: "Medium", score: diffMap["MEDIUM"].t ? Math.round((diffMap["MEDIUM"].c / diffMap["MEDIUM"].t) * 100) : 0, correct: diffMap["MEDIUM"].c, total: diffMap["MEDIUM"].t },
+            { name: "Hard", score: diffMap["HARD"].t ? Math.round((diffMap["HARD"].c / diffMap["HARD"].t) * 100) : 0, correct: diffMap["HARD"].c, total: diffMap["HARD"].t },
         ];
 
         // Time Data
@@ -288,9 +292,9 @@ export default function MockTestResultPage() {
                                                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', padding: '12px' }}
                                             />
                                             <Bar dataKey="score" radius={[0, 8, 8, 0]} barSize={24}>
-                                                {analytics.topicData.map((entry, index) => (
-                                                    <Cell key={`cell-${index}`} fill={entry.score >= 80 ? "#10B981" : entry.score >= 50 ? "#6366F1" : "#F43F5E"} />
-                                                ))}
+                                            {analytics.topicData.map((entry: any, index: number) => (
+                                                <Cell key={`cell-${index}`} fill={entry.score >= 80 ? "#10B981" : entry.score >= 50 ? "#6366F1" : "#F43F5E"} />
+                                            ))}
                                             </Bar>
                                         </BarChart>
                                     </ResponsiveContainer>
@@ -386,7 +390,7 @@ export default function MockTestResultPage() {
                                                 }}
                                             />
                                             <Bar dataKey="time" radius={[4, 4, 4, 4]} barSize={20}>
-                                                {analytics.timeData.map((entry, index) => (
+                                                {analytics.timeData.map((entry: any, index: number) => (
                                                     <Cell key={`cell-${index}`} fill={entry.status === 'correct' ? "#10B981" : entry.status === 'wrong' ? "#F43F5E" : "#94a3b8"} />
                                                 ))}
                                             </Bar>
@@ -498,4 +502,3 @@ export default function MockTestResultPage() {
         </div>
     );
 };
-}
