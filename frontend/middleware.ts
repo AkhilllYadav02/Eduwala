@@ -75,7 +75,8 @@ export default withAuth(
           nextUrl.pathname.startsWith("/terms") ||
           nextUrl.pathname.startsWith("/assets") ||
           nextUrl.pathname.startsWith("/partners") ||
-          nextUrl.pathname.startsWith("/api/marketing");
+          nextUrl.pathname.startsWith("/api/marketing") ||
+          nextUrl.pathname.startsWith("/api/openai");
 
         const isAuthRoute =
           nextUrl.pathname.startsWith("/login") ||
@@ -111,6 +112,6 @@ export default withAuth(
 // We keep it broad but ensure the authorized callback handles the exclusion effectively.
 export const config = {
   matcher: [
-    "/((?!api/auth|_next/static|_next/image|favicon.ico|logo.svg|logo.png|manifest.json|robots.txt|assets|partners|api/marketing).*)",
+    "/((?!api/auth|_next/static|_next/image|favicon.ico|logo.svg|logo.png|manifest.json|robots.txt|assets|partners|api/marketing|api/openai).*)",
   ],
-};
+};
