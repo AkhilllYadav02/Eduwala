@@ -146,7 +146,7 @@ export class AiService {
 IMPORTANT:
 The provided syllabus JSON was extracted from an official NEET syllabus PDF. Even if variable names or labels mention "JEE", you MUST treat all data as NEET syllabus.
 
-Generate a NEET-level mock test strictly aligned with the provided syllabus JSON.
+Generate a NEET-level mock test with exactly ${count} questions strictly aligned with the provided syllabus JSON.
 
 Input:
 * Subject/Category: ${topic}
