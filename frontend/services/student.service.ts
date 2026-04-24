@@ -118,8 +118,7 @@ export const studentService = {
 
     async getHolisticAnalysis(userId: string) {
         const response = await api.get(`/mock-test/holistic-analysis?userId=${userId}`);
-        const data = response.data;
-        return (data && typeof data === 'object') ? data : {};
+        return response.data;
     },
 
     async createLead(data: { courseId: string; name: string; email: string; phone?: string; message?: string; source?: string }) {
