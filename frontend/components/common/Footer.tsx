@@ -17,6 +17,7 @@ const links = {
     Platform: [
         { label: "Course Catalog", href: "/courses" },
         { label: "AI Diagnostics", href: "/mock-test" },
+        { label: "Study Abroad", href: "/global-education" },
     ],
     Company: [
         { label: "About Us", href: "/about" },

@@ -127,41 +127,30 @@ export class AiService {
     count: number = 5,
     userContext?: string,
   ): Promise<any[]> {
-    const isMixed = difficulty?.toLowerCase().includes('mix');
-    const difficultyInstruction = isMixed
-      ? "Create a balanced mix of EASY, INTERMEDIATE, and HARD questions. For example, if generating 10 questions, provide 3 easy, 4 medium, and 3 hard."
-      : `Generate exactly ${difficulty} level questions.`;
-
     const contextInstruction = userContext
       ? `Tailor these questions for a student with the following profile: ${userContext}. Ensure the difficulty and complexity align with their career goals.`
       : '';
 
-    const prompt = `You are an elite academic assessment designer. Generate a high-fidelity mock test with exactly ${count} questions about "${topic}".
+    const prompt = `You are an expert exam question creator. Generate a ${difficulty} level mock test with exactly ${count} questions about "${topic}".
 
-${difficultyInstruction}
 ${contextInstruction}
 
-Strict Requirements:
-1. Each question must target deep conceptual understanding, not just rote memorization.
-2. Provide exactly 4 options. Options should be plausible distractors.
-3. Identify the correctOption as a 0-indexed integer (0-3).
-4. Assign a "difficulty" to each question: "EASY", "MEDIUM", or "HARD".
-5. Provide a "Neural Explanation": A 2-3 sentence logical breakdown of why the answer is correct and why other options are incorrect.
-6. Return ONLY a valid JSON object with a "questions" key containing the array. No conversational text, no markdown blocks.
+Rules:
+- Each question must have exactly 4 options labeled a, b, c, d
+- Questions must test deep conceptual understanding
+- Mix question types: factual, analytical, application-based
+- Return ONLY valid JSON array with no markdown, no explanation
 
-JSON Schema:
-{
-  "questions": [
-    {
-      "text": "The comprehensive question text...",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
-      "correctOption": 0,
-      "difficulty": "EASY|MEDIUM|HARD",
-      "explanation": "Neural explanation text...",
-      "topic": "The specific sub-concept"
-    }
-  ]
-}`;
+Respond with this JSON structure:
+[
+  {
+    "text": "question text",
+    "options": ["option a", "option b", "option c", "option d"],
+    "correctOption": 0,
+    "explanation": "why this is correct",
+    "topic": "sub-topic"
+  }
+]`;
 
     try {
       this.logger.log(
@@ -169,21 +158,15 @@ JSON Schema:
       );
 
       const result = await this.openRouter.generateJsonCompletion(prompt, {
-        type: 'object',
-        properties: {
-          questions: {
-            type: 'array',
-            items: {
-              type: 'object',
-              properties: {
-                text: { type: 'string' },
-                options: { type: 'array', items: { type: 'string' } },
-                correctOption: { type: 'number' },
-                difficulty: { type: 'string', enum: ['EASY', 'MEDIUM', 'HARD'] },
-                explanation: { type: 'string' },
-                topic: { type: 'string' },
-              },
-            },
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            text: { type: 'string' },
+            options: { type: 'array', items: { type: 'string' } },
+            correctOption: { type: 'number' },
+            explanation: { type: 'string' },
+            topic: { type: 'string' },
           },
         },
       });
@@ -238,7 +221,6 @@ JSON Schema:
             correctOption: boundedCorrect,
             explanation: String(q.explanation ?? 'No explanation provided'),
             topic: String(q.topic ?? topic),
-            difficulty: String(q.difficulty ?? 'MEDIUM').toUpperCase(),
           };
         })
         .slice(0, count);

@@ -43,12 +43,6 @@ export class MockTestService {
     difficulty?: string,
     count?: number,
     durationMinutes?: number,
-    metadata?: {
-      className?: string;
-      board?: string;
-      subject?: string;
-      chapters?: string;
-    },
   ) {
     // Fetch user profiling data
     const user = await this.prisma.user.findUnique({
@@ -77,22 +71,22 @@ export class MockTestService {
       };
     }
 
-    // Determine the subject/topic
-    const finalSubject = metadata?.subject || topic || user['targetExam'] || 'General Intelligence';
-    const testTitle = metadata?.chapters 
-      ? `Assessment: ${metadata.chapters.split(',')[0]}...` 
-      : `Diagnostic: ${finalSubject}`;
-
-    // Create a NEW MockTest entry for this specific attempt to avoid ID collisions and category confusion
-    const diagnosticTest = await this.prisma.mockTest.create({
-      data: {
-        title: testTitle,
-        category: 'AI Diagnostic',
-        description: `Assessment for ${finalSubject} | ${metadata?.className || 'General'} | ${metadata?.board || 'Standard'}`,
-      },
+    // Check/Create the main Diagnostic Test entity
+    let diagnosticTest = await this.prisma.mockTest.findFirst({
+      where: { category: 'AI Diagnostic' },
     });
 
-    const userContext = `Class: ${metadata?.className || user.currentClass || 'N/A'}, Board: ${metadata?.board || 'Standard'}, Subject: ${finalSubject}, Chapters: ${metadata?.chapters || 'All'}`;
+    if (!diagnosticTest) {
+      diagnosticTest = await this.prisma.mockTest.create({
+        data: {
+          title: topic ? `Diagnostic: ${topic}` : 'AI Skill Diagnostic',
+          category: 'AI Diagnostic',
+          description: `Assessment for ${topic || 'General Skillset'}`,
+        },
+      });
+    }
+
+    const userContext = `Target: ${user.targetExam || 'N/A'}, Career: ${user.careerGoal || 'N/A'}, Level: ${user.currentClass || 'N/A'}`;
 
     // Generate questions using AI (bounded per request to control latency/cost)
     const requestedCount = Number.isFinite(count)
@@ -101,21 +95,27 @@ export class MockTestService {
     const selectedDuration = Number.isFinite(durationMinutes)
       ? Math.min(Math.max(Math.floor(durationMinutes as number), 5), 60)
       : 10;
-    
-    // We remove the session-based tracker for now to allow multiple generations if needed, 
-    // or we can keep it but it should be per-testId.
-    const actualCount = requestedCount;
+    const tracker = this.getOrCreateAttemptTracker(userId, selectedDuration);
+    const remaining = Math.max(tracker.cap - tracker.generated, 0);
+    const actualCount = Math.min(requestedCount, remaining);
+
+    if (actualCount <= 0) {
+      return {
+        testId: diagnosticTest.id,
+        questions: [],
+        capReached: true,
+        cap: tracker.cap,
+        generated: tracker.generated,
+        remaining: 0,
+      };
+    }
 
     // Generate questions using AI
     let generatedQuestions: any[] = [];
     try {
-      const aiTopic = metadata?.subject 
-        ? `${metadata.subject}${metadata.chapters ? `: ${metadata.chapters}` : ''}`
-        : (topic || user['targetExam'] || 'General Intelligence');
-
-      console.log(`[MockTest] Starting AI question generation for topic: ${aiTopic}...`);
+      console.log('[MockTest] Starting AI question generation...');
       const aiResponse = await this.aiService.generateMockTest(
-        aiTopic,
+        topic || user['targetExam'] || 'General Intelligence',
         difficulty || 'Medium',
         actualCount,
         userContext,
@@ -171,7 +171,7 @@ export class MockTestService {
           correctAnswer: q.options[q.correctOption],
           explanation: q.explanation,
           topic: q.topic || topic || 'General',
-          difficulty: q.difficulty || (difficulty || 'MEDIUM').toUpperCase(),
+          difficulty: (difficulty || 'MEDIUM').toUpperCase(),
         },
       });
       savedQuestions.push(savedQ);
@@ -187,6 +187,9 @@ export class MockTestService {
       data: { credits: { decrement: 7 } },
     });
 
+    tracker.generated += savedQuestions.length;
+    const remainingAfter = Math.max(tracker.cap - tracker.generated, 0);
+
     return {
       success: true,
       testId: diagnosticTest.id,
@@ -196,6 +199,10 @@ export class MockTestService {
         options: q.options,
         // Do not send correctAnswer to client
       })),
+      capReached: remainingAfter <= 0,
+      cap: tracker.cap,
+      generated: tracker.generated,
+      remaining: remainingAfter,
     };
   }
 
@@ -342,26 +349,6 @@ export class MockTestService {
       ...result,
       analysisData: result.metadata,
     }));
-  }
-
-  async getResultById(resultId: string) {
-    const result = await (this.prisma.testResult as any).findUnique({
-      where: { id: resultId },
-      include: {
-        test: true,
-        suggestedCourse: true,
-        details: {
-          include: { question: true },
-        },
-      },
-    });
-
-    if (!result) throw new BadRequestException('Result not found');
-
-    return {
-      ...result,
-      analysisData: result.metadata,
-    };
   }
 
   async getAllResults() {

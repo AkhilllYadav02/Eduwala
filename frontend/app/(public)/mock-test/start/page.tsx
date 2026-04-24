@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { RechargeBalanceModal } from "@/components/user/RechargeBalanceModal";
 
 interface Question {
     id: string | number;
@@ -22,60 +23,93 @@ function MockTestContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [isLoading, setIsLoading] = useState(true);
+    const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [questions, setQuestions] = useState<Question[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [answers, setAnswers] = useState<Record<string, string>>({});
-    const [timeLeft, setTimeLeft] = useState(600); 
+    const [timeLeft, setTimeLeft] = useState(600); // Default placeholder
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [testId, setTestId] = useState<string | null>(null);
+    const [capReached, setCapReached] = useState(false);
     const [startTime, setStartTime] = useState<number>(Date.now());
     const [timeSpent, setTimeSpent] = useState<Record<string, number>>({});
-    
+    const [showRechargeModal, setShowRechargeModal] = useState(false);
+    const [creditDetails, setCreditDetails] = useState({ required: 7, current: 0 });
+    const isFetchingMoreRef = useRef(false);
     const prevIndexRef = useRef(currentIndex);
+
+    const selectedDurationMins = Math.max(
+        5,
+        Number(searchParams?.get("duration")) || 10
+    );
+    const testDurationSecs = selectedDurationMins * 60;
+    const initialBatchSize = selectedDurationMins >= 30 ? 10 : 5;
+    const incrementalBatchSize = selectedDurationMins >= 30 ? 8 : 5;
 
     const fetchQuestions = useCallback(async () => {
         if (status !== "authenticated" || !session?.user?.id || questions.length > 0 || isSubmitting) return;
 
         try {
-            const className = searchParams?.get("className");
-            const board = searchParams?.get("board");
-            const subject = searchParams?.get("subject");
-            const chapters = searchParams?.get("chapters");
-            const difficulty = searchParams?.get("difficulty");
-            const numberOfQuestions = searchParams?.get("questions");
-            const duration = searchParams?.get("duration");
+            const goal = searchParams?.get("goal");
+            const topic = goal === "exam"
+                ? "Exam Preparation"
+                : goal === "career"
+                    ? "Career Aptitude"
+                    : "General Intelligence";
+            const difficulty = selectedDurationMins >= 30 ? "Hard" : "Medium";
 
-            if (!className || !board || !subject || !chapters) {
-                toast.error("Invalid test configuration.");
-                router.push("/mock-test");
+            const response = await api.get(`/mock-test/generate`, {
+                params: {
+                    userId: (session.user as any).id,
+                    topic,
+                    difficulty,
+                    count: initialBatchSize,
+                    duration: selectedDurationMins,
+                },
+            });
+
+            // Handle business logic errors returned as 200 OK (for a clean console)
+            if (response.data.success === false) {
+                if (response.data.code === "INSUFFICIENT_CREDITS") {
+                    setCreditDetails({
+                        required: response.data.required || 7,
+                        current: response.data.current || 0
+                    });
+                    setShowRechargeModal(true);
+                } else {
+                    toast.error(response.data.message || "Something went wrong. Please try again.");
+                }
+                setIsLoading(false);
                 return;
             }
 
-            const queryParams = new URLSearchParams({
-                userId: session.user.id,
-                className: className || "",
-                board: board || "",
-                subject: subject || "",
-                chapters: chapters || "",
-                difficulty: difficulty || "Medium",
-                count: numberOfQuestions || "10",
-                duration: duration || "30",
-            });
-
-            const response = await api.get(`/mock-test/generate?${queryParams.toString()}`);
-            const data = response.data;
-            
-            setQuestions(data.questions || []);
-            setTestId(data.testId);
-            setTimeLeft(Number(duration) * 60);
+            setQuestions(response.data.questions || []);
+            setTestId(response.data.testId);
+            setCapReached(Boolean(response.data.capReached));
+            setTimeLeft(testDurationSecs);
             setIsLoading(false);
         } catch (error: any) {
-            console.error("Failed to fetch questions:", error);
-            toast.error(error.message || "Failed to load test. Please try again.");
-            setIsLoading(false);
-            router.push("/mock-test");
+            const errorData = error.response?.data;
+            
+            if (errorData?.code === "INSUFFICIENT_CREDITS") {
+                setCreditDetails({
+                    required: errorData.required || 7,
+                    current: errorData.current || 0
+                });
+                setShowRechargeModal(true);
+                setIsLoading(false);
+            } else {
+                // Only log unexpected errors to console
+                console.error("Failed to fetch questions:", error);
+                toast.error(errorData?.message || "Failed to load test. Please try again.");
+                if (error.response?.status === 400) {
+                    router.push("/mock-test");
+                } else {
+                    setIsLoading(false);
+                }
+            }
         }
-    }, [router, session?.user?.id, status, questions.length, isSubmitting, searchParams]);
+    }, [router, session?.user?.id, status, questions.length, isSubmitting, searchParams, selectedDurationMins, initialBatchSize, testDurationSecs]);
 
     useEffect(() => {
         if (status === "unauthenticated") {
@@ -101,6 +135,65 @@ function MockTestContent() {
 
         return () => clearInterval(timer);
     }, [isLoading, isSubmitting, timeLeft]);
+
+    const fetchMoreQuestions = useCallback(async () => {
+        if (
+            status !== "authenticated" ||
+            !session?.user?.id ||
+            isSubmitting ||
+            isFetchingMoreRef.current ||
+            capReached ||
+            timeLeft <= 0
+        ) {
+            return;
+        }
+
+        isFetchingMoreRef.current = true;
+        setIsLoadingMore(true);
+
+        try {
+            const goal = searchParams?.get("goal");
+            const topic = goal === "exam"
+                ? "Exam Preparation"
+                : goal === "career"
+                    ? "Career Aptitude"
+                    : "General Intelligence";
+            const difficulty = selectedDurationMins >= 30 ? "Hard" : "Medium";
+
+            const response = await api.get(`/mock-test/generate`, {
+                params: {
+                    userId: (session.user as any).id,
+                    topic,
+                    difficulty,
+                    count: incrementalBatchSize,
+                    duration: selectedDurationMins,
+                },
+            });
+
+            const incoming = response.data?.questions ?? [];
+            setCapReached(Boolean(response.data?.capReached));
+            if (incoming.length > 0) {
+                setQuestions(prev => {
+                    const existingIds = new Set(prev.map(q => String(q.id)));
+                    const uniqueIncoming = incoming.filter((q: Question) => !existingIds.has(String(q.id)));
+                    return [...prev, ...uniqueIncoming];
+                });
+            }
+        } catch (error) {
+            console.error("Failed to fetch additional questions:", error);
+        } finally {
+            isFetchingMoreRef.current = false;
+            setIsLoadingMore(false);
+        }
+    }, [status, session?.user?.id, isSubmitting, capReached, timeLeft, searchParams, selectedDurationMins, incrementalBatchSize]);
+
+    useEffect(() => {
+        if (isLoading || isSubmitting || capReached || timeLeft <= 0 || questions.length === 0) return;
+        const remainingQuestions = questions.length - (currentIndex + 1);
+        if (remainingQuestions <= 2) {
+            fetchMoreQuestions();
+        }
+    }, [currentIndex, questions.length, isLoading, isSubmitting, capReached, timeLeft, fetchMoreQuestions]);
 
     useEffect(() => {
         const now = Date.now();
@@ -149,30 +242,18 @@ function MockTestContent() {
                 timeTaken: finalTimeMap[id] || 0
             }));
 
-            // Since this test is generated via OpenAI and not pre-saved in the DB 
-            // by the old backend flow, we'll try to submit it. 
-            // Note: You might need to update the backend /submit route to handle 
-            // tests not found in its own 'Test' table if you want to save these results.
             await api.post(`/mock-test/submit`, {
                 userId: (session.user as any).id,
                 testId: testId,
-                answers: formattedAnswers,
-                // Passing metadata in case backend needs to create the test record on the fly
-                metadata: {
-                    className: searchParams?.get("className"),
-                    board: searchParams?.get("board"),
-                    subject: searchParams?.get("subject"),
-                    chapters: searchParams?.get("chapters")
-                }
+                answers: formattedAnswers
             });
 
             toast.success("Test submitted successfully!");
-            router.push(`/test-reports/${testId}`);
+            router.push("/mock-test/result");
         } catch (error) {
             console.error("Submission error:", error);
-            // We still show success for the UI since the user finished the test
-            toast.success("Test completed!"); 
-            router.push("/mock-test");
+            toast.error("Failed to submit test. Please contact support.");
+            setIsSubmitting(false);
         }
     };
 
@@ -189,7 +270,7 @@ function MockTestContent() {
                     <div className="h-20 w-20 border-[6px] border-[rgba(0,208,132,0.1)] rounded-full" />
                     <div className="h-20 w-20 border-[6px] border-accent border-t-transparent rounded-full animate-spin absolute top-0 left-0" />
                 </div>
-                <p className="text-primary font-heading font-black text-xl animate-pulse tracking-tight">AI Generating Your Test...</p>
+                <p className="text-primary font-heading font-black text-xl animate-pulse tracking-tight">AI Diagnostics Generating...</p>
             </div>
         );
     }
@@ -197,13 +278,22 @@ function MockTestContent() {
     if (questions.length === 0) {
         return (
             <div className="h-screen flex flex-col items-center justify-center bg-white p-6 text-center">
+                <RechargeBalanceModal 
+                    isOpen={showRechargeModal} 
+                    onClose={() => {
+                        setShowRechargeModal(false);
+                        router.push("/mock-test");
+                    }}
+                    requiredCredits={creditDetails.required}
+                    currentCredits={creditDetails.current}
+                />
                 <div className="h-24 w-24 bg-[rgba(0,208,132,0.1)] rounded-[32px] flex items-center justify-center mb-8">
                     <AlertCircle className="h-12 w-12 text-accent" />
                 </div>
-                <h2 className="text-3xl font-heading font-black text-primary tracking-tight">Generation Failed</h2>
-                <p className="text-gray-400 font-sans font-medium mt-2 max-w-sm">We couldn&apos;t generate the questions. Please try again with different parameters.</p>
+                <h2 className="text-3xl font-heading font-black text-primary tracking-tight">System Sync Interrupted</h2>
+                <p className="text-gray-400 font-sans font-medium mt-2 max-w-sm">We couldn&apos;t synchronize the question set. Please return to base.</p>
                 <Button onClick={() => router.push("/mock-test")} className="mt-10 bg-primary hover:opacity-90 text-white h-14 px-10 rounded-2xl font-black text-lg transition-all shadow-xl shadow-[rgba(70,53,177,0.2)]">
-                    Back to Config
+                    Back to Catalog
                 </Button>
             </div>
         );
@@ -214,6 +304,16 @@ function MockTestContent() {
 
     return (
         <div className="h-screen bg-muted relative overflow-hidden flex flex-col">
+            <RechargeBalanceModal 
+                isOpen={showRechargeModal} 
+                onClose={() => {
+                    setShowRechargeModal(false);
+                    router.push("/mock-test");
+                }}
+                requiredCredits={creditDetails.required}
+                currentCredits={creditDetails.current}
+            />
+
             {/* Ambient background glows */}
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-50/20 rounded-full blur-[120px] -z-10" />
             <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-50/20 rounded-full blur-[120px] -z-10" />
@@ -226,7 +326,7 @@ function MockTestContent() {
                             <Clock className="h-5 w-5 md:h-6 md:w-6 text-accent" />
                         </div>
                         <div>
-                            <p className="text-[9px] text-gray-400 font-accent font-bold tracking-[0.2em] mb-0.5 whitespace-nowrap">Time Remaining</p>
+                            <p className="text-[9px] text-gray-400 font-accent font-bold tracking-[0.2em] mb-0.5 whitespace-nowrap">Time Sync ({selectedDurationMins}m)</p>
                             <p className={`font-mono font-bold text-lg md:text-xl tabular-nums leading-none ${timeLeft < 60 ? 'text-accent animate-pulse' : 'text-primary'}`}>
                                 {formatTime(timeLeft)}
                             </p>
@@ -235,7 +335,7 @@ function MockTestContent() {
 
                     <div className="flex items-center gap-6">
                         <div className="hidden sm:block text-right">
-                            <p className="text-[9px] text-gray-400 font-accent font-bold tracking-[0.2em] mb-0.5">Progress</p>
+                            <p className="text-[9px] text-gray-400 font-accent font-bold tracking-[0.2em] mb-0.5">Packet Progress</p>
                             <div className="flex items-center gap-2 justify-end leading-none">
                                 <span className="font-heading font-extrabold text-xl text-primary">{currentIndex + 1}</span>
                                 <span className="text-gray-200 font-heading font-extrabold text-xl">/</span>
@@ -267,13 +367,15 @@ function MockTestContent() {
             {/* Compact Test Area */}
             <div className="flex-1 container max-w-4xl py-4 md:py-8 px-4 md:px-6 flex flex-col justify-center overflow-auto min-h-0">
                 <Card className="border-none shadow-[0_30px_60px_-15px_rgba(0,0,0,0.06)] rounded-[32px] overflow-hidden bg-white relative flex flex-col max-h-full">
+                    {/* Decorative element */}
                     <div className="absolute top-0 right-0 w-24 h-24 bg-red-500/5 rounded-full blur-3xl -z-0" />
 
                     <div className="p-5 md:p-8 space-y-5 md:space-y-6 relative z-10 flex-1 overflow-auto">
                         <div className="space-y-3">
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(0,208,132,0.05)] border border-[rgba(0,208,132,0.1)] text-accent text-[9px] font-accent font-bold uppercase tracking-[0.15em]">
                                 <BrainCircuit className="h-3 w-3" />
-                                AI Assessment Module
+                                Cognitive Assessment Module
+                                {isLoadingMore && <span className="ml-2 animate-pulse text-accent-700 font-black">· Syncing...</span>}
                             </div>
                             <h2 className="text-lg md:text-2xl font-heading font-black text-primary leading-tight tracking-tight">
                                 {currentQuestion.question}
@@ -351,7 +453,7 @@ function MockTestContent() {
                     </div>
                 </Card>
                 <p className="text-center mt-4 md:mt-6 text-[9px] font-black text-gray-300 uppercase tracking-[0.2em] whitespace-nowrap">
-                    AI-Driven Assessment Framework v3.0
+                    Adaptive Diagnostic Framework v3.0 · End-to-End Encrypted
                 </p>
             </div>
         </div>

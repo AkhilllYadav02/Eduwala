@@ -11,14 +11,6 @@ const withPWA = withPWAInit({
 const nextConfig = {
   turbopack: {},
   serverExternalPackages: ['@prisma/client', 'bcrypt'],
-  async rewrites() {
-    return [
-      {
-        source: '/uploads/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/uploads/:path*`,
-      },
-    ];
-  },
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [
@@ -47,11 +39,6 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com",
-        pathname: "**",
-      },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
         pathname: "**",
       },
     ],

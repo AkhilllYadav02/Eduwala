@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import axios from 'axios';
+import { OpenRouter } from '@openrouter/sdk';
 
 interface CompletionOptions {
   model?: string;
@@ -18,8 +18,9 @@ interface MessageParam {
 
 @Injectable()
 export class OpenRouterService {
+  private client: OpenRouter;
   private logger = new Logger(OpenRouterService.name);
-  private defaultModel = 'openai/gpt-4o-mini';
+  private defaultModel = 'google/gemini-2.0-flash-001';
 
   constructor(private configService: ConfigService) {
     const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
@@ -28,9 +29,11 @@ export class OpenRouterService {
         'OPENROUTER_API_KEY not found in environment variables',
       );
       throw new Error('OPENROUTER_API_KEY is required');
-    } else {
-      this.logger.log(`[OpenRouter] Service Initialized (Key ends with ...${apiKey.slice(-4)})`);
     }
+
+    this.client = new OpenRouter({
+      apiKey,
+    });
 
     const configuredModel = this.configService.get<string>('OPENROUTER_MODEL');
     if (configuredModel) {
@@ -38,25 +41,6 @@ export class OpenRouterService {
     }
 
     this.logger.log(`[OpenRouter] Default model: ${this.defaultModel}`);
-  }
-
-  private async callOpenRouter(payload: any): Promise<any> {
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
-    
-    try {
-      const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', payload, {
-        headers: {
-          'Authorization': `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://eduwala.in',
-          'X-Title': 'EduWala AI',
-        }
-      });
-      return response.data;
-    } catch (error) {
-      const errorMsg = error.response?.data ? JSON.stringify(error.response.data) : error.message;
-      throw new Error(`OpenRouter API error: ${errorMsg}`);
-    }
   }
 
   /**
@@ -70,18 +54,30 @@ export class OpenRouterService {
       const model = options.model || this.defaultModel;
       this.logger.debug(`[Completion] Using model: ${model}`);
 
-      const data = await this.callOpenRouter({
+      const response = await this.client.chat.send({
         model,
-        messages: [{ role: 'user', content: prompt }],
+        messages: [{ role: 'user' as const, content: prompt }],
         temperature: options.temperature || 0.7,
         max_tokens: options.maxTokens || 2048,
-      });
+        top_p: options.topP || 1,
+        frequency_penalty: options.frequencyPenalty || 0,
+        presence_penalty: options.presencePenalty || 0,
+      } as any);
 
-      const textContent = data.choices?.[0]?.message?.content;
+      // Handle different response formats from OpenRouter SDK
+      let textContent: string | null = null;
+
+      if ((response as any).content) {
+        textContent = (response as any).content;
+      } else if ((response as any).message?.content) {
+        textContent = (response as any).message.content;
+      } else if ((response as any).choices?.[0]?.message?.content) {
+        textContent = (response as any).choices[0].message.content;
+      }
 
       if (!textContent) {
-        this.logger.error(`[Completion] Unexpected response structure:`, data);
-        throw new Error('No content in response');
+        this.logger.error(`[Completion] Response structure:`, response);
+        throw new Error('No content in response - invalid structure');
       }
 
       return textContent;
@@ -101,44 +97,53 @@ export class OpenRouterService {
   ): Promise<any> {
     try {
       const model = options.model || this.defaultModel;
-      const systemMessage = `You are an elite educational assistant. You MUST respond ONLY with a valid JSON object or array.
-Strictly follow this JSON structure: ${JSON.stringify(schema)}
-Do NOT include markdown formatting, code blocks, or any text before/after the JSON.`;
+      const systemMessage = `You are a helpful assistant that responds only with valid JSON. 
+Respond with a JSON object that matches this structure: ${JSON.stringify(schema)}
+Do NOT include any markdown code blocks or explanation, only the JSON object.`;
 
-      this.logger.debug(`[JsonCompletion] Using model: ${model}`);
-      const data = await this.callOpenRouter({
+      const response = await this.client.chat.send({
         model,
         messages: [
-          { role: 'system', content: systemMessage },
-          { role: 'user', content: prompt },
-        ],
+          { role: 'system' as const, content: systemMessage },
+          { role: 'user' as const, content: prompt },
+        ] as any,
         temperature: options.temperature || 0.3,
         max_tokens: options.maxTokens || 4096,
-      });
+      } as any);
 
-      const textContent = data.choices?.[0]?.message?.content;
+      // Handle different response formats from OpenRouter SDK
+      let textContent: string | null = null;
+
+      if ((response as any).content) {
+        textContent = (response as any).content;
+      } else if ((response as any).message?.content) {
+        textContent = (response as any).message.content;
+      } else if ((response as any).choices?.[0]?.message?.content) {
+        textContent = (response as any).choices[0].message.content;
+      }
 
       if (!textContent) {
-        this.logger.error(`[JsonCompletion] Unexpected response structure:`, JSON.stringify(data));
-        throw new Error('No content in response');
+        this.logger.error(
+          `[JsonCompletion] Response structure:`,
+          JSON.stringify(response, null, 2),
+        );
+        throw new Error('No content in response - invalid structure');
       }
 
       // Remove markdown code blocks if present
       const cleanedContent = textContent
         .replace(/```json\n?/g, '')
         .replace(/```\n?/g, '')
-        .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Remove control characters
         .trim();
 
-      try {
-        const jsonResponse = JSON.parse(cleanedContent);
-        return jsonResponse;
-      } catch (parseError) {
-        this.logger.error(`[JsonCompletion] Parse Failed! Raw text was: ${textContent.substring(0, 500)}...`);
-        throw new Error(`Failed to parse AI response as JSON: ${parseError.message}`);
-      }
+      this.logger.debug(
+        `[JsonCompletion] Cleaned content: ${cleanedContent.substring(0, 100)}...`,
+      );
+      const jsonResponse = JSON.parse(cleanedContent);
+      return jsonResponse;
     } catch (error) {
-      this.logger.error(`[JsonCompletion] Error: ${error.message}`);
+      this.logger.error(`[JsonCompletion] JSON Parsing Error:`, error.message);
+      this.logger.error(`[JsonCompletion] Full error:`, error);
       throw error;
     }
   }
@@ -152,17 +157,26 @@ Do NOT include markdown formatting, code blocks, or any text before/after the JS
   ): Promise<string> {
     try {
       const model = options.model || this.defaultModel;
-      const data = await this.callOpenRouter({
+      const response = await this.client.chat.send({
         model,
         messages: messages.map((msg) => ({
           role: msg.role,
           content: msg.content,
-        })),
+        })) as any,
         temperature: options.temperature || 0.7,
         max_tokens: options.maxTokens || 2048,
-      });
+      } as any);
 
-      const textContent = data.choices?.[0]?.message?.content;
+      // Handle different response formats from OpenRouter SDK
+      let textContent: string | null = null;
+
+      if ((response as any).content) {
+        textContent = (response as any).content;
+      } else if ((response as any).message?.content) {
+        textContent = (response as any).message.content;
+      } else if ((response as any).choices?.[0]?.message?.content) {
+        textContent = (response as any).choices[0].message.content;
+      }
 
       if (!textContent) {
         throw new Error('No content in response - invalid structure');
