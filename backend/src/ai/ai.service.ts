@@ -127,92 +127,30 @@ export class AiService {
     count: number = 5,
     userContext?: string,
   ): Promise<any[]> {
-    const isMixed = difficulty?.toLowerCase().includes('mix');
-    const difficultyInstruction = isMixed
-      ? "Create a balanced mix of EASY, INTERMEDIATE, and HARD questions. For example, if generating 10 questions, provide 3 easy, 4 medium, and 3 hard."
-      : `Generate exactly ${difficulty} level questions.`;
-
     const contextInstruction = userContext
       ? `Tailor these questions for a student with the following profile: ${userContext}. Ensure the difficulty and complexity align with their career goals.`
       : '';
 
-    const isCompetitive = userContext?.includes("JEE") || userContext?.includes("NEET");
-    
-    let prompt = "";
-    if (isCompetitive) {
-      const examName = "NEET";
-      prompt = `You are a NEET mock test generation engine.
+    const prompt = `You are an expert exam question creator. Generate a ${difficulty} level mock test with exactly ${count} questions about "${topic}".
 
-IMPORTANT:
-The provided syllabus JSON was extracted from an official NEET syllabus PDF. Even if variable names or labels mention "JEE", you MUST treat all data as NEET syllabus.
-
-Generate a NEET-level mock test strictly aligned with the provided syllabus JSON.
-
-Input:
-* Subject/Category: ${topic}
-* Selected Chapters: ${topic}
-* Syllabus Context: ${userContext} (Use ONLY provided JSON units/topics)
-
-🎯 QUESTION TYPE STRATEGY (NEET LEVEL):
-1. Physics: 70–80% NUMERICAL, 20–30% CONCEPTUAL. Moderate difficulty.
-2. Biology: 100% THEORY. NCERT-focused. Use Statement/Assertion-based questions.
-3. Physical Chemistry: 60–70% NUMERICAL, 30–40% CONCEPTUAL.
-4. Organic Chemistry: 80–90% CONCEPTUAL. Focus on reactions + products.
-5. Inorganic Chemistry: 90–100% THEORY. NCERT-based facts + trends.
-
-🔥 CORE RULES:
-* Match NEET exam level (avoid JEE-level complexity).
-* Be conceptually clear but slightly tricky.
-* Each question MUST map to subject, chapter, topic, and subtopic from the JSON.
-* Assign "difficulty": "EASY" or "MEDIUM" (Match ${difficulty}).
-* Identify correctOption (0-indexed).
-* Return ONLY valid JSON.
-
-Output format:
-{
-  "questions": [
-    {
-      "text": "Question text",
-      "options": ["A", "B", "C", "D"],
-      "correctOption": 0,
-      "difficulty": "EASY|MEDIUM",
-      "explanation": "NCERT-aligned logical breakdown",
-      "subject": "${topic}",
-      "chapter": "Chapter Name",
-      "topic": "Topic Name",
-      "subtopic": "Subtopic Name",
-      "type": "Numerical|Conceptual|Theory"
-    }
-  ]
-}`;
-    } else {
-      prompt = `You are an elite academic assessment designer. Generate a high-fidelity mock test with exactly ${count} questions about "${topic}".
-
-${difficultyInstruction}
 ${contextInstruction}
 
-Strict Requirements:
-1. Each question must target deep conceptual understanding, not just rote memorization.
-2. Provide exactly 4 options. Options should be plausible distractors.
-3. Identify the correctOption as a 0-indexed integer (0-3).
-4. Assign a "difficulty" to each question: "EASY", "MEDIUM", or "HARD".
-5. Provide a "Neural Explanation": A 2-3 sentence logical breakdown of why the answer is correct and why other options are incorrect.
-6. Return ONLY a valid JSON object with a "questions" key containing the array. No conversational text, no markdown blocks.
+Rules:
+- Each question must have exactly 4 options labeled a, b, c, d
+- Questions must test deep conceptual understanding
+- Mix question types: factual, analytical, application-based
+- Return ONLY valid JSON array with no markdown, no explanation
 
-JSON Schema:
-{
-  "questions": [
-    {
-      "text": "The comprehensive question text...",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
-      "correctOption": 0,
-      "difficulty": "EASY|MEDIUM|HARD",
-      "explanation": "Neural explanation text...",
-      "topic": "The specific sub-concept"
-    }
-  ]
-}`;
-    }
+Respond with this JSON structure:
+[
+  {
+    "text": "question text",
+    "options": ["option a", "option b", "option c", "option d"],
+    "correctOption": 0,
+    "explanation": "why this is correct",
+    "topic": "sub-topic"
+  }
+]`;
 
     try {
       this.logger.log(
@@ -220,25 +158,15 @@ JSON Schema:
       );
 
       const result = await this.openRouter.generateJsonCompletion(prompt, {
-        type: 'object',
-        properties: {
-          questions: {
-            type: 'array',
-            items: {
-              type: 'object',
-              properties: {
-                text: { type: 'string' },
-                options: { type: 'array', items: { type: 'string' } },
-                correctOption: { type: 'number' },
-                difficulty: { type: 'string', enum: ['EASY', 'MEDIUM', 'HARD'] },
-                explanation: { type: 'string' },
-                subject: { type: 'string' },
-                chapter: { type: 'string' },
-                topic: { type: 'string' },
-                subtopic: { type: 'string' },
-                type: { type: 'string' },
-              },
-            },
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            text: { type: 'string' },
+            options: { type: 'array', items: { type: 'string' } },
+            correctOption: { type: 'number' },
+            explanation: { type: 'string' },
+            topic: { type: 'string' },
           },
         },
       });
@@ -292,12 +220,7 @@ JSON Schema:
             options: paddedOptions,
             correctOption: boundedCorrect,
             explanation: String(q.explanation ?? 'No explanation provided'),
-            subject: String(q.subject ?? topic),
-            chapter: String(q.chapter ?? 'General'),
             topic: String(q.topic ?? topic),
-            subtopic: String(q.subtopic ?? 'General'),
-            type: String(q.type ?? 'Conceptual'),
-            difficulty: String(q.difficulty ?? 'MEDIUM').toUpperCase(),
           };
         })
         .slice(0, count);

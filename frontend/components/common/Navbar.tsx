@@ -22,6 +22,7 @@ import {
 const navItems = [
     { label: "Courses", href: "/courses" },
     { label: "Mock Tests", href: "/mock-test" },
+    { label: "Study Abroad", href: "/global-education" },
     { label: "Blog", href: "/blog" },
 ];
 
@@ -34,7 +35,7 @@ const NavLinks = ({ isMobile = false, pathname }: { isMobile?: boolean; pathname
                     key={item.href}
                     href={item.href}
                     className={cn(
-                        "transition-all duration-300 py-2 md:py-0 font-semibold text-[15px] whitespace-nowrap",
+                        "transition-all duration-300 py-2 md:py-0 font-semibold text-[15px]",
                         isActive
                             ? "text-accent"
                             : "text-primary hover:text-accent",
@@ -208,6 +209,11 @@ export function Navbar() {
                                     Student Login
                                 </Button>
                             </Link>
+                            <Link href="/register">
+                                <Button size="sm" className="bg-primary hover:bg-primary/95 text-white font-black text-[15px] rounded-full px-8 h-12 shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95">
+                                    Get Started
+                                </Button>
+                            </Link>
                         </>
                     )}
                 </div>
@@ -222,20 +228,18 @@ export function Navbar() {
                         </SheetTrigger>
                         <SheetContent side="right" aria-describedby={undefined} className="flex flex-col gap-8 pt-12 rounded-l-3xl border-none shadow-2xl">
                             <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                            <SheetClose asChild>
-                                <Link href="/" className="flex items-center gap-2 font-black text-2xl mb-4 text-primary">
-                                    <div className="relative h-10 w-32 flex items-center justify-start">
-                                        <Image
-                                            src={resolveImageUrl(logoUrl, '/logo.png')}
-                                            alt="EduWala Logo"
-                                            fill
-                                            sizes="(max-width: 768px) 100vw, 50vw"
-                                            className="object-contain"
-                                            unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
-                                        />
-                                    </div>
-                                </Link>
-                            </SheetClose>
+                            <Link href="/" className="flex items-center gap-2 font-black text-2xl mb-4 text-primary">
+                                <div className="relative h-10 w-32 flex items-center justify-start">
+                                    <Image
+                                        src={resolveImageUrl(logoUrl, '/logo.png')}
+                                        alt="EduWala Logo"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                        className="object-contain"
+                                        unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
+                                    />
+                                </div>
+                            </Link>
 
 
 
@@ -306,6 +310,13 @@ export function Navbar() {
                                                 </SheetClose>
                                             </div>
                                         </div>
+                                        <SheetClose asChild>
+                                            <Link href="/register" className="w-full">
+                                                <Button className="w-full rounded-[1.5rem] bg-accent hover:bg-accent/95 h-16 font-black text-xl shadow-2xl shadow-accent/20 text-white">
+                                                    Get Started
+                                                </Button>
+                                            </Link>
+                                        </SheetClose>
                                     </>
                                 )}
                             </div>
