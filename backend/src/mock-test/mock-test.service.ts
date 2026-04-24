@@ -122,6 +122,7 @@ export class MockTestService {
           const possiblePaths = [
             path.join(process.cwd(), 'constants/syllabus.json'),
             path.join(process.cwd(), 'frontend/constants/syllabus.json'),
+            path.join(process.cwd(), '../frontend/constants/syllabus.json'),
           ];
           const syllabusPath = possiblePaths.find(p => fs.existsSync(p));
           if (syllabusPath) {
