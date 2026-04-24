@@ -42,7 +42,7 @@ export function UserSidebar() {
     const sidebarContentMarkup = (
         <div className="h-full bg-white/80 backdrop-blur-xl flex flex-col border-r border-gray-100 shadow-[4px_0_24px_-12px_rgba(0,0,0,0.05)] relative z-50">
             <div className="p-5 pb-3 flex items-center gap-3">
-                <div className="relative h-8 w-32 flex items-center">
+                <Link href="/" className="relative h-8 w-32 flex items-center hover:opacity-80 transition-opacity">
                     <Image
                         src={logo}
                         alt="EduWala Logo"
@@ -50,7 +50,7 @@ export function UserSidebar() {
                         className="object-contain"
                         priority
                     />
-                </div>
+                </Link>
             </div>
 
             <div className="flex-1 py-3 flex flex-col gap-1 px-3">

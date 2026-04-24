@@ -1,0 +1,492 @@
+{
+  "Physics": {
+    "UNIT 1: PHYSICS AND MEASUREMENT": [
+      "Units of measurements",
+      "System of Units",
+      "SI Units (fundamental and derived)",
+      "Least count",
+      "Significant figures",
+      "Errors in measurements",
+      "Dimensions of Physics quantities",
+      "Dimensional analysis and its applications"
+    ],
+    "UNIT 2: KINEMATICS": [
+      "Frame of reference",
+      "Motion in a straight line (Position-time graph, speed, velocity)",
+      "Uniform and non-uniform motion",
+      "Average speed and instantaneous velocity",
+      "Uniformly accelerated motion (velocity-time and position-time graphs)",
+      "Scalars and Vectors",
+      "Vector addition and subtraction",
+      "Scalar and vector products",
+      "Unit Vector",
+      "Resolution of a Vector",
+      "Relative Velocity",
+      "Motion in a plane",
+      "Projectile Motion",
+      "Uniform Circular Motion"
+    ],
+    "UNIT 3: LAWS OF MOTION": [
+      "Force and inertia",
+      "Newton’s Laws of motion",
+      "Momentum",
+      "Impulse",
+      "Law of conservation of linear momentum",
+      "Equilibrium of concurrent forces",
+      "Friction (Static, Kinetic, and Rolling friction)",
+      "Dynamics of uniform circular motion (Centripetal force)"
+    ],
+    "UNIT 4: WORK, ENERGY, AND POWER": [
+      "Work done by a constant and variable force",
+      "Kinetic and potential energy",
+      "Work-energy theorem",
+      "Power",
+      "Conservation of mechanical energy",
+      "Conservative and non-conservative forces",
+      "Elastic and inelastic collisions in one and two dimensions"
+    ],
+    "UNIT 5: ROTATIONAL MOTION": [
+      "Centre of mass of a two-particle system",
+      "Centre of mass of a rigid body",
+      "Basic concepts of rotational motion",
+      "Moment of a force",
+      "Torque",
+      "Angular momentum",
+      "Conservation of angular momentum and its applications",
+      "Moment of inertia",
+      "Radius of gyration",
+      "Values of moments of inertia for simple geometrical objects"
+    ],
+    "UNIT 6: GRAVITATION": [
+      "The universal law of gravitation",
+      "Acceleration due to gravity (g) and its variation with altitude and depth",
+      "Kepler’s laws of planetary motion",
+      "Gravitational potential energy",
+      "Gravitational potential",
+      "Escape velocity",
+      "Motion of a satellite",
+      "Orbital velocity",
+      "Time period and energy of a satellite"
+    ],
+    "UNIT 7: PROPERTIES OF SOLIDS AND LIQUIDS": [
+      "Elastic behaviour",
+      "Stress-strain relationship",
+      "Hooke's Law",
+      "Young's modulus, bulk modulus, modulus of rigidity",
+      "Pressure due to a fluid column",
+      "Pascal's law and its applications",
+      "Viscosity",
+      "Stokes' law",
+      "Terminal velocity",
+      "Streamline and turbulent flow",
+      "Reynolds number",
+      "Bernoulli's principle and its applications",
+      "Surface energy and surface tension",
+      "Angle of contact",
+      "Excess of pressure across a curved surface",
+      "Application of surface tension ideas to drops, bubbles and capillary rise",
+      "Heat, temperature, thermal expansion",
+      "Specific heat capacity",
+      "Calorimetry",
+      "Change of state",
+      "Latent heat",
+      "Heat transfer (conduction, convection and radiation)",
+      "Newton's law of cooling"
+    ],
+    "UNIT 8: THERMODYNAMICS": [
+      "Thermal equilibrium",
+      "Zeroth law of thermodynamics",
+      "Concept of temperature",
+      "Heat, work and internal energy",
+      "First law of thermodynamics",
+      "Isothermal and adiabatic processes",
+      "Second law of thermodynamics (reversible and irreversible processes)"
+    ],
+    "UNIT 9: KINETIC THEORY OF GASES": [
+      "Equation of state of a perfect gas",
+      "Work done on compressing a gas",
+      "Kinetic theory of gases - assumptions",
+      "Concept of pressure",
+      "Kinetic energy and temperature",
+      "RMS speed of gas molecules",
+      "Degrees of freedom",
+      "Law of equi-partition of energy",
+      "Applications to specific heat capacities of gases",
+      "Mean free path",
+      "Avogadro's number"
+    ],
+    "UNIT 10: OSCILLATIONS AND WAVES": [
+      "Periodic motion - period, frequency, displacement as a function of time",
+      "Simple harmonic motion (SHM) and its equation",
+      "Phase",
+      "Oscillations of a spring - restoring force and force constant",
+      "Energy in SHM - kinetic and potential energies",
+      "Simple pendulum - derivation of expression for its time period",
+      "Wave motion",
+      "Longitudinal and transverse waves",
+      "Speed of wave motion",
+      "Displacement relation for a progressive wave",
+      "Principle of superposition of waves",
+      "Reflection of waves",
+      "Standing waves in strings and organ pipes",
+      "Fundamental mode and harmonics",
+      "Beats",
+      "Doppler effect in sound"
+    ],
+    "UNIT 11: ELECTROSTATICS": [
+      "Electric charges",
+      "Conservation of charge",
+      "Coulomb's law",
+      "Force between two point charges",
+      "Forces between multiple charges",
+      "Superposition principle and continuous charge distribution",
+      "Electric field",
+      "Electric field lines",
+      "Electric dipole and electric field due to a dipole",
+      "Torque on a dipole in a uniform electric field",
+      "Electric flux",
+      "Gauss's law and its applications",
+      "Electric potential and potential difference",
+      "Equipotential surfaces",
+      "Electrical potential energy",
+      "Conductors and insulators",
+      "Dielectrics and electric polarization",
+      "Capacitors and capacitance",
+      "Combination of capacitors in series and in parallel",
+      "Capacitance of a parallel plate capacitor with and without dielectric medium",
+      "Energy stored in a capacitor"
+    ],
+    "UNIT 12: CURRENT ELECTRICITY": [
+      "Electric current",
+      "Drift velocity",
+      "Mobility and their relation with electric current",
+      "Ohm's law",
+      "Electrical resistance",
+      "V-I characteristics",
+      "Electrical energy and power",
+      "Electrical resistivity and conductivity",
+      "Temperature dependence of resistance",
+      "Internal resistance of a cell",
+      "Potential difference and EMF of a cell",
+      "Combination of cells in series and in parallel",
+      "Kirchhoff's laws and their applications",
+      "Wheatstone bridge",
+      "Metre bridge",
+      "Potentiometer - principle and its applications"
+    ],
+    "UNIT 13: MAGNETIC EFFECTS OF CURRENT AND MAGNETISM": [
+      "Biot-Savart law and its application",
+      "Ampere's law and its applications to infinitely long straight wire and solenoid",
+      "Force on a moving charge in uniform magnetic and electric fields",
+      "Cyclotron",
+      "Force on a current-carrying conductor in a uniform magnetic field",
+      "Force between two parallel current-carrying conductors",
+      "Definition of ampere",
+      "Torque experienced by a current loop in a uniform magnetic field",
+      "Moving coil galvanometer, its current sensitivity and conversion to ammeter and voltmeter",
+      "Current loop as a magnetic dipole and its magnetic dipole moment",
+      "Magnetic dipole moment of a revolving electron",
+      "Bar magnet as an equivalent solenoid",
+      "Magnetic field lines",
+      "Earth's magnetic field and magnetic elements",
+      "Para-, dia- and ferro- magnetic substances",
+      "Magnetic susceptibility and permeability",
+      "Hysteresis",
+      "Electromagnets and permanent magnets"
+    ],
+    "UNIT 14: ELECTROMAGNETIC INDUCTION AND ALTERNATING CURRENTS": [
+      "Electromagnetic induction",
+      "Faraday's law",
+      "Induced EMF and current",
+      "Lenz's Law",
+      "Eddy currents",
+      "Self and mutual inductance",
+      "Alternating currents",
+      "Peak and RMS value of alternating current/voltage",
+      "Reactance and impedance",
+      "LCR series circuit",
+      "Resonance",
+      "Quality factor",
+      "Wattless current",
+      "AC generator and transformer"
+    ],
+    "UNIT 15: ELECTROMAGNETIC WAVES": [
+      "Displacement current",
+      "Electromagnetic waves and their characteristics",
+      "Transverse nature of electromagnetic waves",
+      "Electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays)",
+      "Applications of e.m. waves"
+    ],
+    "UNIT 16: OPTICS": [
+      "Reflection and refraction of light at plane and spherical surfaces",
+      "Mirror formula",
+      "Total internal reflection and its applications",
+      "Deviation and Dispersion of light by a prism",
+      "Lens Formula",
+      "Magnification",
+      "Power of a lens",
+      "Combination of thin lenses in contact",
+      "Microscope and Astronomical telescope (reflecting and refracting) and their magnifying powers",
+      "Wave optics: wavefront and Huygens' principle",
+      "Laws of reflection and refraction using Huygens' principle",
+      "Interference",
+      "Young's double slit experiment and expression for fringe width",
+      "Coherent sources and sustained interference of light",
+      "Diffraction due to a single slit, width of central maximum",
+      "Resolving power of microscopes and astronomical telescopes",
+      "Polarisation",
+      "Plane polarised light",
+      "Brewster's law",
+      "Uses of plane polarised light and Polaroids"
+    ],
+    "UNIT 17: DUAL NATURE OF MATTER AND RADIATION": [
+      "Dual nature of radiation",
+      "Photoelectric effect",
+      "Hertz and Lenard's observations",
+      "Einstein's photoelectric equation - particle nature of light",
+      "Matter waves-wave nature of particles",
+      "De Broglie relation",
+      "Davisson-Germer experiment"
+    ],
+    "UNIT 18: ATOMS AND NUCLEI": [
+      "Alpha-particle scattering experiment",
+      "Rutherford's model of atom",
+      "Bohr model",
+      "Energy levels",
+      "Hydrogen spectrum",
+      "Composition and size of nucleus",
+      "Atomic masses",
+      "Isotopes, isobars, isotones",
+      "Radioactivity - alpha, beta and gamma particles/rays and their properties",
+      "Radioactive decay law",
+      "Mass-energy relation",
+      "Mass defect",
+      "Binding energy per nucleon and its variation with mass number",
+      "Nuclear fission and fusion"
+    ],
+    "UNIT 19: ELECTRONIC DEVICES": [
+      "Energy bands in solids (conductor, insulator and semiconductor)",
+      "I-V characteristics in forward and reverse bias",
+      "Diode as a rectifier",
+      "I-V characteristics of LED, photodiode, solar cell, and Zener diode",
+      "Zener diode as a voltage regulator",
+      "Junction transistor",
+      "Transistor action",
+      "Characteristics of a transistor",
+      "Transistor as an amplifier (common emitter configuration) and oscillator",
+      "Logic gates (OR, AND, NOT, NAND and NOR)"
+    ]
+  },
+  "Chemistry": {
+    "Physical Chemistry": {
+      "UNIT I: SOME BASIC CONCEPTS IN CHEMISTRY": [
+        "Matter and its nature",
+        "Dalton's atomic theory",
+        "Laws of chemical combination",
+        "Atomic and molecular masses",
+        "Mole concept and molar mass",
+        "Percentage composition",
+        "Empirical and molecular formulae",
+        "Chemical equations and stoichiometry"
+      ],
+      "UNIT 2: ATOMIC STRUCTURE": [
+        "Nature of electromagnetic radiation",
+        "Photoelectric effect",
+        "Bohr model of hydrogen atom",
+        "Dual nature of matter",
+        "Heisenberg uncertainty principle",
+        "Quantum mechanical model of the atom",
+        "Quantum numbers",
+        "Shapes of s, p, and d orbitals",
+        "Aufbau principle",
+        "Pauli's exclusion principle",
+        "Hund's rule"
+      ],
+      "UNIT 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE": [
+        "Kossel - Lewis approach to chemical bond formation",
+        "Ionic Bonding",
+        "Lattice enthalpy",
+        "Covalent Bonding",
+        "VSEPR theory",
+        "Valence bond theory",
+        "Hybridization",
+        "Molecular orbital theory",
+        "Hydrogen bonding"
+      ],
+      "UNIT 4: CHEMICAL THERMODYNAMICS": [
+        "First law of thermodynamics",
+        "Internal energy and Enthalpy",
+        "Heat capacity",
+        "Hess's law of constant heat summation",
+        "Enthalpies of bond dissociation, combustion, formation, atomization, sublimation, phase transition, ionization, solution, and dilution",
+        "Second law of thermodynamics",
+        "Gibbs energy change and Spontaneity"
+      ],
+      "UNIT 5: SOLUTIONS": [
+        "Different methods for expressing concentration of solution",
+        "Solubility of gases in liquids",
+        "Raoult's law",
+        "Colligative properties",
+        "Determination of molecular mass using colligative properties",
+        "Abnormal value of molar mass",
+        "van't Hoff factor"
+      ],
+      "UNIT 6: EQUILIBRIUM": [
+        "Meaning of equilibrium",
+        "Equilibrium in physical processes",
+        "Equilibrium in chemical processes",
+        "Law of chemical equilibrium",
+        "Le Chatelier's principle",
+        "Ionic equilibrium",
+        "Acids and Bases (Brönsted-Lowry and Lewis concepts)",
+        "pH scale",
+        "Buffer solutions",
+        "Solubility product"
+      ],
+      "UNIT 7: REDOX REACTIONS AND ELECTROCHEMISTRY": [
+        "Electronic concepts of oxidation and reduction",
+        "Oxidation number",
+        "Redox reactions",
+        "Electrolytic and metallic conduction",
+        "Conductance in electrolytic solutions",
+        "Kohlrausch's law",
+        "Electrochemical cells",
+        "Nernst equation",
+        "Relation between Gibbs energy change and cell potential"
+      ],
+      "UNIT 8: CHEMICAL KINETICS": [
+        "Rate of a chemical reaction",
+        "Factors affecting rate of reactions",
+        "Order and molecularity of a reaction",
+        "Rate law and specific rate constant",
+        "Integrated rate equations and half-life",
+        "Collision theory of bimolecular gaseous reactions",
+        "Arrhenius equation"
+      ]
+    },
+    "Inorganic Chemistry": {
+      "UNIT 9: CLASSIFICATION OF ELEMENTS AND PERIODICITY IN PROPERTIES": [
+        "Modern periodic law and present form of periodic table",
+        "Periodic trends in properties of elements",
+        "Atomic radii, ionic radii, ionization enthalpy, electron gain enthalpy, valence, oxidation states and electronegativity"
+      ],
+      "UNIT 10: P-BLOCK ELEMENTS": [
+        "Group 13 to Group 18 Elements",
+        "General Introduction, Electronic configuration and general trends in physical and chemical properties of elements",
+        "Unique behaviour of the first element in each group"
+      ],
+      "UNIT 11: d- and f- BLOCK ELEMENTS": [
+        "Transition Elements (d-block)",
+        "Inner Transition Elements (f-block)",
+        "Lanthanoids and Actinoids",
+        "General trends in properties of 3d series"
+      ],
+      "UNIT 12: COORDINATION COMPOUNDS": [
+        "Introduction to coordination compounds",
+        "Werner's theory",
+        "Ligands, coordination number, denticity, IUPAC nomenclature",
+        "Isomerism",
+        "Bonding- Valence bond approach and basic ideas of Crystal field theory",
+        "Importance of coordination compounds"
+      ]
+    },
+    "Organic Chemistry": {
+      "UNIT 13: PURIFICATION AND CHARACTERISATION OF ORGANIC COMPOUNDS": [
+        "Purification - Crystallization, sublimation, distillation, differential extraction and chromatography",
+        "Qualitative analysis - Detection of nitrogen, sulphur, phosphorus and halogens",
+        "Quantitative analysis - Estimation of carbon, hydrogen, nitrogen, halogens, sulphur, phosphorus"
+      ],
+      "UNIT 14: SOME BASIC PRINCIPLES OF ORGANIC CHEMISTRY": [
+        "Tetravalence of carbon",
+        "Shapes of simple molecules - hybridization",
+        "Classification of organic compounds based on functional groups",
+        "IUPAC nomenclature",
+        "Isomerism (structural and stereoisomerism)",
+        "Electronic displacement in a covalent bond",
+        "Inductive effect, electromeric effect, resonance and hyperconjugation",
+        "Common types of organic reactions- substitution, addition, elimination and rearrangement"
+      ],
+      "UNIT 15: HYDROCARBONS": [
+        "Alkanes - Nomenclature, isomerism, conformations, physical properties, chemical reactions",
+        "Alkenes - Nomenclature, structure of double bond, geometrical isomerism, physical properties, methods of preparation, chemical reactions",
+        "Alkynes - Nomenclature, structure of triple bond, physical properties, methods of preparation, chemical reactions",
+        "Aromatic hydrocarbons - Introduction, IUPAC nomenclature, Benzene: resonance, aromaticity, chemical properties"
+      ],
+      "UNIT 16: ORGANIC COMPOUNDS CONTAINING HALOGENS": [
+        "General methods of preparation, properties and reactions",
+        "Nature of C-X bond",
+        "Mechanisms of substitution reactions",
+        "Uses and environmental effects of chloroform, iodoform, freons and DDT"
+      ],
+      "UNIT 17: ORGANIC COMPOUNDS CONTAINING OXYGEN": [
+        "Alcohols, Phenols and Ethers",
+        "Aldehydes and Ketones",
+        "Carboxylic Acids",
+        "General methods of preparation, properties, reactions and uses"
+      ],
+      "UNIT 18: ORGANIC COMPOUNDS CONTAINING NITROGEN": [
+        "Amines - Nomenclature, classification, structure, methods of preparation, physical properties, chemical reactions, uses",
+        "Diazonium salts - Importance in synthetic organic chemistry"
+      ],
+      "UNIT 19: BIOMOLECULES": [
+        "Carbohydrates - Classification, monosaccharides, oligosaccharides, polysaccharides",
+        "Proteins - Elementary idea of amino acids, peptide bond, polypeptides, primary, secondary, tertiary and quaternary structure",
+        "Vitamins - Classification and functions",
+        "Nucleic Acids - Chemical constitution of DNA and RNA"
+      ]
+    }
+  },
+  "Biology": {
+    "UNIT 1: Diversity in Living World": [
+      "The Living World",
+      "Biological Classification",
+      "Plant Kingdom",
+      "Animal Kingdom"
+    ],
+    "UNIT 2: Structural Organisation in Animals and Plants": [
+      "Morphology and Anatomy of Flowering Plants",
+      "Structural Organisation in Animals (Animal Tissues and Frog)"
+    ],
+    "UNIT 3: Cell Structure and Function": [
+      "Cell - The Unit of Life",
+      "Biomolecules",
+      "Cell Cycle and Cell Division"
+    ],
+    "UNIT 4: Plant Physiology": [
+      "Photosynthesis in Higher Plants",
+      "Respiration in Plants",
+      "Plant Growth and Development"
+    ],
+    "UNIT 5: Human Physiology": [
+      "Breathing and Exchange of Gases",
+      "Body Fluids and Circulation",
+      "Excretory Products and Their Elimination",
+      "Locomotion and Movement",
+      "Neural Control and Coordination",
+      "Chemical Coordination and Regulation"
+    ],
+    "UNIT 6: Reproduction": [
+      "Sexual Reproduction in Flowering Plants",
+      "Human Reproduction",
+      "Reproductive Health"
+    ],
+    "UNIT 7: Genetics and Evolution": [
+      "Principles of Inheritance and Variation",
+      "Molecular Basis of Inheritance",
+      "Evolution"
+    ],
+    "UNIT 8: Biology and Human Welfare": [
+      "Human Health and Diseases",
+      "Microbes in Human Welfare"
+    ],
+    "UNIT 9: Biotechnology and Its Applications": [
+      "Biotechnology - Principles and Processes",
+      "Biotechnology and its Applications"
+    ],
+    "UNIT 10: Ecology and Environment": [
+      "Organisms and Populations",
+      "Ecosystem",
+      "Biodiversity and Conservation"
+    ]
+  }
+}

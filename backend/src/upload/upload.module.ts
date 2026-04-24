@@ -4,9 +4,11 @@ import { UploadController } from './upload.controller';
 import { diskStorage } from 'multer';
 import { extname, join } from 'path';
 import { existsSync, mkdirSync } from 'fs';
+import { IntegrationsModule } from '../integrations/integrations.module';
 
 @Module({
   imports: [
+    IntegrationsModule,
     MulterModule.register({
       limits: {
         fileSize: 500 * 1024 * 1024, // 500 MB

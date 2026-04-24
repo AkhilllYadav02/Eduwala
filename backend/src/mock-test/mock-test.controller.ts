@@ -22,6 +22,10 @@ export class MockTestController {
     @Query('difficulty') difficulty?: string,
     @Query('count') count?: string,
     @Query('duration') duration?: string,
+    @Query('className') className?: string,
+    @Query('board') board?: string,
+    @Query('subject') subject?: string,
+    @Query('chapters') chapters?: string,
   ) {
     return this.mockTestService.generateTest(
       userId,
@@ -29,6 +33,7 @@ export class MockTestController {
       difficulty,
       count ? Number(count) : undefined,
       duration ? Number(duration) : undefined,
+      { className, board, subject, chapters },
     );
   }
 
@@ -46,6 +51,12 @@ export class MockTestController {
   @Get('history')
   getUserHistory(@Query('userId') userId: string) {
     return this.mockTestService.getUserHistory(userId);
+  }
+
+  @Public()
+  @Get('result/:id')
+  getResultById(@Param('id') id: string) {
+    return this.mockTestService.getResultById(id);
   }
 
   @Get('all-results')
