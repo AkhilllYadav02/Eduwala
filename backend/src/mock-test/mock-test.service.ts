@@ -139,7 +139,7 @@ export class MockTestService {
               }
             });
             
-            contextualSyllabus = JSON.stringify(filteredData);
+            contextualSyllabus = `EXAM: NEET 2026 | SYLLABUS: ${JSON.stringify(filteredData)}`;
           }
         } catch (err) {
           console.error('[MockTest] Error loading syllabus for context:', err);
