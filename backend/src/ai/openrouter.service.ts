@@ -19,10 +19,10 @@ interface MessageParam {
 @Injectable()
 export class OpenRouterService {
   private logger = new Logger(OpenRouterService.name);
-  private defaultModel = 'gpt-4o-mini';
+  private defaultModel = 'openai/gpt-4o-mini';
 
   constructor(private configService: ConfigService) {
-    let apiKey = this.configService.get<string>('OPENAI_API_KEY');
+    let apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
     
     // Clean the API key (remove quotes and whitespace)
     if (apiKey) {
@@ -30,41 +30,43 @@ export class OpenRouterService {
     }
 
     if (!apiKey) {
-      this.logger.warn('[OpenAI] OPENAI_API_KEY not found in environment');
+      this.logger.warn('[OpenRouter] OPENROUTER_API_KEY not found in environment');
     } else {
-      this.logger.log(`[OpenAI] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
+      this.logger.log(`[OpenRouter] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
     }
 
-    const configuredModel = this.configService.get<string>('OPENAI_MODEL');
+    const configuredModel = this.configService.get<string>('OPENROUTER_MODEL');
     if (configuredModel) {
       this.defaultModel = configuredModel;
     }
 
-    this.logger.log(`[OpenAI] Default model: ${this.defaultModel}`);
+    this.logger.log(`[OpenRouter] Default model: ${this.defaultModel}`);
   }
 
   private async callOpenRouter(payload: any): Promise<any> {
-    let apiKey = this.configService.get<string>('OPENAI_API_KEY');
+    let apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
     
     if (apiKey) {
       apiKey = apiKey.trim().replace(/^["'](.+)["']$/, '$1');
     }
     
     if (!apiKey) {
-      throw new Error('OPENAI_API_KEY is missing from environment variables');
+      throw new Error('OPENROUTER_API_KEY is missing from environment variables');
     }
     
     try {
-      const response = await axios.post('https://api.openai.com/v1/chat/completions', payload, {
+      const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', payload, {
         headers: {
           'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://eduwala.in',
+          'X-Title': 'EduWala AI',
         }
       });
       return response.data;
     } catch (error: any) {
       const errorMsg = error.response?.data ? JSON.stringify(error.response.data) : error.message;
-      throw new Error(`OpenAI API error: ${errorMsg}`);
+      throw new Error(`OpenRouter API error: ${errorMsg}`);
     }
   }
 
@@ -194,8 +196,8 @@ Do NOT include markdown formatting, code blocks, or any text before/after the JS
    */
   async listModels(): Promise<string[]> {
     try {
-      // Return popular OpenAI models
-      return ['gpt-4o-mini', 'gpt-4o'];
+      // Models API not fully exposed in current SDK version
+      return ['google/gemini-2.0-flash-exp', 'anthropic/claude-3.5-sonnet'];
     } catch (error) {
       this.logger.error(`[ListModels] Error: ${error.message}`);
       throw error;
