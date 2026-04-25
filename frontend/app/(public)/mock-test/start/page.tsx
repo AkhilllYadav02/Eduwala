@@ -65,6 +65,13 @@ function MockTestContent() {
             const response = await api.get(`/mock-test/generate?${queryParams.toString()}`);
             const data = response.data;
             
+            if (data.success === false) {
+                toast.error(data.message || "Failed to generate test.");
+                setIsLoading(false);
+                router.push("/mock-test");
+                return;
+            }
+
             setQuestions(data.questions || []);
             setTestId(data.testId);
             setTimeLeft(Number(duration) * 60);

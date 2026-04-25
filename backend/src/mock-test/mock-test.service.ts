@@ -1,9 +1,11 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { AiService } from '../ai/ai.service';
 
 @Injectable()
 export class MockTestService {
+  private readonly logger = new Logger(MockTestService.name);
+
   private readonly generationTracker = new Map<
     string,
     { generated: number; cap: number; expiresAt: number }
@@ -68,9 +70,10 @@ export class MockTestService {
     // Check for credits (Cost per test: 7 credits)
     const testCost = 7;
     if (user.credits < testCost) {
+      this.logger.warn(`[MockTest] User ${userId} has insufficient credits: ${user.credits} < ${testCost}`);
       return {
         success: false,
-        message: 'Insufficient Credits',
+        message: 'Insufficient Credits. You need at least 7 credits to generate a test.',
         code: 'INSUFFICIENT_CREDITS',
         required: testCost,
         current: user.credits,
@@ -179,10 +182,12 @@ export class MockTestService {
       console.log(
         `[MockTest] ✓ AI generated ${generatedQuestions.length} questions`,
       );
-    } catch (e) {
-      console.error('[MockTest] ✗ AI Generation error:', e.message);
-      console.error('[MockTest] Full error details:', e);
-      generatedQuestions = [];
+    } catch (err) {
+      this.logger.error(`[MockTest] AI Generation Error for user ${userId}:`, err);
+      return {
+        success: false,
+        message: `AI Generation Failed: ${err.message || 'Unknown error'}. Please try again later.`,
+      };
     }
 
     // If AI fails, log warning

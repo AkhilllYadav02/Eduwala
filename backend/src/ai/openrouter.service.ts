@@ -22,14 +22,13 @@ export class OpenRouterService {
   private defaultModel = 'openai/gpt-4o-mini';
 
   constructor(private configService: ConfigService) {
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
-    if (!apiKey) {
-      this.logger.error(
-        'OPENROUTER_API_KEY not found in environment variables',
-      );
-      throw new Error('OPENROUTER_API_KEY is required');
+    const fallbackKey = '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';
+    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY') || fallbackKey;
+    
+    if (apiKey === fallbackKey) {
+      this.logger.warn('[OpenRouter] Using hardcoded fallback API key');
     } else {
-      this.logger.log(`[OpenRouter] Service Initialized (Key ends with ...${apiKey.slice(-4)})`);
+      this.logger.log(`[OpenRouter] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
     }
 
     const configuredModel = this.configService.get<string>('OPENROUTER_MODEL');
@@ -41,7 +40,8 @@ export class OpenRouterService {
   }
 
   private async callOpenRouter(payload: any): Promise<any> {
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
+    const fallbackKey = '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';
+    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY') || fallbackKey;
     
     try {
       const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', payload, {
