@@ -19,43 +19,52 @@ interface MessageParam {
 @Injectable()
 export class OpenRouterService {
   private logger = new Logger(OpenRouterService.name);
-  private defaultModel = 'openai/gpt-4o-mini';
+  private defaultModel = 'gpt-4o-mini';
 
   constructor(private configService: ConfigService) {
-    const fallbackKey = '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';
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY') || fallbackKey;
+    let apiKey = this.configService.get<string>('OPENAI_API_KEY');
     
-    if (apiKey === fallbackKey) {
-      this.logger.warn('[OpenRouter] Using hardcoded fallback API key');
-    } else {
-      this.logger.log(`[OpenRouter] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
+    // Clean the API key (remove quotes and whitespace)
+    if (apiKey) {
+      apiKey = apiKey.trim().replace(/^["'](.+)["']$/, '$1');
     }
 
-    const configuredModel = this.configService.get<string>('OPENROUTER_MODEL');
+    if (!apiKey) {
+      this.logger.warn('[OpenAI] OPENAI_API_KEY not found in environment');
+    } else {
+      this.logger.log(`[OpenAI] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
+    }
+
+    const configuredModel = this.configService.get<string>('OPENAI_MODEL');
     if (configuredModel) {
       this.defaultModel = configuredModel;
     }
 
-    this.logger.log(`[OpenRouter] Default model: ${this.defaultModel}`);
+    this.logger.log(`[OpenAI] Default model: ${this.defaultModel}`);
   }
 
   private async callOpenRouter(payload: any): Promise<any> {
-    const fallbackKey = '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';
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY') || fallbackKey;
+    let apiKey = this.configService.get<string>('OPENAI_API_KEY');
+    
+    if (apiKey) {
+      apiKey = apiKey.trim().replace(/^["'](.+)["']$/, '$1');
+    }
+    
+    if (!apiKey) {
+      throw new Error('OPENAI_API_KEY is missing from environment variables');
+    }
     
     try {
-      const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', payload, {
+      const response = await axios.post('https://api.openai.com/v1/chat/completions', payload, {
         headers: {
           'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://eduwala.in',
-          'X-Title': 'EduWala AI',
         }
       });
       return response.data;
-    } catch (error) {
+    } catch (error: any) {
       const errorMsg = error.response?.data ? JSON.stringify(error.response.data) : error.message;
-      throw new Error(`OpenRouter API error: ${errorMsg}`);
+      throw new Error(`OpenAI API error: ${errorMsg}`);
     }
   }
 
@@ -124,11 +133,15 @@ Do NOT include markdown formatting, code blocks, or any text before/after the JS
       }
 
       // Remove markdown code blocks if present
-      const cleanedContent = textContent
+      let cleanedContent = textContent
         .replace(/```json\n?/g, '')
         .replace(/```\n?/g, '')
         .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Remove control characters
         .trim();
+
+      // Fix unescaped backslashes (common in AI outputs, especially for LaTeX/math)
+      // This regex replaces a single backslash not followed by a valid JSON escape character with a double backslash.
+      cleanedContent = cleanedContent.replace(/\\([^"\\/bfnrtu])/g, '\\\\$1');
 
       try {
         const jsonResponse = JSON.parse(cleanedContent);
@@ -181,8 +194,8 @@ Do NOT include markdown formatting, code blocks, or any text before/after the JS
    */
   async listModels(): Promise<string[]> {
     try {
-      // Models API not fully exposed in current SDK version
-      return ['google/gemini-2.0-flash-exp', 'anthropic/claude-3.5-sonnet'];
+      // Return popular OpenAI models
+      return ['gpt-4o-mini', 'gpt-4o'];
     } catch (error) {
       this.logger.error(`[ListModels] Error: ${error.message}`);
       throw error;
