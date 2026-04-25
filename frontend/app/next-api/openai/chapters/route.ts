@@ -23,7 +23,7 @@ export async function POST(request: Request) {
         const possiblePaths = [
           path.join(process.cwd(), 'constants/syllabus.json'),
           path.join(process.cwd(), 'frontend/constants/syllabus.json'),
-          path.join(process.cwd(), 'app/api/openai/chapters/../../../../constants/syllabus.json')
+          path.join(process.cwd(), 'app/next-api/openai/chapters/../../../../constants/syllabus.json')
         ];
         
         let syllabusPath = possiblePaths.find(p => fs.existsSync(p));

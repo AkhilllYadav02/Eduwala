@@ -76,7 +76,7 @@ export default withAuth(
           nextUrl.pathname.startsWith("/assets") ||
           nextUrl.pathname.startsWith("/partners") ||
           nextUrl.pathname.startsWith("/api/marketing") ||
-          nextUrl.pathname.startsWith("/api/openai");
+          nextUrl.pathname.startsWith("/next-api/openai");
 
         const isAuthRoute =
           nextUrl.pathname.startsWith("/login") ||
