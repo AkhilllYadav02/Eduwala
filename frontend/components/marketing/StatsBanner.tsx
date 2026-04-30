@@ -9,10 +9,10 @@ import { useGsapSlideLeft, useGsapStagger } from "@/hooks/useGsapAnimation";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function StatsBanner() {
+export function StatsBanner({ initialStats }: { initialStats?: any }) {
     const [stats, setStats] = useState([
-        { label: "Students learning daily", value: "10,000+", num: 10000 },
-        { label: "Total courses on platform", value: "100+", num: 100 },
+        { label: "Students learning daily", value: initialStats?.totalUsers ? `${initialStats.totalUsers}+` : "10,000+", num: initialStats?.totalUsers || 10000 },
+        { label: "Total courses on platform", value: initialStats?.totalCourses ? `${initialStats.totalCourses}+` : "100+", num: initialStats?.totalCourses || 100 },
         { label: "Countries students", value: "5+", num: 5 },
         { label: "Success rate of job offer", value: "95%", num: 95 },
     ]);
@@ -21,6 +21,7 @@ export function StatsBanner() {
     const statsRef = useGsapStagger(0.12);
 
     useEffect(() => {
+        if (initialStats) return;
         const fetchStats = async () => {
             try {
                 const data = await publicService.getStats();

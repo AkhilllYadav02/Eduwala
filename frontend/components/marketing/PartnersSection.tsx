@@ -17,8 +17,8 @@ const defaultPartners = [
     { name: "IBM", logo: "/partners/ibm.svg", color: "#052D84" },
 ];
 
-export function PartnersSection() {
-    const [partners, setPartners] = useState(defaultPartners);
+export function PartnersSection({ initialPartners }: { initialPartners?: any[] }) {
+    const [partners, setPartners] = useState(initialPartners || defaultPartners);
 
     // Ensure we only use valid partners with strings for logo and name
     const validPartners = partners.filter(p => p && typeof p.logo === 'string' && p.logo.trim() !== '');
@@ -31,6 +31,7 @@ export function PartnersSection() {
     const headerRef = useGsapFadeUp();
 
     useEffect(() => {
+        if (initialPartners && initialPartners.length > 0) return;
         const fetchPartners = async () => {
             try {
                 const data = await publicService.getLandingSettings();
@@ -75,7 +76,7 @@ export function PartnersSection() {
                                     width={140}
                                     height={48}
                                     className="object-contain filter brightness-100 contrast-125"
-                                    unoptimized={partner.logo.endsWith('.svg') || partner.logo.startsWith('/uploads/')}
+                                    unoptimized={partner.logo.endsWith('.svg')}
                                 />
                             )}
                         </div>

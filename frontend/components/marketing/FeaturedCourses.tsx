@@ -11,9 +11,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useGsapFadeUp, useGsapStagger } from "@/hooks/useGsapAnimation";
 import { ICourse } from "@/types/course";
 
-export function FeaturedCourses() {
-    const [courses, setCourses] = useState<ICourse[]>([]);
-    const [loading, setLoading] = useState(true);
+export function FeaturedCourses({ initialCourses }: { initialCourses?: ICourse[] }) {
+    const [courses, setCourses] = useState<ICourse[]>(initialCourses || []);
+    const [loading, setLoading] = useState(!initialCourses);
     const [activeTab, setActiveTab] = useState("All Courses");
 
     // GSAP Hooks
@@ -21,6 +21,7 @@ export function FeaturedCourses() {
     const gridRef = useGsapStagger(0.1);
 
     useEffect(() => {
+        if (initialCourses && initialCourses.length > 0) return;
         const fetchCourses = async () => {
             try {
                 const data = await publicService.getFeaturedCourses();
@@ -130,6 +131,7 @@ export function FeaturedCourses() {
                                         src={course.thumbnail || "/assets/student-hero-v1.png"} // Fallback image
                                         alt={course.title}
                                         fill
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                         className="object-cover group-hover:scale-110 transition-transform duration-700"
                                     />
                                     {/* Hover Overlay */}

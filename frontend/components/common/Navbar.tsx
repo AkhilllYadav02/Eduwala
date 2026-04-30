@@ -123,7 +123,7 @@ export function Navbar() {
                             sizes="(max-width: 768px) 100vw, 50vw"
                             className="object-contain"
                             priority
-                            unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
+                            unoptimized={logoUrl?.endsWith('.svg')}
                         />
                     </div>
                 </Link>
@@ -231,7 +231,7 @@ export function Navbar() {
                                             fill
                                             sizes="(max-width: 768px) 100vw, 50vw"
                                             className="object-contain"
-                                            unoptimized={logoUrl?.endsWith('.svg') || logoUrl?.startsWith('/uploads/')}
+                                            unoptimized={logoUrl?.endsWith('.svg')}
                                         />
                                     </div>
                                 </Link>
@@ -258,6 +258,26 @@ export function Navbar() {
                             <div className="flex flex-col gap-6">
                                 <NavLinks isMobile pathname={pathname} />
                             </div>
+
+                            {pathname === "/" && (
+                                <div className="flex flex-col gap-3 mt-2 pb-4 border-b border-gray-100">
+                                    <SheetClose asChild>
+                                        <Link href="/mock-test">
+                                            <Button className="w-full rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-xl shadow-[rgba(0,208,132,0.35)] h-14">
+                                                Start Free AI Mock Test
+                                            </Button>
+                                        </Link>
+                                    </SheetClose>
+                                    <SheetClose asChild>
+                                        <Link href="/courses">
+                                            <Button variant="outline" className="w-full rounded-xl h-14 font-bold border-2 border-primary text-primary hover:bg-primary/10 transition-all text-sm">
+                                                Explore Courses
+                                            </Button>
+                                        </Link>
+                                    </SheetClose>
+                                </div>
+                            )}
+
                             <div className="flex flex-col gap-4 mt-auto">
                                 {session ? (
                                     <>

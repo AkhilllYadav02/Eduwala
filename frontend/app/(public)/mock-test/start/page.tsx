@@ -160,7 +160,7 @@ function MockTestContent() {
             // by the old backend flow, we'll try to submit it. 
             // Note: You might need to update the backend /submit route to handle 
             // tests not found in its own 'Test' table if you want to save these results.
-            await api.post(`/mock-test/submit`, {
+            const response = await api.post(`/mock-test/submit`, {
                 userId: (session.user as any).id,
                 testId: testId,
                 answers: formattedAnswers,
@@ -174,7 +174,13 @@ function MockTestContent() {
             });
 
             toast.success("Test submitted successfully!");
-            router.push(`/test-reports/${testId}`);
+            
+            // Redirect to the TestResult ID, NOT the MockTest ID
+            if (response.data && response.data.id) {
+                router.push(`/test-reports/${response.data.id}`);
+            } else {
+                router.push("/test-reports");
+            }
         } catch (error) {
             console.error("Submission error:", error);
             // We still show success for the UI since the user finished the test

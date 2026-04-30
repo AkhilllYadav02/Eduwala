@@ -215,6 +215,7 @@ export function TestimonialsSection() {
                                 height={400}
                                 className="object-contain"
                                 loading="eager"
+                                priority
                             />
                         </div>
                         <div className="absolute top-0 left-0 w-full h-full">
@@ -225,6 +226,7 @@ export function TestimonialsSection() {
                                 height={120}
                                 className="object-contain translate-x-0 translate-y-4"
                                 loading="eager"
+                                priority
                             />
                         </div>
                     </div>

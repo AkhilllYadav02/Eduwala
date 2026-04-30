@@ -6,16 +6,23 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, fadeIn } from "@/lib/animations";
 import { useState, useEffect } from "react";
-import { Building } from "lucide-react";
+import { Building, Search } from "lucide-react";
 import publicService from "@/services/public.service";
+import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
 
-export function HeroSection() {
+export function HeroSection({ initialSettings }: { initialSettings?: any }) {
+    const router = useRouter();
+    const [searchQuery, setSearchQuery] = useState("");
     const [settings, setSettings] = useState({
-        heading: "Unlock Your Career Potential with AI-Powered Course Recommendations",
-        text: "Stop wasting time on generic online courses. Our advanced AI analyzes your skills, goals, and learning style to provide a personalized roadmap to success. Get your tailored syllabus and start mastering new skills today."
+        heading: initialSettings?.LANDING_HERO_HEADING || "Unlock Your Career Potential with AI-Powered Course Recommendations",
+        text: initialSettings?.LANDING_HERO_TEXT || "Stop wasting time on generic online courses. Our advanced AI analyzes your skills, goals, and learning style to provide a personalized roadmap to success. Get your tailored syllabus and start mastering new skills today."
     });
 
     useEffect(() => {
+        // If we already have initial settings and it's not a fresh mount, we can skip
+        if (initialSettings?.LANDING_HERO_HEADING) return;
+
         const fetchSettings = async () => {
             try {
                 const data = await publicService.getLandingSettings();
@@ -66,7 +73,37 @@ export function HeroSection() {
                         {settings.text}
                     </motion.p>
 
-                    <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start">
+                    {/* Search Bar */}
+                    <motion.div variants={fadeInUp} className="relative max-w-lg mx-auto sm:mx-0 pt-2 pb-4">
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                if (searchQuery.trim()) {
+                                    router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+                                }
+                            }}
+                            className="relative group"
+                        >
+                            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                                <Search size={20} className="text-muted-foreground group-focus-within:text-primary transition-colors" />
+                            </div>
+                            <Input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search courses, skills, or subjects..."
+                                className="w-full h-14 pl-12 pr-32 rounded-2xl bg-white border-2 border-gray-100 focus:border-primary/20 focus:ring-4 focus:ring-primary/5 shadow-xl shadow-[rgba(0,0,0,0.05)] text-base font-medium transition-all"
+                            />
+                            <Button
+                                type="submit"
+                                className="absolute right-2 top-2 bottom-2 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95"
+                            >
+                                Search
+                            </Button>
+                        </form>
+                    </motion.div>
+
+                    <motion.div variants={fadeInUp} className="hidden sm:flex flex-row gap-4 justify-center sm:justify-start">
                         <Link href="/mock-test">
                             <Button className="w-full sm:w-auto rounded-lg px-6 h-12 bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-xl shadow-[rgba(0,208,132,0.35)] transition-all">
                                 Start Free AI Mock Test
@@ -105,6 +142,7 @@ export function HeroSection() {
                                         src={src}
                                         alt={`User ${i + 1}`}
                                         fill
+                                        sizes="32px"
                                         className="object-cover"
                                     />
                                 </div>
@@ -140,6 +178,7 @@ export function HeroSection() {
                                         fill
                                         className="object-contain"
                                         loading="eager"
+                                        priority
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                     />
                                 </div>

@@ -8,24 +8,37 @@ import { TestimonialsSection } from "@/components/marketing/TestimonialsSection"
 import { FAQSection } from "@/components/marketing/FAQSection";
 import { BlogSection } from "@/components/marketing/BlogSection";
 import { NewsletterSection } from "@/components/marketing/NewsletterSection";
-import { AiFunnelSection } from "@/components/marketing/AiFunnelSection";
 import { PartnerSection } from "@/components/marketing/PartnerSection";
+import serverService from "@/services/server.service";
 
-export default function Home() {
+export default async function Home() {
+  // Parallel fetch on the server
+  const [
+    settings,
+    featuredCourses,
+    institutionalPrograms,
+    stats,
+    blogs
+  ] = await Promise.all([
+    serverService.getLandingSettings(),
+    serverService.getFeaturedCourses(),
+    serverService.getInstitutionalPrograms(),
+    serverService.getStats(),
+    serverService.getBlogs()
+  ]);
+
   return (
     <div className="flex flex-col min-h-screen">
-      {/* upGrad-inspired layout order for maximum conversion */}
-      <HeroSection />
-      <PartnersSection />
-      <InstitutionalShowcase />
-      <FeaturedCourses />
+      <HeroSection initialSettings={settings} />
+      <PartnersSection initialPartners={settings?.LANDING_PARTNERS} />
+      <InstitutionalShowcase initialPrograms={institutionalPrograms} />
+      <FeaturedCourses initialCourses={featuredCourses} />
       <TestimonialsSection />
       <ValueProposition />
-      <StatsBanner />
-      {/* <AiFunnelSection /> */}
+      <StatsBanner initialStats={stats} />
       <PartnerSection />
-      <FAQSection />
-      <BlogSection />
+      <FAQSection initialFaqs={settings?.LANDING_FAQS} />
+      <BlogSection initialBlogs={blogs} />
       <NewsletterSection />
     </div>
   );
