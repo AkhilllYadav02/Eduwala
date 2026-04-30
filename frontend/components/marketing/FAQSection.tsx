@@ -102,18 +102,19 @@ function FaqItem({ item, isOpen, onToggle }: {
     );
 }
 
-export function FAQSection() {
+export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
     const headerRef = useGsapFadeUp();
     const leftRef = useGsapSlideLeft();
     const rightRef = useGsapSlideRight();
     const [openIdx, setOpenIdx] = useState<number | null>(null);
-    const [faqs, setFaqs] = useState(defaultFaqs);
+    const [faqs, setFaqs] = useState(initialFaqs || defaultFaqs);
 
     const toggle = (idx: number) => {
         setOpenIdx(prev => (prev === idx ? null : idx));
     };
 
     useEffect(() => {
+        if (initialFaqs && initialFaqs.length > 0) return;
         const fetchFaqs = async () => {
             try {
                 const data = await publicService.getLandingSettings();

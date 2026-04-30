@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 
 export function HeroSection({ initialSettings }: { initialSettings?: any }) {
     const router = useRouter();
+    const [isMounted, setIsMounted] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [settings, setSettings] = useState({
         heading: initialSettings?.LANDING_HERO_HEADING || "Unlock Your Career Potential with AI-Powered Course Recommendations",
@@ -20,6 +21,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
     });
 
     useEffect(() => {
+        setIsMounted(true);
         // If we already have initial settings and it's not a fresh mount, we can skip
         if (initialSettings?.LANDING_HERO_HEADING) return;
 
@@ -41,7 +43,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             }
         };
         fetchSettings();
-    }, [settings.heading, settings.text]);
+    }, [settings.heading, settings.text, initialSettings?.LANDING_HERO_HEADING]);
 
     return (
         <section className="relative pt-12 pb-16 md:pt-16 md:pb-20 overflow-hidden bg-background">
@@ -74,34 +76,36 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                     </motion.p>
 
                     {/* Search Bar */}
-                    <motion.div variants={fadeInUp} className="relative max-w-lg mx-auto sm:mx-0 pt-2 pb-4">
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                if (searchQuery.trim()) {
-                                    router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
-                                }
-                            }}
-                            className="relative group"
-                        >
-                            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                                <Search size={20} className="text-muted-foreground group-focus-within:text-primary transition-colors" />
-                            </div>
-                            <Input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search courses, skills, or subjects..."
-                                className="w-full h-14 pl-12 pr-32 rounded-2xl bg-white border-2 border-gray-100 focus:border-primary/20 focus:ring-4 focus:ring-primary/5 shadow-xl shadow-[rgba(0,0,0,0.05)] text-base font-medium transition-all"
-                            />
-                            <Button
-                                type="submit"
-                                className="absolute right-2 top-2 bottom-2 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95"
+                    {isMounted && (
+                        <motion.div variants={fadeInUp} className="relative max-w-lg mx-auto sm:mx-0 pt-2 pb-4">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    if (searchQuery.trim()) {
+                                        router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+                                    }
+                                }}
+                                className="relative group"
                             >
-                                Search
-                            </Button>
-                        </form>
-                    </motion.div>
+                                <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                                    <Search size={20} className="text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                </div>
+                                <Input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Search courses, skills, or subjects..."
+                                    className="w-full h-14 pl-12 pr-32 rounded-2xl bg-white border-2 border-gray-100 focus:border-primary/20 focus:ring-4 focus:ring-primary/5 shadow-xl shadow-[rgba(0,0,0,0.05)] text-base font-medium transition-all"
+                                />
+                                <Button
+                                    type="submit"
+                                    className="absolute right-2 top-2 bottom-2 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95"
+                                >
+                                    Search
+                                </Button>
+                            </form>
+                        </motion.div>
+                    )}
 
                     <motion.div variants={fadeInUp} className="hidden sm:flex flex-row gap-4 justify-center sm:justify-start">
                         <Link href="/mock-test">
