@@ -16,7 +16,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
     const [isMounted, setIsMounted] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [settings, setSettings] = useState({
-        heading: initialSettings?.LANDING_HERO_HEADING || "Unlock Your Career Potential with AI-Powered Course Recommendations",
+        heading: initialSettings?.LANDING_HERO_HEADING || "Discover the Right Career Path with Expert Guidance & AI Insights",
         text: initialSettings?.LANDING_HERO_TEXT || "Stop wasting time on generic online courses. Our advanced AI analyzes your skills, goals, and learning style to provide a personalized roadmap to success. Get your tailored syllabus and start mastering new skills today."
     });
 
