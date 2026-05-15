@@ -52,7 +52,7 @@ export function PartnersSection({ initialPartners }: { initialPartners?: any[] }
                     <h2 className="text-lg md:text-xl font-bold text-foreground">Your Gateway to Top Tech Companies</h2>
                     <div className="h-1 w-10 bg-accent rounded-sm" />
                     <p className="text-muted-foreground text-xs max-w-md">
-                        We&apos;ve partnered with industry leaders to ensure our curriculum meets the demands of the world&apos;s most innovative companies.
+                        Step into a future-ready career with EduWala, where industry-aligned courses bridge the gap between learning and real-world tech opportunities. Build in-demand skills for top companies like Google, Microsoft, and Amazon with career-focused, globally relevant training. Start learning. Get skilled. Get hired.
                     </p>
                 </div>
             </div>

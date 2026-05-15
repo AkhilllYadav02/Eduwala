@@ -54,7 +54,7 @@ export function StatsBanner({ initialStats }: { initialStats?: any }) {
                         </div>
                         <h2 className="text-xl font-bold mb-2 text-white leading-tight">Achieve Your Dreams with EduWala</h2>
                         <p className="text-white/60 text-xs leading-relaxed">
-                            Join a global community of learners and take the next step in your career.
+                            Turn your ambitions into achievements with EduWala through AI-driven learning, personalized paths, and expert-led courses that build real-world, career-ready skills. Dream bigger. Learn smarter. Achieve more.
                         </p>
                     </div>
 

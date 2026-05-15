@@ -55,7 +55,7 @@ export function NewsletterSection() {
                             <span className="text-accent">Learning Journey</span>
                         </h2>
                         <p className="text-muted-foreground text-sm max-w-lg mx-auto lg:mx-0">
-                            Join our community of 10,000+ students and get the latest course updates and career tips directly in your inbox.
+                            Unlock smarter learning with EduWala through AI-powered insights, expert guidance, and personalized courses. Learn better, improve consistently, and move confidently toward your dream career.
                         </p>
 
                         <div className="relative z-10 w-full max-w-md mx-auto lg:mx-0">

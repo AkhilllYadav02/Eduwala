@@ -1,6 +1,6 @@
 "use client";
 
-import { MonitorPlay, Trophy, Timer } from "lucide-react";
+import { MonitorPlay, Timer } from "lucide-react";
 import { useGsapFadeUp, useGsapStagger } from "@/hooks/useGsapAnimation";
 
 export function ValueProposition() {
@@ -19,30 +19,31 @@ export function ValueProposition() {
                     </div>
                     <h2 className="text-xl md:text-2xl font-bold mb-3 text-primary tracking-tight">The Ultimate Toolkit for Career Growth</h2>
                     <p className="text-muted-foreground max-w-xl mx-auto mb-8 text-sm">
-                        Everything you need to master new skills, earn certifications, and unlock your full potential. Your journey to a better career starts here.
+                        Everything you need to build in-demand skills, earn certifications, and grow your career powered by AI and expert guidance.
                     </p>
                 </div>
 
-                <div ref={cardsRef} className="grid md:grid-cols-3 gap-6">
+                <div ref={cardsRef} className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                     {[
                         {
                             icon: MonitorPlay,
                             title: "Category-wise Video Courses",
-                            desc: "Structured video lessons across various domains designed to help you master concepts from scratch.",
+                            desc: "Structured video lessons across multiple domains to help you master concepts step by step.",
                             color: "text-primary",
                             bg: "bg-primary/10"
                         },
-                        {
-                            icon: Trophy,
-                            title: "AI-Based Mock Tests",
-                            desc: "Take 10-minute adaptive tests using our AI engine and get instant, personalized feedback on your performance.",
-                            color: "text-accent",
-                            bg: "bg-accent/10"
-                        },
+                        // Mock tests card hidden temporarily
+                        // {
+                        //     icon: Trophy,
+                        //     title: "AI-Based Mock Tests",
+                        //     desc: "Adaptive tests with instant feedback to improve performance and focus on weak areas.",
+                        //     color: "text-accent",
+                        //     bg: "bg-accent/10"
+                        // },
                         {
                             icon: Timer,
                             title: "Track Your Progress",
-                            desc: "Monitor your strengths and weak areas with our advanced analytics dashboard to improve continuously.",
+                            desc: "Monitor your strengths and weaknesses with real-time analytics and improve continuously.",
                             color: "text-success",
                             bg: "bg-success/10"
                         }

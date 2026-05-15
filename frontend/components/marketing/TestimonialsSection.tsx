@@ -120,7 +120,7 @@ export function TestimonialsSection() {
                         </div>
 
                         <p className="text-muted-foreground text-xs max-w-sm">
-                            See how our students have transformed their careers and lives with our courses.
+                            See how EduWala is helping students gain clarity and confidence and achieve their career goals with the right guidance.
                         </p>
 
                         <div

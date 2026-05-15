@@ -66,7 +66,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         const { name, value, type } = e.target;
         setFormData(prev => ({
             ...prev,
-            [name]: type === 'number' ? parseFloat(value) : value
+            [name]: type === 'number' ? (parseFloat(value) || 0) : value
         }));
     };
 

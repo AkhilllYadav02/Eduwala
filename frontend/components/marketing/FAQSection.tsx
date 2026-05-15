@@ -9,24 +9,48 @@ import publicService from "@/services/public.service";
 
 const defaultFaqs = [
     {
-        q: "How does the AI Mock Test help me improve faster?",
-        a: "Our AI doesn't just test you; it becomes your personal tutor. It analyzes your answers in real-time to pinpoint your exact strengths and weaknesses, then creates adaptive questions to challenge you where you need it most. Stop wasting time on what you already know and focus on targeted, rapid improvement."
+        q: "What is EduWala?",
+        a: "EduWala is an AI-powered learning platform designed to help students and professionals build in-demand skills, prepare for careers, and achieve their goals through personalized courses, mock tests, and career guidance."
     },
     {
-        q: "Is there a free trial to experience the platform?",
-        a: "Absolutely! We offer a free AI-powered diagnostic test with no credit card required. Experience our unique, adaptive learning approach firsthand and see how we can help you achieve your goals."
+        q: "How does EduWala's AI-based learning system work?",
+        a: "EduWala uses advanced AI technology to analyze your skills, learning style, and career goals. It then recommends a customized learning path, adaptive mock tests, and targeted content to improve your performance efficiently."
     },
     {
-        q: "Can I access courses on the go?",
-        a: "Yes. All our courses are fully accessible on any device through your web browser. We are also developing a dedicated mobile app with offline download support to provide an even more flexible learning experience, which will be launching soon."
+        q: "What types of courses are available on EduWala?",
+        a: "EduWala offers structured video courses across multiple domains, especially focused on tech and career-oriented skills. These courses are designed to help you learn from basics to advanced levels."
     },
     {
-        q: "What kind of career support do you provide?",
-        a: "Your career success is our ultimate goal. Beyond courses, we provide an AI-powered career chatbot to help you align your learning with your ambitions and make informed decisions for your future."
+        q: "What are AI-powered mock tests?",
+        a: "AI mock tests are short, adaptive assessments that analyze your strengths and weaknesses in real-time. Based on your performance, the system adjusts questions and provides personalized feedback for faster improvement."
     },
     {
-        q: "What payment methods do you accept?",
-        a: "We accept all major payment methods, including Credit/Debit Cards, UPI, Net Banking, and popular digital wallets through our secure payment partner, Razorpay."
+        q: "Is there a free trial available?",
+        a: "Yes, EduWala offers a free AI diagnostic test without requiring any payment details. This allows you to experience the platform before enrolling in courses."
+    },
+    {
+        q: "Can I access EduWala on mobile devices?",
+        a: "Yes, EduWala is accessible on all devices through a web browser. A dedicated mobile app with offline learning features is also expected to launch soon."
+    },
+    {
+        q: "How does EduWala help in career growth?",
+        a: "EduWala provides AI-driven career guidance, personalized learning paths, and skill-based training aligned with industry demands, helping users prepare for top companies and career opportunities."
+    },
+    {
+        q: "Does EduWala track my progress?",
+        a: "Yes, the platform includes an analytics dashboard that tracks your performance, highlights strengths and weaknesses, and helps you improve continuously."
+    },
+    {
+        q: "What payment methods are accepted?",
+        a: "EduWala supports multiple payment options including Credit/Debit Cards, UPI, Net Banking, and digital wallets via secure payment gateways."
+    },
+    {
+        q: "Who can use EduWala?",
+        a: "EduWala is ideal for students, job seekers, and professionals who want to upgrade their skills, prepare for careers, and achieve personal or professional growth."
+    },
+    {
+        q: "Are the courses suitable for beginners?",
+        a: "Yes, courses are structured from beginner to advanced levels, making them suitable for learners at any stage."
     }
 ];
 
