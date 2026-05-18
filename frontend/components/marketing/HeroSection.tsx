@@ -16,7 +16,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   const [isMounted, setIsMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [settings, setSettings] = useState({
-    heading: 'Unlock Your Career Potential with AI-Powered Guidance',
+    heading: 'Career Confusion Ends Here',
     text: `Confused about your future? EduWala uses AI to analyze your skills, interests, and goals to provide personalized career guidance. Get expert counseling and confidently choose the right career path.`,
   });
 
@@ -124,22 +124,40 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                             </Button>
                         </Link>
                         */}
-            <Link href="/courses">
-              <Button
-                variant="outline"
-                className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold border-2 border-primary text-primary hover:bg-primary/10 hover:text-primary-foreground transition-all text-sm"
-              >
-                Explore Careers
-              </Button>
-            </Link>
-            <Link href="/contact">
+            <motion.div
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              animate={{
+                boxShadow: [
+                  '0 0 0 0px rgba(70,53,177,0.55)',
+                  '0 0 0 9px rgba(70,53,177,0)',
+                ],
+              }}
+              transition={{
+                boxShadow: { repeat: Infinity, duration: 1.7, ease: 'easeOut' },
+                scale: { type: 'spring', stiffness: 300, damping: 20 },
+              }}
+              className="rounded-lg"
+            >
+              <Link href="/courses">
+                <Button className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold text-sm bg-primary text-white shadow-lg shadow-primary/30 relative overflow-hidden group">
+                  <span className="relative z-10">Explore Career Courses</span>
+                  <span className="relative z-10 ml-2 bg-white/20 text-white px-2 py-0.5 rounded-md text-xs font-black tracking-wide">
+                    ₹149
+                  </span>
+                  {/* shimmer sweep on hover */}
+                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                </Button>
+              </Link>
+            </motion.div>
+            {/* <Link href="/contact">
               <Button
                 variant="ghost"
                 className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold text-primary border border-primary/30 hover:bg-primary/10 hover:text-primary-foreground transition-all text-sm flex items-center gap-2"
               >
                 Talk to an Expert
               </Button>
-            </Link>
+            </Link> */}
           </motion.div>
 
           <motion.div
@@ -169,8 +187,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               ))}
             </div>
             <div className="text-xs font-medium text-primary">
-              <span className="font-bold">Trusted by 15,000+</span> Students
-              Across India
+              <span className="font-bold">Launching May 15, 2026</span>
             </div>
           </motion.div>
         </div>
@@ -230,7 +247,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
 
             {/* Book Icon */}
             <div
-              className="absolute top-1/2 -left-6 transform -translate-y-1/2 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+              className="absolute top-1/2 -left-5 transform -translate-y-1/2 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
               style={{ backgroundColor: 'var(--color-ed-blue-light)' }}
             >
               <svg
@@ -249,8 +266,8 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             </div>
 
             {/* Users Badge */}
-            <div
-              className="absolute top-20 -right-8 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
+            {/* <div
+              className="absolute top-20 -right-5 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)' }}
             >
               <div
@@ -268,11 +285,11 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                 </p>
                 <p className="text-sm font-bold text-primary">Happy Students</p>
               </div>
-            </div>
+            </div> */}
 
             {/* Tutors Badge */}
-            <div
-              className="absolute bottom-20 -left-10 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
+            {/* <div
+              className="absolute bottom-20 -left-5 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)' }}
             >
               <div
@@ -290,7 +307,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                 </p>
                 <p className="text-sm font-bold text-primary">Career Mentors</p>
               </div>
-            </div>
+            </div> */}
           </div>
         </motion.div>
       </motion.div>

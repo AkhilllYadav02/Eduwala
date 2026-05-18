@@ -83,7 +83,12 @@ export function Navbar() {
   const router = useRouter();
   const { data: session, status } = useSession();
   const [scrolled, setScrolled] = useState(false);
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('navbar_logo_url') || null;
+    }
+    return null;
+  });
   const [searchQuery, setSearchQuery] = useState('');
 
   const isAuthPage =
