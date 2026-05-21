@@ -33,7 +33,7 @@ export default async function Home() {
       {/* <PartnersSection initialPartners={settings?.LANDING_PARTNERS} /> */}
       {/* <InstitutionalShowcase initialPrograms={institutionalPrograms} /> */}
       <FeaturedCourses initialCourses={featuredCourses} />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <ValueProposition />
       <StatsBanner initialStats={stats} />
       <PartnerSection />
