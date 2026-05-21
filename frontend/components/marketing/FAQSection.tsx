@@ -13,36 +13,16 @@ const defaultFaqs = [
         a: "EduWala is an AI-powered learning platform designed to help students and professionals build in-demand skills, prepare for careers, and achieve their goals through personalized courses, mock tests, and career guidance."
     },
     {
-        q: "How does EduWala's AI-based learning system work?",
-        a: "EduWala uses advanced AI technology to analyze your skills, learning style, and career goals. It then recommends a customized learning path, adaptive mock tests, and targeted content to improve your performance efficiently."
-    },
-    {
         q: "What types of courses are available on EduWala?",
         a: "EduWala offers structured video courses across multiple domains, especially focused on tech and career-oriented skills. These courses are designed to help you learn from basics to advanced levels."
     },
     {
-        q: "What are AI-powered mock tests?",
-        a: "AI mock tests are short, adaptive assessments that analyze your strengths and weaknesses in real-time. Based on your performance, the system adjusts questions and provides personalized feedback for faster improvement."
+        q: "What is the paid counselling session?",
+        a: "Paid counselling sessions offer personalized guidance from experts to help you make informed decisions about your career path, skill development, and educational choices."
     },
     {
-        q: "Is there a free trial available?",
-        a: "Yes, EduWala offers a free AI diagnostic test without requiring any payment details. This allows you to experience the platform before enrolling in courses."
-    },
-    {
-        q: "Can I access EduWala on mobile devices?",
-        a: "Yes, EduWala is accessible on all devices through a web browser. A dedicated mobile app with offline learning features is also expected to launch soon."
-    },
-    {
-        q: "How does EduWala help in career growth?",
-        a: "EduWala provides AI-driven career guidance, personalized learning paths, and skill-based training aligned with industry demands, helping users prepare for top companies and career opportunities."
-    },
-    {
-        q: "Does EduWala track my progress?",
-        a: "Yes, the platform includes an analytics dashboard that tracks your performance, highlights strengths and weaknesses, and helps you improve continuously."
-    },
-    {
-        q: "What payment methods are accepted?",
-        a: "EduWala supports multiple payment options including Credit/Debit Cards, UPI, Net Banking, and digital wallets via secure payment gateways."
+        q: "How is this different from YouTube?",
+        a: "While YouTube has great content, EduWala provides structured, curated learning paths, expert-designed courses, and AI-powered assessments that are specifically tailored for career growth and skill mastery."
     },
     {
         q: "Who can use EduWala?",
