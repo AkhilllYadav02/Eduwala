@@ -8,8 +8,7 @@ import { FormEvent, useState } from 'react';
 import publicService from '@/services/public.service';
 
 const socials = [
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://linkedin.com/company/eduwala', label: 'LinkedIn' },
   {
     icon: Instagram,
     href: 'https://www.instagram.com/eduw.ala/',
@@ -175,7 +174,7 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-xs text-muted-foreground">
-            (c) {new Date().getFullYear()} EduWala Inc. All rights reserved.
+            (c) {new Date().getFullYear()} EduWala. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
             Made with care for learners worldwide

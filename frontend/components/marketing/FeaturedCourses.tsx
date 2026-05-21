@@ -175,17 +175,7 @@ export function FeaturedCourses({
                       <Clock className="h-3 w-3 text-accent" />
                       <span>Self-paced</span>
                     </div>
-                    <div className="flex items-center gap-1">
-                      <div className="flex text-yellow-400">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`h-2.5 w-2.5 ${i < 4 ? 'fill-current' : 'text-gray-200'}`}
-                          />
-                        ))}
-                      </div>
-                      <span>(4.8)</span>
-                    </div>
+                    <span className="bg-orange-500 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">New</span>
                   </div>
 
                   <Link

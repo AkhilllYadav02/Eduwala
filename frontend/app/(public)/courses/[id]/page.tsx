@@ -497,7 +497,7 @@ export default function CourseDetailsPage() {
                                 <p className="text-lg text-muted-foreground font-medium leading-relaxed">
                                     {course.instructor.bio}
                                 </p>
-                                <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
+                                {/* <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
                                     <div className="text-center">
                                         <div className="text-3xl font-black text-primary">4.9</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Rating</div>
@@ -506,7 +506,7 @@ export default function CourseDetailsPage() {
                                         <div className="text-3xl font-black text-primary">{course.students > 1000 ? (course.students / 1000).toFixed(1) + 'K+' : course.students}</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Mentored</div>
                                     </div>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     </div>
