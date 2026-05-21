@@ -216,7 +216,11 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                                 <SelectItem value="Design">Design</SelectItem>
                                 <SelectItem value="Marketing">Marketing</SelectItem>
                                 <SelectItem value="Business">Business</SelectItem>
+                                <SelectItem value="Technology & AI">Technology & AI</SelectItem>
+                                <SelectItem value="Business & Management">Business & Management</SelectItem>
+                                <SelectItem value="Study Abroad">Study Abroad</SelectItem>
                                 <SelectItem value="IT & Software">IT & Software</SelectItem>
+
                             </SelectContent>
                         </Select>
                     </div>
