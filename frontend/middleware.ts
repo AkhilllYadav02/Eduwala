@@ -15,23 +15,45 @@ export default withAuth(
       nextUrl.pathname.startsWith("/forgot-password") ||
       nextUrl.pathname.startsWith("/reset-password");
 
+    const role = token?.role as string | undefined;
+    const ADMIN_ROLES = ["ADMIN", "MARKETING_MANAGER"];
+
+    // Block non-admin users from /admin/* routes
+    if (nextUrl.pathname.startsWith("/admin")) {
+      if (!token) {
+        return NextResponse.redirect(new URL("/login", nextUrl));
+      }
+      if (!ADMIN_ROLES.includes(role ?? "")) {
+        if (role === "INSTITUTION") {
+          return NextResponse.redirect(new URL("/institution/dashboard", nextUrl));
+        }
+        return NextResponse.redirect(new URL("/dashboard", nextUrl));
+      }
+    }
+
     // If the user is logged in and tries to access an auth page,
     // redirect them to their appropriate dashboard.
     if (token && isAuthRoute) {
-      const role = token?.role as string;
-      const adminRoles = [
-        "ADMIN",
-        "MARKETING_MANAGER",
-      ];
+      const isInstitutionAuthRoute =
+        nextUrl.pathname.startsWith("/institution/login") ||
+        nextUrl.pathname.startsWith("/institution/register");
 
-      if (role && adminRoles.includes(role)) {
+      // Only bounce institution users away from institution auth pages.
+      // Admins/students can visit /institution/login freely (e.g. "Become a Partner" CTA).
+      if (isInstitutionAuthRoute) {
+        if (role === "INSTITUTION") {
+          return NextResponse.redirect(new URL("/institution/dashboard", nextUrl));
+        }
+        return NextResponse.next();
+      }
+
+      // For student/admin auth pages: redirect logged-in users to their dashboard
+      if (role && ADMIN_ROLES.includes(role)) {
         return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
       }
-      
       if (role === "INSTITUTION") {
         return NextResponse.redirect(new URL("/institution/dashboard", nextUrl));
       }
-
       return NextResponse.redirect(new URL("/dashboard", nextUrl));
     }
 

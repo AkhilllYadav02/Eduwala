@@ -50,7 +50,7 @@ export class CourseService {
       title, description, price, category, instructor, thumbnail,
       duration, videoUrl, published, type, level, highlights,
       isFeatured, shortDesc, fullDesc, mode, location, status,
-      isApproved, creditReward,
+      isApproved, creditReward, mentorName, mentorBio, mentorImage,
     } = updateCourseDto;
 
     const data: any = {
@@ -73,6 +73,9 @@ export class CourseService {
       ...(status !== undefined && { status }),
       ...(isApproved !== undefined && { isApproved }),
       ...(creditReward !== undefined && { creditReward }),
+      ...(mentorName !== undefined && { mentorName }),
+      ...(mentorBio !== undefined && { mentorBio }),
+      ...(mentorImage !== undefined && { mentorImage }),
     };
 
     // Resolve category name → categoryId and update both fields

@@ -53,8 +53,8 @@ function Login() {
 
                 <div className="relative z-10 flex flex-col items-center text-center p-12 max-w-xl">
                     <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="mb-10">
-                        <div className="relative h-20 w-48">
-                            <Image src={logo} alt="EduWala" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain invert brightness-0" priority />
+                        <div className="inline-flex items-center justify-center">
+                            <Image src={logo} alt="EduWala" width={160} height={48} className="object-contain rounded-[6px]" priority />
                         </div>
                     </motion.div>
 
@@ -136,7 +136,9 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             const sessionData = await sessionRes.json();
             const role = sessionData?.user?.role;
 
-            if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
+            if (role === 'INSTITUTION') {
+                window.location.href = '/institution/dashboard';
+            } else if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
                 window.location.href = callbackUrl;
             } else {
                 window.location.href = role && adminRoles.includes(role)
@@ -194,6 +196,12 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             }
 
             const data = await response.json();
+
+            if (data.user?.role === 'INSTITUTION') {
+                toast.error('This account belongs to an institution. Please use the Institution Portal to login.');
+                return;
+            }
+
             if (data.requiresTwoFactor) {
                 setTempToken(data.tempToken);
                 setLoginStep('totp');

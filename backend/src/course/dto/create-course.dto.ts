@@ -53,4 +53,16 @@ export class CreateCourseDto {
   @IsOptional()
   @IsString({ each: true })
   highlights?: string[];
+
+  @IsOptional()
+  @IsString()
+  mentorName?: string;
+
+  @IsOptional()
+  @IsString()
+  mentorBio?: string;
+
+  @IsOptional()
+  @IsString()
+  mentorImage?: string;
 }

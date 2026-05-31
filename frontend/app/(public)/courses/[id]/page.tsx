@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
     Clock,
     CheckCircle2,
@@ -21,6 +22,53 @@ import { toast } from "sonner";
 import adminService from "@/services/admin.service";
 import { studentService } from "@/services/student.service";
 import paymentService from "@/services/payment.service";
+
+/** Convert a Google Drive share/view URL to a direct embeddable image URL */
+function resolveGDriveImageUrl(url: string): string {
+    if (!url) return "";
+    const match = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
+    if (match) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    return url;
+}
+
+function getVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
+    // Google Drive: convert /view to /preview
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (driveMatch) {
+        return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+    }
+    // YouTube
+    const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+    if (ytMatch) {
+        return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+    }
+    // Direct video file (Cloudinary, etc.)
+    return { type: "video", src: url };
+}
+
+function CourseVideoPlayer({ url, thumbnail, title }: { url: string; thumbnail?: string; title: string }) {
+    const embed = getVideoEmbed(url);
+    if (embed.type === "iframe") {
+        return (
+            <iframe
+                src={embed.src}
+                title={title}
+                className="w-full h-full rounded-[28px]"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+            />
+        );
+    }
+    return (
+        <video
+            src={embed.src}
+            controls
+            className="w-full h-full rounded-[28px] bg-black"
+            poster={thumbnail || undefined}
+            preload="metadata"
+        />
+    );
+}
 
 // Skeleton Component
 const CourseSkeleton = () => (
@@ -50,6 +98,7 @@ export default function CourseDetailsPage() {
     const isApplying = false;
     const [isLeadDialogOpen, setIsLeadDialogOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [previewVideo, setPreviewVideo] = useState<{ url: string; title: string } | null>(null);
 
     const handleApply = () => {
         setIsLeadDialogOpen(true);
@@ -189,16 +238,11 @@ export default function CourseDetailsPage() {
             currrency: "₹",
             category: apiData.category || "General",
             thumbnail: apiData.thumbnail,
-            instructor: {
-                name: apiData.instructor || "EduWala Expert",
-                role: "Course Instructor",
-                bio: `Learn from a true industry expert. ${apiData.instructor || "Our instructor"} has over 10 years of experience and has helped thousands of students launch successful careers. You'll get practical, hands-on guidance from someone who's been there.`,
-                avatar: "/placeholder-instructor.jpg" // Placeholder
+            mentor: {
+                name: apiData.mentorName || apiData.instructor || "EduWala Expert",
+                bio: apiData.mentorBio || "",
+                image: apiData.mentorImage || "",
             },
-            rating: 4.8, // Mocked as not in DB
-            reviews: 120 + enrollmentsCount, // Mocked based on enrollments
-            students: enrollmentsCount + 500, // Inflated for social proof or use raw count
-            duration: apiData.duration || `${estDuration}h Content`,
             lessons: totalLessons,
             language: "English", // Default
             lastUpdated: new Date(apiData.updatedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
@@ -207,6 +251,8 @@ export default function CourseDetailsPage() {
             location: apiData.location,
             shortDesc: apiData.shortDesc,
             creditReward: apiData.creditReward || 0,
+            videoUrl: apiData.videoUrl || "",
+            highlights: apiData.highlights || [],
             whatYouWillLearn: [
                 `Go from beginner to expert in ${apiData.title}, even with no prior experience.`,
                 "Build a portfolio of real-world projects that will impress recruiters.",
@@ -218,8 +264,9 @@ export default function CourseDetailsPage() {
                 title: `Section ${idx + 1}: ${mod.title}`,
                 lessons: (mod.videos || []).map((vid: any) => ({
                     title: vid.title,
-                    duration: "10:00", // Placeholder if video duration not in DB
-                    isPreview: idx === 0 // First module free preview logic mock
+                    url: vid.url || "",
+                    duration: "10:00",
+                    isPreview: vid.isPreview === true
                 }))
             }))
         };
@@ -245,7 +292,7 @@ export default function CourseDetailsPage() {
     return (
         <div className="min-h-screen bg-background relative overflow-hidden">
             {/* Header Section - Premium Mesh Gradient */}
-            <div className="bg-background border-b border-gray-100 py-24 md:py-36 relative overflow-hidden">
+            <div className="bg-background border-b border-gray-100 pt-24 md:pt-36 pb-16 md:pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 mesh-bg opacity-30 -z-10" />
                 <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] -z-10 animate-pulse" />
                 <div className="container relative z-10 px-4 md:px-6">
@@ -268,30 +315,12 @@ export default function CourseDetailsPage() {
                                 {course.description}
                             </p>
 
-                            <div className="grid gap-5 sm:grid-cols-3 text-[14px] text-muted-foreground font-semibold">
-                                <div className="rounded-2xl border border-[rgba(70,53,177,0.15)] bg-white/90 flex flex-col p-4">
-                                    <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Rating</span>
-                                    <span className="text-2xl font-black text-primary">{course.rating}</span>
-                                    <span className="text-[12px] text-muted-foreground">{course.reviews} reviews</span>
-                                </div>
-                                <div className="rounded-2xl border border-[rgba(70,53,177,0.15)] bg-white/90 flex flex-col p-4">
-                                    <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Students</span>
-                                    <span className="text-2xl font-black text-primary">{course.students.toLocaleString()}+</span>
-                                    <span className="text-[12px] text-muted-foreground">World wide learners</span>
-                                </div>
-                                <div className="rounded-2xl border border-[rgba(70,53,177,0.15)] bg-white/90 flex flex-col p-4">
-                                    <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Duration</span>
-                                    <span className="text-2xl font-black text-primary">{course.duration}</span>
-                                    <span className="text-[12px] text-muted-foreground">{course.lessons} lessons</span>
-                                </div>
-                            </div>
-
                             <div className="flex flex-wrap gap-6 text-sm font-semibold text-muted-foreground">
                                 <div className="flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-[rgba(70,53,177,0.15)] shadow-sm">
                                     <div className="h-10 w-10 rounded-full bg-primary/10 border border-white flex items-center justify-center text-primary text-xs font-black tracking-wider">
                                         EW
                                     </div>
-                                    <span>Led by <span className="text-accent underline decoration-accent/20 underline-offset-4">{course.instructor.name}</span></span>
+                                    <span>Led by <span className="text-accent underline decoration-accent/20 underline-offset-4">{course.mentor?.name}</span></span>
                                 </div>
                                 <div className="flex items-center gap-2 border-l border-[rgba(70,53,177,0.2)] pl-6">
                                     <Globe className="h-4 w-4 text-accent" />
@@ -353,24 +382,27 @@ export default function CourseDetailsPage() {
                         </div>
 
                         <Card className="rounded-[32px] border border-[rgba(70,53,177,0.15)] bg-white/90 shadow-[0_30px_80px_rgba(70,53,177,0.15)] p-4">
-                            <div className="rounded-[28px] overflow-hidden bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-accent-vibrant)] relative aspect-[1.25] mb-6 flex items-center justify-center">
-                                {course.thumbnail ? (
-                                    <Image
-                                        src={course.thumbnail}
-                                        alt={course.title}
-                                        fill
-                                        className="object-cover opacity-80"
-                                    />
-                                ) : (
-                                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] to-[var(--color-ed-green-growth)]" />
-                                )}
-                                <div className="absolute inset-0 bg-black/30" />
-                                <div className="relative z-10">
-                                    <div className="h-20 w-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 shadow-2xl">
-                                        <PlayCircle className="h-10 w-10 text-white" />
+                            <div className="rounded-[28px] overflow-hidden relative aspect-[1.25] mb-6">
+                                {course.videoUrl ? (
+                                    <CourseVideoPlayer url={course.videoUrl} thumbnail={course.thumbnail} title={course.title} />
+                                ) : course.thumbnail ? (
+                                    <div className="relative w-full h-full bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-accent-vibrant)] flex items-center justify-center">
+                                        <Image src={course.thumbnail} alt={course.title} fill className="object-cover opacity-80" />
+                                        <div className="absolute inset-0 bg-black/30" />
+                                        <div className="relative z-10 flex flex-col items-center gap-2">
+                                            <div className="h-20 w-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 shadow-2xl">
+                                                <PlayCircle className="h-10 w-10 text-white" />
+                                            </div>
+                                            <span className="text-[10px] uppercase tracking-[0.3em] text-white/80">No Preview Video</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="absolute bottom-4 text-[10px] uppercase tracking-[0.3em] text-white/80">Watch Preview</div>
+                                ) : (
+                                    <div className="w-full h-full bg-gradient-to-br from-[var(--color-ed-blue-primary)] to-[var(--color-ed-green-growth)] flex items-center justify-center">
+                                        <div className="h-20 w-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 shadow-2xl">
+                                            <PlayCircle className="h-10 w-10 text-white" />
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             <CardContent className="px-2 py-0 space-y-6">
@@ -384,7 +416,7 @@ export default function CourseDetailsPage() {
                                 </div>
 
                                 <div className="space-y-3">
-                                    {[course.duration, `${course.lessons} Practical Modules`, "Industry Verified Certificate", "Exclusive Alumni Network"].map((item, idx) => (
+                                    {[`${course.lessons} Practical Modules`, "Industry Verified Certificate", "Exclusive Alumni Network"].map((item, idx) => (
                                         <div key={idx} className="flex items-center gap-3 text-sm font-semibold text-primary">
                                             <span className="h-10 w-10 rounded-2xl bg-accent/10 flex items-center justify-center">
                                                 <CheckCircle2 className="h-5 w-5 text-accent" />
@@ -400,27 +432,29 @@ export default function CourseDetailsPage() {
             </div>
 
             {/* Main Content */}
-            <div className="container py-32 px-4 md:px-6">
+            <div className="container pt-6 pb-16 px-4 md:px-6">
                 <div className="max-w-4xl lg:pr-24">
-                    {/* What you'll learn */}
-                    <div className="mb-20">
-                        <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                            Program <span className="text-accent underline decoration-accent/20 underline-offset-8">Outcomes</span>
-                        </h2>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {course.whatYouWillLearn.map((item: string, idx: number) => (
-                                <div
-                                    key={idx}
-                                    className="flex gap-4 p-6 rounded-[2rem] bg-white border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.1)] transition-all hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.15)] group"
-                                >
-                                    <div className="h-10 w-10 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
-                                        <CheckCircle2 className="h-5 w-5 text-accent" />
+                    {/* Course Highlights */}
+                    {course.highlights?.length > 0 && (
+                        <div className="mb-12">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                Course <span className="text-accent underline decoration-accent/20 underline-offset-8">Highlights</span>
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-6">
+                                {course.highlights.map((item: string, idx: number) => (
+                                    <div
+                                        key={idx}
+                                        className="flex gap-4 p-6 rounded-[2rem] bg-white border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.1)] transition-all hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.15)] group"
+                                    >
+                                        <div className="h-10 w-10 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
+                                            <CheckCircle2 className="h-5 w-5 text-accent" />
+                                        </div>
+                                        <span className="text-base font-semibold text-muted-foreground leading-relaxed">{item}</span>
                                     </div>
-                                    <span className="text-base font-semibold text-muted-foreground leading-relaxed">{item}</span>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Curriculum */}
                     <div className="mb-20">
@@ -452,8 +486,16 @@ export default function CourseDetailsPage() {
                                                             <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
                                                         </div>
                                                         <div className="flex items-center gap-6">
-                                                            {lesson.isPreview && (
-                                                                <span className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full cursor-pointer hover:bg-accent/10 transition-all">Free Preview</span>
+                                                            {lesson.isPreview && lesson.url && (
+                                                                <button
+                                                                    onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
+                                                                    className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full hover:bg-accent hover:text-white transition-all flex items-center gap-1"
+                                                                >
+                                                                    <PlayCircle className="h-3 w-3" /> Free Preview
+                                                                </button>
+                                                            )}
+                                                            {lesson.isPreview && !lesson.url && (
+                                                                <span className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full">Free Preview</span>
                                                             )}
                                                             <span className="text-sm font-black text-muted-foreground/50">{lesson.duration}</span>
                                                         </div>
@@ -473,40 +515,54 @@ export default function CourseDetailsPage() {
                         </div>
                     </div>
 
-                    {/* Instructor Info */}
-                    <div className="bg-muted p-10 rounded-[3rem] border border-[rgba(70,53,177,0.1)] relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 w-56 h-56 bg-primary/5 rounded-full blur-[80px] -z-10 group-hover:bg-primary/10 transition-all" />
-                        <div className="flex flex-col md:flex-row gap-10 items-center">
-                            <div className="h-48 w-48 rounded-[3rem] bg-white p-3 shadow-2xl border border-gray-50 shrink-0 rotate-3 group-hover:rotate-0 transition-transform duration-700 relative overflow-hidden ring-4 ring-primary/5">
-                                {course.instructor.avatar ? (
-                                    <div className="w-full h-full bg-primary/10 rounded-[2.8rem] flex items-center justify-center text-primary text-xs font-black tracking-widest">MENTOR</div>
-                                ) : (
-                                    <div className="w-full h-full bg-gray-200 rounded-[2.8rem]" />
-                                )}
-                            </div>
-                            <div className="space-y-6 flex-1 text-center md:text-left">
-                                <div>
-                                    <h3 className="text-4xl font-black text-primary mb-3 tracking-tight">{course.instructor.name}</h3>
-                                    <p className="text-accent font-black tracking-[0.3em] uppercase text-[10px] bg-accent/10 inline-block px-4 py-1.5 rounded-full">{course.instructor.role}</p>
+                    {/* Mentor Info */}
+                    {course.mentor?.name && (
+                        <div className="bg-muted p-10 rounded-[3rem] border border-[rgba(70,53,177,0.1)] relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-56 h-56 bg-primary/5 rounded-full blur-[80px] -z-10 group-hover:bg-primary/10 transition-all" />
+                            <div className="flex flex-col md:flex-row gap-10 items-center">
+                                <div className="h-48 w-48 rounded-[3rem] bg-white p-3 shadow-2xl border border-gray-50 shrink-0 rotate-3 group-hover:rotate-0 transition-transform duration-700 relative overflow-hidden ring-4 ring-primary/5">
+                                    {course.mentor.image ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                            src={resolveGDriveImageUrl(course.mentor.image)}
+                                            alt={course.mentor.name}
+                                            className="w-full h-full object-cover rounded-[2.8rem]"
+                                            onError={(e) => {
+                                                (e.currentTarget as HTMLImageElement).style.display = "none";
+                                                (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove("hidden");
+                                            }}
+                                        />
+                                    ) : null}
+                                    <div className={`w-full h-full bg-primary/10 rounded-[2.8rem] flex items-center justify-center text-primary text-2xl font-black tracking-widest ${course.mentor.image ? "hidden" : ""}`}>
+                                        {course.mentor.name.charAt(0)}
+                                    </div>
                                 </div>
-                                <p className="text-lg text-muted-foreground font-medium leading-relaxed">
-                                    {course.instructor.bio}
-                                </p>
-                                {/* <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
-                                    <div className="text-center">
-                                        <div className="text-3xl font-black text-primary">4.9</div>
-                                        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Rating</div>
+                                <div className="space-y-6 flex-1 text-center md:text-left">
+                                    <div>
+                                        <h3 className="text-4xl font-black text-primary mb-3 tracking-tight">{course.mentor.name}</h3>
+                                        <p className="text-accent font-black tracking-[0.3em] uppercase text-[10px] bg-accent/10 inline-block px-4 py-1.5 rounded-full">Course Mentor</p>
                                     </div>
-                                    <div className="text-center">
-                                        <div className="text-3xl font-black text-primary">{course.students > 1000 ? (course.students / 1000).toFixed(1) + 'K+' : course.students}</div>
-                                        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Mentored</div>
-                                    </div>
-                                </div> */}
+                                    {course.mentor.bio && (
+                                        <p className="text-lg text-muted-foreground font-medium leading-relaxed">{course.mentor.bio}</p>
+                                    )}
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
+
+            {/* Free Preview Video Modal */}
+            <Dialog open={!!previewVideo} onOpenChange={(open) => !open && setPreviewVideo(null)}>
+                <DialogContent className="sm:max-w-3xl p-0 overflow-hidden rounded-2xl border-none">
+                    <DialogHeader className="px-6 pt-5 pb-3">
+                        <DialogTitle className="text-lg font-black text-primary">{previewVideo?.title}</DialogTitle>
+                    </DialogHeader>
+                    <div className="aspect-video w-full bg-black">
+                        {previewVideo && <CourseVideoPlayer url={previewVideo.url} title={previewVideo.title} />}
+                    </div>
+                </DialogContent>
+            </Dialog>
 
             {/* Sticky Mobile Buy Section */}
             <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-2xl border-t border-gray-100 px-6 py-5 z-50 flex items-center justify-between shadow-[0_-20px_50px_rgba(0,0,0,0.1)] rounded-t-[3.5rem]">

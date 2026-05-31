@@ -294,6 +294,11 @@ const adminService = {
         return response.data;
     },
 
+    toggleVideoPreview: async (id: string, isPreview: boolean) => {
+        const response = await api.patch(`/video-library/${id}/preview`, { isPreview });
+        return response.data;
+    },
+
     getCoursesWithModules: async () => {
         const response = await api.get('/video-library/courses');
         const data = response.data;

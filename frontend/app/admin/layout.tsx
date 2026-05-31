@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
     const role = (session.user as any)?.role;
     if (!role || !ADMIN_ROLES.includes(role)) {
+        if (role === "INSTITUTION") redirect("/institution/dashboard");
         redirect("/dashboard");
     }
 

@@ -31,6 +31,13 @@ export class VideoLibraryService {
     });
   }
 
+  async togglePreview(id: string, isPreview: boolean) {
+    return this.prisma.video.update({
+      where: { id },
+      data: { isPreview },
+    });
+  }
+
   async remove(id: string) {
     return this.prisma.video.delete({
       where: { id },

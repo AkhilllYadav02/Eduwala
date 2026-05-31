@@ -13,7 +13,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Info, Loader2, Save, Plus, Trash2 } from "lucide-react";
+import { Info, Loader2, Save, Plus, Trash2, UserCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { VideoUpload } from "./VideoUpload";
@@ -41,7 +41,10 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         published: false,
         type: "COURSE",
         level: "Beginner",
-        highlights: [""]
+        highlights: [""],
+        mentorName: "",
+        mentorBio: "",
+        mentorImage: "",
     });
 
     useEffect(() => {
@@ -64,7 +67,10 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                 published: initialData.published || false,
                 type: initialData.type || "COURSE",
                 level: initialData.level || "Beginner",
-                highlights: initialData.highlights || [""]
+                highlights: initialData.highlights?.length ? initialData.highlights : [""],
+                mentorName: initialData.mentorName || "",
+                mentorBio: initialData.mentorBio || "",
+                mentorImage: initialData.mentorImage || "",
             });
         }
     }, [initialData]);
@@ -212,12 +218,14 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     <div className="grid gap-2">
                         <Label htmlFor="category" className="text-sm font-bold uppercase tracking-wider text-slate-500">Category</Label>
                         <Select
-                            key={`category-select-${categories.map(c => c.id).join(',')}`}
                             value={formData.category}
                             onValueChange={(val) => setFormData(p => ({ ...p, category: val }))}
                         >
                             <SelectTrigger className="h-11">
-                                <SelectValue placeholder="Select Category" />
+                                {formData.category
+                                    ? <span className="text-sm">{formData.category}</span>
+                                    : <SelectValue placeholder="Select Category" />
+                                }
                             </SelectTrigger>
                             <SelectContent>
                                 {categories.length === 0 ? (
@@ -294,6 +302,50 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     </div>
                 </div>
 
+                {/* Mentor Details */}
+                <div className="grid gap-4 bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                    <div className="flex items-center gap-2">
+                        <UserCircle2 className="h-4 w-4 text-slate-400" />
+                        <Label className="text-sm font-bold uppercase tracking-wider text-slate-500">Mentor Details</Label>
+                    </div>
+                    <div className="grid gap-3">
+                        <div className="grid gap-2">
+                            <Label htmlFor="mentorName" className="text-xs font-bold text-slate-400">Mentor Name</Label>
+                            <Input
+                                id="mentorName"
+                                name="mentorName"
+                                placeholder="e.g. Priyanshu Singh"
+                                value={formData.mentorName}
+                                onChange={handleChange}
+                                className="h-10 bg-white"
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="mentorBio" className="text-xs font-bold text-slate-400">Mentor Bio</Label>
+                            <Textarea
+                                id="mentorBio"
+                                name="mentorBio"
+                                placeholder="Brief description of the mentor's background and expertise..."
+                                value={formData.mentorBio}
+                                onChange={handleChange}
+                                className="min-h-[80px] bg-white"
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="mentorImage" className="text-xs font-bold text-slate-400">Mentor Photo URL</Label>
+                            <Input
+                                id="mentorImage"
+                                name="mentorImage"
+                                placeholder="https://drive.google.com/file/d/... or Cloudinary URL"
+                                value={formData.mentorImage}
+                                onChange={handleChange}
+                                className="h-10 bg-white"
+                            />
+                            <p className="text-[11px] text-slate-400">Google Drive: share the file publicly, then paste the link. Drive links are auto-converted to direct image URLs.</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div className="grid gap-4">
                     <ImageUpload
                         label="Course Thumbnail"
@@ -306,7 +358,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
 
                 <div className="grid gap-4">
                     <VideoUpload
-                        label="Course Video"
+                        label="Course Preview Video"
                         value={formData.videoUrl || ""}
                         onChange={(val) => setFormData(prev => ({ ...prev, videoUrl: val }))}
                         placeholder="Upload or enter video URL"

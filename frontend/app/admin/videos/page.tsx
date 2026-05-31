@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Upload, Play, Trash, Cloud, Loader2, FileVideo, X, CheckCircle2 } from "lucide-react";
+import { Search, Upload, Play, Trash, Cloud, Loader2, FileVideo, X, CheckCircle2, Link2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import adminService from "@/services/admin.service";
 import { toast } from "sonner";
@@ -38,6 +38,7 @@ interface Video {
     title: string;
     url: string;
     moduleId: string;
+    isPreview: boolean;
     module?: {
         id: string;
         title: string;
@@ -59,12 +60,18 @@ export default function VideoLibraryPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [videoTitle, setVideoTitle] = useState("");
 
+    // Input mode: paste link or upload file
+    const [inputMode, setInputMode] = useState<"link" | "upload">("link");
+    const [pastedUrl, setPastedUrl] = useState("");
+
     // File upload state
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [uploadState, setUploadState] = useState<UploadState>("idle");
     const [uploadProgress, setUploadProgress] = useState(0);
     const [uploadedUrl, setUploadedUrl] = useState("");
+
+    const [togglingPreviewId, setTogglingPreviewId] = useState<string | null>(null);
 
     // Course / Module cascade
     const [courses, setCourses] = useState<Course[]>([]);
@@ -122,6 +129,8 @@ export default function VideoLibraryPage() {
 
     const resetDialog = () => {
         setVideoTitle("");
+        setInputMode("link");
+        setPastedUrl("");
         setSelectedFile(null);
         setUploadState("idle");
         setUploadProgress(0);
@@ -187,8 +196,9 @@ export default function VideoLibraryPage() {
 
     const handleAddVideo = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!uploadedUrl) {
-            toast.error("Please upload a video first.");
+        const finalUrl = inputMode === "link" ? pastedUrl.trim() : uploadedUrl;
+        if (!finalUrl) {
+            toast.error(inputMode === "link" ? "Please paste a video link." : "Please upload a video first.");
             return;
         }
         if (!selectedModuleId) {
@@ -204,7 +214,7 @@ export default function VideoLibraryPage() {
         try {
             await adminService.addVideo({
                 title: videoTitle.trim(),
-                url: uploadedUrl,
+                url: finalUrl,
                 moduleId: selectedModuleId,
             });
             toast.success("Video added to library");
@@ -214,6 +224,19 @@ export default function VideoLibraryPage() {
             toast.error(error.response?.data?.message || "Failed to add video");
         } finally {
             setIsSubmitting(false);
+        }
+    };
+
+    const handleTogglePreview = async (video: Video) => {
+        setTogglingPreviewId(video.id);
+        try {
+            await adminService.toggleVideoPreview(video.id, !video.isPreview);
+            setVideos((prev) => prev.map((v) => v.id === video.id ? { ...v, isPreview: !video.isPreview } : v));
+            toast.success(video.isPreview ? "Removed from free preview" : "Marked as free preview");
+        } catch {
+            toast.error("Failed to update preview status");
+        } finally {
+            setTogglingPreviewId(null);
         }
     };
 
@@ -259,9 +282,39 @@ export default function VideoLibraryPage() {
                         <form onSubmit={handleAddVideo}>
                             <div className="grid gap-5 py-4">
 
-                                {/* Video upload zone */}
-                                <div className="grid gap-2">
-                                    <Label>Video File</Label>
+                                {/* Video source: Paste Link or Upload File */}
+                                <div className="grid gap-3">
+                                    <div className="flex items-center justify-between">
+                                        <Label>Video Source</Label>
+                                        <div className="flex gap-1 p-1 bg-slate-100 rounded-lg">
+                                            <button type="button" onClick={() => setInputMode("link")}
+                                                className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all ${inputMode === "link" ? "bg-white shadow-sm text-primary" : "text-slate-500"}`}>
+                                                <Link2 className="w-3 h-3" /> Paste Link
+                                            </button>
+                                            <button type="button" onClick={() => setInputMode("upload")}
+                                                className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all ${inputMode === "upload" ? "bg-white shadow-sm text-primary" : "text-slate-500"}`}>
+                                                <Upload className="w-3 h-3" /> Upload
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {inputMode === "link" && (
+                                        <div className="space-y-1.5">
+                                            <Input
+                                                placeholder="Paste Google Drive, YouTube, or direct video URL..."
+                                                value={pastedUrl}
+                                                onChange={(e) => {
+                                                    setPastedUrl(e.target.value);
+                                                    if (!videoTitle && e.target.value) setVideoTitle("Video");
+                                                }}
+                                                className="h-10"
+                                            />
+                                            <p className="text-[11px] text-slate-400">Supports: Google Drive share links, YouTube, or any direct video URL</p>
+                                        </div>
+                                    )}
+
+                                    {inputMode === "upload" && (
+                                        <>
                                     <input
                                         ref={fileInputRef}
                                         type="file"
@@ -274,16 +327,14 @@ export default function VideoLibraryPage() {
                                         <button
                                             type="button"
                                             onClick={() => fileInputRef.current?.click()}
-                                            className="flex flex-col items-center justify-center gap-3 w-full h-36 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group"
+                                            className="flex flex-col items-center justify-center gap-3 w-full h-32 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group"
                                         >
                                             <div className="h-12 w-12 rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:border-primary/20 transition-all">
                                                 <FileVideo className="h-6 w-6 text-gray-400 group-hover:text-primary transition-colors" />
                                             </div>
                                             <div className="text-center">
-                                                <p className="text-sm font-semibold text-gray-600 group-hover:text-primary transition-colors">
-                                                    Click to choose a video
-                                                </p>
-                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — up to 500 MB</p>
+                                                <p className="text-sm font-semibold text-gray-600 group-hover:text-primary transition-colors">Click to choose a video</p>
+                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — max 100MB (Cloudinary free)</p>
                                             </div>
                                         </button>
                                     )}
@@ -342,6 +393,8 @@ export default function VideoLibraryPage() {
                                                 </Button>
                                             </div>
                                         </div>
+                                    )}
+                                        </>
                                     )}
                                 </div>
 
@@ -425,7 +478,11 @@ export default function VideoLibraryPage() {
                             <DialogFooter>
                                 <Button
                                     type="submit"
-                                    disabled={isSubmitting || uploadState !== "done" || !selectedModuleId}
+                                    disabled={
+                                        isSubmitting ||
+                                        !selectedModuleId ||
+                                        (inputMode === "link" ? !pastedUrl.trim() : uploadState !== "done")
+                                    }
                                 >
                                     {isSubmitting
                                         ? <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Saving…</>
@@ -508,14 +565,23 @@ export default function VideoLibraryPage() {
                                             )}
                                         </TableCell>
                                         <TableCell>
-                                            <a
-                                                href={video.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-blue-500 hover:underline text-sm flex items-center gap-1"
+                                            <button
+                                                onClick={() => handleTogglePreview(video)}
+                                                disabled={togglingPreviewId === video.id}
+                                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-all ${
+                                                    video.isPreview
+                                                        ? "bg-green-100 text-green-700 hover:bg-red-50 hover:text-red-600 border border-green-200 hover:border-red-200"
+                                                        : "bg-slate-100 text-slate-500 hover:bg-green-50 hover:text-green-700 border border-slate-200 hover:border-green-200"
+                                                }`}
                                             >
-                                                View <Cloud className="h-3 w-3" />
-                                            </a>
+                                                {togglingPreviewId === video.id ? (
+                                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                                ) : video.isPreview ? (
+                                                    <><Play className="h-3 w-3" /> Free Preview</>
+                                                ) : (
+                                                    <><Play className="h-3 w-3" /> Set Preview</>
+                                                )}
+                                            </button>
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <Button

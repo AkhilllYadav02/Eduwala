@@ -126,21 +126,9 @@ export function PartnerSection() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                            <Link href="/institution/register" className="w-full sm:w-auto">
+                            <Link href="/institution/login" className="w-full sm:w-auto">
                                 <Button className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-accent hover:bg-accent-hover text-white font-bold text-lg gap-2 shadow-[0_25px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]">
                                     Become a Partner <ArrowRight size={20} className="text-white" />
-                                </Button>
-                            </Link>
-                            <Link href="/institution/login" className="w-full sm:w-auto">
-                                <Button
-                                    variant="outline"
-                                    className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/30 
-                                    bg-black text-white 
-                                    hover:bg-white hover:text-black 
-                                    hover:border-white/60 
-                                    font-bold text-lg transition-all"
-                                >
-                                    Portal Login
                                 </Button>
                             </Link>
                         </div>

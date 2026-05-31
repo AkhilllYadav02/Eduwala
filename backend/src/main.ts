@@ -10,6 +10,10 @@ import cookieParser from 'cookie-parser';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Allow large video file uploads (up to 600 MB)
+  app.use(require('express').json({ limit: '650mb' }));
+  app.use(require('express').urlencoded({ limit: '650mb', extended: true }));
+
   // Middleware
   app.use(cookieParser());
   

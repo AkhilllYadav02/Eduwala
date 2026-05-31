@@ -18,29 +18,26 @@ import { UserDetailsForm } from "@/components/user/UserDetailsForm";
 import { CourseInquiryForm } from "@/components/student/CourseInquiryForm";
 import { toast } from "sonner";
 
-function isYouTubeUrl(url: string) {
-    return url.includes("youtube.com") || url.includes("youtu.be");
+function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
+    // Google Drive
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (driveMatch) {
+        return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+    }
+    // YouTube
+    const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+    if (ytMatch) {
+        return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+    }
+    return { type: "video", src: url };
 }
 
-function toYouTubeEmbed(url: string) {
-    return url
-        .replace("watch?v=", "embed/")
-        .replace("youtu.be/", "www.youtube.com/embed/");
-}
-
-function VideoPlayer({
-    url,
-    title,
-    onEnded,
-}: {
-    url: string;
-    title: string;
-    onEnded?: () => void;
-}) {
-    if (isYouTubeUrl(url)) {
+function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEnded?: () => void }) {
+    const embed = resolveVideoEmbed(url);
+    if (embed.type === "iframe") {
         return (
             <iframe
-                src={toYouTubeEmbed(url)}
+                src={embed.src}
                 className="w-full h-full"
                 allowFullScreen
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

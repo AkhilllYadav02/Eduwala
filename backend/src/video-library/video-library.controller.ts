@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Patch,
   Body,
   Delete,
   Param,
@@ -66,6 +67,12 @@ export class VideoLibraryController {
     if (!isEnrolled) throw new ForbiddenException('Purchase this course to watch the video');
 
     return { url: video.url };
+  }
+
+  @Patch(':id/preview')
+  @RequirePermissions('manage:courses')
+  togglePreview(@Param('id') id: string, @Body() body: { isPreview: boolean }) {
+    return this.videoLibraryService.togglePreview(id, body.isPreview);
   }
 
   @Delete(':id')

@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Video, X, Loader2, Upload, PlayCircle } from "lucide-react";
+import { X, Loader2, Upload, Link2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import adminService from "@/services/admin.service";
 
@@ -16,122 +16,181 @@ interface VideoUploadProps {
     className?: string;
 }
 
+function detectSource(url: string): "gdrive" | "youtube" | "cloudinary" | "other" {
+    if (!url) return "other";
+    if (url.includes("drive.google.com")) return "gdrive";
+    if (url.includes("youtube.com") || url.includes("youtu.be")) return "youtube";
+    if (url.includes("cloudinary.com")) return "cloudinary";
+    return "other";
+}
+
+function getEmbedUrl(url: string): string | null {
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+    const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+    if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    return null;
+}
+
+const SOURCE_LABELS: Record<string, { label: string; color: string }> = {
+    gdrive:     { label: "Google Drive", color: "text-blue-600 bg-blue-50 border-blue-200" },
+    youtube:    { label: "YouTube",      color: "text-red-600 bg-red-50 border-red-200" },
+    cloudinary: { label: "Cloudinary",   color: "text-indigo-600 bg-indigo-50 border-indigo-200" },
+    other:      { label: "Direct URL",   color: "text-slate-600 bg-slate-50 border-slate-200" },
+};
+
 export function VideoUpload({
     value,
     onChange,
     label,
-    placeholder = "Upload video...",
+    placeholder = "Paste Google Drive, YouTube, or Cloudinary URL...",
     className = ""
 }: VideoUploadProps) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [isUploading, setIsUploading] = useState(false);
-    const [uploadProgress, setUploadProgress] = useState(0);
+    const [tab, setTab] = useState<"link" | "upload">("link");
+
+    const source = detectSource(value);
+    const embedUrl = value ? getEmbedUrl(value) : null;
+    const sourceInfo = SOURCE_LABELS[source];
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
-
-        // Validation
-        if (!file.type.startsWith('video/')) {
+        if (!file.type.startsWith("video/")) {
             toast.error("Please upload a video file");
             return;
         }
-
-        // Limit size to 600MB
         if (file.size > 600 * 1024 * 1024) {
             toast.error("Video file is too large (max 600MB)");
             return;
         }
-
         setIsUploading(true);
-        setUploadProgress(0);
-
         try {
-            // Note: adminService.uploadVideo currently doesn't support progress tracking 
-            // but we can simulate or just show a loader
             const result = await adminService.uploadVideo(file);
-            const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-            const fullUrl = `${baseUrl}${result.url}`;
-            onChange(fullUrl);
-            toast.success("Video uploaded successfully");
-        } catch (error) {
-            console.error("Upload failed", error);
-            toast.error("Failed to upload video");
+            onChange(result.url);
+            toast.success("Video uploaded to Cloudinary");
+            setTab("link");
+        } catch {
+            toast.error("Upload failed. Try pasting a Google Drive link instead.");
         } finally {
             setIsUploading(false);
             if (fileInputRef.current) fileInputRef.current.value = "";
         }
     };
 
-    const getFullVideoUrl = (path: string) => {
-        if (!path) return "";
-        return path; // Now always a full URL
-    };
-
     return (
-        <div className={`space-y-2 ${className}`}>
+        <div className={`space-y-3 ${className}`}>
             <Label className="text-xs font-bold uppercase tracking-wider text-gray-400">{label}</Label>
-            <div className="flex gap-3">
-                <div className="relative flex-1">
-                    <Input
-                        placeholder={placeholder}
-                        value={value}
-                        onChange={(e) => onChange(e.target.value)}
-                        className="pr-10 font-medium h-10 rounded-lg border-gray-200"
-                    />
-                    {value && (
-                        <button
-                            type="button"
-                            onClick={() => onChange("")}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-destructive"
-                        >
-                            <X className="w-4 h-4" />
-                        </button>
-                    )}
-                </div>
-                <input
-                    type="file"
-                    ref={fileInputRef}
-                    className="hidden"
-                    accept="video/*"
-                    onChange={handleFileChange}
-                />
-                <Button
+
+            {/* Tab switcher */}
+            <div className="flex gap-1 p-1 bg-slate-100 rounded-lg w-fit">
+                <button
                     type="button"
-                    variant="outline"
-                    size="icon"
-                    disabled={isUploading}
-                    onClick={() => fileInputRef.current?.click()}
-                    className="shrink-0 h-10 w-10 border-dashed border-2 hover:border-primary hover:text-primary transition-all rounded-lg"
+                    onClick={() => setTab("link")}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                        tab === "link" ? "bg-white shadow-sm text-primary" : "text-slate-500 hover:text-slate-700"
+                    }`}
                 >
-                    {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                </Button>
+                    <Link2 className="w-3.5 h-3.5" /> Paste Link
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setTab("upload")}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                        tab === "upload" ? "bg-white shadow-sm text-primary" : "text-slate-500 hover:text-slate-700"
+                    }`}
+                >
+                    <Upload className="w-3.5 h-3.5" /> Upload File
+                </button>
             </div>
 
-            {value && (
-                <div className="mt-2 p-4 rounded-lg bg-slate-50 border border-dashed border-slate-200 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
-                        <PlayCircle className="w-6 h-6" />
+            {tab === "link" ? (
+                <div className="space-y-2">
+                    <div className="relative">
+                        <Input
+                            placeholder={placeholder}
+                            value={value}
+                            onChange={(e) => onChange(e.target.value)}
+                            className="pr-10 font-medium h-10 rounded-lg border-gray-200"
+                        />
+                        {value && (
+                            <button
+                                type="button"
+                                onClick={() => onChange("")}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-destructive"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        )}
                     </div>
-                    <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-slate-900 truncate">{value.split('/').pop()}</p>
-                        <p className="text-xs text-slate-500 truncate">{getFullVideoUrl(value)}</p>
-                    </div>
-                    <Button
+                    <p className="text-[11px] text-slate-400 font-medium">
+                        Supports: Google Drive share links, YouTube links, or any direct video URL
+                    </p>
+                </div>
+            ) : (
+                <div>
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        className="hidden"
+                        accept="video/*"
+                        onChange={handleFileChange}
+                    />
+                    <button
                         type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50"
-                        onClick={() => window.open(getFullVideoUrl(value), '_blank')}
+                        disabled={isUploading}
+                        onClick={() => fileInputRef.current?.click()}
+                        className="w-full h-24 rounded-xl border-2 border-dashed border-slate-200 hover:border-primary/50 hover:bg-primary/5 transition-all flex flex-col items-center justify-center gap-2 text-slate-400 hover:text-primary disabled:opacity-50"
                     >
-                        Preview
-                    </Button>
+                        {isUploading ? (
+                            <>
+                                <Loader2 className="w-5 h-5 animate-spin" />
+                                <span className="text-xs font-bold">Uploading to Cloudinary...</span>
+                            </>
+                        ) : (
+                            <>
+                                <Upload className="w-5 h-5" />
+                                <span className="text-xs font-bold">Click to upload video</span>
+                                <span className="text-[10px]">Max 100MB for Cloudinary free plan</span>
+                            </>
+                        )}
+                    </button>
                 </div>
             )}
 
-            {isUploading && (
-                <div className="text-xs text-indigo-600 animate-pulse font-medium">
-                    Uploading video... this may take a moment.
+            {/* Preview */}
+            {value && (
+                <div className="rounded-xl border border-slate-100 overflow-hidden bg-slate-50">
+                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100">
+                        <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border ${sourceInfo.color}`}>
+                            {sourceInfo.label}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => window.open(value, "_blank")}
+                            className="text-slate-400 hover:text-primary transition-colors"
+                            title="Open in new tab"
+                        >
+                            <ExternalLink className="w-4 h-4" />
+                        </button>
+                    </div>
+                    {embedUrl ? (
+                        <iframe
+                            src={embedUrl}
+                            className="w-full aspect-video"
+                            allow="autoplay; fullscreen"
+                            allowFullScreen
+                            title="Video preview"
+                        />
+                    ) : (
+                        <video
+                            src={value}
+                            controls
+                            className="w-full aspect-video bg-black"
+                            preload="metadata"
+                        />
+                    )}
                 </div>
             )}
         </div>

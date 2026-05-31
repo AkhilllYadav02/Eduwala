@@ -123,6 +123,9 @@ model Course {
   type          String           @default("COURSE")
   level         String?          @default("Beginner")
   highlights    String[]
+  mentorName    String?
+  mentorBio     String?
+  mentorImage   String?
   leads              Lead[]
   moduleCompletions  ModuleCompletion[]
 }
@@ -208,12 +211,13 @@ model ModuleCompletion {
 }
 
 model Video {
-  id       String          @id @default(uuid())
-  title    String
-  url      String
-  moduleId String
-  module   Module          @relation(fields: [moduleId], references: [id])
-  progress VideoProgress[]
+  id        String          @id @default(uuid())
+  title     String
+  url       String
+  moduleId  String
+  isPreview Boolean         @default(false)
+  module    Module          @relation(fields: [moduleId], references: [id])
+  progress  VideoProgress[]
 }
 
 model CourseSection {

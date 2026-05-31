@@ -10,7 +10,8 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { IntegrationsService } from '../integrations/integrations.service';
-import { v2 as cloudinary } from 'cloudinary';
+import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
+import { Readable } from 'stream';
 
 @Controller('upload')
 @UseGuards(JwtAuthGuard)
@@ -45,13 +46,16 @@ export class UploadController {
       api_secret: secrets.cloudinary_api_secret,
     });
 
-    // Upload directly from buffer via base64 data URI — no disk write needed
-    const base64 = file.buffer.toString('base64');
-    const dataURI = `data:${file.mimetype};base64,${base64}`;
-
-    const result = await cloudinary.uploader.upload(dataURI, {
-      resource_type: resourceType,
-      folder: 'eduwala',
+    // Stream the buffer directly — avoids base64 size inflation for large videos
+    const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        { resource_type: resourceType, folder: 'eduwala' },
+        (error, result) => {
+          if (error || !result) return reject(error ?? new Error('Upload failed'));
+          resolve(result);
+        },
+      );
+      Readable.from(file.buffer).pipe(uploadStream);
     });
 
     return {
