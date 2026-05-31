@@ -622,6 +622,23 @@ model CourseInquiry {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+model CounsellingPopupLead {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  email     String
+  status    String   @default("NEW") // NEW | PAID | CONTACTED
+  orderId   String?
+  paymentId String?
+  amount    Float    @default(399)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
 enum Role {
   STUDENT
   ADMIN
