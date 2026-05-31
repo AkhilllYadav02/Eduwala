@@ -5,10 +5,15 @@ import { PrismaService } from '../prisma.service';
 export class CourseService {
   constructor(private prisma: PrismaService) {}
 
-  create(createCourseDto: any) {
-    return this.prisma.course.create({
-      data: createCourseDto,
-    });
+  async create(createCourseDto: any) {
+    const data: any = { ...createCourseDto };
+
+    if (data.category) {
+      const cat = await this.prisma.category.findUnique({ where: { name: data.category } });
+      if (cat) data.categoryId = cat.id;
+    }
+
+    return this.prisma.course.create({ data });
   }
 
   findAll(publishedOnly = false, isFeatured = false, institutionId?: string) {
@@ -39,11 +44,49 @@ export class CourseService {
     });
   }
 
-  update(id: string, updateCourseDto: any) {
-    return this.prisma.course.update({
-      where: { id },
-      data: updateCourseDto,
-    });
+  async update(id: string, updateCourseDto: any) {
+    // Pull out only the scalar fields Prisma accepts; exclude relation objects
+    const {
+      title, description, price, category, instructor, thumbnail,
+      duration, videoUrl, published, type, level, highlights,
+      isFeatured, shortDesc, fullDesc, mode, location, status,
+      isApproved, creditReward,
+    } = updateCourseDto;
+
+    const data: any = {
+      ...(title !== undefined && { title }),
+      ...(description !== undefined && { description }),
+      ...(price !== undefined && { price: Number(price) }),
+      ...(instructor !== undefined && { instructor }),
+      ...(thumbnail !== undefined && { thumbnail }),
+      ...(duration !== undefined && { duration }),
+      ...(videoUrl !== undefined && { videoUrl }),
+      ...(published !== undefined && { published }),
+      ...(type !== undefined && { type }),
+      ...(level !== undefined && { level }),
+      ...(highlights !== undefined && { highlights }),
+      ...(isFeatured !== undefined && { isFeatured }),
+      ...(shortDesc !== undefined && { shortDesc }),
+      ...(fullDesc !== undefined && { fullDesc }),
+      ...(mode !== undefined && { mode }),
+      ...(location !== undefined && { location }),
+      ...(status !== undefined && { status }),
+      ...(isApproved !== undefined && { isApproved }),
+      ...(creditReward !== undefined && { creditReward }),
+    };
+
+    // Resolve category name → categoryId and update both fields
+    if (category !== undefined) {
+      data.category = category;
+      if (category) {
+        const cat = await this.prisma.category.findUnique({ where: { name: category } });
+        if (cat) data.categoryId = cat.id;
+      } else {
+        data.categoryId = null;
+      }
+    }
+
+    return this.prisma.course.update({ where: { id }, data });
   }
 
   remove(id: string) {

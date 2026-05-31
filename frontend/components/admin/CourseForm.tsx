@@ -212,6 +212,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     <div className="grid gap-2">
                         <Label htmlFor="category" className="text-sm font-bold uppercase tracking-wider text-slate-500">Category</Label>
                         <Select
+                            key={`category-select-${categories.map(c => c.id).join(',')}`}
                             value={formData.category}
                             onValueChange={(val) => setFormData(p => ({ ...p, category: val }))}
                         >
