@@ -186,7 +186,6 @@ export default function CourseDetailsPage() {
             title: apiData.title,
             description: apiData.description,
             price: apiData.price,
-            originalPrice: Math.round(apiData.price * 1.5), // Mock original price for discount display
             currrency: "₹",
             category: apiData.category || "General",
             thumbnail: apiData.thumbnail,
@@ -378,10 +377,6 @@ export default function CourseDetailsPage() {
                                 <div className="space-y-3">
                                     <div className="flex items-baseline gap-3">
                                         <span className="text-4xl font-black text-primary">₹{course.price}</span>
-                                        <span className="text-2xl text-gray-300 line-through font-bold">₹{course.originalPrice}</span>
-                                        <div className="ml-auto bg-accent/10 text-accent px-3 py-1 rounded-full text-[10px] font-black tracking-[0.3em] uppercase">
-                                            Special Offer
-                                        </div>
                                     </div>
                                     <div className="text-sm text-muted-foreground">
                                         Prices inclusive of all course materials and tech support.
@@ -497,7 +492,7 @@ export default function CourseDetailsPage() {
                                 <p className="text-lg text-muted-foreground font-medium leading-relaxed">
                                     {course.instructor.bio}
                                 </p>
-                                <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
+                                {/* <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
                                     <div className="text-center">
                                         <div className="text-3xl font-black text-primary">4.9</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Rating</div>
@@ -506,7 +501,7 @@ export default function CourseDetailsPage() {
                                         <div className="text-3xl font-black text-primary">{course.students > 1000 ? (course.students / 1000).toFixed(1) + 'K+' : course.students}</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Mentored</div>
                                     </div>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     </div>
@@ -518,10 +513,7 @@ export default function CourseDetailsPage() {
                 <div>
                     <div className="flex items-baseline gap-2">
                         {course.price > 0 ? (
-                            <>
-                                <span className="text-3xl font-black text-primary">₹{course.price}</span>
-                                <span className="text-lg text-gray-300 line-through font-bold">₹{course.originalPrice}</span>
-                            </>
+                            <span className="text-3xl font-black text-primary">₹{course.price}</span>
                         ) : (
                             <span className="text-3xl font-black text-accent">Free</span>
                         )}

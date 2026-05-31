@@ -148,6 +148,36 @@ export class CourseController {
     return result;
   }
 
+  @Get(':courseId/modules')
+  @RequirePermissions('manage:courses')
+  getModules(@Param('courseId') courseId: string) {
+    return this.courseService.getModules(courseId);
+  }
+
+  @Post(':courseId/modules')
+  @RequirePermissions('manage:courses')
+  createModule(
+    @Param('courseId') courseId: string,
+    @Body() body: { title: string },
+  ) {
+    return this.courseService.createModule(courseId, body.title);
+  }
+
+  @Patch(':courseId/modules/:moduleId')
+  @RequirePermissions('manage:courses')
+  updateModule(
+    @Param('moduleId') moduleId: string,
+    @Body() body: { title?: string; isLocked?: boolean; orderNumber?: number },
+  ) {
+    return this.courseService.updateModule(moduleId, body);
+  }
+
+  @Delete(':courseId/modules/:moduleId')
+  @RequirePermissions('manage:courses')
+  deleteModule(@Param('moduleId') moduleId: string) {
+    return this.courseService.deleteModule(moduleId);
+  }
+
   @Post('institution')
   @Roles('INSTITUTION')
   async institutionCreate(

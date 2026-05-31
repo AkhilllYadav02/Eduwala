@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { BookOpen, Clock, Star, Search, Filter, Users, Sparkles, Check } from "lucide-react";
 import Link from "next/link";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import adminService from "@/services/admin.service";
+import publicService from "@/services/public.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -23,11 +23,29 @@ function CoursesContent() {
     const [courses, setCourses] = useState<ICourse[]>([]);
     const [activeCategory, setActiveCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState(searchParams?.get("search") || "");
+    const [categories, setCategories] = useState<string[]>(["All"]);
+
+    useEffect(() => {
+        publicService.getCategories()
+            .then((data) => {
+                if (Array.isArray(data)) {
+                    setCategories(["All", ...data.map((c: any) => c.name)]);
+                }
+            })
+            .catch(() => {});
+    }, []);
+
+    // After courses load, trim the category list to only those with courses
+    const activeCategories = useMemo(() => {
+        if (courses.length === 0) return categories;
+        const courseCategories = new Set(courses.map((c) => c.category).filter(Boolean));
+        return ["All", ...categories.slice(1).filter((cat) => courseCategories.has(cat))];
+    }, [courses, categories]);
 
     useEffect(() => {
         const fetchCourses = async () => {
             try {
-                const data = await adminService.getCourses(true);
+                const data = await publicService.getAllCourses();
                 // Transform data to populate UI-only fields
                 const transformed = data.map((c: any) => ({
                     ...c,
@@ -70,8 +88,6 @@ function CoursesContent() {
 
         return result;
     }, [courses, activeCategory, searchQuery]);
-
-    const categories = ["All", "Development", "Design", "Business", "Marketing", "Data Science"];
 
     return (
         <div className="min-h-screen bg-background relative overflow-hidden">
@@ -145,7 +161,7 @@ function CoursesContent() {
                     <aside className="lg:w-64 flex-shrink-0">
                         {/* Mobile Horizontal Scroll */}
                         <div className="lg:hidden mb-6 overflow-x-auto pb-4 -mx-4 px-4 no-scrollbar flex gap-3">
-                            {categories.map((cat) => (
+                            {activeCategories.map((cat) => (
                                 <button
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
@@ -168,7 +184,7 @@ function CoursesContent() {
                                     Browse by <span className="text-accent underline decoration-accent/20 underline-offset-4">Category</span>
                                 </h3>
                                 <div className="space-y-1.5">
-                                    {categories.map((cat) => (
+                                    {activeCategories.map((cat) => (
                                         <button
                                             key={cat}
                                             onClick={() => setActiveCategory(cat)}

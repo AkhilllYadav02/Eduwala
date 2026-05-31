@@ -2,24 +2,24 @@
 
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlayCircle, Clock, BookOpen, Search } from "lucide-react";
+import { PlayCircle, Clock, BookOpen, Search, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { studentService, Enrollment } from "@/services/student.service";
 
 export default function MyCoursesPage() {
     const [courses, setCourses] = useState<Enrollment[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-
-    // Placeholder userId
-    const userId = "test-user-id";
+    const { data: session, status } = useSession();
 
     useEffect(() => {
+        if (status !== "authenticated" || !session?.user?.id) return;
         const fetchCourses = async () => {
             try {
-                const data = await studentService.getEnrolledCourses(userId);
+                const data = await studentService.getEnrolledCourses(session.user.id);
                 setCourses(data);
             } catch (error) {
                 console.error("Failed to fetch enrolled courses", error);
@@ -28,7 +28,7 @@ export default function MyCoursesPage() {
             }
         };
         fetchCourses();
-    }, []);
+    }, [status, session?.user?.id]);
 
     return (
         <div className="space-y-5 md:space-y-6 min-h-screen bg-[#FDFDFF] relative overflow-hidden p-4 md:p-6">
@@ -101,23 +101,62 @@ export default function MyCoursesPage() {
                                 </div>
                             </CardHeader>
                             <CardContent className="p-4 py-2 flex-1">
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-1 text-[9px] font-bold text-primary uppercase tracking-wider">
-                                            <BookOpen className="h-3 w-3 text-accent" />
-                                            <span>Progress</span>
+                                {(() => {
+                                    const progressPercent = enrollment.course.progress?.[0]?.progressPercent ?? 0;
+                                    const totalModules = enrollment.course._count?.modules ?? 0;
+                                    const completedModules = totalModules > 0
+                                        ? Math.round((progressPercent / 100) * totalModules)
+                                        : 0;
+                                    const isCompleted = progressPercent >= 100;
+                                    const isStarted = progressPercent > 0;
+                                    return (
+                                        <div className="space-y-2">
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-1 text-[9px] font-bold text-primary uppercase tracking-wider">
+                                                    <BookOpen className="h-3 w-3 text-accent" />
+                                                    <span>Modules</span>
+                                                </div>
+                                                <div className="flex items-center gap-1.5">
+                                                    {isCompleted ? (
+                                                        <span className="flex items-center gap-1 text-[9px] font-black text-green-600 bg-green-50 px-2 py-0.5 rounded-full border border-green-100">
+                                                            <CheckCircle2 className="h-2.5 w-2.5" />
+                                                            Completed
+                                                        </span>
+                                                    ) : isStarted ? (
+                                                        <span className="text-[9px] font-bold text-primary">
+                                                            {totalModules > 0 ? `${completedModules}/${totalModules}` : `${progressPercent}%`}
+                                                        </span>
+                                                    ) : (
+                                                        <span className="text-[9px] font-bold text-gray-300">Not started</span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <div className="h-1 bg-gray-100 rounded-full overflow-hidden">
+                                                <div
+                                                    className={`h-full shadow-[0_0_10px_rgba(47,221,146,0.3)] transition-all duration-1000 ${
+                                                        isCompleted ? "bg-green-400" : "bg-accent"
+                                                    }`}
+                                                    style={{ width: `${progressPercent}%` }}
+                                                />
+                                            </div>
+                                            {totalModules > 0 && !isCompleted && isStarted && (
+                                                <div className="flex gap-1 mt-1">
+                                                    {Array.from({ length: Math.min(totalModules, 8) }).map((_, i) => (
+                                                        <div
+                                                            key={i}
+                                                            className={`h-1 flex-1 rounded-full transition-colors ${
+                                                                i < completedModules ? "bg-accent" : "bg-gray-100"
+                                                            }`}
+                                                        />
+                                                    ))}
+                                                    {totalModules > 8 && (
+                                                        <span className="text-[7px] text-gray-300 font-bold ml-1 self-center">+{totalModules - 8}</span>
+                                                    )}
+                                                </div>
+                                            )}
                                         </div>
-                                        <span className="text-xs font-bold text-primary">
-                                            {enrollment.course.progress?.[0]?.progressPercent ?? 0}%
-                                        </span>
-                                    </div>
-                                    <div className="h-1 bg-gray-100 rounded-full overflow-hidden">
-                                        <div
-                                            className="h-full bg-accent shadow-[0_0_10px_rgba(47,221,146,0.3)] transition-all duration-1000"
-                                            style={{ width: `${enrollment.course.progress?.[0]?.progressPercent ?? 0}%` }}
-                                        />
-                                    </div>
-                                </div>
+                                    );
+                                })()}
                             </CardContent>
                             <CardFooter className="p-4 pt-1">
                                 <Link href={`/my-learning/${enrollment.course.id}`} className="w-full">

@@ -20,12 +20,20 @@ export function FeaturedCourses({
   const [courses, setCourses] = useState<ICourse[]>(initialCourses || []);
   const [loading, setLoading] = useState(!initialCourses);
   const [activeTab, setActiveTab] = useState('All Courses');
+  const [categoryNames, setCategoryNames] = useState<string[]>([]);
 
   // GSAP Hooks
   const headerRef = useGsapFadeUp();
   const gridRef = useGsapStagger(0.1);
 
   useEffect(() => {
+    // Fetch categories from the DB (public endpoint — no auth required)
+    publicService.getCategories()
+      .then((data) => {
+        if (Array.isArray(data)) setCategoryNames(data.map((c: any) => c.name));
+      })
+      .catch(() => {});
+
     if (initialCourses && initialCourses.length > 0) return;
     const fetchCourses = async () => {
       try {
@@ -46,13 +54,13 @@ export function FeaturedCourses({
     fetchCourses();
   }, []);
 
-  // Extract unique categories for tabs (limit to 5 + All)
+  // Only show category tabs that have at least one course
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(courses.map((c) => c.category))).filter(
-      Boolean,
-    );
-    return ['All Courses', ...unique.slice(0, 5)];
-  }, [courses]);
+    if (courses.length === 0) return ['All Courses', ...categoryNames];
+    const courseCategories = new Set(courses.map((c) => c.category).filter(Boolean));
+    const populated = categoryNames.filter((name) => courseCategories.has(name));
+    return ['All Courses', ...populated];
+  }, [courses, categoryNames]);
 
   // Filter logic
   const filteredCourses = useMemo(() => {
@@ -175,17 +183,7 @@ export function FeaturedCourses({
                       <Clock className="h-3 w-3 text-accent" />
                       <span>Self-paced</span>
                     </div>
-                    <div className="flex items-center gap-1">
-                      <div className="flex text-yellow-400">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`h-2.5 w-2.5 ${i < 4 ? 'fill-current' : 'text-gray-200'}`}
-                          />
-                        ))}
-                      </div>
-                      <span>(4.8)</span>
-                    </div>
+                    <span className="bg-orange-500 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">New</span>
                   </div>
 
                   <Link
@@ -209,10 +207,6 @@ export function FeaturedCourses({
 
                 <CardFooter className="p-5 pt-0 flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] text-muted-foreground line-through font-medium">
-                      {'\u20B9'}
-                      {(course.price * 1.5).toFixed(0)}
-                    </p>
                     <div className="font-bold text-lg text-primary">
                       {'\u20B9'}
                       {course.price}

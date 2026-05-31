@@ -22,7 +22,9 @@ async function bootstrap() {
       const frontendUrl = process.env.FRONTEND_URL;
       const allowedOrigins = [
         frontendUrl,
-        'https://eduwala.vercel.app' // Legacy/Internal
+        'https://eduwala.in',
+        'https://www.eduwala.in',
+        'https://eduwala.vercel.app',
       ].filter(Boolean);
 
       // Allow requests with no origin (like mobile apps or curl)

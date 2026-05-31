@@ -34,6 +34,9 @@ export interface Enrollment {
             completedAt: string | null;
             lastActivity: string;
         }>;
+        _count?: {
+            modules: number;
+        };
     };
 }
 

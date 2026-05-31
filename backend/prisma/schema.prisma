@@ -40,7 +40,8 @@ model User {
   testimonials      Testimonial[]
   transactions      Transaction[]
   topicMastery      UserTopicMastery[]
-  videoProgress     VideoProgress[]
+  videoProgress      VideoProgress[]
+  moduleCompletions  ModuleCompletion[]
   institutionProfile InstitutionProfile?
   managedCourses    Course[]           @relation("InstitutionCourses")
   receivedLeads     Lead[]             @relation("InstitutionLeads")
@@ -122,7 +123,8 @@ model Course {
   type          String           @default("COURSE")
   level         String?          @default("Beginner")
   highlights    String[]
-  leads         Lead[]
+  leads              Lead[]
+  moduleCompletions  ModuleCompletion[]
 }
 
 model InstitutionProfile {
@@ -162,11 +164,28 @@ model Lead {
 }
 
 model Module {
-  id       String  @id @default(uuid())
-  title    String
-  courseId String
-  course   Course  @relation(fields: [courseId], references: [id])
-  videos   Video[]
+  id          String             @id @default(uuid())
+  title       String
+  courseId    String
+  orderNumber Int                @default(0)
+  isLocked    Boolean            @default(true)
+  course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  videos      Video[]
+  completions ModuleCompletion[]
+}
+
+model ModuleCompletion {
+  id          String   @id @default(uuid())
+  userId      String
+  moduleId    String
+  courseId    String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module      Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+  @@index([userId, courseId])
 }
 
 model Video {

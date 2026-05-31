@@ -2,8 +2,13 @@ import api from './../lib/api';
 
 const publicService = {
     getFeaturedCourses: async () => {
-        // Fetch published and featured courses.
         const response = await api.get('/course?publishedOnly=true&isFeatured=true');
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
+    },
+
+    getAllCourses: async () => {
+        const response = await api.get('/course?publishedOnly=true');
         const data = response.data;
         return Array.isArray(data) ? data : [];
     },

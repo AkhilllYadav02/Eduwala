@@ -294,6 +294,33 @@ const adminService = {
         return response.data;
     },
 
+    getCoursesWithModules: async () => {
+        const response = await api.get('/video-library/courses');
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
+    },
+
+    getModules: async (courseId: string) => {
+        const response = await api.get(`/course/${courseId}/modules`);
+        const data = response.data;
+        return Array.isArray(data) ? data : [];
+    },
+
+    createModule: async (courseId: string, title: string) => {
+        const response = await api.post(`/course/${courseId}/modules`, { title });
+        return response.data;
+    },
+
+    deleteModule: async (courseId: string, moduleId: string) => {
+        const response = await api.delete(`/course/${courseId}/modules/${moduleId}`);
+        return response.data;
+    },
+
+    updateModule: async (courseId: string, moduleId: string, data: { title?: string; isLocked?: boolean; orderNumber?: number }) => {
+        const response = await api.patch(`/course/${courseId}/modules/${moduleId}`, data);
+        return response.data;
+    },
+
     getCmsPages: async () => {
         const response = await api.get('/cms');
         const data = response.data;
@@ -450,12 +477,15 @@ const adminService = {
         return response.data;
     },
 
-    uploadVideo: async (file: File) => {
+    uploadVideo: async (file: File, onProgress?: (percent: number) => void) => {
         const formData = new FormData();
         formData.append('video', file);
         const response = await api.post('/upload/video', formData, {
-            headers: {
-                'Content-Type': 'multipart/form-data',
+            headers: { 'Content-Type': 'multipart/form-data' },
+            onUploadProgress: (evt) => {
+                if (onProgress && evt.total) {
+                    onProgress(Math.round((evt.loaded * 100) / evt.total));
+                }
             },
         });
         return response.data;

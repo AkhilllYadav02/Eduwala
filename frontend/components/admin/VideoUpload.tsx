@@ -37,9 +37,9 @@ export function VideoUpload({
             return;
         }
 
-        // Limit size to 500MB
-        if (file.size > 500 * 1024 * 1024) {
-            toast.error("Video file is too large (max 500MB)");
+        // Limit size to 600MB
+        if (file.size > 600 * 1024 * 1024) {
+            toast.error("Video file is too large (max 600MB)");
             return;
         }
 

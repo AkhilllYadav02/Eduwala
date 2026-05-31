@@ -11,7 +11,7 @@ import { IntegrationsModule } from '../integrations/integrations.module';
     IntegrationsModule,
     MulterModule.register({
       limits: {
-        fileSize: 500 * 1024 * 1024, // 500 MB
+        fileSize: 600 * 1024 * 1024, // 600 MB
       },
       storage: diskStorage({
         destination: (req, file, cb) => {

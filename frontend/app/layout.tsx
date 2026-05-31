@@ -47,8 +47,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "AI-Powered Learning & Mock Tests | EduWala",
-  description: "Stop guessing, start learning. Get personalized course recommendations with our AI-powered mock tests. Find your perfect course and start your free trial today!",
+  title: "Career Clarity for MS, MBA & Tech Roles | EduWala India",
+  description: "MS in AI, MBA, Full Stack, Product Management or MS Abroad — get honest, industry-validated career clarity in 50 minutes. Starting at Rs.149. India's first validated career clarity platform. Launching May 15, 2026.",
   manifest: "/manifest.json",
   other: {
     "mobile-web-app-capable": "yes",

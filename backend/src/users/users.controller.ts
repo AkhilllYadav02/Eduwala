@@ -8,6 +8,8 @@ import {
   UseGuards,
   Request,
   UnauthorizedException,
+  NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -94,5 +96,39 @@ export class UsersController {
       throw new UnauthorizedException('You can only enroll yourself');
     }
     return this.usersService.enrollCourse(id, courseId);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get(':id/courses/:courseId/module-completions')
+  async getModuleCompletions(
+    @Param('id') id: string,
+    @Param('courseId') courseId: string,
+    @Request() req,
+  ) {
+    if (req.user.id !== id && req.user.role !== 'ADMIN') {
+      throw new UnauthorizedException('Access denied');
+    }
+    const completedModuleIds = await this.usersService.getModuleCompletions(id, courseId);
+    return { completedModuleIds };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post(':id/modules/:moduleId/complete')
+  async markModuleComplete(
+    @Param('id') id: string,
+    @Param('moduleId') moduleId: string,
+    @Request() req,
+  ) {
+    if (req.user.id !== id && req.user.role !== 'ADMIN') {
+      throw new UnauthorizedException('You can only mark your own modules as complete');
+    }
+    try {
+      const result = await this.usersService.markModuleComplete(id, moduleId);
+      return result;
+    } catch (error: any) {
+      if (error.message === 'Module not found') throw new NotFoundException(error.message);
+      if (error.message === 'User is not enrolled in this course') throw new BadRequestException(error.message);
+      throw error;
+    }
   }
 }

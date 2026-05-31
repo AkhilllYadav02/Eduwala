@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { IntegrationsService } from '../integrations/integrations.service';
+import { MailerService } from '../mailer/mailer.service';
 import * as crypto from 'crypto';
 
 const Razorpay = require('razorpay');
@@ -14,6 +15,7 @@ export class PaymentService {
   constructor(
     private prisma: PrismaService,
     private integrationsService: IntegrationsService,
+    private mailerService: MailerService,
   ) {}
 
   /**
@@ -170,6 +172,43 @@ export class PaymentService {
         await this.prisma.enrollment.create({
           data: { userId: body.userId, courseId: body.courseId },
         });
+
+        // Send welcome email (non-blocking — don't fail payment if mail fails)
+        try {
+          const [user, course] = await Promise.all([
+            this.prisma.user.findUnique({
+              where: { id: body.userId },
+              select: { name: true, email: true },
+            }),
+            this.prisma.course.findUnique({
+              where: { id: body.courseId },
+              select: { title: true },
+            }),
+          ]);
+
+          if (user?.email && course?.title) {
+            await this.mailerService.sendMail({
+              to: user.email,
+              subject: `Welcome to ${course.title}!`,
+              html: `
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+                  <h2 style="color:#4F46E5;">You're enrolled! 🎉</h2>
+                  <p>Hi ${user.name || 'there'},</p>
+                  <p>Your payment was successful and you now have full access to <strong>${course.title}</strong>.</p>
+                  <p>
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/my-learning"
+                       style="display:inline-block;background:#4F46E5;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
+                      Start Learning →
+                    </a>
+                  </p>
+                  <p style="color:#6B7280;font-size:14px;">Happy learning!<br/>The Eduwala Team</p>
+                </div>
+              `,
+            });
+          }
+        } catch {
+          // Email failure must not roll back the payment/enrollment
+        }
       }
     }
     // Handle credit recharge if courseId is NOT present (meaning it's a credit purchase)

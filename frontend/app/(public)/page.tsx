@@ -30,10 +30,10 @@ export default async function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <HeroSection initialSettings={settings} />
-      <PartnersSection initialPartners={settings?.LANDING_PARTNERS} />
-      <InstitutionalShowcase initialPrograms={institutionalPrograms} />
+      {/* <PartnersSection initialPartners={settings?.LANDING_PARTNERS} /> */}
+      {/* <InstitutionalShowcase initialPrograms={institutionalPrograms} /> */}
       <FeaturedCourses initialCourses={featuredCourses} />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <ValueProposition />
       <StatsBanner initialStats={stats} />
       <PartnerSection />
