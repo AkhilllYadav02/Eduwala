@@ -53,11 +53,11 @@ async function main() {
     // 2. Seed Categories
     console.log('📂 Seeding categories...');
     const categories = [
-        { name: 'Web Development', description: 'Learn to build modern websites and web applications.' },
-        { name: 'Data Science', description: 'Analyze data and build machine learning models.' },
-        { name: 'Marketing', description: 'Digital marketing, SEO, and social media strategies.' },
-        { name: 'Design', description: 'UI/UX design and graphic design fundamentals.' },
-        { name: 'Personal Development', description: 'Soft skills and leadership training.' },
+        { name: 'Development', description: 'Software development, web, mobile, and programming courses.' },
+        { name: 'Business', description: 'Entrepreneurship, management, finance, and business strategy.' },
+        { name: 'Design', description: 'UI/UX design, graphic design, and creative fundamentals.' },
+        { name: 'Marketing', description: 'Digital marketing, SEO, social media, and growth strategies.' },
+        { name: 'IT & Software', description: 'IT certifications, cloud, networking, and software tools.' },
     ];
 
     for (const cat of categories) {

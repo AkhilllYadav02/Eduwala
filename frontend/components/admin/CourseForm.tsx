@@ -28,11 +28,12 @@ interface CourseFormProps {
 export default function CourseForm({ initialData, isEditing = false }: CourseFormProps) {
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
+    const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
     const [formData, setFormData] = useState({
         title: "",
         description: "",
         price: 0,
-        category: "Development",
+        category: "",
         instructor: "",
         thumbnail: "",
         duration: "",
@@ -44,12 +45,18 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
     });
 
     useEffect(() => {
+        adminService.getCategories()
+            .then((data) => setCategories(Array.isArray(data) ? data : []))
+            .catch(() => { });
+    }, []);
+
+    useEffect(() => {
         if (initialData) {
             setFormData({
                 title: initialData.title || "",
                 description: initialData.description || "",
                 price: initialData.price || 0,
-                category: initialData.category || "Development",
+                category: initialData.category || "",
                 instructor: initialData.instructor || "",
                 thumbnail: initialData.thumbnail || "",
                 duration: initialData.duration || "",
@@ -66,7 +73,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         const { name, value, type } = e.target;
         setFormData(prev => ({
             ...prev,
-            [name]: type === 'number' ? parseFloat(value) : value
+            [name]: type === 'number' ? (parseFloat(value) || 0) : value
         }));
     };
 
@@ -125,7 +132,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     </div>
                 </div>
             )}
-            
+
             <div className="grid gap-6">
                 <div className="grid gap-2">
                     <Label htmlFor="title" className="text-sm font-bold uppercase tracking-wider text-slate-500">Course Title</Label>
@@ -212,11 +219,13 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                                 <SelectValue placeholder="Select Category" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="Development">Development</SelectItem>
-                                <SelectItem value="Design">Design</SelectItem>
-                                <SelectItem value="Marketing">Marketing</SelectItem>
-                                <SelectItem value="Business">Business</SelectItem>
-                                <SelectItem value="IT & Software">IT & Software</SelectItem>
+                                {categories.length === 0 ? (
+                                    <SelectItem value="_loading" disabled>Loading categories...</SelectItem>
+                                ) : (
+                                    categories.map((cat) => (
+                                        <SelectItem key={cat.id} value={cat.name}>{cat.name}</SelectItem>
+                                    ))
+                                )}
                             </SelectContent>
                         </Select>
                     </div>
@@ -253,17 +262,17 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                     <div className="space-y-3">
                         {formData.highlights.map((highlight, index) => (
                             <div key={index} className="flex gap-2">
-                                <Input 
+                                <Input
                                     placeholder="e.g. 24/7 Support, Lifetime Access..."
                                     value={highlight}
                                     onChange={(e) => updateHighlight(index, e.target.value)}
                                     className="flex-1 h-10 bg-white"
                                 />
                                 {formData.highlights.length > 1 && (
-                                    <Button 
-                                        type="button" 
-                                        variant="ghost" 
-                                        size="icon" 
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
                                         onClick={() => removeHighlight(index)}
                                         className="h-10 w-10 text-destructive hover:bg-destructive/10 hover:text-destructive rounded-lg"
                                     >
@@ -272,10 +281,10 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                                 )}
                             </div>
                         ))}
-                        <Button 
-                            type="button" 
-                            variant="outline" 
-                            size="sm" 
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={addHighlight}
                             className="w-full h-10 border-dashed border-2 gap-2 text-muted-foreground hover:text-primary hover:border-primary/50 bg-white"
                         >

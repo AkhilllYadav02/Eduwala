@@ -1,113 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { ChevronLeft, ChevronRight, Sparkles, Star, Trophy } from "lucide-react";
+import { Sparkles, Trophy, Rocket, Users, BadgeCheck } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useGsapSlideLeft, useGsapSlideRight, useGsapStagger } from "@/hooks/useGsapAnimation";
-import { defaultTestimonials, type MarketingTestimonial } from "@/lib/marketing/testimonials";
 
 export function TestimonialsSection() {
     const leftRef = useGsapSlideLeft();
     const rightRef = useGsapSlideRight();
     const serviceRef = useGsapStagger(0.15);
-
-    const [testimonials, setTestimonials] = useState<MarketingTestimonial[]>(defaultTestimonials);
-    const cardsPerView = 2;
-    const totalPages = Math.max(1, Math.ceil(testimonials.length / cardsPerView));
-
-    const [activePage, setActivePage] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
-    const touchStart = useRef<{ x: number; y: number } | null>(null);
-    const currentPage = Math.min(activePage, totalPages - 1);
-
-    const visibleTestimonials = useMemo(() => {
-        const start = currentPage * cardsPerView;
-        return testimonials.slice(start, start + cardsPerView);
-    }, [currentPage, testimonials]);
-
-    const goToPage = (page: number) => {
-        const nextPage = (page + totalPages) % totalPages;
-        setActivePage(nextPage);
-    };
-
-    const goToPrevious = () => goToPage(currentPage - 1);
-    const goToNext = () => goToPage(currentPage + 1);
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        const loadTestimonials = async () => {
-            try {
-                const response = await fetch("/api/marketing/testimonials", {
-                    signal: controller.signal,
-                    cache: "no-store"
-                });
-
-                if (!response.ok) {
-                    return;
-                }
-
-                const payload: unknown = await response.json();
-                const fromApi =
-                    payload &&
-                        typeof payload === "object" &&
-                        Array.isArray((payload as { testimonials?: unknown[] }).testimonials)
-                        ? (payload as { testimonials: MarketingTestimonial[] }).testimonials
-                        : [];
-
-                if (fromApi.length > 0) {
-                    setTestimonials(fromApi);
-                }
-            } catch {
-                // Keep local defaults when API is unavailable.
-            }
-        };
-
-        void loadTestimonials();
-
-        return () => controller.abort("Component unmounted");
-    }, []);
-
-    useEffect(() => {
-        if (isPaused || totalPages <= 1) {
-            return;
-        }
-
-        const timer = window.setInterval(() => {
-            setActivePage((previous) => (previous + 1) % totalPages);
-        }, 5000);
-
-        return () => window.clearInterval(timer);
-    }, [isPaused, totalPages]);
-
-    const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-        const touch = event.touches[0];
-        touchStart.current = { x: touch.clientX, y: touch.clientY };
-    };
-
-    const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-        if (!touchStart.current) {
-            return;
-        }
-
-        const touch = event.changedTouches[0];
-        const deltaX = touch.clientX - touchStart.current.x;
-        const deltaY = touch.clientY - touchStart.current.y;
-        touchStart.current = null;
-
-        if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) {
-            return;
-        }
-
-        if (deltaX < 0) {
-            goToNext();
-            return;
-        }
-
-        goToPrevious();
-    };
 
     return (
         <section className="py-10 md:py-12 bg-background overflow-hidden">
@@ -115,93 +17,62 @@ export function TestimonialsSection() {
                 <div className="grid md:grid-cols-2 gap-6 items-center mb-8">
                     <div ref={leftRef} className="space-y-4">
                         <div>
-                            <p className="text-accent font-medium mb-1 uppercase tracking-wider text-xs">Testimonials</p>
-                            <h2 className="text-xl md:text-2xl font-bold text-primary tracking-tight">Join Thousands of Successful Students</h2>
+                            <p className="text-accent font-medium mb-1 uppercase tracking-wider text-xs">Early Access</p>
+                            <h2 className="text-xl md:text-2xl font-bold text-primary tracking-tight">Be Among Our First Learners</h2>
                         </div>
 
                         <p className="text-muted-foreground text-xs max-w-sm">
-                            See how our students have transformed their careers and lives with our courses.
+                            Join India&apos;s first industry-validated career clarity platform — built for students who want real direction, not just another course.
                         </p>
 
-                        <div
-                            className="space-y-3"
-                            onMouseEnter={() => setIsPaused(true)}
-                            onMouseLeave={() => setIsPaused(false)}
-                            onFocusCapture={() => setIsPaused(true)}
-                            onBlurCapture={() => setIsPaused(false)}
-                            onTouchStart={handleTouchStart}
-                            onTouchEnd={handleTouchEnd}
-                        >
-                            <div className="flex items-center justify-between">
-                                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                                    {currentPage + 1} / {totalPages}
-                                </p>
+                        {/* Early Access Card */}
+                        <div className="relative rounded-2xl overflow-hidden border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-accent/5 shadow-lg shadow-primary/5 p-5 space-y-4">
+                            {/* Glow */}
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-2xl -z-0" />
 
-                                <div className="flex items-center gap-1.5">
-                                    <Button
-                                        variant="outline"
-                                        size="icon"
-                                        className="h-7 w-7 rounded-sm"
-                                        onClick={goToPrevious}
-                                        aria-label="Show previous testimonials"
-                                    >
-                                        <ChevronLeft className="h-3.5 w-3.5" />
-                                    </Button>
-                                    <Button
-                                        variant="outline"
-                                        size="icon"
-                                        className="h-7 w-7 rounded-sm"
-                                        onClick={goToNext}
-                                        aria-label="Show next testimonials"
-                                    >
-                                        <ChevronRight className="h-3.5 w-3.5" />
-                                    </Button>
+                            <div className="relative z-10 space-y-4">
+                                {/* Launch badge */}
+                                <div className="inline-flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
+                                    <Rocket className="h-3 w-3" />
+                                    Launching May 15, 2026
                                 </div>
-                            </div>
 
-                            <div className="grid sm:grid-cols-2 gap-3" aria-live="polite">
-                                {visibleTestimonials.map((item, idx) => (
-                                    <Card key={`${item.name}-${currentPage}-${idx}`} className="border border-gray-100 shadow-sm hover:shadow-md transition-shadow rounded-sm overflow-hidden group">
-                                        <CardContent className="p-4 flex flex-col items-start gap-3">
-                                            <div className="flex text-yellow-500 gap-0.5">
-                                                {[...Array(5)].map((_, i) => (
-                                                    <Star key={i} className={`h-2.5 w-2.5 ${i < item.rating ? "fill-current" : "text-gray-300"}`} />
-                                                ))}
-                                            </div>
-                                            <p className="text-xs text-gray-600 italic leading-relaxed">
-                                                &ldquo;{item.text}&rdquo;
-                                            </p>
-                                            <div className="flex items-center gap-2 pt-1">
-                                                <div className="h-8 w-8 rounded-full bg-gray-200 flex-shrink-0 overflow-hidden relative border-2 border-white shadow-sm">
-                                                    <Image
-                                                        src={item.image}
-                                                        alt={item.name}
-                                                        width={32}
-                                                        height={32}
-                                                        className="rounded-full"
-                                                    />
-                                                </div>
-                                                <div>
-                                                    <h4 className="font-bold text-primary text-xs leading-none mb-0.5">{item.name}</h4>
-                                                    <p className="text-[9px] text-muted-foreground uppercase tracking-wider">{item.role}</p>
-                                                </div>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                ))}
-                            </div>
+                                {/* Body */}
+                                <div className="space-y-2">
+                                    <p className="text-sm font-bold text-primary leading-snug">
+                                        Join India&apos;s first industry-validated career clarity platform.
+                                    </p>
+                                    <div className="flex items-center gap-2 text-accent text-xs font-black">
+                                        <Users className="h-3.5 w-3.5" />
+                                        Be among the first 100 learners
+                                    </div>
+                                </div>
 
-                            <div className="flex items-center gap-1.5">
-                                {Array.from({ length: totalPages }).map((_, pageIdx) => (
-                                    <button
-                                        key={pageIdx}
-                                        type="button"
-                                        onClick={() => goToPage(pageIdx)}
-                                        className={`h-1.5 rounded-full transition-all ${pageIdx === currentPage ? "w-6 bg-primary" : "w-3 bg-muted-foreground/40 hover:bg-muted-foreground/60"}`}
-                                        aria-label={`Go to testimonial group ${pageIdx + 1}`}
-                                        aria-current={pageIdx === currentPage ? "true" : undefined}
-                                    />
-                                ))}
+                                {/* Perks */}
+                                <div className="space-y-1.5">
+                                    {[
+                                        "Lifetime early-access pricing",
+                                        "Industry-validated career roadmap",
+                                        "Priority mentor access",
+                                    ].map((perk) => (
+                                        <div key={perk} className="flex items-center gap-2 text-[11px] text-muted-foreground font-medium">
+                                            <BadgeCheck className="h-3.5 w-3.5 text-accent shrink-0" />
+                                            {perk}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* CTA */}
+                                <Link href="/register">
+                                    <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-sm shadow-lg shadow-primary/20 h-11 flex items-center gap-2">
+                                        <Rocket className="h-4 w-4" />
+                                        Join Early Access — ₹149
+                                    </Button>
+                                </Link>
+
+                                <p className="text-[9px] text-muted-foreground text-center">
+                                    Limited to first 100 seats · No hidden charges
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -215,6 +86,7 @@ export function TestimonialsSection() {
                                 height={400}
                                 className="object-contain"
                                 loading="eager"
+                                priority
                             />
                         </div>
                         <div className="absolute top-0 left-0 w-full h-full">
@@ -225,6 +97,7 @@ export function TestimonialsSection() {
                                 height={120}
                                 className="object-contain translate-x-0 translate-y-4"
                                 loading="eager"
+                                priority
                             />
                         </div>
                     </div>

@@ -28,7 +28,7 @@ import {
     MinusCircle,
     Sparkles
 } from "lucide-react";
-import axios from "axios";
+import api from "@/lib/api";
 import { toast } from "sonner";
 import { 
     BarChart, 
@@ -41,8 +41,6 @@ import {
     Cell
 } from "recharts";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-
 type TabType = "topic" | "difficulty" | "time" | "review";
 
 export default function DetailedReportPage() {
@@ -54,6 +52,7 @@ export default function DetailedReportPage() {
     const [activeTab, setActiveTab] = useState<TabType>("topic");
     const [expandedQuestion, setExpandedQuestion] = useState<string | null>(null);
     const [isMounted, setIsMounted] = useState(false);
+    const [isPdfMode, setIsPdfMode] = useState(false);
 
     useEffect(() => {
         setIsMounted(true);
@@ -63,7 +62,7 @@ export default function DetailedReportPage() {
         if (!params || !params.id) return;
 
         try {
-            const response = await axios.get(`${API_URL}/mock-test/result/${params.id}`);
+            const response = await api.get(`/mock-test/result/${params.id}`);
             setResult(response.data);
         } catch (error) {
             console.error("Failed to fetch result:", error);
@@ -73,6 +72,17 @@ export default function DetailedReportPage() {
             setIsLoading(false);
         }
     }, [params, router]);
+
+    const handleDownloadPDF = async () => {
+        setIsPdfMode(true);
+        
+        // Wait for React to mount all tabs and apply explicit dimensions
+        setTimeout(() => {
+            window.print();
+            // Revert UI after print dialog is closed
+            setIsPdfMode(false);
+        }, 500);
+    };
 
     useEffect(() => {
         fetchResult();
@@ -154,9 +164,9 @@ export default function DetailedReportPage() {
     if (!result || !analytics) return null;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500 pb-10">
+        <div id="report-content" className="space-y-8 animate-in fade-in duration-500 pb-10 bg-[#f8fafc] p-4 sm:p-8 rounded-[40px]">
             {/* Header Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className={`flex flex-col sm:flex-row items-center justify-between gap-4 ${isPdfMode ? 'hidden' : 'print:hidden'}`}>
                 <div className="flex items-center gap-3">
                     <Button variant="ghost" size="icon" onClick={() => router.push("/test-reports")} className="rounded-xl">
                         <ChevronLeft className="h-5 w-5" />
@@ -172,14 +182,20 @@ export default function DetailedReportPage() {
                     <Button variant="outline" onClick={() => router.push("/mock-test")} className="rounded-xl border-gray-100 text-[10px] font-black uppercase tracking-widest h-10 px-4">
                         <RotateCcw className="h-3.5 w-3.5 mr-2" /> Retake
                     </Button>
-                    <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl text-[10px] font-black uppercase tracking-widest h-10 px-6 shadow-lg shadow-primary/20">
-                        <Download className="h-3.5 w-3.5 mr-2" /> Download PDF
+                    <Button 
+                        onClick={handleDownloadPDF}
+                        disabled={isPdfMode}
+                        className="bg-primary hover:bg-primary/90 text-white rounded-xl text-[10px] font-black uppercase tracking-widest h-10 px-6 shadow-lg shadow-primary/20"
+                    >
+                        <Download className={`h-3.5 w-3.5 mr-2 ${isPdfMode ? 'animate-bounce' : ''}`} /> 
+                        {isPdfMode ? 'Generating...' : 'Download PDF'}
                     </Button>
                 </div>
             </div>
 
-            {/* Score Summary Card */}
-            <Card className="border-none shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] rounded-[40px] overflow-hidden bg-white p-8 md:p-12">
+            <div id="report-content" className="space-y-8">
+                {/* Score Summary Card */}
+                <Card className="border-none shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] rounded-[40px] overflow-hidden bg-white p-8 md:p-12">
                 <div className="flex flex-col items-center text-center space-y-6">
                     <div className="relative inline-flex items-center justify-center">
                         <svg className="w-48 h-48 transform -rotate-90">
@@ -240,7 +256,7 @@ export default function DetailedReportPage() {
 
             {/* Tabs & Content */}
             <div className="space-y-6">
-                <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <div className={`flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide ${isPdfMode ? 'hidden' : ''}`}>
                     {[
                         { id: "topic", label: "Topic Analysis", icon: BarChart3 },
                         { id: "difficulty", label: "Difficulty", icon: Target },
@@ -261,12 +277,12 @@ export default function DetailedReportPage() {
                     ))}
                 </div>
 
-                <Card className="border-none shadow-[0_20px_40px_-10px_rgba(0,0,0,0.03)] rounded-[32px] overflow-hidden bg-white p-8 min-h-[400px]">
-                    {activeTab === "topic" && (
+                <Card className="border-none shadow-[0_20px_40px_-10px_rgba(0,0,0,0.03)] rounded-[32px] overflow-hidden print:overflow-visible bg-white p-8 min-h-[400px]">
+                    <div className={isPdfMode || activeTab === "topic" ? "block print:break-before-page" : "hidden print:block print:break-before-page print:mb-12"}>
                         <div className="space-y-8 animate-in fade-in duration-500">
                             <h3 className="text-2xl font-black text-primary tracking-tight">Topic-wise Analysis</h3>
                             <div className="h-[350px] w-full">
-                                <ResponsiveContainer width="100%" height="100%">
+                                <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
                                     <BarChart layout="vertical" data={analytics.topicData} margin={{ left: 20, right: 40, top: 0, bottom: 0 }}>
                                         <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#f0f0f0" />
                                         <XAxis type="number" hide />
@@ -291,14 +307,14 @@ export default function DetailedReportPage() {
                                 </ResponsiveContainer>
                             </div>
                         </div>
-                    )}
+                    </div>
 
-                    {activeTab === "difficulty" && (
+                    <div className={isPdfMode || activeTab === "difficulty" ? "block mt-12 print:break-before-page" : "hidden print:block print:mb-12 print:break-before-page"}>
                         <div className="space-y-8 animate-in fade-in duration-500">
                             <h3 className="text-2xl font-black text-primary tracking-tight">Difficulty-wise Performance</h3>
                             <div className="grid md:grid-cols-2 gap-8 items-center">
                                 <div className="h-[300px] w-full">
-                                    <ResponsiveContainer width="100%" height="100%">
+                                    <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
                                         <BarChart data={analytics.difficultyData} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
                                             <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 11, fontWeight: 800 }} dy={10} />
@@ -329,16 +345,16 @@ export default function DetailedReportPage() {
                                 </div>
                             </div>
                         </div>
-                    )}
+                    </div>
 
-                    {activeTab === "time" && (
+                    <div className={isPdfMode || activeTab === "time" ? "block mt-12 print:break-before-page" : "hidden print:block print:mb-12 print:break-before-page"}>
                         <div className="space-y-8 animate-in fade-in duration-500">
                             <h3 className="text-2xl font-black text-primary tracking-tight">Time per Question</h3>
                             <div className="h-[350px] w-full">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={analytics.timeData} margin={{ top: 20, right: 30, left: 0, bottom: 20 }}>
+                                <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
+                                    <BarChart data={analytics.timeData} margin={{ top: 20, right: 30, left: 0, bottom: 40 }}>
                                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 800 }} dy={10} />
+                                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 800 }} dy={10} interval={0} angle={-45} textAnchor="end" />
                                         <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 800 }} />
                                         <Tooltip 
                                             cursor={{ fill: 'rgba(0,0,0,0.02)' }}
@@ -369,9 +385,9 @@ export default function DetailedReportPage() {
                                 </ResponsiveContainer>
                             </div>
                         </div>
-                    )}
+                    </div>
 
-                    {activeTab === "review" && (
+                    <div className={isPdfMode || activeTab === "review" ? "block mt-12 print:break-before-page" : "hidden print:block print:mb-12 print:break-before-page"}>
                         <div className="space-y-6 animate-in fade-in duration-500">
                             <h3 className="text-2xl font-black text-primary tracking-tight">Answer Review</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -399,7 +415,7 @@ export default function DetailedReportPage() {
                                                     </div>
                                                 </button>
 
-                                                {isExpanded && (
+                                                <div className={isPdfMode || isExpanded ? "block" : "hidden print:block"}>
                                                     <div className="px-6 pb-8 space-y-6 animate-in slide-in-from-top-4 duration-500">
                                                         <div className="space-y-3">
                                                             {(detail.question?.options || []).map((opt: string, i: number) => {
@@ -436,14 +452,15 @@ export default function DetailedReportPage() {
                                                             </p>
                                                         </div>
                                                     </div>
-                                                )}
+                                                </div>
                                             </div>
                                         );
                                     })}
                                 </div>
                         </div>
-                    )}
+                    </div>
                 </Card>
+            </div>
             </div>
         </div>
     );

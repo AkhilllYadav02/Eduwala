@@ -19,11 +19,12 @@ interface BlogPost {
     slug: string;
 }
 
-export function BlogSection() {
-    const [blogs, setBlogs] = useState<BlogPost[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+export function BlogSection({ initialBlogs }: { initialBlogs?: BlogPost[] }) {
+    const [blogs, setBlogs] = useState<BlogPost[]>(initialBlogs || []);
+    const [isLoading, setIsLoading] = useState(!initialBlogs);
 
     useEffect(() => {
+        if (initialBlogs && initialBlogs.length > 0) return;
         const fetchBlogs = async () => {
             try {
                 const data = await publicService.getBlogs(3);
@@ -83,7 +84,7 @@ export function BlogSection() {
                                     alt={post.title}
                                     fill
                                     className="object-cover group-hover:scale-110 transition-transform duration-1000"
-                                    unoptimized={post.thumbnail?.endsWith('.svg') || post.thumbnail?.startsWith('/uploads/')}
+                                    unoptimized={post.thumbnail?.endsWith('.svg')}
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-primary px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg border border-white/20">

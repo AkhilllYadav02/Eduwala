@@ -9,6 +9,8 @@ export interface IModule {
     id: string;
     title: string;
     courseId: string;
+    orderNumber: number;
+    isLocked: boolean;
     videos: IVideo[];
 }
 

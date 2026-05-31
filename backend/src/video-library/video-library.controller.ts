@@ -6,6 +6,9 @@ import {
   Delete,
   Param,
   UseGuards,
+  Request,
+  ForbiddenException,
+  NotFoundException,
 } from '@nestjs/common';
 import { VideoLibraryService } from './video-library.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -30,6 +33,39 @@ export class VideoLibraryController {
   @Get()
   findAll() {
     return this.videoLibraryService.findAll();
+  }
+
+  @Get('courses')
+  @RequirePermissions('manage:courses')
+  getCoursesWithModules() {
+    return this.videoLibraryService.getCoursesWithModules();
+  }
+
+  /**
+   * GET /video-library/:id/url
+   * Returns the video URL only if the requesting user is enrolled in the course
+   * that contains this video (or is an admin).
+   */
+  @Get(':id/url')
+  async getStreamUrl(@Param('id') id: string, @Request() req: any) {
+    const video = await this.videoLibraryService.findOneWithCourse(id);
+    if (!video) throw new NotFoundException('Video not found');
+
+    const userId = req.user?.id || req.user?.sub;
+    const userRole = req.user?.role;
+
+    // Admins can always access
+    if (userRole === 'ADMIN') {
+      return { url: video.url };
+    }
+
+    const courseId = video.module?.course?.id;
+    if (!courseId) throw new ForbiddenException('Video is not associated with a course');
+
+    const isEnrolled = await this.videoLibraryService.isEnrolled(userId, courseId);
+    if (!isEnrolled) throw new ForbiddenException('Purchase this course to watch the video');
+
+    return { url: video.url };
   }
 
   @Delete(':id')

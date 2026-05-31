@@ -93,7 +93,7 @@ export default function MockTestPage() {
             if (selectedClass && selectedBoard && selectedSubject) {
                 setIsFetchingChapters(true);
                 try {
-                    const response = await fetch("/api/openai/chapters", {
+                    const response = await fetch("/next-api/openai/chapters", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({

@@ -27,6 +27,16 @@ export const userService = {
     async getProfile(userId: string) {
         const response = await api.get(`/users/${userId}`);
         return response.data;
-    }
+    },
+
+    async getModuleCompletions(userId: string, courseId: string): Promise<string[]> {
+        const response = await api.get(`/users/${userId}/courses/${courseId}/module-completions`);
+        return response.data.completedModuleIds ?? [];
+    },
+
+    async markModuleComplete(userId: string, moduleId: string) {
+        const response = await api.post(`/users/${userId}/modules/${moduleId}/complete`);
+        return response.data;
+    },
 };
 

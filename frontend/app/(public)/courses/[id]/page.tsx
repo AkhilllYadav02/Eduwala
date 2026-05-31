@@ -8,7 +8,8 @@ import {
     PlayCircle,
     Globe,
     ChevronRight,
-    AlertCircle
+    AlertCircle,
+    BookOpen,
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
 import Image from "next/image";
@@ -19,6 +20,7 @@ import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import adminService from "@/services/admin.service";
 import { studentService } from "@/services/student.service";
+import paymentService from "@/services/payment.service";
 
 // Skeleton Component
 const CourseSkeleton = () => (
@@ -44,6 +46,7 @@ export default function CourseDetailsPage() {
     const [course, setCourse] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isEnrolling, setIsEnrolling] = useState(false);
+    const [isEnrolled, setIsEnrolled] = useState(false);
     const isApplying = false;
     const [isLeadDialogOpen, setIsLeadDialogOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -52,6 +55,16 @@ export default function CourseDetailsPage() {
         setIsLeadDialogOpen(true);
     };
 
+    const loadRazorpayScript = (): Promise<boolean> =>
+        new Promise((resolve) => {
+            if ((window as any).Razorpay) { resolve(true); return; }
+            const script = document.createElement("script");
+            script.src = "https://checkout.razorpay.com/v1/checkout.js";
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.body.appendChild(script);
+        });
+
     const handleEnroll = async () => {
         if (status !== "authenticated" || !session?.user?.id) {
             toast.error("Please login to enroll in this course");
@@ -59,15 +72,77 @@ export default function CourseDetailsPage() {
             return;
         }
 
+        // Free course — direct enrollment
+        if (!course.price || course.price === 0) {
+            setIsEnrolling(true);
+            try {
+                await studentService.enrollCourse(session.user.id, id);
+                toast.success("Successfully enrolled!");
+                router.push("/my-learning");
+            } catch {
+                toast.error("Failed to enroll. You might already be enrolled.");
+            } finally {
+                setIsEnrolling(false);
+            }
+            return;
+        }
+
+        // Paid course — Razorpay checkout
         setIsEnrolling(true);
+
+        const scriptLoaded = await loadRazorpayScript();
+        if (!scriptLoaded) {
+            toast.error("Payment system unavailable. Please try again.");
+            setIsEnrolling(false);
+            return;
+        }
+
         try {
-            await studentService.enrollCourse(session.user.id, id);
-            toast.success("Successfully enrolled!");
-            router.push("/my-learning");
-        } catch (error) {
-            console.error("Enrollment failed", error);
-            toast.error("Failed to enroll. You might already be enrolled.");
-        } finally {
+            const order = await paymentService.createOrder(course.price, id);
+            const courseName = encodeURIComponent(course.title);
+
+            const rzp = new (window as any).Razorpay({
+                key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+                amount: order.amount,
+                currency: order.currency,
+                name: "EduWala",
+                description: course.title,
+                image: "/logo.png",
+                order_id: order.orderId,
+                handler: async (response: any) => {
+                    try {
+                        await paymentService.verifyPayment({
+                            razorpayOrderId: response.razorpay_order_id,
+                            razorpayPaymentId: response.razorpay_payment_id,
+                            razorpaySignature: response.razorpay_signature,
+                            courseId: id,
+                        });
+                        router.push(`/payment/success?courseId=${id}&courseName=${courseName}`);
+                    } catch {
+                        router.push(`/payment/failure?courseId=${id}&courseName=${courseName}`);
+                    }
+                },
+                prefill: {
+                    name: session.user.name || "",
+                    email: session.user.email || "",
+                },
+                theme: { color: "#4635B1" },
+                modal: {
+                    ondismiss: () => {
+                        setIsEnrolling(false);
+                        toast.error("Payment was cancelled.");
+                    },
+                },
+            });
+
+            rzp.on("payment.failed", () => {
+                setIsEnrolling(false);
+                router.push(`/payment/failure?courseId=${id}&courseName=${courseName}`);
+            });
+
+            rzp.open();
+        } catch {
+            toast.error("Could not initiate payment. Please try again.");
             setIsEnrolling(false);
         }
     };
@@ -75,7 +150,6 @@ export default function CourseDetailsPage() {
     useEffect(() => {
         const fetchCourse = async () => {
             try {
-                // In a real app we'd likely have a specific public service method or use adminService if permissions allow
                 const data = await adminService.getCourseById(id);
                 setCourse(transformCourseData(data));
             } catch (err) {
@@ -88,6 +162,13 @@ export default function CourseDetailsPage() {
 
         if (id) fetchCourse();
     }, [id]);
+
+    useEffect(() => {
+        if (status !== "authenticated" || !session?.user?.id || !id) return;
+        studentService.getEnrolledCourses(session.user.id).then((enrollments) => {
+            setIsEnrolled(enrollments.some((e) => e.courseId === id));
+        }).catch(() => {});
+    }, [status, session?.user?.id, id]);
 
     // Data transformation to match UI needs
     const transformCourseData = (apiData: any) => {
@@ -105,7 +186,6 @@ export default function CourseDetailsPage() {
             title: apiData.title,
             description: apiData.description,
             price: apiData.price,
-            originalPrice: Math.round(apiData.price * 1.5), // Mock original price for discount display
             currrency: "₹",
             category: apiData.category || "General",
             thumbnail: apiData.thumbnail,
@@ -232,6 +312,13 @@ export default function CourseDetailsPage() {
                                     >
                                         {isApplying ? "Processing..." : "Take Your First Step"}
                                     </Button>
+                                ) : isEnrolled ? (
+                                    <Link href="/my-learning">
+                                        <Button className="rounded-2xl px-6 py-3 bg-primary text-white text-sm font-black shadow-[0_20px_60px_rgba(70,53,177,0.35)] hover:bg-primary/90 transition-all flex items-center gap-2">
+                                            <BookOpen className="h-4 w-4" />
+                                            Continue Learning
+                                        </Button>
+                                    </Link>
                                 ) : (
                                     <>
                                         <Button
@@ -239,7 +326,7 @@ export default function CourseDetailsPage() {
                                             disabled={isEnrolling}
                                             className="rounded-2xl px-6 py-3 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white text-sm font-black shadow-[0_20px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]"
                                         >
-                                            {isEnrolling ? "Processing..." : "Enroll in Program"}
+                                            {isEnrolling ? "Processing..." : course.price > 0 ? `Enroll — ₹${course.price}` : "Enroll for Free"}
                                         </Button>
                                         <Button
                                             variant="outline"
@@ -290,10 +377,6 @@ export default function CourseDetailsPage() {
                                 <div className="space-y-3">
                                     <div className="flex items-baseline gap-3">
                                         <span className="text-4xl font-black text-primary">₹{course.price}</span>
-                                        <span className="text-2xl text-gray-300 line-through font-bold">₹{course.originalPrice}</span>
-                                        <div className="ml-auto bg-accent/10 text-accent px-3 py-1 rounded-full text-[10px] font-black tracking-[0.3em] uppercase">
-                                            Special Offer
-                                        </div>
                                     </div>
                                     <div className="text-sm text-muted-foreground">
                                         Prices inclusive of all course materials and tech support.
@@ -409,7 +492,7 @@ export default function CourseDetailsPage() {
                                 <p className="text-lg text-muted-foreground font-medium leading-relaxed">
                                     {course.instructor.bio}
                                 </p>
-                                <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
+                                {/* <div className="flex flex-wrap justify-center md:justify-start gap-10 mt-8">
                                     <div className="text-center">
                                         <div className="text-3xl font-black text-primary">4.9</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Rating</div>
@@ -418,7 +501,7 @@ export default function CourseDetailsPage() {
                                         <div className="text-3xl font-black text-primary">{course.students > 1000 ? (course.students / 1000).toFixed(1) + 'K+' : course.students}</div>
                                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-2">Mentored</div>
                                     </div>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     </div>
@@ -429,25 +512,42 @@ export default function CourseDetailsPage() {
             <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-2xl border-t border-gray-100 px-6 py-5 z-50 flex items-center justify-between shadow-[0_-20px_50px_rgba(0,0,0,0.1)] rounded-t-[3.5rem]">
                 <div>
                     <div className="flex items-baseline gap-2">
-                        <span className="text-3xl font-black text-primary">₹{course.price}</span>
-                        <span className="text-lg text-gray-300 line-through font-bold">₹{course.originalPrice}</span>
+                        {course.price > 0 ? (
+                            <span className="text-3xl font-black text-primary">₹{course.price}</span>
+                        ) : (
+                            <span className="text-3xl font-black text-accent">Free</span>
+                        )}
                     </div>
-                      {course.creditReward > 0 && (
-                          <p className="text-[10px] text-muted-foreground mt-1">
-                              Earn {course.creditReward} credits for mock tests after enrollment.
-                          </p>
-                      )}
-                      <p className="text-[10px] font-black text-accent uppercase tracking-[0.2em] mt-1">Limited Enrollment</p>
+                    {course.creditReward > 0 && (
+                        <p className="text-[10px] text-muted-foreground mt-1">
+                            Earn {course.creditReward} credits after enrollment.
+                        </p>
+                    )}
+                    <p className="text-[10px] font-black text-accent uppercase tracking-[0.2em] mt-1">Limited Enrollment</p>
                 </div>
-                <Button
-                    onClick={course.institutionId ? handleApply : handleEnroll}
-                    disabled={course.institutionId ? isApplying : isEnrolling}
-                    className="bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] disabled:opacity-70"
-                >
-                    {course.institutionId 
-                        ? (isApplying ? "Wait..." : "Apply Now") 
-                        : (isEnrolling ? "Wait..." : "Enroll Now")}
-                </Button>
+                {course.institutionId ? (
+                    <Button
+                        onClick={handleApply}
+                        disabled={isApplying}
+                        className="bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] disabled:opacity-70"
+                    >
+                        {isApplying ? "Wait..." : "Apply Now"}
+                    </Button>
+                ) : isEnrolled ? (
+                    <Link href="/my-learning">
+                        <Button className="bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] flex items-center gap-2">
+                            <BookOpen className="h-5 w-5" /> Continue
+                        </Button>
+                    </Link>
+                ) : (
+                    <Button
+                        onClick={handleEnroll}
+                        disabled={isEnrolling}
+                        className="bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] disabled:opacity-70"
+                    >
+                        {isEnrolling ? "Wait..." : course.price > 0 ? "Pay & Enroll" : "Enroll Free"}
+                    </Button>
+                )}
             </div>
 
             <LeadFormDialog 

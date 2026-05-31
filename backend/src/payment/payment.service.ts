@@ -4,38 +4,60 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
+import { IntegrationsService } from '../integrations/integrations.service';
+import { MailerService } from '../mailer/mailer.service';
 import * as crypto from 'crypto';
-
-// Razorpay is a CommonJS module, so we use require
 
 const Razorpay = require('razorpay');
 
 @Injectable()
 export class PaymentService {
-  private razorpay: any;
+  constructor(
+    private prisma: PrismaService,
+    private integrationsService: IntegrationsService,
+    private mailerService: MailerService,
+  ) {}
 
-  constructor(private prisma: PrismaService) {
+  /**
+   * Resolves Razorpay credentials — DB (integrations plugin) takes priority
+   * over environment variables so the admin can rotate keys without a redeploy.
+   */
+  private async getRazorpayCredentials(): Promise<{
+    keyId: string;
+    keySecret: string;
+  }> {
+    try {
+      const secrets = await this.integrationsService.getSecrets('razorpay');
+      const keyId = secrets['razorpay_id']?.trim();
+      const keySecret = secrets['razorpay_secret']?.trim();
+      if (keyId && keySecret) return { keyId, keySecret };
+    } catch {
+      // fall through to env vars
+    }
+
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
     if (
-      keyId &&
-      keySecret &&
-      !keyId.includes('...') &&
-      keySecret !== 'your-secret'
+      !keyId ||
+      !keySecret ||
+      keyId.includes('...') ||
+      keySecret === 'your-secret'
     ) {
-      this.razorpay = new Razorpay({
-        key_id: keyId,
-        key_secret: keySecret,
-      });
-    } else {
-      // User says: currently we have not "razor pay details"
-      // Change console.warn to a simple log to keep things cleaner.
-      console.log(
-        'ℹ️ [PaymentService] Razorpay keys not found. Payment features disabled.',
+      throw new InternalServerErrorException(
+        'Payment gateway is not configured. Please set Razorpay credentials in the Integrations panel.',
       );
-      this.razorpay = null;
     }
+
+    return { keyId, keySecret };
+  }
+
+  private async getRazorpayInstance(): Promise<{
+    razorpay: any;
+    keyId: string;
+  }> {
+    const { keyId, keySecret } = await this.getRazorpayCredentials();
+    return { razorpay: new Razorpay({ key_id: keyId, key_secret: keySecret }), keyId };
   }
 
   async findAll() {
@@ -67,18 +89,13 @@ export class PaymentService {
     userId: string;
     currency?: string;
   }) {
-    if (!this.razorpay) {
-      throw new InternalServerErrorException(
-        'Payment gateway is not configured. Please contact support.',
-      );
-    }
-
-    const amountInPaise = Math.round(body.amount * 100); // Razorpay uses paise
+    const { razorpay, keyId } = await this.getRazorpayInstance();
+    const amountInPaise = Math.round(body.amount * 100);
     const currency = body.currency || 'INR';
 
     let razorpayOrder: any;
     try {
-      razorpayOrder = await this.razorpay.orders.create({
+      razorpayOrder = await razorpay.orders.create({
         amount: amountInPaise,
         currency,
         receipt: `rcpt_${Date.now()}`,
@@ -89,7 +106,6 @@ export class PaymentService {
       );
     }
 
-    // Store a PENDING transaction in the DB
     const transaction = await this.prisma.transaction.create({
       data: {
         orderId: razorpayOrder.id,
@@ -105,7 +121,7 @@ export class PaymentService {
       amount: razorpayOrder.amount,
       currency: razorpayOrder.currency,
       transactionId: transaction.id,
-      keyId: process.env.RAZORPAY_KEY_ID,
+      keyId,
     };
   }
 
@@ -119,13 +135,7 @@ export class PaymentService {
     userId: string;
     courseId?: string;
   }) {
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
-
-    if (!keySecret || keySecret === 'your-secret') {
-      throw new InternalServerErrorException(
-        'Payment gateway is not configured.',
-      );
-    }
+    const { keySecret } = await this.getRazorpayCredentials();
 
     // Verify HMAC-SHA256 signature
     const expectedSignature = crypto
@@ -162,6 +172,43 @@ export class PaymentService {
         await this.prisma.enrollment.create({
           data: { userId: body.userId, courseId: body.courseId },
         });
+
+        // Send welcome email (non-blocking — don't fail payment if mail fails)
+        try {
+          const [user, course] = await Promise.all([
+            this.prisma.user.findUnique({
+              where: { id: body.userId },
+              select: { name: true, email: true },
+            }),
+            this.prisma.course.findUnique({
+              where: { id: body.courseId },
+              select: { title: true },
+            }),
+          ]);
+
+          if (user?.email && course?.title) {
+            await this.mailerService.sendMail({
+              to: user.email,
+              subject: `Welcome to ${course.title}!`,
+              html: `
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+                  <h2 style="color:#4F46E5;">You're enrolled! 🎉</h2>
+                  <p>Hi ${user.name || 'there'},</p>
+                  <p>Your payment was successful and you now have full access to <strong>${course.title}</strong>.</p>
+                  <p>
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/my-learning"
+                       style="display:inline-block;background:#4F46E5;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
+                      Start Learning →
+                    </a>
+                  </p>
+                  <p style="color:#6B7280;font-size:14px;">Happy learning!<br/>The Eduwala Team</p>
+                </div>
+              `,
+            });
+          }
+        } catch {
+          // Email failure must not roll back the payment/enrollment
+        }
       }
     }
     // Handle credit recharge if courseId is NOT present (meaning it's a credit purchase)

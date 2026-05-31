@@ -10,3 +10,7 @@ out
 build
 coverage
 .DS_Store
+
+# Local video/image uploads (served from backend, should go to Cloudinary)
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep

@@ -8,39 +8,32 @@ export interface MarketingTestimonial {
 
 export const defaultTestimonials: MarketingTestimonial[] = [
     {
-        name: "Ronald Richards",
-        role: "Marketing Coordinator",
-        text: "The courses are well-structured and easy to follow. I learned so much in just a few weeks!",
+        name: "Riya Sharma",
+        role: "Student",
+        text: "EduWala helped me choose the right career path when I was confused after 12th. The guidance was clear and personalized.",
         rating: 5,
         image: "/assets/avatars/user-1.jpg"
     },
     {
-        name: "Annette Black",
-        role: "Web Designer",
-        text: "EduWala has been a game changer for my career. The instructors are top-notch.",
+        name: "Aman Verma",
+        role: "Engineering Aspirant",
+        text: "The expert mentors gave me clarity and confidence to prepare for my dream college. Highly recommended!",
         rating: 5,
         image: "/assets/avatars/user-2.jpg"
     },
     {
-        name: "Savannah Nguyen",
-        role: "Nursing Assistant",
-        text: "Flexible learning schedule allowed me to study while working full-time. Highly recommend!",
-        rating: 4,
+        name: "Neha Gupta",
+        role: "Graduate Student",
+        text: "From confusion to my first internship, EduWala supported me at every step. The guidance was practical and easy to follow.",
+        rating: 5,
         image: "/assets/avatars/user-3.jpg"
     },
     {
-        name: "Darlene Robertson",
-        role: "Data Analyst",
-        text: "The mentor sessions helped me build a portfolio and crack interviews in under three months.",
+        name: "Rahul Singh",
+        role: "MBA Aspirant",
+        text: "The one-on-one counseling made a huge difference. It felt truly personalized and aligned with my goals.",
         rating: 5,
-        image: "/assets/avatars/user-1.jpg"
-    },
-    {
-        name: "Esther Howard",
-        role: "Product Designer",
-        text: "Practical assignments and strong peer support made it easy to stay consistent every week.",
-        rating: 5,
-        image: "/assets/avatars/user-2.jpg"
+        image: "/assets/avatars/user-4.jpg"
     }
 ];
 

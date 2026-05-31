@@ -6,24 +6,64 @@ export class VideoLibraryService {
   constructor(private prisma: PrismaService) {}
 
   async create(createVideoDto: any) {
-    return this.prisma.videoAsset.create({
+    return this.prisma.video.create({
       data: {
-        ...createVideoDto,
-        size: createVideoDto.size ?? 0,
-        duration: createVideoDto.duration ?? 0,
+        title: createVideoDto.title,
+        url: createVideoDto.url,
+        moduleId: createVideoDto.moduleId,
+      },
+      include: {
+        module: {
+          include: { course: { select: { id: true, title: true } } },
+        },
       },
     });
   }
 
   async findAll() {
-    return this.prisma.videoAsset.findMany({
-      orderBy: { createdAt: 'desc' },
+    return this.prisma.video.findMany({
+      include: {
+        module: {
+          include: { course: { select: { id: true, title: true } } },
+        },
+      },
+      orderBy: { id: 'desc' },
     });
   }
 
   async remove(id: string) {
-    return this.prisma.videoAsset.delete({
+    return this.prisma.video.delete({
       where: { id },
+    });
+  }
+
+  async findOneWithCourse(id: string) {
+    return this.prisma.video.findUnique({
+      where: { id },
+      include: {
+        module: {
+          include: { course: { select: { id: true } } },
+        },
+      },
+    });
+  }
+
+  async isEnrolled(userId: string, courseId: string): Promise<boolean> {
+    const enrollment = await this.prisma.enrollment.findFirst({
+      where: { userId, courseId },
+    });
+    return !!enrollment;
+  }
+
+  async getCoursesWithModules() {
+    return this.prisma.course.findMany({
+      select: {
+        id: true,
+        title: true,
+        modules: { select: { id: true, title: true } },
+      },
+      where: { modules: { some: {} } },
+      orderBy: { title: 'asc' },
     });
   }
 }

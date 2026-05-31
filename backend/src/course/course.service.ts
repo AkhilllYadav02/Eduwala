@@ -52,6 +52,37 @@ export class CourseService {
     });
   }
 
+  async getModules(courseId: string) {
+    return this.prisma.module.findMany({
+      where: { courseId },
+      include: { _count: { select: { videos: true } } },
+      orderBy: { orderNumber: 'asc' },
+    });
+  }
+
+  async createModule(courseId: string, title: string) {
+    // Auto-assign orderNumber = count of existing modules
+    const count = await this.prisma.module.count({ where: { courseId } });
+    // First module (orderNumber 0) is unlocked by default, rest are locked
+    const isFirstModule = count === 0;
+    return this.prisma.module.create({
+      data: { courseId, title, orderNumber: count, isLocked: !isFirstModule },
+      include: { _count: { select: { videos: true } } },
+    });
+  }
+
+  async updateModule(moduleId: string, data: { title?: string; isLocked?: boolean; orderNumber?: number }) {
+    return this.prisma.module.update({
+      where: { id: moduleId },
+      data,
+      include: { _count: { select: { videos: true } } },
+    });
+  }
+
+  async deleteModule(moduleId: string) {
+    return this.prisma.module.delete({ where: { id: moduleId } });
+  }
+
   async getAnalytics() {
     const courses = await this.prisma.course.findMany({
       include: {

@@ -21,6 +21,7 @@ import publicService from "@/services/public.service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import Link from "next/link";
+import Image from "next/image";
 
 interface Institution {
     id: string;
@@ -39,12 +40,36 @@ const currencyFormatter = new Intl.NumberFormat("en-IN", {
 
 const formatCurrency = (value: number) => currencyFormatter.format(value);
 
-export function InstitutionalShowcase() {
+export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: any[] }) {
     const [institutions, setInstitutions] = useState<Institution[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(!initialPrograms);
     const [activeIdx, setActiveIdx] = useState(0);
 
     useEffect(() => {
+        if (initialPrograms && Array.isArray(initialPrograms)) {
+             const approvedPrograms = initialPrograms.filter((course) => course.published && course.isApproved);
+             const groupedMap = new Map();
+             approvedPrograms.forEach(course => {
+                 const inst = course.institution;
+                 if (!inst) return;
+                 const instId = inst.id || inst.name;
+                 if (!groupedMap.has(instId)) {
+                     groupedMap.set(instId, {
+                         id: instId,
+                         name: inst.institutionProfile?.instituteName || inst.name,
+                         logo: inst.institutionProfile?.logo || inst.image,
+                         address: inst.institutionProfile?.address,
+                         description: inst.institutionProfile?.description,
+                         programs: []
+                     });
+                 }
+                 groupedMap.get(instId).programs.push(course);
+             });
+             setInstitutions(Array.from(groupedMap.values()));
+             setLoading(false);
+             return;
+        }
+
         const fetchData = async () => {
             try {
                 const data = await publicService.getInstitutionalPrograms();
@@ -135,7 +160,16 @@ export function InstitutionalShowcase() {
                             {institutions.slice(0, 5).map((inst, i) => (
                                 <div key={i} className="h-10 w-10 rounded-full border-2 border-white bg-slate-50 flex items-center justify-center overflow-hidden shadow-sm">
                                     {inst.logo ? (
-                                        <img src={inst.logo.startsWith('http') ? inst.logo : `${process.env.NEXT_PUBLIC_API_URL}${inst.logo}`} alt="" className="object-cover h-full w-full" />
+                                        <div className="relative h-full w-full">
+                                            <Image
+                                                src={inst.logo.startsWith('http') ? inst.logo : `${process.env.NEXT_PUBLIC_API_URL}${inst.logo}`}
+                                                alt=""
+                                                fill
+                                                sizes="40px"
+                                                className="object-cover"
+                                                unoptimized={inst.logo.endsWith('.svg')}
+                                            />
+                                        </div>
                                     ) : (
                                         <Building2 size={16} className="text-slate-300" />
                                     )}
@@ -162,9 +196,16 @@ export function InstitutionalShowcase() {
                                     <div className="h-48 bg-slate-900 relative overflow-hidden px-10 pt-10">
                                         <div className="absolute inset-0 bg-gradient-to-br from-primary/40 to-accent/40 opacity-50 mix-blend-overlay" />
                                         <div className="relative z-10 flex items-start justify-between">
-                                            <div className="h-24 w-24 rounded-3xl bg-white border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
+                                            <div className="relative h-24 w-24 rounded-3xl bg-white border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
                                                 {currentInst.logo ? (
-                                                    <img src={currentInst.logo.startsWith('http') ? currentInst.logo : `${process.env.NEXT_PUBLIC_API_URL}${currentInst.logo}`} alt={currentInst.name} className="object-contain" />
+                                                    <Image
+                                                        src={currentInst.logo.startsWith('http') ? currentInst.logo : `${process.env.NEXT_PUBLIC_API_URL}${currentInst.logo}`}
+                                                        alt={currentInst.name}
+                                                        fill
+                                                        sizes="96px"
+                                                        className="object-contain"
+                                                        unoptimized={currentInst.logo.endsWith('.svg')}
+                                                    />
                                                 ) : (
                                                     <Building2 size={40} className="text-slate-100" />
                                                 )}
@@ -248,7 +289,14 @@ export function InstitutionalShowcase() {
                                                 <CardContent className="p-6 md:p-8 flex items-center gap-6">
                                                     <div className="relative h-20 w-20 md:h-24 md:w-24 rounded-2xl bg-slate-50 overflow-hidden flex-shrink-0 border border-slate-50 group-hover/card:scale-105 transition-transform duration-700">
                                                         {program.thumbnail ? (
-                                                            <img src={program.thumbnail.startsWith('http') ? program.thumbnail : `${process.env.NEXT_PUBLIC_API_URL}${program.thumbnail}`} alt={program.title} className="object-cover h-full w-full" />
+                                                            <Image
+                                                                src={program.thumbnail.startsWith('http') ? program.thumbnail : `${process.env.NEXT_PUBLIC_API_URL}${program.thumbnail}`}
+                                                                alt={program.title}
+                                                                fill
+                                                                sizes="96px"
+                                                                className="object-cover"
+                                                                unoptimized={program.thumbnail.endsWith('.svg')}
+                                                            />
                                                         ) : (
                                                             <GraduationCap size={24} className="text-primary m-auto" />
                                                         )}

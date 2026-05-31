@@ -82,6 +82,9 @@ export class UsersService {
                 lastActivity: true,
               },
             },
+            _count: {
+              select: { modules: true },
+            },
           },
         },
       },
@@ -212,5 +215,95 @@ export class UsersService {
     }
 
     return enrollment;
+  }
+
+  async getModuleCompletions(userId: string, courseId: string): Promise<string[]> {
+    try {
+      const completions = await this.prisma.moduleCompletion.findMany({
+        where: { userId, courseId },
+        select: { moduleId: true },
+      });
+      return completions.map((c) => c.moduleId);
+    } catch (error) {
+      console.error('Failed to fetch module completions', error);
+      return [];
+    }
+  }
+
+  async markModuleComplete(userId: string, moduleId: string): Promise<{
+    alreadyCompleted: boolean;
+    nextModuleUnlocked: boolean;
+    allModulesCompleted: boolean;
+    nextModuleId: string | null;
+  }> {
+    // Verify the module exists and get its course + order
+    const module = await this.prisma.module.findUnique({
+      where: { id: moduleId },
+      include: {
+        course: {
+          include: {
+            modules: { orderBy: { orderNumber: 'asc' } },
+          },
+        },
+      },
+    });
+
+    if (!module) {
+      throw new Error('Module not found');
+    }
+
+    // Check enrollment
+    const enrollment = await this.prisma.enrollment.findFirst({
+      where: { userId, courseId: module.courseId },
+    });
+    if (!enrollment) {
+      throw new Error('User is not enrolled in this course');
+    }
+
+    // Idempotent: if already completed, return early
+    const existing = await this.prisma.moduleCompletion.findUnique({
+      where: { userId_moduleId: { userId, moduleId } },
+    });
+    if (existing) {
+      return { alreadyCompleted: true, nextModuleUnlocked: false, allModulesCompleted: false, nextModuleId: null };
+    }
+
+    // Record completion
+    await this.prisma.moduleCompletion.create({
+      data: { userId, moduleId, courseId: module.courseId },
+    });
+
+    const allModules = module.course.modules;
+    const currentIndex = allModules.findIndex((m) => m.id === moduleId);
+    const nextModule = currentIndex >= 0 ? allModules[currentIndex + 1] : null;
+
+    let nextModuleUnlocked = false;
+    let nextModuleId: string | null = null;
+
+    // Unlock the next module for this user by removing its locked state
+    // We track unlocks at the module level (isLocked=false means globally unlocked by admin)
+    // Sequential unlock: store per-user unlock via completing prev module
+    if (nextModule) {
+      nextModuleId = nextModule.id;
+      nextModuleUnlocked = true;
+    }
+
+    // Check if all modules are now completed for this user
+    const completedCount = await this.prisma.moduleCompletion.count({
+      where: { userId, courseId: module.courseId },
+    });
+    const allModulesCompleted = completedCount >= allModules.length;
+
+    // Update course progress based on completion ratio
+    if (allModules.length > 0) {
+      const progressPercent = Math.round((completedCount / allModules.length) * 100);
+      try {
+        await this.upsertCourseProgress(userId, module.courseId, progressPercent);
+      } catch (error) {
+        console.error('Failed to update course progress after module completion', error);
+      }
+    }
+
+    return { alreadyCompleted: false, nextModuleUnlocked, allModulesCompleted, nextModuleId };
   }
 }

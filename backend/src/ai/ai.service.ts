@@ -60,47 +60,8 @@ const RecommendationSchema = z.object({
     .describe('Why this course is a great fit for the user profile'),
 });
 
-// ─── Fallback Questions ──────────────────────────────────────────────────────
+// ─── Fallback Questions Removed ───────────────────────────────────────────────
 
-const FALLBACK_QUESTIONS = [
-  {
-    text: 'Which of these is the largest planet in our solar system?',
-    options: ['Earth', 'Saturn', 'Jupiter', 'Neptune'],
-    correctOption: 2,
-    explanation:
-      'Jupiter is the largest planet, with a mass greater than all other planets combined.',
-    topic: 'General Knowledge',
-  },
-  {
-    text: 'What is 15% of 200?',
-    options: ['25', '30', '35', '40'],
-    correctOption: 1,
-    explanation: '15% of 200 = (15/100) × 200 = 30.',
-    topic: 'Quantitative Aptitude',
-  },
-  {
-    text: 'Find the odd one out: Apple, Mango, Potato, Banana',
-    options: ['Apple', 'Mango', 'Potato', 'Banana'],
-    correctOption: 2,
-    explanation: 'Potato is a vegetable, while the others are fruits.',
-    topic: 'Logical Reasoning',
-  },
-  {
-    text: 'If A is the brother of B and B is the sister of C, how is A related to C?',
-    options: ['Brother', 'Sister', 'Cousin', 'Cannot be determined'],
-    correctOption: 3,
-    explanation:
-      "We know A is male (brother of B), but C's gender is unknown, so the exact relationship cannot be determined.",
-    topic: 'Verbal Reasoning',
-  },
-  {
-    text: 'A train travels 120 km in 2 hours. What is its speed?',
-    options: ['40 km/h', '50 km/h', '60 km/h', '80 km/h'],
-    correctOption: 2,
-    explanation: 'Speed = Distance / Time = 120 / 2 = 60 km/h.',
-    topic: 'Quantitative Aptitude',
-  },
-];
 
 // ─── Service ─────────────────────────────────────────────────────────────────
 
@@ -309,10 +270,11 @@ JSON Schema:
       this.logger.log(`[MockTestGen] Generated ${sanitized.length} questions`);
       return sanitized;
     } catch (error) {
-      this.logger.warn(
-        `[MockTestGen] AI failed, using fallback questions. Error: ${error.message}`,
+      this.logger.error(
+        `[MockTestGen] AI failed to generate questions. Error: ${error.message}`,
+        error.stack,
       );
-      return FALLBACK_QUESTIONS.slice(0, count);
+      throw new Error(`Failed to generate AI questions: ${error.message}`);
     }
   }
 

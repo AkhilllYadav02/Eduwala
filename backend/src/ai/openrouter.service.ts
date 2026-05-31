@@ -22,14 +22,17 @@ export class OpenRouterService {
   private defaultModel = 'openai/gpt-4o-mini';
 
   constructor(private configService: ConfigService) {
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
+    let apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
+    
+    // Clean the API key (remove quotes and whitespace)
+    if (apiKey) {
+      apiKey = apiKey.trim().replace(/^["'](.+)["']$/, '$1');
+    }
+
     if (!apiKey) {
-      this.logger.error(
-        'OPENROUTER_API_KEY not found in environment variables',
-      );
-      throw new Error('OPENROUTER_API_KEY is required');
+      this.logger.warn('[OpenRouter] OPENROUTER_API_KEY not found in environment');
     } else {
-      this.logger.log(`[OpenRouter] Service Initialized (Key ends with ...${apiKey.slice(-4)})`);
+      this.logger.log(`[OpenRouter] Service Initialized (Key: ${apiKey.substring(0, 8)}...${apiKey.slice(-4)})`);
     }
 
     const configuredModel = this.configService.get<string>('OPENROUTER_MODEL');
@@ -41,7 +44,15 @@ export class OpenRouterService {
   }
 
   private async callOpenRouter(payload: any): Promise<any> {
-    const apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
+    let apiKey = this.configService.get<string>('OPENROUTER_API_KEY');
+    
+    if (apiKey) {
+      apiKey = apiKey.trim().replace(/^["'](.+)["']$/, '$1');
+    }
+    
+    if (!apiKey) {
+      throw new Error('OPENROUTER_API_KEY is missing from environment variables');
+    }
     
     try {
       const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', payload, {
@@ -53,7 +64,7 @@ export class OpenRouterService {
         }
       });
       return response.data;
-    } catch (error) {
+    } catch (error: any) {
       const errorMsg = error.response?.data ? JSON.stringify(error.response.data) : error.message;
       throw new Error(`OpenRouter API error: ${errorMsg}`);
     }
@@ -124,11 +135,15 @@ Do NOT include markdown formatting, code blocks, or any text before/after the JS
       }
 
       // Remove markdown code blocks if present
-      const cleanedContent = textContent
+      let cleanedContent = textContent
         .replace(/```json\n?/g, '')
         .replace(/```\n?/g, '')
         .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Remove control characters
         .trim();
+
+      // Fix unescaped backslashes (common in AI outputs, especially for LaTeX/math)
+      // This regex replaces a single backslash not followed by a valid JSON escape character with a double backslash.
+      cleanedContent = cleanedContent.replace(/\\([^"\\/bfnrtu])/g, '\\\\$1');
 
       try {
         const jsonResponse = JSON.parse(cleanedContent);

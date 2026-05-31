@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Search, Upload, Play, Trash, Cloud, Loader2, Plus } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Search, Upload, Play, Trash, Cloud, Loader2, FileVideo, X, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import adminService from "@/services/admin.service";
 import { toast } from "sonner";
@@ -20,15 +21,32 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 
+interface Module {
+    id: string;
+    title: string;
+    courseId: string;
+}
+
+interface Course {
+    id: string;
+    title: string;
+    modules: Module[];
+}
+
 interface Video {
     id: string;
     title: string;
     url: string;
     moduleId: string;
-    size?: number;
-    duration?: number;
-    platform?: string; // Optional if backend returns it or we derive it
+    module?: {
+        id: string;
+        title: string;
+        course?: { id: string; title: string };
+    };
 }
+
+// Upload states
+type UploadState = "idle" | "uploading" | "done" | "error";
 
 export default function VideoLibraryPage() {
     const [videos, setVideos] = useState<Video[]>([]);
@@ -36,9 +54,26 @@ export default function VideoLibraryPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
 
-    // Add Video State
+    // Add Video dialog
     const [isAddVideoOpen, setIsAddVideoOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [videoTitle, setVideoTitle] = useState("");
+
+    // File upload state
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [uploadState, setUploadState] = useState<UploadState>("idle");
+    const [uploadProgress, setUploadProgress] = useState(0);
+    const [uploadedUrl, setUploadedUrl] = useState("");
+
+    // Course / Module cascade
+    const [courses, setCourses] = useState<Course[]>([]);
+    const [selectedCourseId, setSelectedCourseId] = useState("");
+    const [selectedModuleId, setSelectedModuleId] = useState("");
+    const [isLoadingCourses, setIsLoadingCourses] = useState(false);
+
+    const availableModules: Module[] =
+        courses.find((c) => c.id === selectedCourseId)?.modules ?? [];
 
     useEffect(() => {
         fetchVideos();
@@ -46,12 +81,15 @@ export default function VideoLibraryPage() {
 
     useEffect(() => {
         if (searchQuery) {
-            const lowerQuery = searchQuery.toLowerCase();
-            const filtered = videos.filter(video =>
-                video.title.toLowerCase().includes(lowerQuery) ||
-                video.moduleId.toLowerCase().includes(lowerQuery)
+            const q = searchQuery.toLowerCase();
+            setFilteredVideos(
+                videos.filter(
+                    (v) =>
+                        v.title.toLowerCase().includes(q) ||
+                        v.module?.title.toLowerCase().includes(q) ||
+                        v.module?.course?.title.toLowerCase().includes(q)
+                )
             );
-            setFilteredVideos(filtered);
         } else {
             setFilteredVideos(videos);
         }
@@ -63,34 +101,116 @@ export default function VideoLibraryPage() {
             const data = await adminService.getVideos();
             setVideos(data);
             setFilteredVideos(data);
-        } catch (error) {
-            console.error("Failed to fetch videos", error);
+        } catch {
             toast.error("Failed to load video library.");
         } finally {
             setIsLoading(false);
         }
     };
 
-    const handleAddVideo = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        const formData = new FormData(e.currentTarget);
+    const fetchCourses = async () => {
+        setIsLoadingCourses(true);
+        try {
+            const data: Course[] = await adminService.getCoursesWithModules();
+            setCourses(data);
+        } catch {
+            toast.error("Failed to load courses.");
+        } finally {
+            setIsLoadingCourses(false);
+        }
+    };
 
-        const videoData = {
-            title: formData.get("title") as string,
-            url: formData.get("url") as string,
-            moduleId: formData.get("moduleId") as string,
-            size: formData.get("size") ? parseInt(formData.get("size") as string) : undefined,
-            duration: formData.get("duration") ? parseInt(formData.get("duration") as string) : undefined,
-        };
+    const resetDialog = () => {
+        setVideoTitle("");
+        setSelectedFile(null);
+        setUploadState("idle");
+        setUploadProgress(0);
+        setUploadedUrl("");
+        setSelectedCourseId("");
+        setSelectedModuleId("");
+    };
+
+    const handleOpenDialog = (open: boolean) => {
+        setIsAddVideoOpen(open);
+        if (open) {
+            resetDialog();
+            fetchCourses();
+        }
+    };
+
+    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("video/")) {
+            toast.error("Please select a video file.");
+            return;
+        }
+
+        if (file.size > 600 * 1024 * 1024) {
+            toast.error("File exceeds the 600 MB limit.");
+            return;
+        }
+
+        setSelectedFile(file);
+        setUploadState("uploading");
+        setUploadProgress(0);
+        setUploadedUrl("");
+
+        // Auto-fill title from filename if empty
+        if (!videoTitle) {
+            setVideoTitle(file.name.replace(/\.[^.]+$/, ""));
+        }
 
         try {
-            await adminService.addVideo(videoData);
-            toast.success("Video added successfully");
+            const result = await adminService.uploadVideo(file, (pct) => {
+                setUploadProgress(pct);
+            });
+            setUploadedUrl(result.url);
+            setUploadState("done");
+            toast.success("Video uploaded to Cloudinary");
+        } catch {
+            setUploadState("error");
+            toast.error("Upload failed. Please try again.");
+        } finally {
+            if (fileInputRef.current) fileInputRef.current.value = "";
+        }
+    };
+
+    const clearUpload = () => {
+        setSelectedFile(null);
+        setUploadState("idle");
+        setUploadProgress(0);
+        setUploadedUrl("");
+        if (fileInputRef.current) fileInputRef.current.value = "";
+    };
+
+    const handleAddVideo = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!uploadedUrl) {
+            toast.error("Please upload a video first.");
+            return;
+        }
+        if (!selectedModuleId) {
+            toast.error("Please select a module.");
+            return;
+        }
+        if (!videoTitle.trim()) {
+            toast.error("Please enter a video title.");
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            await adminService.addVideo({
+                title: videoTitle.trim(),
+                url: uploadedUrl,
+                moduleId: selectedModuleId,
+            });
+            toast.success("Video added to library");
             setIsAddVideoOpen(false);
             fetchVideos();
         } catch (error: any) {
-            console.error("Failed to add video", error);
             toast.error(error.response?.data?.message || "Failed to add video");
         } finally {
             setIsSubmitting(false);
@@ -101,12 +221,16 @@ export default function VideoLibraryPage() {
         if (!confirm("Are you sure you want to delete this video?")) return;
         try {
             await adminService.deleteVideo(id);
-            setVideos(prev => prev.filter(v => v.id !== id));
+            setVideos((prev) => prev.filter((v) => v.id !== id));
             toast.success("Video deleted");
-        } catch (error) {
-            console.error("Failed to delete video", error);
+        } catch {
             toast.error("Failed to delete video");
         }
+    };
+
+    const formatBytes = (bytes: number) => {
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     };
 
     return (
@@ -114,50 +238,199 @@ export default function VideoLibraryPage() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-[#0F172A]">Video Library</h1>
-                    <p className="text-muted-foreground mt-2">Manage course video assets centrally.</p>
+                    <p className="text-muted-foreground mt-2">Upload and manage course videos.</p>
                 </div>
-                <Dialog open={isAddVideoOpen} onOpenChange={setIsAddVideoOpen}>
+
+                <Dialog open={isAddVideoOpen} onOpenChange={handleOpenDialog}>
                     <DialogTrigger asChild>
                         <Button className="gap-2">
                             <Upload className="h-4 w-4" />
-                            Add Video
+                            Upload Video
                         </Button>
                     </DialogTrigger>
-                    <DialogContent>
+                    <DialogContent className="sm:max-w-[500px]">
                         <DialogHeader>
-                            <DialogTitle>Add New Video</DialogTitle>
+                            <DialogTitle>Upload New Video</DialogTitle>
                             <DialogDescription>
-                                Add a video reference to the library.
+                                Upload a video to Cloudinary and associate it with a course module.
                             </DialogDescription>
                         </DialogHeader>
+
                         <form onSubmit={handleAddVideo}>
-                            <div className="grid gap-4 py-4">
+                            <div className="grid gap-5 py-4">
+
+                                {/* Video upload zone */}
                                 <div className="grid gap-2">
-                                    <Label htmlFor="title">Title</Label>
-                                    <Input id="title" name="title" required placeholder="Video Title" />
+                                    <Label>Video File</Label>
+                                    <input
+                                        ref={fileInputRef}
+                                        type="file"
+                                        accept="video/*"
+                                        className="hidden"
+                                        onChange={handleFileSelect}
+                                    />
+
+                                    {uploadState === "idle" && (
+                                        <button
+                                            type="button"
+                                            onClick={() => fileInputRef.current?.click()}
+                                            className="flex flex-col items-center justify-center gap-3 w-full h-36 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group"
+                                        >
+                                            <div className="h-12 w-12 rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center group-hover:border-primary/20 transition-all">
+                                                <FileVideo className="h-6 w-6 text-gray-400 group-hover:text-primary transition-colors" />
+                                            </div>
+                                            <div className="text-center">
+                                                <p className="text-sm font-semibold text-gray-600 group-hover:text-primary transition-colors">
+                                                    Click to choose a video
+                                                </p>
+                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — up to 500 MB</p>
+                                            </div>
+                                        </button>
+                                    )}
+
+                                    {uploadState === "uploading" && (
+                                        <div className="w-full rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-9 w-9 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+                                                    <Loader2 className="h-4 w-4 text-blue-600 animate-spin" />
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-sm font-semibold text-gray-700 truncate">{selectedFile?.name}</p>
+                                                    <p className="text-xs text-gray-400">{formatBytes(selectedFile?.size ?? 0)}</p>
+                                                </div>
+                                                <span className="text-sm font-bold text-primary shrink-0">{uploadProgress}%</span>
+                                            </div>
+                                            <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
+                                                <div
+                                                    className="h-full bg-primary rounded-full transition-all duration-300"
+                                                    style={{ width: `${uploadProgress}%` }}
+                                                />
+                                            </div>
+                                            <p className="text-xs text-gray-400">Uploading to Cloudinary…</p>
+                                        </div>
+                                    )}
+
+                                    {uploadState === "done" && (
+                                        <div className="w-full rounded-xl border border-green-200 bg-green-50 p-4">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-9 w-9 rounded-lg bg-green-100 flex items-center justify-center shrink-0">
+                                                    <CheckCircle2 className="h-5 w-5 text-green-600" />
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-sm font-semibold text-green-800 truncate">{selectedFile?.name}</p>
+                                                    <p className="text-xs text-green-600">Uploaded successfully · {formatBytes(selectedFile?.size ?? 0)}</p>
+                                                </div>
+                                                <button type="button" onClick={clearUpload} className="text-gray-400 hover:text-gray-600 shrink-0">
+                                                    <X className="h-4 w-4" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {uploadState === "error" && (
+                                        <div className="w-full rounded-xl border border-red-200 bg-red-50 p-4">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-9 w-9 rounded-lg bg-red-100 flex items-center justify-center shrink-0">
+                                                    <X className="h-5 w-5 text-red-600" />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <p className="text-sm font-semibold text-red-800">Upload failed</p>
+                                                    <p className="text-xs text-red-600">{selectedFile?.name}</p>
+                                                </div>
+                                                <Button type="button" variant="outline" size="sm" onClick={clearUpload} className="shrink-0 text-xs h-8">
+                                                    Try again
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
+
+                                {/* Title — auto-filled from filename */}
                                 <div className="grid gap-2">
-                                    <Label htmlFor="url">Video URL</Label>
-                                    <Input id="url" name="url" required placeholder="https://..." />
+                                    <Label htmlFor="title">Video Title</Label>
+                                    <Input
+                                        id="title"
+                                        value={videoTitle}
+                                        onChange={(e) => setVideoTitle(e.target.value)}
+                                        required
+                                        placeholder="e.g. Introduction to Python"
+                                    />
                                 </div>
+
+                                {/* Course */}
                                 <div className="grid gap-2">
-                                    <Label htmlFor="moduleId">Module ID</Label>
-                                    <Input id="moduleId" name="moduleId" required placeholder="Associated Module ID" />
+                                    <Label>Course</Label>
+                                    {isLoadingCourses ? (
+                                        <div className="flex items-center gap-2 text-sm text-muted-foreground h-10 px-3 border rounded-md">
+                                            <Loader2 className="h-4 w-4 animate-spin" /> Loading courses…
+                                        </div>
+                                    ) : (
+                                        <Select
+                                            value={selectedCourseId}
+                                            onValueChange={(val) => {
+                                                setSelectedCourseId(val);
+                                                setSelectedModuleId("");
+                                            }}
+                                        >
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select a course" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {courses.length === 0 ? (
+                                                    <SelectItem value="__none__" disabled>
+                                                        No courses with modules — add one first
+                                                    </SelectItem>
+                                                ) : (
+                                                    courses.map((c) => (
+                                                        <SelectItem key={c.id} value={c.id}>
+                                                            {c.title}
+                                                        </SelectItem>
+                                                    ))
+                                                )}
+                                            </SelectContent>
+                                        </Select>
+                                    )}
                                 </div>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="size">Size (MB)</Label>
-                                        <Input id="size" name="size" type="number" placeholder="Optional" />
-                                    </div>
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="duration">Duration (sec)</Label>
-                                        <Input id="duration" name="duration" type="number" placeholder="Optional" />
-                                    </div>
+
+                                {/* Module */}
+                                <div className="grid gap-2">
+                                    <Label>Module</Label>
+                                    <Select
+                                        value={selectedModuleId}
+                                        onValueChange={setSelectedModuleId}
+                                        disabled={!selectedCourseId || availableModules.length === 0}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue
+                                                placeholder={
+                                                    !selectedCourseId
+                                                        ? "Select a course first"
+                                                        : availableModules.length === 0
+                                                        ? "No modules in this course"
+                                                        : "Select a module"
+                                                }
+                                            />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {availableModules.map((m) => (
+                                                <SelectItem key={m.id} value={m.id}>
+                                                    {m.title}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                             </div>
+
                             <DialogFooter>
-                                <Button type="submit" disabled={isSubmitting}>
-                                    {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add Video"}
+                                <Button
+                                    type="submit"
+                                    disabled={isSubmitting || uploadState !== "done" || !selectedModuleId}
+                                >
+                                    {isSubmitting
+                                        ? <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Saving…</>
+                                        : "Add to Library"
+                                    }
                                 </Button>
                             </DialogFooter>
                         </form>
@@ -165,19 +438,18 @@ export default function VideoLibraryPage() {
                 </Dialog>
             </div>
 
+            {/* Video table */}
             <Card>
                 <CardHeader className="pb-4">
-                    <div className="flex items-center gap-4">
-                        <div className="relative flex-1 max-w-sm">
-                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                            <Input
-                                type="search"
-                                placeholder="Search videos by title or module..."
-                                className="pl-8"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                            />
-                        </div>
+                    <div className="relative max-w-sm">
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            type="search"
+                            placeholder="Search by title, module or course…"
+                            className="pl-8"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -185,8 +457,8 @@ export default function VideoLibraryPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Title</TableHead>
-                                <TableHead>Module ID</TableHead>
-                                <TableHead>Size</TableHead>
+                                <TableHead>Course</TableHead>
+                                <TableHead>Module</TableHead>
                                 <TableHead>Preview</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
@@ -196,7 +468,7 @@ export default function VideoLibraryPage() {
                                 <TableRow>
                                     <TableCell colSpan={5} className="text-center h-24">
                                         <div className="flex items-center justify-center gap-2 text-muted-foreground">
-                                            <Loader2 className="h-4 w-4 animate-spin" /> Loading videos...
+                                            <Loader2 className="h-4 w-4 animate-spin" /> Loading videos…
                                         </div>
                                     </TableCell>
                                 </TableRow>
@@ -211,20 +483,37 @@ export default function VideoLibraryPage() {
                                     <TableRow key={video.id}>
                                         <TableCell className="font-medium">
                                             <div className="flex items-center gap-2">
-                                                <div className="h-8 w-8 rounded bg-blue-100 flex items-center justify-center">
+                                                <div className="h-8 w-8 rounded bg-blue-100 flex items-center justify-center shrink-0">
                                                     <Play className="h-4 w-4 text-blue-600" />
                                                 </div>
                                                 {video.title}
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <Badge variant="outline" className="font-mono text-xs">
-                                                {video.moduleId}
-                                            </Badge>
+                                            {video.module?.course?.title ? (
+                                                <Badge variant="secondary" className="text-xs">
+                                                    {video.module.course.title}
+                                                </Badge>
+                                            ) : (
+                                                <span className="text-muted-foreground text-xs">—</span>
+                                            )}
                                         </TableCell>
-                                        <TableCell>{video.size ? `${video.size} MB` : '-'}</TableCell>
                                         <TableCell>
-                                            <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline text-sm flex items-center gap-1">
+                                            {video.module?.title ? (
+                                                <Badge variant="outline" className="text-xs">
+                                                    {video.module.title}
+                                                </Badge>
+                                            ) : (
+                                                <span className="text-muted-foreground text-xs">—</span>
+                                            )}
+                                        </TableCell>
+                                        <TableCell>
+                                            <a
+                                                href={video.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-blue-500 hover:underline text-sm flex items-center gap-1"
+                                            >
                                                 View <Cloud className="h-3 w-3" />
                                             </a>
                                         </TableCell>

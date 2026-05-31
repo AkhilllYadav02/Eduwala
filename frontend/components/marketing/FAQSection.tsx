@@ -9,24 +9,28 @@ import publicService from "@/services/public.service";
 
 const defaultFaqs = [
     {
-        q: "How does the AI Mock Test help me improve faster?",
-        a: "Our AI doesn't just test you; it becomes your personal tutor. It analyzes your answers in real-time to pinpoint your exact strengths and weaknesses, then creates adaptive questions to challenge you where you need it most. Stop wasting time on what you already know and focus on targeted, rapid improvement."
+        q: "What is EduWala?",
+        a: "EduWala is an AI-powered learning platform designed to help students and professionals build in-demand skills, prepare for careers, and achieve their goals through personalized courses, mock tests, and career guidance."
     },
     {
-        q: "Is there a free trial to experience the platform?",
-        a: "Absolutely! We offer a free AI-powered diagnostic test with no credit card required. Experience our unique, adaptive learning approach firsthand and see how we can help you achieve your goals."
+        q: "What types of courses are available on EduWala?",
+        a: "EduWala offers structured video courses across multiple domains, especially focused on tech and career-oriented skills. These courses are designed to help you learn from basics to advanced levels."
     },
     {
-        q: "Can I access courses on the go?",
-        a: "Yes. All our courses are fully accessible on any device through your web browser. We are also developing a dedicated mobile app with offline download support to provide an even more flexible learning experience, which will be launching soon."
+        q: "What is the paid counselling session?",
+        a: "Paid counselling sessions offer personalized guidance from experts to help you make informed decisions about your career path, skill development, and educational choices."
     },
     {
-        q: "What kind of career support do you provide?",
-        a: "Your career success is our ultimate goal. Beyond courses, we provide an AI-powered career chatbot to help you align your learning with your ambitions and make informed decisions for your future."
+        q: "How is this different from YouTube?",
+        a: "While YouTube has great content, EduWala provides structured, curated learning paths, expert-designed courses, and AI-powered assessments that are specifically tailored for career growth and skill mastery."
     },
     {
-        q: "What payment methods do you accept?",
-        a: "We accept all major payment methods, including Credit/Debit Cards, UPI, Net Banking, and popular digital wallets through our secure payment partner, Razorpay."
+        q: "Who can use EduWala?",
+        a: "EduWala is ideal for students, job seekers, and professionals who want to upgrade their skills, prepare for careers, and achieve personal or professional growth."
+    },
+    {
+        q: "Are the courses suitable for beginners?",
+        a: "Yes, courses are structured from beginner to advanced levels, making them suitable for learners at any stage."
     }
 ];
 
@@ -102,18 +106,19 @@ function FaqItem({ item, isOpen, onToggle }: {
     );
 }
 
-export function FAQSection() {
+export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
     const headerRef = useGsapFadeUp();
     const leftRef = useGsapSlideLeft();
     const rightRef = useGsapSlideRight();
     const [openIdx, setOpenIdx] = useState<number | null>(null);
-    const [faqs, setFaqs] = useState(defaultFaqs);
+    const [faqs, setFaqs] = useState(initialFaqs || defaultFaqs);
 
     const toggle = (idx: number) => {
         setOpenIdx(prev => (prev === idx ? null : idx));
     };
 
     useEffect(() => {
+        if (initialFaqs && initialFaqs.length > 0) return;
         const fetchFaqs = async () => {
             try {
                 const data = await publicService.getLandingSettings();

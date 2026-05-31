@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { BookOpen, Clock, Star, Search, Filter, Users, Sparkles, Check } from "lucide-react";
 import Link from "next/link";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import adminService from "@/services/admin.service";
+import publicService from "@/services/public.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -23,11 +23,29 @@ function CoursesContent() {
     const [courses, setCourses] = useState<ICourse[]>([]);
     const [activeCategory, setActiveCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState(searchParams?.get("search") || "");
+    const [categories, setCategories] = useState<string[]>(["All"]);
+
+    useEffect(() => {
+        publicService.getCategories()
+            .then((data) => {
+                if (Array.isArray(data)) {
+                    setCategories(["All", ...data.map((c: any) => c.name)]);
+                }
+            })
+            .catch(() => {});
+    }, []);
+
+    // After courses load, trim the category list to only those with courses
+    const activeCategories = useMemo(() => {
+        if (courses.length === 0) return categories;
+        const courseCategories = new Set(courses.map((c) => c.category).filter(Boolean));
+        return ["All", ...categories.slice(1).filter((cat) => courseCategories.has(cat))];
+    }, [courses, categories]);
 
     useEffect(() => {
         const fetchCourses = async () => {
             try {
-                const data = await adminService.getCourses(true);
+                const data = await publicService.getAllCourses();
                 // Transform data to populate UI-only fields
                 const transformed = data.map((c: any) => ({
                     ...c,
@@ -70,8 +88,6 @@ function CoursesContent() {
 
         return result;
     }, [courses, activeCategory, searchQuery]);
-
-    const categories = ["All", "Development", "Design", "Business", "Marketing", "Data Science"];
 
     return (
         <div className="min-h-screen bg-background relative overflow-hidden">
@@ -145,7 +161,7 @@ function CoursesContent() {
                     <aside className="lg:w-64 flex-shrink-0">
                         {/* Mobile Horizontal Scroll */}
                         <div className="lg:hidden mb-6 overflow-x-auto pb-4 -mx-4 px-4 no-scrollbar flex gap-3">
-                            {categories.map((cat) => (
+                            {activeCategories.map((cat) => (
                                 <button
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
@@ -168,7 +184,7 @@ function CoursesContent() {
                                     Browse by <span className="text-accent underline decoration-accent/20 underline-offset-4">Category</span>
                                 </h3>
                                 <div className="space-y-1.5">
-                                    {categories.map((cat) => (
+                                    {activeCategories.map((cat) => (
                                         <button
                                             key={cat}
                                             onClick={() => setActiveCategory(cat)}
@@ -250,8 +266,44 @@ function CoursesContent() {
                                 className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
                             >
                                 {filteredCourses.length === 0 ? (
-                                    <div className="col-span-full py-20 text-center text-muted-foreground">
-                                        No courses found matching your criteria.
+                                    <div className="col-span-full py-20 px-6">
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            className="max-w-xl mx-auto text-center space-y-8 p-10 rounded-[32px] bg-white border border-[rgba(70,53,177,0.1)] shadow-[0_30px_70px_rgba(70,53,177,0.12)] relative overflow-hidden"
+                                        >
+                                            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full -mr-16 -mt-16 blur-2xl" />
+                                            <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary/5 rounded-full -ml-16 -mb-16 blur-2xl" />
+
+                                            <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                                                <Sparkles className="h-10 w-10 text-accent animate-pulse" />
+                                            </div>
+
+                                            <div className="space-y-4">
+                                                <h3 className="text-2xl font-black text-primary">Course Coming Soon!</h3>
+                                                <p className="text-muted-foreground font-medium leading-relaxed">
+                                                    Right now this section is in the development phase, but don&apos;t let that stop your progress.
+                                                </p>
+                                                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+                                                    <p className="text-primary font-black text-lg mb-2">
+                                                        Book a 1-on-1 Counselling Session
+                                                    </p>
+                                                    <p className="text-accent font-black text-3xl">
+                                                        at just <span className="line-through text-muted-foreground/50 text-xl font-bold">₹999</span> ₹399
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <Link href="/contact" className="block">
+                                                <Button className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-lg shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95">
+                                                    Book My Session Now
+                                                </Button>
+                                            </Link>
+                                            
+                                            <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">
+                                                Limited Slots Available for this Week
+                                            </p>
+                                        </motion.div>
                                     </div>
                                 ) : (
                                     filteredCourses.map((course, index) => (

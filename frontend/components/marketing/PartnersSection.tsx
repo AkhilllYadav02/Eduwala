@@ -17,8 +17,8 @@ const defaultPartners = [
     { name: "IBM", logo: "/partners/ibm.svg", color: "#052D84" },
 ];
 
-export function PartnersSection() {
-    const [partners, setPartners] = useState(defaultPartners);
+export function PartnersSection({ initialPartners }: { initialPartners?: any[] }) {
+    const [partners, setPartners] = useState(initialPartners || defaultPartners);
 
     // Ensure we only use valid partners with strings for logo and name
     const validPartners = partners.filter(p => p && typeof p.logo === 'string' && p.logo.trim() !== '');
@@ -31,6 +31,7 @@ export function PartnersSection() {
     const headerRef = useGsapFadeUp();
 
     useEffect(() => {
+        if (initialPartners && initialPartners.length > 0) return;
         const fetchPartners = async () => {
             try {
                 const data = await publicService.getLandingSettings();
@@ -48,10 +49,10 @@ export function PartnersSection() {
         <section className="py-6 bg-muted/30 border-y border-border overflow-hidden">
             <div ref={headerRef} className="container mb-4">
                 <div className="flex flex-col items-center text-center space-y-2">
-                    <h2 className="text-lg md:text-xl font-bold text-foreground">Your Gateway to Top Tech Companies</h2>
+                    <h2 className="text-lg md:text-xl font-bold text-foreground">Institutional Partnerships</h2>
                     <div className="h-1 w-10 bg-accent rounded-sm" />
                     <p className="text-muted-foreground text-xs max-w-md">
-                        We&apos;ve partnered with industry leaders to ensure our curriculum meets the demands of the world&apos;s most innovative companies.
+                        Step into a future-ready career with EduWala, where industry-aligned courses bridge the gap between learning and real-world tech opportunities. Build in-demand skills for top companies like Google, Microsoft, and Amazon with career-focused, globally relevant training. Start learning. Get skilled. Get hired.
                     </p>
                 </div>
             </div>
@@ -75,7 +76,7 @@ export function PartnersSection() {
                                     width={140}
                                     height={48}
                                     className="object-contain filter brightness-100 contrast-125"
-                                    unoptimized={partner.logo.endsWith('.svg') || partner.logo.startsWith('/uploads/')}
+                                    unoptimized={partner.logo.endsWith('.svg')}
                                 />
                             )}
                         </div>
