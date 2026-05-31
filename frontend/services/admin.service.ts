@@ -614,14 +614,41 @@ const adminService = {
     },
 
     // ─── Lead Management ────────────────────────────────────────────────────────
-    getAllLeads: async () => {
-        const response = await api.get('/lead/admin/all');
+    getAllLeads: async (filters?: { status?: string; institutionId?: string; courseId?: string }) => {
+        const params = new URLSearchParams();
+        if (filters?.status) params.append('status', filters.status);
+        if (filters?.institutionId) params.append('institutionId', filters.institutionId);
+        if (filters?.courseId) params.append('courseId', filters.courseId);
+        const response = await api.get(`/lead/admin/all?${params.toString()}`);
         const data = response.data;
         return Array.isArray(data) ? data : [];
     },
 
     updateLeadStatus: async (id: string, status: string) => {
         const response = await api.put(`/lead/admin/${id}/status`, { status });
+        return response.data;
+    },
+
+    updateLeadEligibility: async (id: string, eligibilityStatus: string) => {
+        const response = await api.put(`/lead/admin/${id}/eligibility`, { eligibilityStatus });
+        return response.data;
+    },
+
+    updateLeadRemarks: async (id: string, remarks: string) => {
+        const response = await api.put(`/lead/admin/${id}/remarks`, { remarks });
+        return response.data;
+    },
+
+    assignLeadCounsellor: async (id: string, assignedTo: string) => {
+        const response = await api.put(`/lead/admin/${id}/assign`, { assignedTo });
+        return response.data;
+    },
+
+    exportLeads: async (filters?: { institutionId?: string; status?: string }) => {
+        const params = new URLSearchParams();
+        if (filters?.institutionId) params.append('institutionId', filters.institutionId);
+        if (filters?.status) params.append('status', filters.status);
+        const response = await api.get(`/lead/admin/export?${params.toString()}`, { responseType: 'blob' });
         return response.data;
     },
 };

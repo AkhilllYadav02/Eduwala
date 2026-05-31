@@ -128,35 +128,54 @@ model Course {
 }
 
 model InstitutionProfile {
-  id              String   @id @default(uuid())
-  userId          String   @unique
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  instituteName   String
-  logo            String?
-  contactNumber   String?
-  email           String?
-  address         String?
-  banner          String?
-  description     String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instituteName       String
+  logo                String?
+  contactNumber       String?
+  email               String?
+  address             String?
+  banner              String?
+  description         String?
+  website             String?
+  admissionDeadline   String?
+  placementDetails    String?
+  certifications      String?
+  accreditation       String?
+  careerOpportunities String?
+  whatYouLearn        String?
+  mode                String?  @default("Online")
+  brochureUrl         String?
+  gallery             String[]
+  isPublished         Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 }
 
 model Lead {
-  id            String   @id @default(uuid())
-  courseId      String
-  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  institutionId String
-  institution   User     @relation("InstitutionLeads", fields: [institutionId], references: [id], onDelete: Cascade)
-  name          String
-  phone         String
-  email         String
-  status        String   @default("NEW")
-  isForwarded   Boolean  @default(false)
-  source        String?  @default("INQUIRY")
-  message       String?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id                String    @id @default(uuid())
+  courseId          String
+  course            Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  institutionId     String
+  institution       User      @relation("InstitutionLeads", fields: [institutionId], references: [id], onDelete: Cascade)
+  name              String
+  phone             String
+  email             String
+  city              String?
+  qualification     String?
+  budget            String?
+  workExperience    String?
+  status            String    @default("NEW")
+  eligibilityStatus String?
+  assignedTo        String?
+  remarks           String?
+  lastFollowUp      DateTime?
+  isForwarded       Boolean   @default(false)
+  source            String?   @default("INQUIRY")
+  message           String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   @@index([courseId])
   @@index([institutionId])

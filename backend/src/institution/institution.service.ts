@@ -9,8 +9,9 @@ export class InstitutionService {
     const profile = await this.prisma.institutionProfile.findUnique({
       where: { userId },
     });
+    // Return empty defaults so the frontend form renders even before first save
     if (!profile) {
-      throw new NotFoundException('Institution profile not found');
+      return { userId, instituteName: '' };
     }
     return profile;
   }
@@ -24,112 +25,68 @@ export class InstitutionService {
   }
 
   async getStats(institutionId: string) {
-    const totalCourses = await this.prisma.course.count({
-      where: { institutionId },
-    });
-
-    const totalLeads = await this.prisma.lead.count({
-      where: { institutionId },
-    });
-
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const newLeadsToday = await this.prisma.lead.count({
-      where: {
-        institutionId,
-        createdAt: { gte: today },
-      },
-    });
 
-    // Recent leads
-    const recentLeads = await this.prisma.lead.findMany({
-      where: { institutionId },
-      orderBy: { createdAt: 'desc' },
-      take: 5,
-      include: {
-        course: {
-          select: { title: true },
-        },
-      },
-    });
-
-    // Total Revenue (Only from successful transactions)
-    const transactions = await this.prisma.transaction.aggregate({
-      where: {
-        status: { in: ['SUCCESS', 'PAID', 'COMPLETED'] },
-        course: { institutionId },
-      },
-      _sum: {
-        amount: true,
-      },
-    });
-
-    // Enrollment Trend (last 6 months)
     const sixMonthsAgo = new Date();
     sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-    const trendLeads = await this.prisma.lead.findMany({
-      where: {
-        institutionId,
-        createdAt: { gte: sixMonthsAgo },
-      },
-      select: { createdAt: true },
-    });
 
-    // Group by month
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    const enrollmentTrendMap = new Map();
+    // Run all DB queries in parallel
+    const [
+      totalCourses,
+      totalLeads,
+      newLeadsToday,
+      recentLeads,
+      transactions,
+      trendLeads,
+      leadsWithCategory,
+    ] = await Promise.all([
+      this.prisma.course.count({ where: { institutionId } }),
+      this.prisma.lead.count({ where: { institutionId } }),
+      this.prisma.lead.count({ where: { institutionId, createdAt: { gte: today } } }),
+      this.prisma.lead.findMany({
+        where: { institutionId },
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        include: { course: { select: { title: true } } },
+      }),
+      this.prisma.transaction.aggregate({
+        where: { status: { in: ['SUCCESS', 'PAID', 'COMPLETED'] }, course: { institutionId } },
+        _sum: { amount: true },
+      }),
+      this.prisma.lead.findMany({
+        where: { institutionId, createdAt: { gte: sixMonthsAgo } },
+        select: { createdAt: true },
+      }),
+      this.prisma.lead.findMany({
+        where: { institutionId },
+        select: { course: { select: { category: true } } },
+      }),
+    ]);
+
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const enrollmentTrendMap = new Map<string, number>();
     for (let i = 0; i < 6; i++) {
       const d = new Date();
       d.setMonth(d.getMonth() - i);
       enrollmentTrendMap.set(months[d.getMonth()], 0);
     }
-
     trendLeads.forEach((lead) => {
       const month = months[new Date(lead.createdAt).getMonth()];
       if (enrollmentTrendMap.has(month)) {
-        enrollmentTrendMap.set(month, enrollmentTrendMap.get(month) + 1);
+        enrollmentTrendMap.set(month, (enrollmentTrendMap.get(month) ?? 0) + 1);
       }
     });
-
     const enrollmentTrend = Array.from(enrollmentTrendMap.entries())
       .map(([name, leads]) => ({ name, revenue: leads * 1000, value: leads }))
       .reverse();
 
-    // Category Distribution
-    const leadsWithCategory = await this.prisma.lead.findMany({
-      where: { institutionId },
-      include: {
-        course: {
-          select: { category: true },
-        },
-      },
-    });
-
     const categoryCounts: Record<string, number> = {};
     leadsWithCategory.forEach((l) => {
-      const cat = l.course?.category || 'General';
+      const cat = (l as any).course?.category || 'General';
       categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
     });
-
-    const categoryDistribution = Object.entries(categoryCounts).map(
-      ([name, value]) => ({
-        name,
-        value,
-      }),
-    );
+    const categoryDistribution = Object.entries(categoryCounts).map(([name, value]) => ({ name, value }));
 
     return {
       totalCourses,
@@ -151,5 +108,95 @@ export class InstitutionService {
         },
       },
     });
+  }
+
+  // Public: list all institutions with published profiles
+  async getPublicInstitutions() {
+    const profiles = await this.prisma.institutionProfile.findMany({
+      where: {},
+      include: {
+        user: {
+          select: {
+            id: true,
+            managedCourses: {
+              where: {},
+              select: { id: true, title: true, price: true, category: true, duration: true, mode: true },
+            },
+          },
+        },
+      },
+      orderBy: { updatedAt: 'desc' },
+    });
+
+    return profiles.map((p) => ({
+      id: p.userId,
+      profileId: p.id,
+      instituteName: p.instituteName,
+      logo: p.logo,
+      banner: p.banner,
+      description: p.description,
+      address: p.address,
+      mode: p.mode,
+      courseCount: p.user.managedCourses.length,
+      courses: p.user.managedCourses,
+    }));
+  }
+
+  // Public: single institution detail by userId
+  async getPublicInstitutionById(userId: string) {
+    const profile = await this.prisma.institutionProfile.findUnique({
+      where: { userId },
+      include: {
+        user: {
+          select: {
+            id: true,
+            managedCourses: {
+              where: {},
+              select: {
+                id: true,
+                title: true,
+                description: true,
+                price: true,
+                category: true,
+                duration: true,
+                mode: true,
+                location: true,
+                level: true,
+                thumbnail: true,
+                rating: true,
+                studentsCount: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!profile) {
+      throw new NotFoundException('Institution not found');
+    }
+
+    return {
+      id: profile.userId,
+      profileId: profile.id,
+      instituteName: profile.instituteName,
+      logo: profile.logo,
+      banner: profile.banner,
+      description: profile.description,
+      address: profile.address,
+      contactNumber: profile.contactNumber,
+      email: profile.email,
+      website: profile.website,
+      admissionDeadline: profile.admissionDeadline,
+      placementDetails: profile.placementDetails,
+      certifications: profile.certifications,
+      accreditation: profile.accreditation,
+      careerOpportunities: profile.careerOpportunities,
+      whatYouLearn: profile.whatYouLearn,
+      mode: profile.mode,
+      brochureUrl: profile.brochureUrl,
+      gallery: profile.gallery,
+      courses: profile.user.managedCourses,
+    };
   }
 }

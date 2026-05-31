@@ -35,15 +35,19 @@ export default withAuth(
       return NextResponse.redirect(new URL("/dashboard", nextUrl));
     }
 
-    // If not logged in and trying to access an institutional route (starting with /institution),
+    // If not logged in and trying to access the institution portal (dashboard/profile/etc),
     // redirect them to the institutional login page.
-    if (!token && nextUrl.pathname.startsWith("/institution")) {
-      // Avoid redirecting if already on an institutional auth page
-      const isInstitutionalAuth = 
-        nextUrl.pathname === "/institution/login" || 
+    // NOTE: /institutions (public listing) must NOT be caught here — only /institution/* portal routes.
+    const isInstitutionPortal =
+      nextUrl.pathname === "/institution" ||
+      nextUrl.pathname.startsWith("/institution/");
+
+    if (!token && isInstitutionPortal) {
+      const isInstitutionalAuth =
+        nextUrl.pathname === "/institution/login" ||
         nextUrl.pathname === "/institution/register";
-      
-      if (!isInstitutionalAuth && nextUrl.pathname !== "/") {
+
+      if (!isInstitutionalAuth) {
         return NextResponse.redirect(new URL("/institution/login", nextUrl));
       }
     }
@@ -65,6 +69,7 @@ export default withAuth(
         const isPublicRoute =
           nextUrl.pathname === "/" ||
           nextUrl.pathname.startsWith("/courses") ||
+          nextUrl.pathname.startsWith("/institutions") ||
           nextUrl.pathname.startsWith("/mock-test") ||
           nextUrl.pathname.startsWith("/about") ||
           nextUrl.pathname.startsWith("/contact") ||
@@ -91,9 +96,10 @@ export default withAuth(
           return true;
         }
 
-        // Let institutional routes through so the main middleware function can 
-        // handle the custom redirect to /institution/login
-        if (nextUrl.pathname.startsWith("/institution")) {
+        // Let institution portal routes through so the main middleware function can
+        // handle the custom redirect to /institution/login.
+        // /institutions (public listing) is already covered by isPublicRoute above.
+        if (nextUrl.pathname === "/institution" || nextUrl.pathname.startsWith("/institution/")) {
           return true;
         }
 

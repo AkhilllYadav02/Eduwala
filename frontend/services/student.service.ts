@@ -124,7 +124,18 @@ export const studentService = {
         return response.data;
     },
 
-    async createLead(data: { courseId: string; name: string; email: string; phone?: string; message?: string; source?: string }) {
+    async createLead(data: {
+        courseId: string;
+        name: string;
+        email: string;
+        phone?: string;
+        message?: string;
+        source?: string;
+        city?: string;
+        qualification?: string;
+        budget?: string;
+        workExperience?: string;
+    }) {
         const response = await api.post(`/lead`, data);
         return response.data;
     }
