@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(npx tsc *)",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "Bash(node -e 'const {PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);p.integration.findMany\\({where:{slug:'\\\\''cloudinary'\\\\''}}\\).then\\(r=>console.log\\(JSON.stringify\\(r,null,2\\)\\)\\).finally\\(\\(\\)=>p.$disconnect\\(\\)\\)')",
+      "Bash(node -e 'const {PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);p.integrations.findMany\\({where:{name:{in:['\\\\''cloudinary_cloud_name'\\\\'','\\\\''cloudinary_api_key'\\\\'','\\\\''cloudinary_api_secret'\\\\'']}}}\\).then\\(r=>console.log\\(JSON.stringify\\(r,null,2\\)\\)\\).finally\\(\\(\\)=>p.$disconnect\\(\\)\\)')"
     ]
   }
 }

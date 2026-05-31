@@ -2,13 +2,6 @@ import axios from "axios";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
-const getAuthHeader = () => {
-    if (typeof window === "undefined") return {};
-    const token = localStorage.getItem("access_token"); // Note: Using next-auth usually, but if custom token exists
-    return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
-// We use axios interceptors or session in components, but for direct calls:
 const institutionService = {
     getStats: async (token: string) => {
         const response = await axios.get(`${API_URL}/institution/stats`, {
@@ -77,13 +70,24 @@ const institutionService = {
         const formData = new FormData();
         formData.append("image", file);
         const response = await axios.post(`${API_URL}/upload/image`, formData, {
-            headers: { 
+            headers: {
                 "Content-Type": "multipart/form-data",
                 Authorization: `Bearer ${token}`
             }
         });
         return response.data;
-    }
+    },
+
+    // Public — no auth needed
+    getPublicInstitutions: async () => {
+        const response = await axios.get(`${API_URL}/institution/public`);
+        return Array.isArray(response.data) ? response.data : [];
+    },
+
+    getPublicInstitutionById: async (userId: string) => {
+        const response = await axios.get(`${API_URL}/institution/public/${userId}`);
+        return response.data;
+    },
 };
 
 export default institutionService;

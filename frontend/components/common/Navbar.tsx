@@ -34,6 +34,7 @@ import {
 
 const navItems = [
   { label: 'Courses', href: '/courses' },
+  { label: 'Institutions', href: '/institutions' },
   // { label: "Mock Tests", href: "/mock-test" }, // hidden temporarily
   { label: 'Blog', href: '/blog' },
 ];

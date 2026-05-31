@@ -39,7 +39,17 @@ export default function InstitutionProfile() {
         contactNumber: "",
         address: "",
         description: "",
-        logo: ""
+        logo: "",
+        website: "",
+        admissionDeadline: "",
+        placementDetails: "",
+        certifications: "",
+        accreditation: "",
+        careerOpportunities: "",
+        whatYouLearn: "",
+        mode: "Online",
+        brochureUrl: "",
+        isPublished: false,
     });
 
     useEffect(() => {
@@ -58,7 +68,17 @@ export default function InstitutionProfile() {
                         contactNumber: data.contactNumber || "",
                         address: data.address || "",
                         description: data.description || "",
-                        logo: data.logo || ""
+                        logo: data.logo || "",
+                        website: data.website || "",
+                        admissionDeadline: data.admissionDeadline || "",
+                        placementDetails: data.placementDetails || "",
+                        certifications: data.certifications || "",
+                        accreditation: data.accreditation || "",
+                        careerOpportunities: data.careerOpportunities || "",
+                        whatYouLearn: data.whatYouLearn || "",
+                        mode: data.mode || "Online",
+                        brochureUrl: data.brochureUrl || "",
+                        isPublished: data.isPublished || false,
                     });
                 }
             } catch (error) {
@@ -146,7 +166,7 @@ export default function InstitutionProfile() {
                                 <div className="h-28 w-28 rounded-2xl bg-white shadow-2xl shadow-primary/5 border-4 border-white overflow-hidden flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
                                     {formData.logo ? (
                                         <Image 
-                                            src={formData.logo.startsWith('http') ? formData.logo : `${process.env.NEXT_PUBLIC_API_URL}${formData.logo}`} 
+                                            src={formData.logo} 
                                             alt="Logo" 
                                             fill 
                                             className="object-cover"
@@ -263,10 +283,91 @@ export default function InstitutionProfile() {
                     </motion.div>
                 </div>
 
-                <motion.div 
-                    variants={scaleIn} 
-                    initial="initial" 
-                    animate="animate" 
+                {/* Extended Profile Fields */}
+                <motion.div variants={fadeInUp} initial="initial" animate="animate" transition={{ delay: 0.3 }}>
+                    <Card className="border border-slate-200/60 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.05)] bg-white/80 backdrop-blur-xl rounded-[2.5rem]">
+                        <CardHeader className="px-8 pt-8">
+                            <CardTitle className="text-sm font-black text-slate-900 uppercase tracking-widest">Programme & Admissions Details</CardTitle>
+                            <CardDescription className="text-xs text-slate-400 mt-1">These fields appear on your public institution listing page.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="px-8 pb-8 space-y-5">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Website URL</Label>
+                                    <Input value={formData.website} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, website: e.target.value }))}
+                                        placeholder="https://yourinstitute.com"
+                                        className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Admission Deadline</Label>
+                                    <Input value={formData.admissionDeadline} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, admissionDeadline: e.target.value }))}
+                                        placeholder="e.g. 30th June 2026 or Rolling"
+                                        className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Mode of Learning</Label>
+                                    <select value={formData.mode} onChange={(e) => setFormData(p => ({ ...p, mode: e.target.value }))}
+                                        className="w-full h-10 bg-slate-50/50 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 px-3 focus:outline-none focus:border-primary/30">
+                                        <option value="Online">Online</option>
+                                        <option value="Offline">Offline</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                    </select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Brochure URL (PDF link)</Label>
+                                    <Input value={formData.brochureUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, brochureUrl: e.target.value }))}
+                                        placeholder="https://... or upload link"
+                                        className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Accreditation</Label>
+                                    <Input value={formData.accreditation} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, accreditation: e.target.value }))}
+                                        placeholder="e.g. NAAC A+, UGC Recognized"
+                                        className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Certifications Offered</Label>
+                                    <Input value={formData.certifications} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, certifications: e.target.value }))}
+                                        placeholder="e.g. Google, AWS, IBM certifications"
+                                        className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                            </div>
+                            <div className="space-y-2">
+                                <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">What Students Will Learn (one per line)</Label>
+                                <Textarea value={formData.whatYouLearn} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData(p => ({ ...p, whatYouLearn: e.target.value }))}
+                                    placeholder={"Industry-ready skills\nLive project experience\nPlacement assistance"}
+                                    className="min-h-[80px] bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600 leading-relaxed" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Career Opportunities (one per line)</Label>
+                                <Textarea value={formData.careerOpportunities} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData(p => ({ ...p, careerOpportunities: e.target.value }))}
+                                    placeholder={"Software Engineer\nData Analyst\nProduct Manager"}
+                                    className="min-h-[80px] bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600 leading-relaxed" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Placement & Support Details</Label>
+                                <Textarea value={formData.placementDetails} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData(p => ({ ...p, placementDetails: e.target.value }))}
+                                    placeholder="Describe placement assistance, average packages, top recruiters..."
+                                    className="min-h-[80px] bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600 leading-relaxed" />
+                            </div>
+                            <div className="flex items-center justify-between p-4 rounded-2xl bg-primary/5 border border-primary/10">
+                                <div>
+                                    <p className="text-sm font-black text-slate-900">Publish Profile</p>
+                                    <p className="text-xs text-slate-400 mt-0.5">Make your institution visible on the public listing page</p>
+                                </div>
+                                <button type="button" onClick={() => setFormData(p => ({ ...p, isPublished: !p.isPublished }))}
+                                    className={`relative w-12 h-6 rounded-full transition-all ${formData.isPublished ? "bg-primary" : "bg-slate-200"}`}>
+                                    <span className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${formData.isPublished ? "translate-x-6" : "translate-x-0"}`} />
+                                </button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </motion.div>
+
+                <motion.div
+                    variants={scaleIn}
+                    initial="initial"
+                    animate="animate"
                     className="flex justify-center pt-4"
                 >
                     <Button 
