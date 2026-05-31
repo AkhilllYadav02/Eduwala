@@ -26,6 +26,7 @@ import { TestimonialModule } from './testimonial/testimonial.module';
 import { CourseInquiryModule } from './course-inquiry/course-inquiry.module';
 import { InstitutionModule } from './institution/institution.module';
 import { LeadModule } from './lead/lead.module';
+import { CounsellingPopupModule } from './counselling-popup/counselling-popup.module';
 import { ConfigModule } from '@nestjs/config';
 import { MailerModule } from './mailer/mailer.module';
 import { NewsletterModule } from './newsletter/newsletter.module';
@@ -74,6 +75,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
     CourseInquiryModule,
     InstitutionModule,
     LeadModule,
+    CounsellingPopupModule,
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'public'),
       serveRoot: '/',
