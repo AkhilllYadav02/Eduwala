@@ -168,28 +168,32 @@ export default function InstitutionCourses() {
                                         <Badge variant="outline" className="border-primary/10 bg-primary/5 text-primary text-[8px] font-black uppercase tracking-widest py-0.5 px-2 rounded-lg">
                                             {course.category || "General"}
                                         </Badge>
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-300 hover:text-slate-900 hover:bg-slate-100 rounded-full">
-                                                    <MoreVertical size={14} />
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end" className="bg-white border-slate-100 rounded-xl shadow-2xl min-w-[160px] p-1.5 z-50">
-                                                <DropdownMenuItem onClick={() => {
-                                                    setEditingCourse(course);
-                                                    setIsFormOpen(true);
-                                                }} className="gap-2.5 cursor-pointer rounded-lg text-xs font-bold text-slate-500 focus:bg-primary/5 focus:text-primary py-2 px-3">
-                                                    <Edit2 size={13} className="text-primary" /> Edit Course
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem className="gap-2.5 cursor-pointer rounded-lg text-xs font-bold text-slate-500 focus:bg-primary/5 focus:text-primary py-2 px-3">
-                                                    <ExternalLink size={13} className="text-accent" /> View Analytics
-                                                </DropdownMenuItem>
-                                                <div className="h-px bg-slate-50 my-1 mx-1" />
-                                                <DropdownMenuItem onClick={() => handleDelete(course.id)} className="gap-2.5 cursor-pointer rounded-lg text-xs font-bold text-red-400 focus:bg-red-50 focus:text-red-500 py-2 px-3">
-                                                    <Trash2 size={13} /> Delete Course
-                                                </DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
+                                        <div className="flex items-center gap-1">
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="h-7 px-3 text-primary hover:bg-primary/10 rounded-lg text-[10px] font-black uppercase tracking-wider gap-1.5"
+                                                onClick={() => { setEditingCourse(course); setIsFormOpen(true); }}
+                                            >
+                                                <Edit2 size={12} /> Edit
+                                            </Button>
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                    <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-300 hover:text-slate-900 hover:bg-slate-100 rounded-full">
+                                                        <MoreVertical size={14} />
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end" className="bg-white border-slate-100 rounded-xl shadow-2xl min-w-[160px] p-1.5 z-50">
+                                                    <DropdownMenuItem className="gap-2.5 cursor-pointer rounded-lg text-xs font-bold text-slate-500 focus:bg-primary/5 focus:text-primary py-2 px-3">
+                                                        <ExternalLink size={13} className="text-accent" /> View Analytics
+                                                    </DropdownMenuItem>
+                                                    <div className="h-px bg-slate-50 my-1 mx-1" />
+                                                    <DropdownMenuItem onClick={() => handleDelete(course.id)} className="gap-2.5 cursor-pointer rounded-lg text-xs font-bold text-red-400 focus:bg-red-50 focus:text-red-500 py-2 px-3">
+                                                        <Trash2 size={13} /> Delete Course
+                                                    </DropdownMenuItem>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                        </div>
                                     </div>
                                     
                                     <div className="space-y-1">
