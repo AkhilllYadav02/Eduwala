@@ -35,7 +35,10 @@ export class CourseService {
     return this.prisma.course.findUnique({
       where: { id },
       include: {
-        modules: { include: { videos: true } },
+        modules: {
+          include: { videos: true },
+          orderBy: { orderNumber: 'asc' },
+        },
         institution: {
           select: { name: true, image: true, institutionProfile: true },
         },
@@ -127,6 +130,18 @@ export class CourseService {
 
   async deleteModule(moduleId: string) {
     return this.prisma.module.delete({ where: { id: moduleId } });
+  }
+
+  async reorderModules(courseId: string, items: { id: string; orderNumber: number }[]) {
+    await this.prisma.$transaction(
+      items.map(({ id, orderNumber }) =>
+        this.prisma.module.update({
+          where: { id, courseId },
+          data: { orderNumber },
+        }),
+      ),
+    );
+    return this.getModules(courseId);
   }
 
   async getAnalytics() {

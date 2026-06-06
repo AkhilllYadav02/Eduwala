@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { studentService } from "@/services/student.service";
@@ -20,7 +20,7 @@ import { toast } from "sonner";
 
 function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
     // Google Drive
-    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
     if (driveMatch) {
         return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
     }
@@ -34,10 +34,76 @@ function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string
 
 function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEnded?: () => void }) {
     const embed = resolveVideoEmbed(url);
+    const firedRef = useRef(false);
+
+    // Reset fired flag when the video URL changes
+    useEffect(() => {
+        firedRef.current = false;
+    }, [url]);
+
+    const triggerOnce = useCallback(() => {
+        if (firedRef.current) return;
+        firedRef.current = true;
+        onEnded?.();
+    }, [onEnded]);
+
+    // ── YouTube: postMessage API ──────────────────────────────────────────────
+    useEffect(() => {
+        if (embed.type !== "iframe" || !embed.src.includes("youtube.com")) return;
+        const handleMessage = (event: MessageEvent) => {
+            if (typeof event.data !== "string") return;
+            try {
+                const data = JSON.parse(event.data);
+                if (data.event === "onStateChange" && data.info === 0) triggerOnce();
+            } catch { /* ignore */ }
+        };
+        window.addEventListener("message", handleMessage);
+        return () => window.removeEventListener("message", handleMessage);
+    }, [embed.src, embed.type, triggerOnce]);
+
+    // ── Google Drive / generic iframe: focus-time tracking ───────────────────
+    // When the user clicks into the iframe, window loses focus. We count that
+    // elapsed time. Once accumulated time ≥ COMPLETION_THRESHOLD_MS we fire.
+    const COMPLETION_THRESHOLD_MS = 4 * 60 * 1000; // 4 minutes default
+    const watchTimeRef = useRef(0);
+    const focusStartRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        if (embed.type !== "iframe" || embed.src.includes("youtube.com")) return;
+
+        const onBlur = () => { focusStartRef.current = Date.now(); };
+        const onFocus = () => {
+            if (focusStartRef.current !== null) {
+                watchTimeRef.current += Date.now() - focusStartRef.current;
+                focusStartRef.current = null;
+                if (watchTimeRef.current >= COMPLETION_THRESHOLD_MS) triggerOnce();
+            }
+        };
+
+        window.addEventListener("blur", onBlur);
+        window.addEventListener("focus", onFocus);
+        return () => {
+            window.removeEventListener("blur", onBlur);
+            window.removeEventListener("focus", onFocus);
+        };
+    }, [embed.src, embed.type, triggerOnce]);
+
+    // Reset watch-time counter when URL changes
+    useEffect(() => {
+        watchTimeRef.current = 0;
+        focusStartRef.current = null;
+    }, [url]);
+
     if (embed.type === "iframe") {
+        let iframeSrc = embed.src;
+        if (iframeSrc.includes("youtube.com/embed")) {
+            const sep = iframeSrc.includes("?") ? "&" : "?";
+            const origin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
+            iframeSrc = `${iframeSrc}${sep}enablejsapi=1&origin=${origin}`;
+        }
         return (
             <iframe
-                src={embed.src}
+                src={iframeSrc}
                 className="w-full h-full"
                 allowFullScreen
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -45,6 +111,14 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
             />
         );
     }
+
+    // ── Native video: onTimeUpdate (90%) + onEnded ───────────────────────────
+    const handleProgress = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+        const v = e.currentTarget;
+        if (!v.duration || v.duration === Infinity) return;
+        if (v.currentTime / v.duration >= 0.9) triggerOnce();
+    };
+
     return (
         <video
             key={url}
@@ -53,7 +127,8 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
             className="w-full h-full"
             controlsList="nodownload"
             onContextMenu={(e) => e.preventDefault()}
-            onEnded={onEnded}
+            onTimeUpdate={handleProgress}
+            onEnded={triggerOnce}
         >
             Your browser does not support the video tag.
         </video>
@@ -213,8 +288,20 @@ export default function CoursePlayerPage() {
 
     // Video navigation
     const [selectedVideo, setSelectedVideo] = useState<IVideo | null>(null);
+    const [streamUrl, setStreamUrl] = useState<string | null>(null);
     const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
     const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
+
+    useEffect(() => {
+        if (!selectedVideo) { setStreamUrl(null); return; }
+        if (selectedVideo.url.startsWith('/courses/')) {
+            adminService.getVideoStreamUrl(selectedVideo.id)
+                .then(({ url }) => setStreamUrl(url))
+                .catch(() => setStreamUrl(selectedVideo.url));
+        } else {
+            setStreamUrl(selectedVideo.url);
+        }
+    }, [selectedVideo]);
 
     // Module completion
     const [completedModuleIds, setCompletedModuleIds] = useState<string[]>([]);
@@ -303,20 +390,21 @@ export default function CoursePlayerPage() {
         const videos = mod.videos ?? [];
         const isLastVideoInModule = selectedVideo && videos[videos.length - 1]?.id === selectedVideo.id;
 
+        // Auto-mark module complete when its last video finishes
         if (isLastVideoInModule && !completedModuleIds.includes(selectedModuleId)) {
             handleMarkModuleComplete(selectedModuleId);
-        } else {
-            // Auto-advance to next video within visible modules
-            const allVids = visibleModules.flatMap((m) => m.videos ?? []);
-            const idx = allVids.findIndex((v) => v.id === selectedVideo?.id);
-            if (idx >= 0 && idx < allVids.length - 1) {
-                const next = allVids[idx + 1];
-                const nextMod = visibleModules.find((m) => m.videos?.some((v) => v.id === next.id));
-                if (nextMod) {
-                    setSelectedVideo(next);
-                    setSelectedModuleId(nextMod.id);
-                    setExpandedModules((prev) => new Set([...prev, nextMod.id]));
-                }
+        }
+
+        // Always advance to the next video regardless of module boundary
+        const allVids = visibleModules.flatMap((m) => m.videos ?? []);
+        const idx = allVids.findIndex((v) => v.id === selectedVideo?.id);
+        if (idx >= 0 && idx < allVids.length - 1) {
+            const next = allVids[idx + 1];
+            const nextMod = visibleModules.find((m) => m.videos?.some((v) => v.id === next.id));
+            if (nextMod) {
+                setSelectedVideo(next);
+                setSelectedModuleId(nextMod.id);
+                setExpandedModules((prev) => new Set([...prev, nextMod.id]));
             }
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -432,9 +520,9 @@ export default function CoursePlayerPage() {
                     <div className="max-w-5xl mx-auto space-y-6">
                         {/* Video Player */}
                         <div className="aspect-video bg-slate-900 rounded-[32px] md:rounded-[48px] overflow-hidden shadow-2xl shadow-blue-900/10 border-8 border-white relative">
-                            {selectedVideo ? (
+                            {selectedVideo && streamUrl ? (
                                 <VideoPlayer
-                                    url={selectedVideo.url}
+                                    url={streamUrl}
                                     title={selectedVideo.title}
                                     onEnded={handleVideoEnded}
                                 />

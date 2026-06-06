@@ -172,12 +172,12 @@ export default function VideoLibraryPage() {
         }
 
         try {
-            const result = await adminService.uploadVideo(file, (pct) => {
+            const result = await adminService.uploadToBunny(file, (pct) => {
                 setUploadProgress(pct);
             });
             setUploadedUrl(result.url);
             setUploadState("done");
-            toast.success("Video uploaded to Cloudinary");
+            toast.success("Video uploaded to Bunny CDN — access-controlled");
         } catch {
             setUploadState("error");
             toast.error("Upload failed. Please try again.");
@@ -275,7 +275,7 @@ export default function VideoLibraryPage() {
                         <DialogHeader>
                             <DialogTitle>Upload New Video</DialogTitle>
                             <DialogDescription>
-                                Upload a video to Cloudinary and associate it with a course module.
+                                Upload a video to Bunny CDN (access-controlled) or paste an existing link.
                             </DialogDescription>
                         </DialogHeader>
 
@@ -334,7 +334,7 @@ export default function VideoLibraryPage() {
                                             </div>
                                             <div className="text-center">
                                                 <p className="text-sm font-semibold text-gray-600 group-hover:text-primary transition-colors">Click to choose a video</p>
-                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — max 100MB (Cloudinary free)</p>
+                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — max 600MB · Stored on Bunny CDN</p>
                                             </div>
                                         </button>
                                     )}
@@ -357,7 +357,7 @@ export default function VideoLibraryPage() {
                                                     style={{ width: `${uploadProgress}%` }}
                                                 />
                                             </div>
-                                            <p className="text-xs text-gray-400">Uploading to Cloudinary…</p>
+                                            <p className="text-xs text-gray-400">Uploading to Bunny CDN…</p>
                                         </div>
                                     )}
 

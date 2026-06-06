@@ -16,11 +16,12 @@ interface VideoUploadProps {
     className?: string;
 }
 
-function detectSource(url: string): "gdrive" | "youtube" | "cloudinary" | "other" {
+function detectSource(url: string): "gdrive" | "youtube" | "cloudinary" | "bunny" | "other" {
     if (!url) return "other";
     if (url.includes("drive.google.com")) return "gdrive";
     if (url.includes("youtube.com") || url.includes("youtu.be")) return "youtube";
     if (url.includes("cloudinary.com")) return "cloudinary";
+    if (url.startsWith("/courses/")) return "bunny";
     return "other";
 }
 
@@ -36,6 +37,7 @@ const SOURCE_LABELS: Record<string, { label: string; color: string }> = {
     gdrive:     { label: "Google Drive", color: "text-blue-600 bg-blue-50 border-blue-200" },
     youtube:    { label: "YouTube",      color: "text-red-600 bg-red-50 border-red-200" },
     cloudinary: { label: "Cloudinary",   color: "text-indigo-600 bg-indigo-50 border-indigo-200" },
+    bunny:      { label: "Bunny CDN",    color: "text-orange-600 bg-orange-50 border-orange-200" },
     other:      { label: "Direct URL",   color: "text-slate-600 bg-slate-50 border-slate-200" },
 };
 
@@ -67,12 +69,14 @@ export function VideoUpload({
         }
         setIsUploading(true);
         try {
-            const result = await adminService.uploadVideo(file);
+            const result = await adminService.uploadToBunny(file, (pct) => {
+                // future: expose progress
+            });
             onChange(result.url);
-            toast.success("Video uploaded to Cloudinary");
+            toast.success("Video uploaded to Bunny CDN — access-controlled");
             setTab("link");
         } catch {
-            toast.error("Upload failed. Try pasting a Google Drive link instead.");
+            toast.error("Upload failed. Try pasting a link instead.");
         } finally {
             setIsUploading(false);
             if (fileInputRef.current) fileInputRef.current.value = "";
@@ -146,13 +150,13 @@ export function VideoUpload({
                         {isUploading ? (
                             <>
                                 <Loader2 className="w-5 h-5 animate-spin" />
-                                <span className="text-xs font-bold">Uploading to Cloudinary...</span>
+                                <span className="text-xs font-bold">Uploading to Bunny CDN...</span>
                             </>
                         ) : (
                             <>
                                 <Upload className="w-5 h-5" />
                                 <span className="text-xs font-bold">Click to upload video</span>
-                                <span className="text-[10px]">Max 100MB for Cloudinary free plan</span>
+                                <span className="text-[10px]">Stored securely on Bunny CDN — max 600MB</span>
                             </>
                         )}
                     </button>
