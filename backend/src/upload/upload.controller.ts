@@ -10,13 +10,17 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { IntegrationsService } from '../integrations/integrations.service';
+import { BunnyService } from '../bunny/bunny.service';
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
 import { Readable } from 'stream';
 
 @Controller('upload')
 @UseGuards(JwtAuthGuard)
 export class UploadController {
-  constructor(private readonly integrationsService: IntegrationsService) {}
+  constructor(
+    private readonly integrationsService: IntegrationsService,
+    private readonly bunnyService: BunnyService,
+  ) {}
 
   private async uploadBufferToCloudinary(
     file: Express.Multer.File,
@@ -78,5 +82,27 @@ export class UploadController {
   async uploadVideo(@UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('No file uploaded');
     return this.uploadBufferToCloudinary(file, 'video');
+  }
+
+  @Post('bunny-video')
+  @UseInterceptors(FileInterceptor('video'))
+  async uploadBunnyVideo(@UploadedFile() file: Express.Multer.File) {
+    if (!file) throw new BadRequestException('No file uploaded');
+    if (!file.mimetype.startsWith('video/')) {
+      throw new BadRequestException('Only video files are allowed');
+    }
+
+    const filePath = await this.bunnyService.uploadFile(
+      file.buffer,
+      file.originalname,
+      file.mimetype,
+    );
+
+    return {
+      url: filePath,
+      filename: filePath,
+      mimetype: file.mimetype,
+      size: file.size,
+    };
   }
 }

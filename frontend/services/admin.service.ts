@@ -321,6 +321,11 @@ const adminService = {
         return response.data;
     },
 
+    reorderModules: async (courseId: string, items: { id: string; orderNumber: number }[]) => {
+        const response = await api.patch(`/course/${courseId}/modules/reorder`, { items });
+        return response.data;
+    },
+
     updateModule: async (courseId: string, moduleId: string, data: { title?: string; isLocked?: boolean; orderNumber?: number }) => {
         const response = await api.patch(`/course/${courseId}/modules/${moduleId}`, data);
         return response.data;
@@ -493,6 +498,25 @@ const adminService = {
                 }
             },
         });
+        return response.data;
+    },
+
+    uploadToBunny: async (file: File, onProgress?: (percent: number) => void) => {
+        const formData = new FormData();
+        formData.append('video', file);
+        const response = await api.post('/upload/bunny-video', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            onUploadProgress: (evt) => {
+                if (onProgress && evt.total) {
+                    onProgress(Math.round((evt.loaded * 100) / evt.total));
+                }
+            },
+        });
+        return response.data;
+    },
+
+    getVideoStreamUrl: async (videoId: string): Promise<{ url: string }> => {
+        const response = await api.get(`/video-library/${videoId}/url`);
         return response.data;
     },
 

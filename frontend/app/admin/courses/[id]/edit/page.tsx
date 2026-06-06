@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import adminService from "@/services/admin.service";
-import { ArrowLeft, Loader2, Settings, MessageSquare, Layers, Plus, Trash2, Video, Lock, Unlock } from "lucide-react";
+import { ArrowLeft, Loader2, Settings, MessageSquare, Layers, Plus, Trash2, Video, Lock, Unlock, Pencil, Check, X, ChevronUp, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -28,10 +28,12 @@ function ModulesTab({ courseId }: { courseId: string }) {
     const [isAdding, setIsAdding] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [togglingId, setTogglingId] = useState<string | null>(null);
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [editTitle, setEditTitle] = useState("");
+    const [savingEditId, setSavingEditId] = useState<string | null>(null);
+    const [isReordering, setIsReordering] = useState(false);
 
-    useEffect(() => {
-        fetchModules();
-    }, [courseId]);
+    useEffect(() => { fetchModules(); }, [courseId]);
 
     const fetchModules = async () => {
         setIsLoading(true);
@@ -69,7 +71,7 @@ function ModulesTab({ courseId }: { courseId: string }) {
             setModules((prev) => prev.map((m) => (m.id === mod.id ? { ...m, isLocked: updated.isLocked } : m)));
             toast.success(updated.isLocked ? "Module locked" : "Module unlocked");
         } catch {
-            toast.error("Failed to update module lock state");
+            toast.error("Failed to update module");
         } finally {
             setTogglingId(null);
         }
@@ -93,16 +95,59 @@ function ModulesTab({ courseId }: { courseId: string }) {
         }
     };
 
+    const startEdit = (mod: Module) => {
+        setEditingId(mod.id);
+        setEditTitle(mod.title);
+    };
+
+    const cancelEdit = () => {
+        setEditingId(null);
+        setEditTitle("");
+    };
+
+    const saveEdit = async (moduleId: string) => {
+        const title = editTitle.trim();
+        if (!title) return;
+        setSavingEditId(moduleId);
+        try {
+            const updated = await adminService.updateModule(courseId, moduleId, { title });
+            setModules((prev) => prev.map((m) => (m.id === moduleId ? { ...m, title: updated.title } : m)));
+            setEditingId(null);
+            toast.success("Module renamed");
+        } catch {
+            toast.error("Failed to rename module");
+        } finally {
+            setSavingEditId(null);
+        }
+    };
+
+    const moveModule = async (idx: number, direction: "up" | "down") => {
+        const swapIdx = direction === "up" ? idx - 1 : idx + 1;
+        if (swapIdx < 0 || swapIdx >= modules.length) return;
+
+        const reordered = [...modules];
+        [reordered[idx], reordered[swapIdx]] = [reordered[swapIdx], reordered[idx]];
+        const withOrder = reordered.map((m, i) => ({ ...m, orderNumber: i }));
+        setModules(withOrder);
+
+        setIsReordering(true);
+        try {
+            await adminService.reorderModules(courseId, withOrder.map((m) => ({ id: m.id, orderNumber: m.orderNumber })));
+        } catch {
+            toast.error("Failed to save order");
+            fetchModules(); // revert
+        } finally {
+            setIsReordering(false);
+        }
+    };
+
     return (
         <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                 <h2 className="text-lg font-bold text-[#0F172A] mb-1">Course Modules</h2>
                 <p className="text-sm text-muted-foreground mb-6">
-                    Modules are chapters of your course. Use the lock toggle to control sequential access — locked modules require students to complete the previous module first. Add videos from{" "}
-                    <Link href="/admin/videos" className="text-primary underline underline-offset-2">
-                        Library Assets
-                    </Link>
-                    .
+                    Modules are chapters of your course. Use ↑↓ to reorder, the pencil to rename, and the lock toggle to control sequential access. Add videos from{" "}
+                    <Link href="/admin/videos" className="text-primary underline underline-offset-2">Library Assets</Link>.
                 </p>
 
                 {/* Add module form */}
@@ -136,55 +181,124 @@ function ModulesTab({ courseId }: { courseId: string }) {
                         {modules.map((mod, idx) => (
                             <div
                                 key={mod.id}
-                                className="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-100 bg-gray-50 group"
+                                className="flex items-center justify-between gap-3 p-4 rounded-xl border border-gray-100 bg-gray-50 group"
                             >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xs font-black shrink-0">
-                                        {idx + 1}
-                                    </div>
-                                    <div className="min-w-0">
+                                {/* Reorder arrows */}
+                                <div className="flex flex-col gap-0.5 shrink-0">
+                                    <button
+                                        type="button"
+                                        onClick={() => moveModule(idx, "up")}
+                                        disabled={idx === 0 || isReordering}
+                                        className="h-5 w-5 rounded flex items-center justify-center text-gray-300 hover:text-primary hover:bg-primary/10 disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
+                                    >
+                                        <ChevronUp className="h-3.5 w-3.5" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => moveModule(idx, "down")}
+                                        disabled={idx === modules.length - 1 || isReordering}
+                                        className="h-5 w-5 rounded flex items-center justify-center text-gray-300 hover:text-primary hover:bg-primary/10 disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
+                                    >
+                                        <ChevronDown className="h-3.5 w-3.5" />
+                                    </button>
+                                </div>
+
+                                {/* Order number badge */}
+                                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xs font-black shrink-0">
+                                    {idx + 1}
+                                </div>
+
+                                {/* Title / inline edit */}
+                                <div className="flex-1 min-w-0">
+                                    {editingId === mod.id ? (
+                                        <div className="flex items-center gap-2">
+                                            <Input
+                                                value={editTitle}
+                                                onChange={(e) => setEditTitle(e.target.value)}
+                                                className="h-8 text-sm"
+                                                autoFocus
+                                                onKeyDown={(e) => {
+                                                    if (e.key === "Enter") saveEdit(mod.id);
+                                                    if (e.key === "Escape") cancelEdit();
+                                                }}
+                                            />
+                                            <Button
+                                                type="button"
+                                                size="icon"
+                                                variant="ghost"
+                                                className="h-8 w-8 text-green-600 hover:bg-green-50 shrink-0"
+                                                onClick={() => saveEdit(mod.id)}
+                                                disabled={savingEditId === mod.id}
+                                            >
+                                                {savingEditId === mod.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                                            </Button>
+                                            <Button
+                                                type="button"
+                                                size="icon"
+                                                variant="ghost"
+                                                className="h-8 w-8 text-gray-400 hover:bg-gray-100 shrink-0"
+                                                onClick={cancelEdit}
+                                            >
+                                                <X className="h-3.5 w-3.5" />
+                                            </Button>
+                                        </div>
+                                    ) : (
                                         <span className="font-semibold text-[#0F172A] text-sm truncate block">{mod.title}</span>
-                                        <span className="text-[10px] text-muted-foreground">Order #{mod.orderNumber ?? idx}</span>
+                                    )}
+                                </div>
+
+                                {/* Actions */}
+                                {editingId !== mod.id && (
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        <Badge variant="secondary" className="gap-1 text-xs">
+                                            <Video className="h-3 w-3" />
+                                            {mod._count.videos} video{mod._count.videos !== 1 ? "s" : ""}
+                                        </Badge>
+
+                                        {/* Edit */}
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-8 w-8 text-gray-400 hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                                            onClick={() => startEdit(mod)}
+                                            title="Rename module"
+                                        >
+                                            <Pencil className="h-3.5 w-3.5" />
+                                        </Button>
+
+                                        {/* Lock/Unlock */}
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => handleToggleLock(mod)}
+                                            disabled={togglingId === mod.id}
+                                            className={`h-8 px-3 gap-1.5 text-xs font-semibold transition-colors ${
+                                                mod.isLocked
+                                                    ? "border-orange-200 text-orange-600 bg-orange-50 hover:bg-orange-100"
+                                                    : "border-green-200 text-green-600 bg-green-50 hover:bg-green-100"
+                                            }`}
+                                        >
+                                            {togglingId === mod.id ? (
+                                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                            ) : mod.isLocked ? (
+                                                <><Lock className="h-3.5 w-3.5" />Locked</>
+                                            ) : (
+                                                <><Unlock className="h-3.5 w-3.5" />Unlocked</>
+                                            )}
+                                        </Button>
+
+                                        {/* Delete */}
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-8 w-8 text-red-400 hover:text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
+                                            onClick={() => handleDelete(mod.id, mod._count.videos)}
+                                            disabled={deletingId === mod.id}
+                                        >
+                                            {deletingId === mod.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                                        </Button>
                                     </div>
-                                </div>
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <Badge variant="secondary" className="gap-1 text-xs">
-                                        <Video className="h-3 w-3" />
-                                        {mod._count.videos} video{mod._count.videos !== 1 ? "s" : ""}
-                                    </Badge>
-                                    {/* Lock/Unlock toggle */}
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={() => handleToggleLock(mod)}
-                                        disabled={togglingId === mod.id}
-                                        title={mod.isLocked ? "Click to unlock" : "Click to lock"}
-                                        className={`h-8 px-3 gap-1.5 text-xs font-semibold transition-colors ${
-                                            mod.isLocked
-                                                ? "border-orange-200 text-orange-600 bg-orange-50 hover:bg-orange-100"
-                                                : "border-green-200 text-green-600 bg-green-50 hover:bg-green-100"
-                                        }`}
-                                    >
-                                        {togglingId === mod.id ? (
-                                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                        ) : mod.isLocked ? (
-                                            <><Lock className="h-3.5 w-3.5" />Locked</>
-                                        ) : (
-                                            <><Unlock className="h-3.5 w-3.5" />Unlocked</>
-                                        )}
-                                    </Button>
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="h-8 w-8 text-red-400 hover:text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
-                                        onClick={() => handleDelete(mod.id, mod._count.videos)}
-                                        disabled={deletingId === mod.id}
-                                    >
-                                        {deletingId === mod.id
-                                            ? <Loader2 className="h-4 w-4 animate-spin" />
-                                            : <Trash2 className="h-4 w-4" />}
-                                    </Button>
-                                </div>
+                                )}
                             </div>
                         ))}
                     </div>

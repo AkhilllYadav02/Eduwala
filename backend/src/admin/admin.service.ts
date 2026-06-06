@@ -263,18 +263,22 @@ export class AdminService {
   }
 
   async deleteUser(id: string) {
-    return this.prisma.user.delete({
-      where: { id },
+    // Nullify institution-owned courses before deleting to avoid FK constraint
+    await this.prisma.course.updateMany({
+      where: { institutionId: id },
+      data: { institutionId: null },
     });
+    return this.prisma.user.delete({ where: { id } });
   }
 
   async deleteBulkUsers(ids: string[]) {
+    // Nullify institution-owned courses for all users being deleted
+    await this.prisma.course.updateMany({
+      where: { institutionId: { in: ids } },
+      data: { institutionId: null },
+    });
     return this.prisma.user.deleteMany({
-      where: {
-        id: {
-          in: ids,
-        },
-      },
+      where: { id: { in: ids } },
     });
   }
 

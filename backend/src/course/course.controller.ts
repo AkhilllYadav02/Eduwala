@@ -11,6 +11,7 @@ import {
   Request,
 } from '@nestjs/common';
 import { CourseService } from './course.service';
+import { BunnyService } from '../bunny/bunny.service';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -31,6 +32,7 @@ export class CourseController {
   constructor(
     private readonly courseService: CourseService,
     private readonly auditLogService: AuditLogService,
+    private readonly bunnyService: BunnyService,
   ) {}
 
   @Post()
@@ -97,8 +99,25 @@ export class CourseController {
 
   @Public()
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.courseService.findOne(id);
+  async findOne(@Param('id') id: string) {
+    const course = await this.courseService.findOne(id);
+    if (!course) return null;
+
+    // For public view: null out non-preview URLs, sign preview Bunny URLs
+    return {
+      ...course,
+      modules: course.modules.map((mod: any) => ({
+        ...mod,
+        videos: mod.videos.map((video: any) => ({
+          ...video,
+          url: video.isPreview
+            ? (this.bunnyService.isBunnyPath(video.url)
+                ? this.bunnyService.generateSignedUrl(video.url)
+                : video.url)
+            : null,
+        })),
+      })),
+    };
   }
 
   @Patch(':id')
@@ -161,6 +180,15 @@ export class CourseController {
     @Body() body: { title: string },
   ) {
     return this.courseService.createModule(courseId, body.title);
+  }
+
+  @Patch(':courseId/modules/reorder')
+  @RequirePermissions('manage:courses')
+  reorderModules(
+    @Param('courseId') courseId: string,
+    @Body() body: { items: { id: string; orderNumber: number }[] },
+  ) {
+    return this.courseService.reorderModules(courseId, body.items);
   }
 
   @Patch(':courseId/modules/:moduleId')

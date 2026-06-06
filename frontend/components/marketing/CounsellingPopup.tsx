@@ -120,9 +120,9 @@ export function CounsellingPopup() {
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent
                 className="p-0 border-none shadow-2xl overflow-hidden
-                           w-full max-w-md mx-4
+                           w-[calc(100vw-2rem)] max-w-md
                            sm:rounded-[2rem] rounded-[1.5rem]
-                           bg-white
+                           bg-white max-h-[90dvh] overflow-y-auto
                            [&>button]:z-20 [&>button]:text-white/80 [&>button]:hover:text-white [&>button]:top-3 [&>button]:right-3"
             >
                 {step === "success" ? (
@@ -157,7 +157,7 @@ function FormView({
     return (
         <>
             {/* Hero section */}
-            <div className="relative bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 px-8 pt-10 pb-8 overflow-hidden">
+            <div className="relative bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 px-5 sm:px-8 pt-8 pb-6 overflow-hidden">
                 <div className="absolute inset-0 opacity-10"
                     style={{ backgroundImage: "radial-gradient(circle at 70% 20%, white 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
                 <div className="relative">
@@ -175,7 +175,7 @@ function FormView({
             </div>
 
             {/* Form */}
-            <form onSubmit={onSubmit} className="px-8 py-6 space-y-4">
+            <form onSubmit={onSubmit} className="px-5 sm:px-8 py-5 space-y-4">
                 <div className="space-y-1.5">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Name *</Label>
                     <div className="relative">
@@ -190,7 +190,7 @@ function FormView({
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Phone *</Label>
                         <div className="relative">

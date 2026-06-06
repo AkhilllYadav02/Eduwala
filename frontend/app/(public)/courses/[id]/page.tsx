@@ -261,7 +261,7 @@ export default function CourseDetailsPage() {
                 "Unlock new career opportunities and increase your earning potential."
             ],
             curriculum: modules.map((mod: any, idx: number) => ({
-                title: `Section ${idx + 1}: ${mod.title}`,
+                title: mod.title,
                 lessons: (mod.videos || []).map((vid: any) => ({
                     title: vid.title,
                     url: vid.url || "",

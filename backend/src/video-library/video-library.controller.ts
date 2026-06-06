@@ -12,6 +12,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { VideoLibraryService } from './video-library.service';
+import { BunnyService } from '../bunny/bunny.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
@@ -23,7 +24,10 @@ import { CreateVideoDto } from './dto/create-video.dto';
 @Controller('video-library')
 @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
 export class VideoLibraryController {
-  constructor(private readonly videoLibraryService: VideoLibraryService) {}
+  constructor(
+    private readonly videoLibraryService: VideoLibraryService,
+    private readonly bunnyService: BunnyService,
+  ) {}
 
   @Post()
   @RequirePermissions('manage:courses')
@@ -57,7 +61,10 @@ export class VideoLibraryController {
 
     // Admins can always access
     if (userRole === 'ADMIN') {
-      return { url: video.url };
+      const url = this.bunnyService.isBunnyPath(video.url)
+        ? this.bunnyService.generateSignedUrl(video.url)
+        : video.url;
+      return { url };
     }
 
     const courseId = video.module?.course?.id;
@@ -66,7 +73,10 @@ export class VideoLibraryController {
     const isEnrolled = await this.videoLibraryService.isEnrolled(userId, courseId);
     if (!isEnrolled) throw new ForbiddenException('Purchase this course to watch the video');
 
-    return { url: video.url };
+    const url = this.bunnyService.isBunnyPath(video.url)
+      ? this.bunnyService.generateSignedUrl(video.url)
+      : video.url;
+    return { url };
   }
 
   @Patch(':id/preview')

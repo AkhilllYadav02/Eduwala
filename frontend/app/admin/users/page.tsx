@@ -102,16 +102,16 @@ export default function UsersPage() {
     // Selected Users State
     const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
 
-    const handleSelectAll = (checked: boolean) => {
-        if (checked) {
+    const handleSelectAll = (checked: boolean | "indeterminate") => {
+        if (checked === true) {
             setSelectedUsers(filteredUsers.map(u => u.id));
         } else {
             setSelectedUsers([]);
         }
     };
 
-    const handleSelectRow = (userId: string, checked: boolean) => {
-        if (checked) {
+    const handleSelectRow = (userId: string, checked: boolean | "indeterminate") => {
+        if (checked === true) {
             setSelectedUsers(prev => [...prev, userId]);
         } else {
             setSelectedUsers(prev => prev.filter(id => id !== userId));
@@ -120,12 +120,13 @@ export default function UsersPage() {
 
     const handleBulkDelete = async () => {
         if (!confirm(`Are you sure you want to delete ${selectedUsers.length} users? This action cannot be undone.`)) return;
+        const count = selectedUsers.length;
         setIsLoading(true);
         try {
             await adminService.deleteBulkUsers(selectedUsers);
-            toast.success(`${selectedUsers.length} users deleted successfully`);
+            toast.success(`${count} users deleted successfully`);
             setSelectedUsers([]);
-            fetchUsers(currentPage);
+            await fetchUsers(currentPage);
         } catch (error) {
             toast.error("Failed to delete selected users");
             setIsLoading(false);
@@ -427,95 +428,96 @@ export default function UsersPage() {
                         scoreRange={true}
                     />
                 </div>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead className="w-12">
-                                    <Checkbox
-                                        checked={filteredUsers.length > 0 && selectedUsers.length === filteredUsers.length}
-                                        onCheckedChange={handleSelectAll}
-                                        aria-label="Select all"
-                                    />
-                                </TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100" onClick={() => handleSort('name')}>
-                                    <div className="flex items-center gap-2">
-                                        Name <SortIcon columnKey="name" />
-                                    </div>
-                                </TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('email')}>
-                                    <div className="flex items-center gap-2">
-                                        Email <SortIcon columnKey="email" />
-                                    </div>
-                                </TableHead>
-                                <TableHead className="hidden lg:table-cell">Career Goal</TableHead>
-                                <TableHead className="hidden lg:table-cell">Target Exam</TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('enrollmentCount')}>
-                                    <div className="flex items-center gap-2">
-                                        Enrollments <SortIcon columnKey="enrollmentCount" />
-                                    </div>
-                                </TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('testsTaken')}>
+                <CardContent className="p-0">
+                    <div className="overflow-x-auto">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-12">
+                                        <Checkbox
+                                            checked={filteredUsers.length > 0 && selectedUsers.length === filteredUsers.length}
+                                            onCheckedChange={handleSelectAll}
+                                            aria-label="Select all"
+                                        />
+                                    </TableHead>
+                                    <TableHead className="cursor-pointer hover:bg-gray-100" onClick={() => handleSort('name')}>
+                                        <div className="flex items-center gap-2">
+                                            Name <SortIcon columnKey="name" />
+                                        </div>
+                                    </TableHead>
+                                    <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('email')}>
+                                        <div className="flex items-center gap-2">
+                                            Email <SortIcon columnKey="email" />
+                                        </div>
+                                    </TableHead>
+                                    <TableHead className="hidden lg:table-cell">Career Goal</TableHead>
+                                    {/* <TableHead className="hidden lg:table-cell">Target Exam</TableHead> */}
+                                    <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('enrollmentCount')}>
+                                        <div className="flex items-center gap-2">
+                                            Enrollments <SortIcon columnKey="enrollmentCount" />
+                                        </div>
+                                    </TableHead>
+                                    {/* <TableHead className="cursor-pointer hover:bg-gray-100 hidden md:table-cell" onClick={() => handleSort('testsTaken')}>
                                     <div className="flex items-center gap-2">
                                         Tests <SortIcon columnKey="testsTaken" />
                                     </div>
-                                </TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden xl:table-cell" onClick={() => handleSort('totalSpent')}>
+                                </TableHead> */}
+                                    {/* <TableHead className="cursor-pointer hover:bg-gray-100 hidden xl:table-cell" onClick={() => handleSort('totalSpent')}>
                                     <div className="flex items-center gap-2">
                                         Spent <SortIcon columnKey="totalSpent" />
                                     </div>
-                                </TableHead>
-                                <TableHead className="hidden sm:table-cell">Health</TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden lg:table-cell" onClick={() => handleSort('engagementScore')}>
+                                </TableHead> */}
+                                    {/* <TableHead className="hidden sm:table-cell">Health</TableHead> */}
+                                    {/* <TableHead className="cursor-pointer hover:bg-gray-100 hidden lg:table-cell" onClick={() => handleSort('engagementScore')}>
                                     <div className="flex items-center gap-2">
                                         Engagement <SortIcon columnKey="engagementScore" />
                                     </div>
-                                </TableHead>
-                                <TableHead className="hidden lg:table-cell">Last Activity</TableHead>
-                                <TableHead className="hidden xl:table-cell">Streak</TableHead>
-                                <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('role')}>
-                                    <div className="flex items-center gap-2">
-                                        Role <SortIcon columnKey="role" />
-                                    </div>
-                                </TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {isLoading ? (
-                                <>
-                                    {Array.from({ length: pageSize }).map((_, i) => (
-                                        <TableRowSkeleton key={i} />
-                                    ))}
-                                </>
-                            ) : filteredUsers.length === 0 ? (
-                                <TableRow>
-                                    <TableCell colSpan={14} className="text-center h-24 text-muted-foreground">
-                                        No users found.
-                                    </TableCell>
+                                </TableHead> */}
+                                    <TableHead className="hidden lg:table-cell">Last Activity</TableHead>
+                                    {/* <TableHead className="hidden xl:table-cell">Streak</TableHead> */}
+                                    <TableHead className="cursor-pointer hover:bg-gray-100 hidden sm:table-cell" onClick={() => handleSort('role')}>
+                                        <div className="flex items-center gap-2">
+                                            Role <SortIcon columnKey="role" />
+                                        </div>
+                                    </TableHead>
+                                    <TableHead className="text-right sticky right-0 bg-white shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">Actions</TableHead>
                                 </TableRow>
-                            ) : (
-                                getSortedUsers().map((user) => (
-                                    <TableRow key={user.id}>
-                                        <TableCell>
-                                            <Checkbox
-                                                checked={selectedUsers.includes(user.id)}
-                                                onCheckedChange={(checked: boolean) => handleSelectRow(user.id, checked)}
-                                                aria-label={`Select ${user.name}`}
-                                            />
+                            </TableHeader>
+                            <TableBody>
+                                {isLoading ? (
+                                    <>
+                                        {Array.from({ length: pageSize }).map((_, i) => (
+                                            <TableRowSkeleton key={i} />
+                                        ))}
+                                    </>
+                                ) : filteredUsers.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={14} className="text-center h-24 text-muted-foreground">
+                                            No users found.
                                         </TableCell>
-                                        <TableCell className="font-medium">{user.name || "N/A"}</TableCell>
-                                        <TableCell className="text-sm hidden sm:table-cell">{user.email}</TableCell>
-                                        <TableCell className="text-sm hidden lg:table-cell">{user.careerGoal || "-"}</TableCell>
-                                        <TableCell className="text-sm hidden lg:table-cell">{user.targetExam || "-"}</TableCell>
-                                        <TableCell className="text-center hidden md:table-cell">
-                                            <Badge variant="outline">{user.enrollmentCount || 0}</Badge>
-                                        </TableCell>
-                                        <TableCell className="text-center hidden md:table-cell">
+                                    </TableRow>
+                                ) : (
+                                    getSortedUsers().map((user) => (
+                                        <TableRow key={user.id}>
+                                            <TableCell>
+                                                <Checkbox
+                                                    checked={selectedUsers.includes(user.id)}
+                                                    onCheckedChange={(checked: boolean) => handleSelectRow(user.id, checked)}
+                                                    aria-label={`Select ${user.name}`}
+                                                />
+                                            </TableCell>
+                                            <TableCell className="font-medium">{user.name || "N/A"}</TableCell>
+                                            <TableCell className="text-sm hidden sm:table-cell">{user.email}</TableCell>
+                                            <TableCell className="text-sm hidden lg:table-cell">{user.careerGoal || "-"}</TableCell>
+                                            {/* <TableCell className="text-sm hidden lg:table-cell">{user.targetExam || "-"}</TableCell> */}
+                                            <TableCell className="text-center hidden md:table-cell">
+                                                <Badge variant="outline">{user.enrollmentCount || 0}</Badge>
+                                            </TableCell>
+                                            {/* <TableCell className="text-center hidden md:table-cell">
                                             <Badge variant="outline">{user.testsTaken || 0}</Badge>
-                                        </TableCell>
-                                        <TableCell className="font-medium hidden xl:table-cell">₹{(user.totalSpent || 0).toLocaleString()}</TableCell>
-                                        <TableCell className="hidden sm:table-cell">
+                                        </TableCell> */}
+                                            {/* <TableCell className="font-medium hidden xl:table-cell">₹{(user.totalSpent || 0).toLocaleString()}</TableCell> */}
+                                            {/* <TableCell className="hidden sm:table-cell">
                                             <Badge
                                                 variant={
                                                     user.healthStatus === 'ACTIVE' ? 'default' :
@@ -530,8 +532,8 @@ export default function UsersPage() {
                                             >
                                                 {user.healthStatus || 'ACTIVE'}
                                             </Badge>
-                                        </TableCell>
-                                        <TableCell className="hidden lg:table-cell">
+                                        </TableCell> */}
+                                            {/* <TableCell className="hidden lg:table-cell">
                                             <div className="flex items-center gap-1 w-16">
                                                 <div className="w-full bg-gray-200 rounded-full h-2">
                                                     <div
@@ -544,50 +546,51 @@ export default function UsersPage() {
                                                 </div>
                                                 <span className="text-xs font-medium">{user.engagementScore || 0}%</span>
                                             </div>
-                                        </TableCell>
-                                        <TableCell className="text-sm hidden lg:table-cell">
-                                            {user.lastActivityDate ?
-                                                new Date(user.lastActivityDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-                                                : '-'
-                                            }
-                                        </TableCell>
-                                        <TableCell className="text-center hidden xl:table-cell">
+                                        </TableCell> */}
+                                            <TableCell className="text-sm hidden lg:table-cell">
+                                                {user.lastActivityDate ?
+                                                    new Date(user.lastActivityDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                                                    : '-'
+                                                }
+                                            </TableCell>
+                                            {/* <TableCell className="text-center hidden xl:table-cell">
                                             <Badge variant="outline" className="bg-purple-50 border-purple-200 text-purple-700">
                                                 {user.learningStreak || 0} days
                                             </Badge>
-                                        </TableCell>
-                                        <TableCell className="hidden sm:table-cell">
-                                            <Badge variant={user.role === 'ADMIN' ? 'default' : 'secondary'}>
-                                                {user.role}
-                                            </Badge>
-                                        </TableCell>
-                                        <TableCell className="text-right">
-                                            <DropdownMenu>
-                                                <DropdownMenuTrigger asChild>
-                                                    <Button variant="ghost" size="icon">
-                                                        <MoreHorizontal className="h-4 w-4" />
-                                                    </Button>
-                                                </DropdownMenuTrigger>
-                                                <DropdownMenuContent align="end">
-                                                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                    <DropdownMenuItem onClick={() => {
-                                                        setEditingUser(user);
-                                                        setIsEditUserOpen(true);
-                                                    }}>
-                                                        <UserCog className="mr-2 h-4 w-4" /> Edit Role
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuSeparator />
-                                                    <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => handleDeleteUser(user.id)}>
-                                                        <Trash2 className="mr-2 h-4 w-4" /> Delete User
-                                                    </DropdownMenuItem>
-                                                </DropdownMenuContent>
-                                            </DropdownMenu>
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            )}
-                        </TableBody>
-                    </Table>
+                                        </TableCell> */}
+                                            <TableCell className="hidden sm:table-cell">
+                                                <Badge variant={user.role === 'ADMIN' ? 'default' : 'secondary'}>
+                                                    {user.role}
+                                                </Badge>
+                                            </TableCell>
+                                            <TableCell className="text-right sticky right-0 bg-white shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger asChild>
+                                                        <Button variant="ghost" size="icon">
+                                                            <MoreHorizontal className="h-4 w-4" />
+                                                        </Button>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent align="end">
+                                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                                        <DropdownMenuItem onClick={() => {
+                                                            setEditingUser(user);
+                                                            setIsEditUserOpen(true);
+                                                        }}>
+                                                            <UserCog className="mr-2 h-4 w-4" /> Edit Role
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuSeparator />
+                                                        <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => handleDeleteUser(user.id)}>
+                                                            <Trash2 className="mr-2 h-4 w-4" /> Delete User
+                                                        </DropdownMenuItem>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))
+                                )}
+                            </TableBody>
+                        </Table>
+                    </div>
                 </CardContent>
                 <div className="px-4 py-4 border-t border-gray-200 flex items-center justify-between">
                     <div className="text-sm text-muted-foreground">
