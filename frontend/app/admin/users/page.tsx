@@ -127,8 +127,9 @@ export default function UsersPage() {
             toast.success(`${count} users deleted successfully`);
             setSelectedUsers([]);
             await fetchUsers(currentPage);
-        } catch (error) {
-            toast.error("Failed to delete selected users");
+        } catch (error: any) {
+            const msg = error?.response?.data?.message || "Failed to delete selected users";
+            toast.error(msg);
             setIsLoading(false);
         }
     };
@@ -313,8 +314,9 @@ export default function UsersPage() {
             await adminService.deleteUser(id);
             toast.success("User deleted successfully");
             fetchUsers(currentPage);
-        } catch (error) {
-            toast.error("Failed to delete user");
+        } catch (error: any) {
+            const msg = error?.response?.data?.message || "Failed to delete user";
+            toast.error(msg);
         }
     };
 

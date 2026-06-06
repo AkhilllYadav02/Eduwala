@@ -1,4 +1,4 @@
-import { Injectable, ConflictException } from '@nestjs/common';
+import { Injectable, ConflictException, BadRequestException, InternalServerErrorException } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { Role } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
@@ -45,21 +45,9 @@ export class AdminService {
   async getAllUsers(page: number = 1, pageSize: number = 20) {
     const skip = (page - 1) * pageSize;
 
-    // Get total count for pagination
-    const totalUsers = await this.prisma.user.count({
-      where: {
-        role: {
-          notIn: [Role.ADMIN, Role.MARKETING_MANAGER, Role.INSTITUTION],
-        },
-      },
-    });
+    const totalUsers = await this.prisma.user.count();
 
     const users = await this.prisma.user.findMany({
-      where: {
-        role: {
-          notIn: ['ADMIN', 'MARKETING_MANAGER'],
-        },
-      },
       select: {
         id: true,
         name: true,
@@ -263,23 +251,53 @@ export class AdminService {
   }
 
   async deleteUser(id: string) {
-    // Nullify institution-owned courses before deleting to avoid FK constraint
-    await this.prisma.course.updateMany({
-      where: { institutionId: id },
-      data: { institutionId: null },
-    });
-    return this.prisma.user.delete({ where: { id } });
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    if (!user) throw new BadRequestException('User not found');
+
+    try {
+      await this.prisma.course.updateMany({
+        where: { institutionId: id },
+        data: { institutionId: null },
+      });
+      return await this.prisma.user.delete({ where: { id } });
+    } catch (error: any) {
+      const code = error?.code;
+      if (code === 'P2003') {
+        throw new BadRequestException(
+          'Cannot delete this user — they have linked records that must be removed first.',
+        );
+      }
+      if (code === 'P2025') {
+        throw new BadRequestException('User not found or already deleted.');
+      }
+      throw new InternalServerErrorException(
+        `Delete failed: ${error?.message ?? 'unknown error'}`,
+      );
+    }
   }
 
   async deleteBulkUsers(ids: string[]) {
-    // Nullify institution-owned courses for all users being deleted
-    await this.prisma.course.updateMany({
-      where: { institutionId: { in: ids } },
-      data: { institutionId: null },
-    });
-    return this.prisma.user.deleteMany({
-      where: { id: { in: ids } },
-    });
+    if (!ids?.length) throw new BadRequestException('No user IDs provided');
+
+    try {
+      await this.prisma.course.updateMany({
+        where: { institutionId: { in: ids } },
+        data: { institutionId: null },
+      });
+      return await this.prisma.user.deleteMany({
+        where: { id: { in: ids } },
+      });
+    } catch (error: any) {
+      const code = error?.code;
+      if (code === 'P2003') {
+        throw new BadRequestException(
+          'One or more users have linked records that prevent deletion. Try deleting them individually to identify which ones.',
+        );
+      }
+      throw new InternalServerErrorException(
+        `Bulk delete failed: ${error?.message ?? 'unknown error'}`,
+      );
+    }
   }
 
   async updateUserRole(id: string, role: Role) {
