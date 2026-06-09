@@ -107,7 +107,7 @@ export default function InstitutionDetailPage() {
                         </div>
 
                         <div className="flex-1 space-y-2">
-                            <h1 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">
+                            <h1 className="bannerTitle text-3xl md:text-4xl font-black text-slate-900 leading-tight">
                                 {institution.instituteName}
                             </h1>
                             <div className="flex flex-wrap gap-3 text-sm text-slate-500 font-medium">
@@ -133,7 +133,7 @@ export default function InstitutionDetailPage() {
                         <div className="hidden md:flex gap-3 flex-shrink-0">
                             <Button
                                 onClick={() => openEnquiry("apply")}
-                                className="rounded-2xl bg-primary text-white font-black px-6 shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                className="banner-btn rounded-2xl bg-primary text-white font-black px-6 shadow-lg shadow-primary/20 hover:bg-primary/90"
                             >
                                 Apply Now
                             </Button>
@@ -164,7 +164,7 @@ export default function InstitutionDetailPage() {
                         {/* About */}
                         {institution.description && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">About the Institute</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">About the Institute</h2>
                                 <p className="text-slate-600 leading-relaxed text-base whitespace-pre-line">
                                     {institution.description}
                                 </p>
@@ -174,7 +174,7 @@ export default function InstitutionDetailPage() {
                         {/* What you will learn */}
                         {whatYouLearnItems.length > 0 && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">What You Will Learn</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">What You Will Learn</h2>
                                 <div className="grid sm:grid-cols-2 gap-3">
                                     {whatYouLearnItems.map((item: string, i: number) => (
                                         <div key={i} className="flex gap-3 p-4 rounded-2xl border border-slate-100 bg-white">
@@ -189,7 +189,7 @@ export default function InstitutionDetailPage() {
                         {/* Courses offered */}
                         {institution.courses?.length > 0 && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">Courses Offered</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">Courses Offered</h2>
                                 <div className="space-y-3">
                                     {institution.courses.map((course: any) => (
                                         <Link key={course.id} href={`/courses/${course.id}`} className="group block">
@@ -223,7 +223,7 @@ export default function InstitutionDetailPage() {
                         {/* Placement details */}
                         {institution.placementDetails && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">Placement & Support</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">Placement & Support</h2>
                                 <p className="text-slate-600 leading-relaxed whitespace-pre-line">{institution.placementDetails}</p>
                             </section>
                         )}
@@ -231,7 +231,7 @@ export default function InstitutionDetailPage() {
                         {/* Career opportunities */}
                         {careerItems.length > 0 && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">Career Opportunities</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">Career Opportunities</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {careerItems.map((item: string, i: number) => (
                                         <span key={i} className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent/10 text-accent font-bold text-sm border border-accent/20">
@@ -245,7 +245,7 @@ export default function InstitutionDetailPage() {
                         {/* Certifications */}
                         {institution.certifications && (
                             <section className="space-y-4">
-                                <h2 className="text-2xl font-black text-slate-900">Certifications</h2>
+                                <h2 className="details-text text-2xl font-black text-slate-900">Certifications</h2>
                                 <p className="text-slate-600 leading-relaxed whitespace-pre-line">{institution.certifications}</p>
                             </section>
                         )}
@@ -260,7 +260,7 @@ export default function InstitutionDetailPage() {
 
                                 <Button
                                     onClick={() => openEnquiry("apply")}
-                                    className="w-full h-12 rounded-2xl bg-primary text-white font-black text-sm shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                    className="banner-btn w-full h-12 rounded-2xl bg-primary text-white font-black text-sm shadow-lg shadow-primary/20 hover:bg-primary/90"
                                 >
                                     Apply Now
                                 </Button>
@@ -372,7 +372,7 @@ export default function InstitutionDetailPage() {
 
             {/* Mobile CTA bar */}
             <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-2xl border-t border-gray-100 px-4 py-4 z-50 flex gap-2">
-                <Button onClick={() => openEnquiry("apply")} className="flex-1 h-12 rounded-2xl bg-primary text-white font-black text-sm">
+                <Button onClick={() => openEnquiry("apply")} className="banner-btn flex-1 h-12 rounded-2xl bg-primary text-white font-black text-sm">
                     Apply Now
                 </Button>
                 <Button onClick={() => openEnquiry("counselling")} variant="outline" className="flex-1 h-12 rounded-2xl font-black border-primary/30 text-primary text-sm">

@@ -24,6 +24,8 @@ const config: Config = {
         heading: ["var(--font-jakarta)", "ui-sans-serif", "system-ui"],
         accent: ["var(--font-sora)", "ui-sans-serif", "system-ui"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular"],
+        queens: ["Queens", "serif"],
+        "helvetica-now": ["HelveticaNowDisplay", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
@@ -33,6 +35,15 @@ const config: Config = {
           "linear-gradient(to right, var(--color-ed-green-growth), var(--color-ed-accent-vibrant))",
         "gradient-secondary":
           "linear-gradient(to bottom right, var(--color-ed-blue-primary), via(rgba(70,53,177,0.9)), to(var(--color-ed-accent-vibrant)))",
+      },
+      keyframes: {
+        scroll: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        scroll: "scroll 30s linear infinite",
       },
     },
   },

@@ -585,7 +585,7 @@ export default function CourseDetailsPage() {
                     <Button
                         onClick={handleApply}
                         disabled={isApplying}
-                        className="bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] disabled:opacity-70"
+                        className="banner-btn bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] disabled:opacity-70"
                     >
                         {isApplying ? "Wait..." : "Apply Now"}
                     </Button>

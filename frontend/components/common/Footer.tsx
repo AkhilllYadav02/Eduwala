@@ -19,8 +19,11 @@ const socials = [
 const links = {
   Platform: [
     { label: 'Course Catalog', href: '/courses' },
-    { label: 'AI Diagnostics', href: '/mock-test' },
+    { label: 'Free Tools', href: '/tools' },
+    { label: 'Counselling', href: '/counselling' },
+    { label: 'Study Abroad', href: '/studyroadway' },
   ],
+
   Company: [
     { label: 'About Us', href: '/about' },
     { label: 'Contact Us', href: '/contact' },

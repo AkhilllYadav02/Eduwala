@@ -147,7 +147,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                     {/* Left side */}
                     <div ref={leftRef} className="lg:w-1/2 relative hidden md:block">
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-100/30 rounded-full blur-3xl -z-10" />
-                        <div className="relative rounded-sm overflow-hidden shadow-2xl border-4 border-white max-w-[400px] mx-auto">
+                        <div className="relative rounded-sm overflow-hidden shadow-2xl border-4 border-white max-w-[400px] mx-auto bg-white">
                             <Image
                                 src="/assets/faq-students.png"
                                 alt="Students Studying"
@@ -155,6 +155,11 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                                 height={400}
                                 className="w-full h-auto object-cover"
                             />
+                            <div className="p-4 text-center">
+                                <p className="text-sm text-muted-foreground">
+                                    Email: <a href="mailto:contact@eduwala.in" className="font-semibold text-accent hover:underline">contact@eduwala.in</a>
+                                </p>
+                            </div>
                         </div>
                         <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-sm shadow-xl z-20 hidden lg:flex items-center gap-3">
                             <div className="h-10 w-10 bg-green-100 rounded-sm flex items-center justify-center text-green-600">

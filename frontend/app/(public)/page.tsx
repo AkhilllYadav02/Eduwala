@@ -36,7 +36,7 @@ export default async function Home() {
       {/* <TestimonialsSection /> */}
       <ValueProposition />
       <StatsBanner initialStats={stats} />
-      <PartnerSection />
+      {/* <PartnerSection /> */}
       <FAQSection initialFaqs={settings?.LANDING_FAQS} />
       <BlogSection initialBlogs={blogs} />
       <NewsletterSection />

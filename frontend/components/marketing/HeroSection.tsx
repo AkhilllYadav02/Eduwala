@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeIn } from '@/lib/animations';
 import { useState, useEffect } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Zap, Users, Target, Compass } from 'lucide-react';
 import publicService from '@/services/public.service';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
@@ -160,6 +160,56 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             </Link> */}
           </motion.div>
 
+          {/* Partners Logo Marquee - Just Below Button */}
+          <motion.div
+            variants={fadeInUp}
+            className="w-full max-w-2xl mx-auto sm:mx-0 pt-6"
+          >
+            <p className="text-xs text-muted-foreground mb-3 text-center sm:text-left">
+              Trusted by leading organizations
+            </p>
+            <div className="relative overflow-hidden rounded-lg border border-primary/10 bg-primary/1 py-4 px-4">
+              <div 
+                dangerouslySetInnerHTML={{
+                  __html: `
+                    <marquee behavior="scroll" direction="left" scrollamount="2" style="display: flex; gap: 2rem;">
+                      <div style="display: flex; gap: 2rem; align-items: center;">
+                        <img src="/partners/amrita-online-ahead-logo.webp" alt="Amrita Online Ahead" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/atlas-skilltech-university-logo.webp" alt="Atlas Skilltech University" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/bimtech-logo-with-upgrad.webp" alt="BIMtech Logo with Upgrad" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/chandigarh-online-university-logo.webp" alt="Chandigarh University" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/datta-meghe-institute-of-higher-education-online-logo.webp" alt="Datta Meghe Institute of Higher Education Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/deakin-business-school-logo-with-upgrad.webp" alt="Deakin Business School Logo with Upgrad" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/dy-patil-vidyapeeth-university-online.webp" alt="Dy Patil Vidyapeeth University Online" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/GLA-University-Online-logo.webp" alt="GLA University Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/graphics-era-online-logo.webp" alt="Graphics Era Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/ignou-logo.webp" alt="Ignou Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/iim-raipur.webp" alt="IIM Raipur" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/Jain-University-logo.webp" alt="Jain University Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                      </div>
+                    </marquee>
+                    <marquee behavior="scroll" direction="right" scrollamount="2" style="display: flex; gap: 2rem;">
+                      <div style="display: flex; gap: 2rem; align-items: center;">
+                        <img src="/partners/Lovely-Professional-University-Online-logo.webp" alt="Lovely-Professional-University-Online-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/Maharishi-Markandeshwar-Deemed-to-be-University-logo.webp" alt="Maharishi-Markandeshwar-Deemed-to-be-University-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/manipal-online-university-logo.webp" alt="manipal-online-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/online-chitkara-university-logo.webp" alt="online-chitkara-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/parul-university-logo.webp" alt="parul-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/sastra-online-university-with-tcs-logo.webp" alt="sastra-online-university-with-tcs-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/shoolini-university-online-logo.webp" alt="shoolini-university-online-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/svg-university-logo.webp" alt="svg-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/Symbiosis-SCDL-logo.webp" alt="Symbiosis-SCDL-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/UPES-University-logo.webp" alt="UPES-University-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/uttaranchal-online-university-logo.webp" alt="uttaranchal-online-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                        <img src="/partners/Vignans-Foundation-For-Science-Technology-And-Research-logo.webp" alt="Vignans-Foundation-For-Science-Technology-And-Research-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
+                      </div>
+                    </marquee>
+                  `
+                }}
+              />
+            </div>
+          </motion.div>
+
           <motion.div
             variants={fadeInUp}
             className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-4"
@@ -217,7 +267,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               <div className="absolute inset-0 z-10 flex items-center justify-center">
                 <div className="relative w-[85%] h-[85%] -translate-y-[5%]">
                   <Image
-                    src="/assets/student-photo.png"
+                    src="/assets/eduwala_her.jpeg"
                     alt="Student"
                     fill
                     className="object-contain"
@@ -311,6 +361,9 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
           </div>
         </motion.div>
       </motion.div>
+
+      
+      
     </section>
   );
 }
