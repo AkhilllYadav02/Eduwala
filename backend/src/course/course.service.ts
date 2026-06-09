@@ -26,9 +26,11 @@ export class CourseService {
     if (institutionId) where.institutionId = institutionId;
 
     return this.prisma.course.findMany({
-      where,
-      include: { _count: { select: { enrollments: true, leads: true } } },
-    });
+       where,
+       include: { 
+         _count: { select: { enrollments: true, leads: true } },
+       },
+     });
   }
 
   findOne(id: string) {

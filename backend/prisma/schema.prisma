@@ -93,6 +93,7 @@ model Course {
   price        Float
   category     String
   thumbnail    String?
+  banner       String?
   instructor   String
   published    Boolean          @default(false)
   createdAt    DateTime         @default(now())
