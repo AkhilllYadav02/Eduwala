@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeIn } from '@/lib/animations';
 import { useState, useEffect } from 'react';
-import { Search, Users, BookOpen, Briefcase, Star } from 'lucide-react';
+import { Search, Users, BookOpen, Briefcase, Star, X } from 'lucide-react';
 import publicService from '@/services/public.service';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
@@ -69,6 +69,8 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showCareerForm, setShowCareerForm] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
 
   useEffect(() => {
     setIsMounted(true);
@@ -165,16 +167,14 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               }}
               className="rounded-xl"
             >
-              <Link href="/mock-test">
-                <Button className="rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
-                  <Search size={16} className="relative z-10" />
-                  <span className="relative z-10">Take Free Career Assessment</span>
-                  <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                </Button>
-              </Link>
+              <Button onClick={() => setShowCareerForm(true)} className="rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
+                <Search size={16} className="relative z-10" />
+                <span className="relative z-10">Click to Career Guidance</span>
+                <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              </Button>
             </motion.div>
 
             <Link href="/courses">
@@ -357,6 +357,104 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
           </motion.div>
         </div>
       </motion.div>
+
+      {/* Career Guidance Booking Modal */}
+      {showCareerForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8"
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-gray-900">Book Career Guidance</h2>
+              <button
+                onClick={() => setShowCareerForm(false)}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                console.log('Form submitted:', formData);
+                // TODO: Submit to backend
+                setShowCareerForm(false);
+                setFormData({ name: '', email: '', phone: '' });
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Full Name
+                </label>
+                <Input
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                  placeholder="Enter your name"
+                  required
+                  className="w-full h-11 rounded-lg border border-gray-200"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Email Address
+                </label>
+                <Input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  placeholder="Enter your email"
+                  required
+                  className="w-full h-11 rounded-lg border border-gray-200"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Phone Number
+                </label>
+                <Input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
+                  placeholder="Enter your phone number"
+                  required
+                  className="w-full h-11 rounded-lg border border-gray-200"
+                />
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowCareerForm(false)}
+                  className="flex-1 h-11 rounded-lg border-2 border-gray-200"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  className="flex-1 h-11 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold"
+                >
+                  Book Now
+                </Button>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 }
