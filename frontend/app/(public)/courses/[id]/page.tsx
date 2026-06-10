@@ -664,7 +664,13 @@ export default function CourseDetailsPage() {
                                 <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
 
                                 <div className="animate-marquee flex items-stretch gap-6 px-6">
-                                    {[...promoVideos, ...promoVideos].map((video: any, idx: number) => {
+                                    {[...promoVideos, ...promoVideos]
+                                        .filter((video: any) => {
+                                            const isYouTube = /(?:youtube\.com\/watch\?v=|youtu\.be\/)/.test(video.url);
+                                            const isInstagram = /instagram\.com\/(?:reel|p)\//.test(video.url);
+                                            return isYouTube || isInstagram;
+                                        })
+                                        .map((video: any, idx: number) => {
                                         const embed = getVideoEmbed(video.url);
                                         const isIframe = embed.type === "iframe";
 
