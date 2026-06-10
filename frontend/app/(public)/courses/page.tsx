@@ -10,8 +10,8 @@ import publicService from "@/services/public.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
-
+import { useSearchParams } from "next/navigation";import Image from "next/image";
+import { resolveImageUrl } from "@/utils/image";
 const statHighlights = [
     { label: "Expert Instructors", value: "400+ mentors", icon: Users },
     { label: "Career Success", value: "98% placement support", icon: Sparkles },
@@ -309,7 +309,20 @@ function CoursesContent() {
                                     filteredCourses.map((course, index) => (
                                 <motion.div key={course.id} variants={fadeInUp}>
                                     <Card className="flex flex-col h-full overflow-hidden rounded-[28px] border border-[rgba(70,53,177,0.12)] bg-white/90 shadow-[0_20px_60px_rgba(70,53,177,0.15)] transition-all duration-500 hover:-translate-y-1.5">
-                                        <div className="m-4 rounded-[26px] relative overflow-hidden aspect-[16/10] bg-[var(--color-ed-blue-primary)]">
+                                        <div className="m-4 rounded-[26px] relative overflow-hidden aspect-[16/10] bg-[var(--color-ed-blue-primary)] group">
+                                            {course.thumbnail ? (
+                                                <Image
+                                                    src={resolveImageUrl(course.thumbnail, '/placeholder-course.png')}
+                                                    alt={course.title}
+                                                    fill
+                                                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                />
+                                            ) : (
+                                                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-green-growth)] flex items-center justify-center opacity-90">
+                                                    <BookOpen className="h-14 w-14 text-white/40 group-hover:text-white/60 group-hover:rotate-12 transition-all duration-700" />
+                                                </div>
+                                            )}
                                             {index <= 1 && activeCategory === "All" && !searchQuery && (
                                                 <div className="absolute top-4 left-4 z-10">
                                                     <span className="bg-[var(--color-ed-green-growth)]/95 px-4 py-1.5 rounded-xl text-[9px] font-black text-white uppercase tracking-wider shadow-xl flex items-center gap-1.5">
@@ -323,9 +336,6 @@ function CoursesContent() {
                                                     <Star className="h-3 w-3 fill-[var(--color-ed-green-growth)]" />
                                                     {course.rating}
                                                 </div>
-                                            </div>
-                                            <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-green-growth)] group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
-                                                <BookOpen className="h-14 w-14 text-white/40 group-hover:text-white/60 group-hover:rotate-12 transition-all duration-700" />
                                             </div>
                                         </div>
 
