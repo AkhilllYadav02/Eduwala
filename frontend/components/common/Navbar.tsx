@@ -39,19 +39,19 @@ import {
 // Nav items with optional dropdown flag
 const navItems = [
   { label: 'Courses', href: '/courses', hasDropdown: true },
-  { label: 'Career Guidance', href: '/career-guidance', hasDropdown: true },
-  { label: 'Study Abroad', href: '/study-abroad', hasDropdown: true },
+  // { label: 'Career Guidance', href: '/career-guidance', hasDropdown: true },
+  // { label: 'Study Abroad', href: '/study-abroad', hasDropdown: true },
   { label: 'Blog', href: '/blog', hasDropdown: false },
   { label: 'Institutions', href: '/institutions', hasDropdown: true },
 ];
 
 // Quick search category chips shown below the search bar
-const quickCategories = [
-  { label: 'AI & ML', icon: Cpu, color: 'text-indigo-500' },
-  { label: 'Data Science', icon: BarChart2, color: 'text-blue-500' },
-  { label: 'MBA', icon: GraduationCap, color: 'text-green-500' },
-  { label: 'Study Abroad', icon: Plane, color: 'text-orange-400' },
-];
+// const quickCategories = [
+//   { label: 'AI & ML', icon: Cpu, color: 'text-indigo-500' },
+//   { label: 'Data Science', icon: BarChart2, color: 'text-blue-500' },
+//   { label: 'MBA', icon: GraduationCap, color: 'text-green-500' },
+//   { label: 'Study Abroad', icon: Plane, color: 'text-orange-400' },
+// ];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -275,7 +275,7 @@ export function Navbar() {
                   </form>
 
                   {/* Quick category chips — mobile */}
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  {/* <div className="flex flex-wrap gap-2 mt-3">
                     {quickCategories.map(({ label, icon: Icon, color }) => (
                       <button
                         key={label}
@@ -286,7 +286,7 @@ export function Navbar() {
                         {label}
                       </button>
                     ))}
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Mobile nav links */}
@@ -367,7 +367,7 @@ export function Navbar() {
         </div>
 
         {/* Quick category chips row — desktop, below main navbar */}
-        <div className="hidden md:flex items-center gap-2 pb-2.5">
+        {/* <div className="hidden md:flex items-center gap-2 pb-2.5">
           {quickCategories.map(({ label, icon: Icon, color }) => (
             <button
               key={label}
@@ -378,7 +378,7 @@ export function Navbar() {
               {label}
             </button>
           ))}
-        </div>
+        </div> */}
       </div>
     </nav>
   );
