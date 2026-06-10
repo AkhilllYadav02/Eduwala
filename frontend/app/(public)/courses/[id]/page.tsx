@@ -154,6 +154,8 @@ export default function CourseDetailsPage() {
     const [previewVideo, setPreviewVideo] = useState<{ url: string; title: string } | null>(null);
     const [promoVideos, setPromoVideos] = useState<Array<{ title: string; description?: string; url: string; source?: string }>>([]);
 
+    const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
+
     const handleApply = () => {
         setIsLeadDialogOpen(true);
     };
@@ -647,74 +649,77 @@ export default function CourseDetailsPage() {
                     )}
 
                     {/* Video Gallery */}
-                    {promoVideos.length > 0 && (
-                        <div className="mt-20 mb-10">
-                            <div className="flex flex-col gap-3 mb-8">
-                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Watch More</p>
-                                <h2 className="text-4xl font-black text-primary tracking-tight">
-                                    Video <span className="text-accent underline decoration-accent/20 underline-offset-8">Gallery</span>
-                                </h2>
-                                <p className="text-muted-foreground max-w-2xl">
-                                    A moving strip of promo reels and social video links managed from the landing page CMS.
-                                </p>
-                            </div>
+                    {promoVideos.length > 0 && (() => {
+                        const filteredVideos = promoVideos.filter((video: any) => {
+                            const isYouTube = /(?:youtube\.com\/watch\?v=|youtu\.be\/)/.test(video.url);
+                            const isInstagram = /instagram\.com\/(?:reel|p)\//.test(video.url);
+                            return isYouTube || isInstagram;
+                        });
+                        
+                        return filteredVideos.length > 0 && (
+                            <div className="mt-20 mb-10">
+                                <div className="flex flex-col gap-3 mb-8">
+                                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Watch More</p>
+                                    <h2 className="text-4xl font-black text-primary tracking-tight">
+                                        Featured <span className="text-accent underline decoration-accent/20 underline-offset-8">Videos</span>
+                                    </h2>
+                                </div>
 
-                            <div className="relative overflow-hidden rounded-[3rem] border border-[rgba(70,53,177,0.1)] bg-white/80 shadow-[0_20px_80px_-30px_rgba(0,0,0,0.15)] py-8">
-                                <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
-                                <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
-
-                                <div className="animate-marquee flex items-stretch gap-6 px-6">
-                                    {[...promoVideos, ...promoVideos]
-                                        .filter((video: any) => {
-                                            const isYouTube = /(?:youtube\.com\/watch\?v=|youtu\.be\/)/.test(video.url);
-                                            const isInstagram = /instagram\.com\/(?:reel|p)\//.test(video.url);
-                                            return isYouTube || isInstagram;
-                                        })
-                                        .map((video: any, idx: number) => {
+                                <div className="grid md:grid-cols-2 gap-8">
+                                    {filteredVideos.slice(0, 2).map((video: any, idx: number) => {
                                         const embed = getVideoEmbed(video.url);
                                         const isIframe = embed.type === "iframe";
 
                                         return (
                                             <Card
                                                 key={`${video.url}-${idx}`}
-                                                className="w-[320px] shrink-0 overflow-hidden rounded-[2rem] border border-[rgba(70,53,177,0.08)] bg-white shadow-[0_16px_50px_-25px_rgba(0,0,0,0.2)]"
+                                                className="overflow-hidden rounded-[2rem] border border-[rgba(70,53,177,0.1)] bg-white shadow-[0_20px_60px_-25px_rgba(0,0,0,0.15)] hover:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.2)] transition-all"
                                             >
-                                                <div className="aspect-video bg-black">
+                                                <button
+                                                    onClick={() => setPlayingVideoUrl(video.url)}
+                                                    className="aspect-video bg-black relative group cursor-pointer block w-full overflow-hidden"
+                                                >
                                                     {isIframe ? (
                                                         <iframe
                                                             src={embed.src}
                                                             title={video.title}
-                                                            className="h-full w-full"
+                                                            className="h-full w-full pointer-events-none"
                                                             allow="autoplay; fullscreen; picture-in-picture"
                                                             allowFullScreen
                                                         />
                                                     ) : (
                                                         <video
                                                             src={embed.src}
-                                                            controls
                                                             className="h-full w-full object-cover"
                                                             preload="metadata"
                                                         />
                                                     )}
-                                                </div>
-                                                <CardContent className="p-5 space-y-2">
+                                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                                        <div className="h-16 w-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 group-hover:bg-white/30 transition-all">
+                                                            <PlayCircle className="h-8 w-8 text-white" />
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                                <CardContent className="p-6 space-y-2">
                                                     <p className="text-[10px] font-black uppercase tracking-[0.25em] text-accent">
                                                         {video.source || "Video"}
                                                     </p>
-                                                    <h3 className="text-lg font-black text-primary leading-tight line-clamp-2">
+                                                    <h3 className="text-xl font-black text-primary leading-tight">
                                                         {video.title}
                                                     </h3>
-                                                    <p className="text-xs text-muted-foreground line-clamp-2">
-                                                        {video.description || "Swipe or hover to pause the moving strip."}
-                                                    </p>
+                                                    {video.description && (
+                                                        <p className="text-sm text-muted-foreground">
+                                                            {video.description}
+                                                        </p>
+                                                    )}
                                                 </CardContent>
                                             </Card>
                                         );
                                     })}
                                 </div>
                             </div>
-                        </div>
-                    )}
+                        );
+                    })()}
                 </div>
             </div>
 
@@ -726,6 +731,16 @@ export default function CourseDetailsPage() {
                     </DialogHeader>
                     <div className="aspect-video w-full bg-black">
                         {previewVideo && <CourseVideoPlayer url={previewVideo.url} title={previewVideo.title} />}
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            {/* Featured Videos Modal */}
+            <Dialog open={!!playingVideoUrl} onOpenChange={(open) => !open && setPlayingVideoUrl(null)}>
+                <DialogContent className="sm:max-w-4xl p-0 overflow-hidden rounded-2xl border-none">
+                    <DialogTitle className="sr-only">Featured Video</DialogTitle>
+                    <div className="aspect-video w-full bg-black">
+                        {playingVideoUrl && <CourseVideoPlayer url={playingVideoUrl} title="Featured Video" />}
                     </div>
                 </DialogContent>
             </Dialog>
