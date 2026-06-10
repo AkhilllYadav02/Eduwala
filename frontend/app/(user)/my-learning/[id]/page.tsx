@@ -739,6 +739,9 @@ function ModuleList({
                             </div>
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm font-bold text-primary truncate">{mod.title}</p>
+                                {mod.description && (
+                                    <p className="mt-1 text-[10px] text-gray-400 font-medium line-clamp-2">{mod.description}</p>
+                                )}
                                 <p className="text-[10px] text-gray-400 font-medium">
                                     {mod.videos?.length ?? 0} video{(mod.videos?.length ?? 0) !== 1 ? "s" : ""}
                                     {isCompleted && <span className="ml-2 text-green-500 font-bold">· Completed</span>}

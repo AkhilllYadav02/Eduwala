@@ -8,6 +8,7 @@ export interface IVideo {
 export interface IModule {
     id: string;
     title: string;
+    description?: string | null;
     courseId: string;
     orderNumber: number;
     isLocked: boolean;
@@ -54,6 +55,7 @@ export interface ICourse {
     whatYouWillLearn?: string[];
     curriculum?: {
         title: string;
+        description?: string;
         lessons: {
             title: string;
             duration: string;

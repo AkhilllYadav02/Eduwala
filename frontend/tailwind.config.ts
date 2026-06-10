@@ -26,6 +26,8 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular"],
         queens: ["Queens", "serif"],
         "helvetica-now": ["HelveticaNowDisplay", "sans-serif"],
+        "bricolage-grotesque": ["Bricolage Grotesque", "sans-serif"],
+        "bricolage-grotesque": ["Bricolage Grotesque", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

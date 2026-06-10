@@ -311,8 +311,8 @@ const adminService = {
         return Array.isArray(data) ? data : [];
     },
 
-    createModule: async (courseId: string, title: string) => {
-        const response = await api.post(`/course/${courseId}/modules`, { title });
+    createModule: async (courseId: string, data: { title: string; description?: string }) => {
+        const response = await api.post(`/course/${courseId}/modules`, data);
         return response.data;
     },
 
@@ -326,7 +326,7 @@ const adminService = {
         return response.data;
     },
 
-    updateModule: async (courseId: string, moduleId: string, data: { title?: string; isLocked?: boolean; orderNumber?: number }) => {
+    updateModule: async (courseId: string, moduleId: string, data: { title?: string; description?: string | null; isLocked?: boolean; orderNumber?: number }) => {
         const response = await api.patch(`/course/${courseId}/modules/${moduleId}`, data);
         return response.data;
     },
@@ -455,7 +455,8 @@ const adminService = {
             'LANDING_HERO_HEADING',
             'LANDING_HERO_TEXT',
             'LANDING_PARTNERS',
-            'LANDING_FAQS'
+            'LANDING_FAQS',
+            'LANDING_PROMO_VIDEOS'
         ];
         const response = await api.get('/settings');
         const settings = response.data;

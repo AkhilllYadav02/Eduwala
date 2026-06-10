@@ -96,7 +96,7 @@ export function StatsBanner({ initialStats }: { initialStats?: any }) {
                 <span className="text-xl font-bold text-white mb-1">
                   {stat.value}
                 </span>
-                <span className="text-[8px] text-white/60 font-bold uppercase tracking-widest text-center leading-tight">
+                <span className="text-[10px] text-white/60 font-bold uppercase tracking-widest text-center leading-tight">
                   {stat.label}
                 </span>
               </div>

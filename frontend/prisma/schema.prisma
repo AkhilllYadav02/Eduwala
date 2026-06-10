@@ -139,6 +139,7 @@ model Lead {
 model Module {
   id       String  @id @default(uuid())
   title    String
+  description String?
   courseId String
   course   Course  @relation(fields: [courseId], references: [id])
   videos   Video[]

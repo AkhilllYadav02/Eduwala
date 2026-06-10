@@ -20,6 +20,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import adminService from "@/services/admin.service";
+import publicService from "@/services/public.service";
 import { studentService } from "@/services/student.service";
 import paymentService from "@/services/payment.service";
 
@@ -41,6 +42,11 @@ function getVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
     const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
     if (ytMatch) {
         return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+    }
+    // Instagram reels / posts
+    const instaMatch = url.match(/instagram\.com\/(?:reel|p)\/([^/?#]+)/);
+    if (instaMatch) {
+        return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/` };
     }
     // Direct video file (Cloudinary, etc.)
     return { type: "video", src: url };
@@ -85,6 +91,53 @@ const CourseSkeleton = () => (
     </div>
 );
 
+function transformCourseData(apiData: any) {
+    const modules = apiData.modules || [];
+    const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.videos?.length || 0), 0);
+
+    return {
+        id: apiData.id,
+        title: apiData.title,
+        description: apiData.description,
+        price: apiData.price,
+        currrency: "â‚¹",
+        category: apiData.category || "General",
+        thumbnail: apiData.thumbnail,
+        mentor: {
+            name: apiData.mentorName || apiData.instructor || "EduWala Expert",
+            bio: apiData.mentorBio || "",
+            image: apiData.mentorImage || "",
+        },
+        lessons: totalLessons,
+        language: "English",
+        lastUpdated: new Date(apiData.updatedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+        institutionId: apiData.institutionId,
+        mode: apiData.mode,
+        location: apiData.location,
+        shortDesc: apiData.shortDesc,
+        creditReward: apiData.creditReward || 0,
+        videoUrl: apiData.videoUrl || "",
+        highlights: apiData.highlights || [],
+        whatYouWillLearn: [
+            `Go from beginner to expert in ${apiData.title}, even with no prior experience.`,
+            "Build a portfolio of real-world projects that will impress recruiters.",
+            "Master the same tools and techniques used by industry professionals.",
+            "Develop the confidence to tackle complex challenges and build advanced applications.",
+            "Unlock new career opportunities and increase your earning potential."
+        ],
+        curriculum: modules.map((mod: any) => ({
+            title: mod.title,
+            description: mod.description || "",
+            lessons: (mod.videos || []).map((vid: any) => ({
+                title: vid.title,
+                url: vid.url || "",
+                duration: "10:00",
+                isPreview: vid.isPreview === true
+            }))
+        }))
+    };
+}
+
 export default function CourseDetailsPage() {
     const params = useParams();
     const router = useRouter();
@@ -99,6 +152,7 @@ export default function CourseDetailsPage() {
     const [isLeadDialogOpen, setIsLeadDialogOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [previewVideo, setPreviewVideo] = useState<{ url: string; title: string } | null>(null);
+    const [promoVideos, setPromoVideos] = useState<Array<{ title: string; description?: string; url: string; source?: string }>>([]);
 
     const handleApply = () => {
         setIsLeadDialogOpen(true);
@@ -196,6 +250,71 @@ export default function CourseDetailsPage() {
         }
     };
 
+    /* Data transformation to match UI needs
+    function transformCourseData(apiData: any) {
+        const modules = apiData.modules || [];
+        const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.videos?.length || 0), 0);
+
+        return {
+            id: apiData.id,
+            title: apiData.title,
+            description: apiData.description,
+            price: apiData.price,
+            currrency: "â‚¹",
+            category: apiData.category || "General",
+            thumbnail: apiData.thumbnail,
+            mentor: {
+                name: apiData.mentorName || apiData.instructor || "EduWala Expert",
+                bio: apiData.mentorBio || "",
+                image: apiData.mentorImage || "",
+            },
+            lessons: totalLessons,
+            language: "English", // Default
+            lastUpdated: new Date(apiData.updatedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+            institutionId: apiData.institutionId,
+            mode: apiData.mode,
+            location: apiData.location,
+            shortDesc: apiData.shortDesc,
+            creditReward: apiData.creditReward || 0,
+            videoUrl: apiData.videoUrl || "",
+            videoGallery: [
+                ...(apiData.videoUrl
+                    ? [{
+                        title: `${apiData.title} Overview`,
+                        url: apiData.videoUrl,
+                        source: "Course Preview",
+                    }]
+                    : []),
+                ...modules.flatMap((mod: any) =>
+                    (mod.videos || [])
+                        .filter((vid: any) => vid?.url)
+                        .map((vid: any) => ({
+                            title: vid.title,
+                            url: vid.url,
+                            source: vid.isPreview ? "Preview" : mod.title,
+                        }))
+                ),
+            ].slice(0, 8),
+            highlights: apiData.highlights || [],
+            whatYouWillLearn: [
+                `Go from beginner to expert in ${apiData.title}, even with no prior experience.`,
+                "Build a portfolio of real-world projects that will impress recruiters.",
+                "Master the same tools and techniques used by industry professionals.",
+                "Develop the confidence to tackle complex challenges and build advanced applications.",
+                "Unlock new career opportunities and increase your earning potential."
+            ],
+            curriculum: modules.map((mod: any) => ({
+                title: mod.title,
+                lessons: (mod.videos || []).map((vid: any) => ({
+                    title: vid.title,
+                    url: vid.url || "",
+                    duration: "10:00",
+                    isPreview: vid.isPreview === true
+                }))
+            }))
+        };
+    } */
+
     useEffect(() => {
         const fetchCourse = async () => {
             try {
@@ -219,58 +338,30 @@ export default function CourseDetailsPage() {
         }).catch(() => {});
     }, [status, session?.user?.id, id]);
 
-    // Data transformation to match UI needs
-    const transformCourseData = (apiData: any) => {
-        // Safe access to nested properties
-        const modules = apiData.modules || [];
-        const enrollmentsCount = apiData._count?.enrollments || 0;
-
-        // Calculate total stats
-        const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.videos?.length || 0), 0);
-        // Estimate duration: assume ~15 mins per video average if not provided
-        const estDuration = Math.round(totalLessons * 15 / 60);
-
-        return {
-            id: apiData.id,
-            title: apiData.title,
-            description: apiData.description,
-            price: apiData.price,
-            currrency: "₹",
-            category: apiData.category || "General",
-            thumbnail: apiData.thumbnail,
-            mentor: {
-                name: apiData.mentorName || apiData.instructor || "EduWala Expert",
-                bio: apiData.mentorBio || "",
-                image: apiData.mentorImage || "",
-            },
-            lessons: totalLessons,
-            language: "English", // Default
-            lastUpdated: new Date(apiData.updatedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-            institutionId: apiData.institutionId,
-            mode: apiData.mode,
-            location: apiData.location,
-            shortDesc: apiData.shortDesc,
-            creditReward: apiData.creditReward || 0,
-            videoUrl: apiData.videoUrl || "",
-            highlights: apiData.highlights || [],
-            whatYouWillLearn: [
-                `Go from beginner to expert in ${apiData.title}, even with no prior experience.`,
-                "Build a portfolio of real-world projects that will impress recruiters.",
-                "Master the same tools and techniques used by industry professionals.",
-                "Develop the confidence to tackle complex challenges and build advanced applications.",
-                "Unlock new career opportunities and increase your earning potential."
-            ],
-            curriculum: modules.map((mod: any, idx: number) => ({
-                title: mod.title,
-                lessons: (mod.videos || []).map((vid: any) => ({
-                    title: vid.title,
-                    url: vid.url || "",
-                    duration: "10:00",
-                    isPreview: vid.isPreview === true
-                }))
-            }))
+    useEffect(() => {
+        const loadPromoVideos = async () => {
+            try {
+                const settings = await publicService.getLandingSettings();
+                const rawVideos = settings.LANDING_PROMO_VIDEOS;
+                const normalized = Array.isArray(rawVideos) ? rawVideos : [];
+                setPromoVideos(
+                    normalized
+                        .filter((item: any) => item && typeof item.url === "string" && item.url.trim())
+                        .map((item: any) => ({
+                            title: item.title || "Promo Video",
+                            description: item.description || "",
+                            url: item.url,
+                            source: item.source || "Promo",
+                        }))
+                );
+            } catch (err) {
+                console.error("Failed to load promo videos", err);
+                setPromoVideos([]);
+            }
         };
-    };
+
+        loadPromoVideos();
+    }, []);
 
     if (isLoading) return <CourseSkeleton />;
 
@@ -469,7 +560,12 @@ export default function CourseDetailsPage() {
                                         <div className="p-6 flex items-center justify-between cursor-pointer group-hover:bg-gray-50/50 transition-colors">
                                             <div className="flex items-center gap-8">
                                                 <div className="h-14 w-14 rounded-3xl bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg shadow-primary/20">0{idx + 1}</div>
-                                                <span className="text-2xl font-black text-primary">{section.title}</span>
+                                                <div className="min-w-0">
+                                                    <span className="block text-2xl font-black text-primary">{section.title}</span>
+                                                    {section.description && (
+                                                        <p className="mt-2 max-w-2xl text-sm font-medium text-muted-foreground leading-relaxed">{section.description}</p>
+                                                    )}
+                                                </div>
                                             </div>
                                             <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all">
                                                 <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5" />
@@ -549,6 +645,70 @@ export default function CourseDetailsPage() {
                             </div>
                         </div>
                     )}
+
+                    {/* Video Gallery */}
+                    {promoVideos.length > 0 && (
+                        <div className="mt-20 mb-10">
+                            <div className="flex flex-col gap-3 mb-8">
+                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Watch More</p>
+                                <h2 className="text-4xl font-black text-primary tracking-tight">
+                                    Video <span className="text-accent underline decoration-accent/20 underline-offset-8">Gallery</span>
+                                </h2>
+                                <p className="text-muted-foreground max-w-2xl">
+                                    A moving strip of promo reels and social video links managed from the landing page CMS.
+                                </p>
+                            </div>
+
+                            <div className="relative overflow-hidden rounded-[3rem] border border-[rgba(70,53,177,0.1)] bg-white/80 shadow-[0_20px_80px_-30px_rgba(0,0,0,0.15)] py-8">
+                                <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
+                                <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
+
+                                <div className="animate-marquee flex items-stretch gap-6 px-6">
+                                    {[...promoVideos, ...promoVideos].map((video: any, idx: number) => {
+                                        const embed = getVideoEmbed(video.url);
+                                        const isIframe = embed.type === "iframe";
+
+                                        return (
+                                            <Card
+                                                key={`${video.url}-${idx}`}
+                                                className="w-[320px] shrink-0 overflow-hidden rounded-[2rem] border border-[rgba(70,53,177,0.08)] bg-white shadow-[0_16px_50px_-25px_rgba(0,0,0,0.2)]"
+                                            >
+                                                <div className="aspect-video bg-black">
+                                                    {isIframe ? (
+                                                        <iframe
+                                                            src={embed.src}
+                                                            title={video.title}
+                                                            className="h-full w-full"
+                                                            allow="autoplay; fullscreen; picture-in-picture"
+                                                            allowFullScreen
+                                                        />
+                                                    ) : (
+                                                        <video
+                                                            src={embed.src}
+                                                            controls
+                                                            className="h-full w-full object-cover"
+                                                            preload="metadata"
+                                                        />
+                                                    )}
+                                                </div>
+                                                <CardContent className="p-5 space-y-2">
+                                                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-accent">
+                                                        {video.source || "Video"}
+                                                    </p>
+                                                    <h3 className="text-lg font-black text-primary leading-tight line-clamp-2">
+                                                        {video.title}
+                                                    </h3>
+                                                    <p className="text-xs text-muted-foreground line-clamp-2">
+                                                        {video.description || "Swipe or hover to pause the moving strip."}
+                                                    </p>
+                                                </CardContent>
+                                            </Card>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -619,3 +779,4 @@ export default function CourseDetailsPage() {
         </div>
     );
 }
+

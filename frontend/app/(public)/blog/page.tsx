@@ -1,123 +1,251 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import blogService, { type Blog } from "@/services/blog.service";
 import Image from "next/image";
+import { ArrowRight, Calendar, Facebook, Instagram, Linkedin, Loader2, Twitter, Youtube } from "lucide-react";
+import blogService, { type Blog } from "@/services/blog.service";
 import { resolveImageUrl } from "@/utils/image";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { BlogLeadForm } from "@/components/marketing/BlogLeadForm";
+
+const socialLinks = [
+  { label: "LinkedIn", href: "https://linkedin.com/company/eduwala", icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/eduw.ala/", icon: Instagram },
+  { label: "Facebook", href: "https://facebook.com/", icon: Facebook },
+  { label: "X", href: "https://x.com/", icon: Twitter },
+  { label: "YouTube", href: "https://youtube.com/", icon: Youtube },
+];
 
 export default function BlogListingPage() {
-    const [blogs, setBlogs] = useState<Blog[]>([]);
-    const [loading, setLoading] = useState(true);
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        loadBlogs();
-    }, []);
-
+  useEffect(() => {
     const loadBlogs = async () => {
-        try {
-            const data = await blogService.getPublishedBlogs();
-            setBlogs(data);
-        } catch (error) {
-            console.error("Failed to load blogs:", error);
-        } finally {
-            setLoading(false);
-        }
+      try {
+        const data = await blogService.getPublishedBlogs();
+        setBlogs(data);
+      } catch (error) {
+        console.error("Failed to load blogs:", error);
+      } finally {
+        setLoading(false);
+      }
     };
 
-    return (
-        <div className="min-h-screen bg-muted relative overflow-hidden">
-            {/* Background Accents */}
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[rgba(0,208,132,0.05)] rounded-full blur-[120px] -z-10" />
-            <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[rgba(70,53,177,0.05)] rounded-full blur-[120px] -z-10" />
+    loadBlogs();
+  }, []);
 
-            <div className="container py-24 px-4 md:px-6 relative">
-                <div className="text-center space-y-6 mb-20">
-                    <div className="inline-block px-4 py-1.5 rounded-sm bg-[rgba(0,208,132,0.1)] text-accent text-[10px] font-bold uppercase tracking-widest border border-[rgba(0,208,132,0.2)]">
-                        Education & News
+  const featuredBlog = blogs[0];
+  const otherBlogs = useMemo(() => blogs.slice(1), [blogs]);
+
+  return (
+    <div className="min-h-screen bg-muted relative overflow-hidden">
+      <div className="absolute top-0 left-0 h-[500px] w-[500px] rounded-full bg-[rgba(0,208,132,0.05)] blur-[120px] -z-10" />
+      <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-[rgba(70,53,177,0.05)] blur-[120px] -z-10" />
+
+      <div className="container relative px-4 py-20 md:px-6 md:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.28em] text-accent">
+            Education & News
+          </div>
+          <h1 className="text-3xl font-black tracking-tight text-primary md:text-5xl">
+            Latest <span className="text-accent">Insights</span>
+          </h1>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+            Expert perspectives on career growth, exam strategies, and the future of AI-driven education.
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="flex items-center justify-center py-24 text-muted-foreground">
+            <Loader2 className="mr-3 h-5 w-5 animate-spin text-accent" />
+            Loading blogs...
+          </div>
+        ) : blogs.length === 0 ? (
+          <div className="py-24 text-center text-muted-foreground">
+            No blog posts yet. Check back soon.
+          </div>
+        ) : (
+          <>
+            <section className="relative mt-14">
+              {featuredBlog && (
+                <Link href={`/blog/${featuredBlog.slug}`} className="group block">
+                  <Card className="relative min-h-[560px] overflow-hidden border-none bg-white shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-35px_rgba(15,23,42,0.45)]">
+                    <div className="absolute inset-0">
+                      {featuredBlog.thumbnail ? (
+                        <Image
+                          src={resolveImageUrl(featuredBlog.thumbnail)}
+                          alt={featuredBlog.title}
+                          fill
+                          priority
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary via-slate-900 to-slate-950">
+                          <div className="text-center text-4xl font-black tracking-tight text-white/10 md:text-6xl">
+                            EDUWALA BLOG
+                          </div>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/10" />
                     </div>
-                    <h1 className="text-3xl md:text-5xl font-black tracking-tight text-primary">
-                        Latest <span className="text-accent">Insights</span>
-                    </h1>
-                    <p className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                        Expert perspectives on career growth, exam strategies, and the future of AI-driven education.
-                    </p>
+
+                    <div className="relative flex min-h-[560px] flex-col justify-between p-6 md:p-10 lg:pr-[410px]">
+                      <div className="max-w-2xl">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white backdrop-blur-sm">
+                          Featured Blog
+                        </div>
+                        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white shadow-lg shadow-accent/30">
+                          {featuredBlog.category}
+                        </div>
+                        <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight text-white md:text-5xl">
+                          {featuredBlog.title}
+                        </h2>
+                        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
+                          {featuredBlog.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-5 border-t border-white/15 pt-6 text-white/80 md:flex-row md:items-center md:justify-between">
+                        <div className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.2em]">
+                          <span>{featuredBlog.author}</span>
+                          <span className="flex items-center gap-2">
+                            <Calendar className="h-3.5 w-3.5 text-accent" />
+                            {new Date(featuredBlog.createdAt).toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </span>
+                        </div>
+                        <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-3 text-sm font-black uppercase tracking-[0.2em] text-white transition-colors group-hover:bg-white/15">
+                          Read Full Story
+                          <span className="ml-3 rounded-full bg-white/15 p-2">
+                            <ArrowRight className="h-4 w-4" />
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              )}
+
+              <div className="mt-8 lg:absolute lg:right-6 lg:top-6 lg:mt-0 lg:w-[380px]">
+                <BlogLeadForm
+                  title="Share your details"
+                  description="Leave your basic information and we will send relevant blog updates and helpful resources."
+                  sourceLabel="Blog Sidebar Lead"
+                />
+              </div>
+            </section>
+
+            {otherBlogs.length > 0 && (
+              <section className="mt-16">
+                <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-primary">
+                      More Stories
+                    </div>
+                    <h2 className="mt-4 text-2xl font-black tracking-tight text-primary md:text-3xl">
+                      Other blogs you might like
+                    </h2>
+                  </div>
+                  <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                    Browse the rest of our articles in the standard card layout for quick scanning.
+                  </p>
                 </div>
 
-                {loading ? (
-                    <div className="text-center py-20 text-gray-500">Loading blogs...</div>
-                ) : blogs.length === 0 ? (
-                    <div className="text-center py-20 text-gray-500">No blog posts yet. Check back soon!</div>
-                ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-                        {blogs.map((post) => (
-                            <Link href={`/blog/${post.slug}`} key={post.id} className="block group">
-                                <Card className="overflow-hidden border-none shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)] transition-all duration-500 rounded-sm bg-white flex flex-col h-full">
-                                    <div className="aspect-[16/10] relative overflow-hidden">
-                                        {/* Category Badge */}
-                                        <div className="absolute top-5 left-5 z-10">
-                                            <span className="bg-[rgba(255,255,255,0.9)] backdrop-blur px-4 py-1.5 rounded-sm text-[10px] font-black text-accent uppercase tracking-widest shadow-sm">
-                                                {post.category}
-                                            </span>
-                                        </div>
+                <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                  {otherBlogs.map((post) => (
+                    <Link href={`/blog/${post.slug}`} key={post.id} className="group block">
+                      <Card className="flex h-full flex-col overflow-hidden border-none bg-white shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-25px_rgba(15,23,42,0.25)]">
+                        <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                          {post.thumbnail ? (
+                            <Image
+                              src={resolveImageUrl(post.thumbnail)}
+                              alt={post.title}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              unoptimized={post.thumbnail?.endsWith(".svg")}
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900 text-3xl font-black tracking-tight text-white/10">
+                              EDUWALA
+                            </div>
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                          <div className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-primary shadow-lg backdrop-blur">
+                            {post.category || "General"}
+                          </div>
+                        </div>
 
-                                        {/* Image or Gradient */}
-                                        {post.thumbnail ? (
-                                            <Image
-                                                src={resolveImageUrl(post.thumbnail)}
-                                                alt={post.title}
-                                                width={400}
-                                                height={250}
-                                                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                            />
-                                        ) : (
-                                            <div className="absolute inset-0 bg-gradient-to-br from-primary to-slate-900 group-hover:scale-110 transition-transform duration-700 flex items-center justify-center opacity-90">
-                                                <div className="w-full h-full flex items-center justify-center text-[rgba(255,255,255,0.1)] font-black text-4xl italic tracking-tighter opacity-20 group-hover:opacity-40 transition-opacity">
-                                                    EDUWALA BLOG
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
+                        <CardContent className="flex flex-1 flex-col p-6">
+                          <div className="mb-4 flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">
+                            <span>{post.author || "Admin"}</span>
+                            <span className="flex items-center gap-1.5">
+                              <Calendar className="h-3.5 w-3.5 text-accent" />
+                              {new Date(post.createdAt).toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              })}
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-black leading-tight text-primary transition-colors group-hover:text-accent">
+                            {post.title}
+                          </h3>
+                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                            {post.excerpt}
+                          </p>
+                        </CardContent>
 
-                                    <CardContent className="p-8 flex-1">
-                                        <div className="flex items-center gap-4 text-xs font-bold text-gray-400 mb-4">
-                                            <div className="flex items-center gap-2">
-                                                <div className="h-2 w-2 rounded-full bg-accent" />
-                                                {post.author}
-                                            </div>
-                                            <div className="flex items-center gap-2">
-                                                <Calendar className="h-3 w-3 text-accent" />
-                                                {new Date(post.createdAt).toLocaleDateString('en-US', {
-                                                    month: 'short',
-                                                    day: 'numeric',
-                                                    year: 'numeric'
-                                                })}
-                                            </div>
-                                        </div>
-                                        <h3 className="text-xl font-black text-primary leading-tight mb-4 group-hover:text-accent transition-colors">
-                                            {post.title}
-                                        </h3>
-                                        <p className="text-sm text-gray-500 font-medium leading-relaxed line-clamp-3">
-                                            {post.excerpt}
-                                        </p>
-                                    </CardContent>
+                        <CardFooter className="px-6 pb-6 pt-0">
+                          <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] text-primary">
+                            Read Article
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </span>
+                        </CardFooter>
+                      </Card>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
-                                    <CardFooter className="p-8 pt-0 mt-auto">
-                                        <div className="w-full">
-                                            <Button variant="ghost" className="w-full p-0 h-auto justify-start font-black text-primary group-hover:text-accent flex items-center gap-2 text-sm uppercase tracking-widest bg-transparent hover:bg-transparent">
-                                                Read Analysis <span className="p-1.5 rounded-sm bg-[rgba(0,208,132,0.1)] text-accent group-hover:translate-x-2 transition-transform duration-300">&rarr;</span>
-                                            </Button>
-                                        </div>
-                                    </CardFooter>
-                                </Card>
-                            </Link>
-                        ))}
-                    </div>
-                )}
-            </div>
-        </div>
-    );
+            <section className="mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-r from-slate-950 via-slate-900 to-primary text-white shadow-[0_24px_70px_-35px_rgba(15,23,42,0.45)]">
+              <div className="flex flex-col gap-8 p-8 md:p-10 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white/90">
+                    Follow Us
+                  </div>
+                  <h2 className="mt-5 text-2xl font-black tracking-tight md:text-3xl">
+                    Keep up with more stories, updates, and student-focused content.
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
+                    Join our social channels for short updates, education news, and useful resources from the EduWala team.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {socialLinks.map(({ label, href, icon: Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      className="group inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-950"
+                    >
+                      <Icon className="h-5 w-5 transition-transform group-hover:scale-110" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+    </div>
+  );
 }

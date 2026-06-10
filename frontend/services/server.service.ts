@@ -27,7 +27,8 @@ const serverService = {
             'LANDING_HERO_HEADING',
             'LANDING_HERO_TEXT',
             'LANDING_PARTNERS',
-            'LANDING_FAQS'
+            'LANDING_FAQS',
+            'LANDING_PROMO_VIDEOS'
         ];
         const settings = await fetchServer('/settings');
         const landingSettings: Record<string, any> = {};
@@ -35,7 +36,7 @@ const serverService = {
         if (Array.isArray(settings)) {
             settings.forEach((s: any) => {
                 if (keys.includes(s.key)) {
-                    if (s.key.includes('PARTNERS') || s.key.includes('FAQS')) {
+                    if (s.key.includes('PARTNERS') || s.key.includes('FAQS') || s.key.includes('PROMO_VIDEOS')) {
                         try {
                             landingSettings[s.key] = JSON.parse(s.value);
                         } catch {

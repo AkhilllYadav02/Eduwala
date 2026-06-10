@@ -16,6 +16,7 @@ import { toast } from "sonner";
 interface Module {
     id: string;
     title: string;
+    description?: string | null;
     orderNumber: number;
     isLocked: boolean;
     _count: { videos: number };
@@ -25,11 +26,13 @@ function ModulesTab({ courseId }: { courseId: string }) {
     const [modules, setModules] = useState<Module[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [newTitle, setNewTitle] = useState("");
+    const [newDescription, setNewDescription] = useState("");
     const [isAdding, setIsAdding] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [togglingId, setTogglingId] = useState<string | null>(null);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editTitle, setEditTitle] = useState("");
+    const [editDescription, setEditDescription] = useState("");
     const [savingEditId, setSavingEditId] = useState<string | null>(null);
     const [isReordering, setIsReordering] = useState(false);
 
@@ -53,9 +56,13 @@ function ModulesTab({ courseId }: { courseId: string }) {
         if (!title) return;
         setIsAdding(true);
         try {
-            const created = await adminService.createModule(courseId, title);
+            const created = await adminService.createModule(courseId, {
+                title,
+                description: newDescription.trim(),
+            });
             setModules((prev) => [...prev, created]);
             setNewTitle("");
+            setNewDescription("");
             toast.success("Module created");
         } catch {
             toast.error("Failed to create module");
@@ -98,11 +105,13 @@ function ModulesTab({ courseId }: { courseId: string }) {
     const startEdit = (mod: Module) => {
         setEditingId(mod.id);
         setEditTitle(mod.title);
+        setEditDescription(mod.description || "");
     };
 
     const cancelEdit = () => {
         setEditingId(null);
         setEditTitle("");
+        setEditDescription("");
     };
 
     const saveEdit = async (moduleId: string) => {
@@ -110,8 +119,11 @@ function ModulesTab({ courseId }: { courseId: string }) {
         if (!title) return;
         setSavingEditId(moduleId);
         try {
-            const updated = await adminService.updateModule(courseId, moduleId, { title });
-            setModules((prev) => prev.map((m) => (m.id === moduleId ? { ...m, title: updated.title } : m)));
+            const updated = await adminService.updateModule(courseId, moduleId, {
+                title,
+                description: editDescription.trim(),
+            });
+            setModules((prev) => prev.map((m) => (m.id === moduleId ? { ...m, title: updated.title, description: updated.description } : m)));
             setEditingId(null);
             toast.success("Module renamed");
         } catch {
@@ -151,12 +163,17 @@ function ModulesTab({ courseId }: { courseId: string }) {
                 </p>
 
                 {/* Add module form */}
-                <form onSubmit={handleAdd} className="flex gap-2 mb-6">
+                <form onSubmit={handleAdd} className="grid gap-3 md:grid-cols-[1fr_1fr_auto] mb-6">
                     <Input
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
                         placeholder="e.g. Introduction, Advanced Topics..."
-                        className="flex-1"
+                        disabled={isAdding}
+                    />
+                    <Input
+                        value={newDescription}
+                        onChange={(e) => setNewDescription(e.target.value)}
+                        placeholder="Short description (optional)"
                         disabled={isAdding}
                     />
                     <Button type="submit" disabled={isAdding || !newTitle.trim()} className="gap-2 shrink-0">
@@ -211,7 +228,7 @@ function ModulesTab({ courseId }: { courseId: string }) {
                                 {/* Title / inline edit */}
                                 <div className="flex-1 min-w-0">
                                     {editingId === mod.id ? (
-                                        <div className="flex items-center gap-2">
+                                        <div className="grid gap-2">
                                             <Input
                                                 value={editTitle}
                                                 onChange={(e) => setEditTitle(e.target.value)}
@@ -222,28 +239,41 @@ function ModulesTab({ courseId }: { courseId: string }) {
                                                     if (e.key === "Escape") cancelEdit();
                                                 }}
                                             />
-                                            <Button
-                                                type="button"
-                                                size="icon"
-                                                variant="ghost"
-                                                className="h-8 w-8 text-green-600 hover:bg-green-50 shrink-0"
-                                                onClick={() => saveEdit(mod.id)}
-                                                disabled={savingEditId === mod.id}
-                                            >
-                                                {savingEditId === mod.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
-                                            </Button>
-                                            <Button
-                                                type="button"
-                                                size="icon"
-                                                variant="ghost"
-                                                className="h-8 w-8 text-gray-400 hover:bg-gray-100 shrink-0"
-                                                onClick={cancelEdit}
-                                            >
-                                                <X className="h-3.5 w-3.5" />
-                                            </Button>
+                                            <Input
+                                                value={editDescription}
+                                                onChange={(e) => setEditDescription(e.target.value)}
+                                                className="h-8 text-sm"
+                                                placeholder="Short description (optional)"
+                                            />
+                                            <div className="flex items-center gap-2">
+                                                <Button
+                                                    type="button"
+                                                    size="icon"
+                                                    variant="ghost"
+                                                    className="h-8 w-8 text-green-600 hover:bg-green-50 shrink-0"
+                                                    onClick={() => saveEdit(mod.id)}
+                                                    disabled={savingEditId === mod.id}
+                                                >
+                                                    {savingEditId === mod.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    size="icon"
+                                                    variant="ghost"
+                                                    className="h-8 w-8 text-gray-400 hover:bg-gray-100 shrink-0"
+                                                    onClick={cancelEdit}
+                                                >
+                                                    <X className="h-3.5 w-3.5" />
+                                                </Button>
+                                            </div>
                                         </div>
                                     ) : (
-                                        <span className="font-semibold text-[#0F172A] text-sm truncate block">{mod.title}</span>
+                                        <div className="min-w-0">
+                                            <span className="font-semibold text-[#0F172A] text-sm truncate block">{mod.title}</span>
+                                            {mod.description && (
+                                                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{mod.description}</p>
+                                            )}
+                                        </div>
                                     )}
                                 </div>
 

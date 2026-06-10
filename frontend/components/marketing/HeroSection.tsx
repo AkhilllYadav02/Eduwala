@@ -6,29 +6,76 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeIn } from '@/lib/animations';
 import { useState, useEffect } from 'react';
-import { Search, Zap, Users, Target, Compass } from 'lucide-react';
+import { Search, Users, BookOpen, Briefcase, Star } from 'lucide-react';
 import publicService from '@/services/public.service';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
+
+const POPULAR_SEARCHES = [
+  'Data Scientist',
+  'UI/UX Designer',
+  'MBA',
+  'AI Engineer',
+  'Digital Marketing',
+];
+
+const STATS = [
+  { icon: Users,    value: '50,000+', label: 'Students Guided' },
+  { icon: BookOpen, value: '1,200+',  label: 'Courses Available' },
+  { icon: Briefcase,value: '500+',    label: 'Career Paths' },
+  { icon: Star,     value: '95%',     label: 'Satisfaction Rate' },
+];
+
+const CAREER_MATCHES = [
+  {
+    title: 'Data Scientist',
+    badge: 'High Growth',
+    badgeColor: 'text-green-600',
+    salary: '₹8L – ₹18L',
+    bgColor: 'bg-indigo-100',
+    icon: (
+      <svg className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Product Manager',
+    badge: 'High Demand',
+    badgeColor: 'text-green-600',
+    salary: '₹12L – ₹24L',
+    bgColor: 'bg-green-100',
+    icon: (
+      <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'UI / UX Designer',
+    badge: 'Creative Field',
+    badgeColor: 'text-orange-500',
+    salary: '₹6L – ₹14L',
+    bgColor: 'bg-orange-100',
+    icon: (
+      <svg className="h-6 w-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+      </svg>
+    ),
+  },
+];
 
 export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [settings, setSettings] = useState({
-    heading: 'Career Confusion Ends Here',
-    text: `Confused about your future? EduWala uses AI to analyze your skills, interests, and goals to provide personalized career guidance. Get expert counseling and confidently choose the right career path.`,
-  });
 
   useEffect(() => {
     setIsMounted(true);
-    // If we already have initial settings and it's not a fresh mount, we can skip
     if (initialSettings?.LANDING_LOGO_URL) return;
-
     const fetchSettings = async () => {
       try {
-        const data = await publicService.getLandingSettings();
-        // Logo and other settings still come from DB, but heading/text are code-driven
+        await publicService.getLandingSettings();
       } catch (error) {
         console.error('Hero: Failed to fetch settings', error);
       }
@@ -37,333 +84,279 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   }, [initialSettings?.LANDING_LOGO_URL]);
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-16 md:pb-20 overflow-hidden bg-background">
-      {/* Background Blobs */}
+    <section className="relative pt-10 pb-0 overflow-hidden bg-[#f4f4fb]">
+      {/* Soft background blobs */}
       <motion.div
         variants={fadeIn}
         initial="initial"
         animate="animate"
-        className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl"
+        className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-primary/8 blur-3xl pointer-events-none"
       />
       <motion.div
         variants={fadeIn}
         initial="initial"
         animate="animate"
-        className="absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl"
+        className="absolute bottom-0 right-1/3 w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl pointer-events-none"
       />
 
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="container relative z-10 grid gap-8 lg:grid-cols-2 lg:items-center"
+        className="container relative z-10 grid gap-8 lg:grid-cols-2 lg:items-start"
       >
-        <div className="space-y-6 text-center sm:text-left max-w-2xl mx-auto sm:mx-0">
-          <motion.h1
-            variants={fadeInUp}
-            className="text-3xl font-black tracking-tight md:text-4xl text-primary leading-tight"
-          >
-            {settings.heading}
-          </motion.h1>
+        {/* ── LEFT COLUMN ── */}
+        <div className="space-y-5 pt-6 pb-10 text-left max-w-xl">
+          {/* Heading */}
+          <motion.div variants={fadeInUp}>
+            <h1 className="text-5xl font-black tracking-tight md:text-6xl leading-[1.1] text-gray-900">
+              Career Confusion
+              <br />
+              <span className="text-primary">Ends Here</span>
+            </h1>
+            {/* Wavy underline SVG */}
+            <svg
+              className="mt-2 ml-1"
+              width="120"
+              height="12"
+              viewBox="0 0 120 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 9 C20 3, 40 13, 60 7 C80 1, 100 11, 118 5"
+                stroke="#6C63FF"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </svg>
+          </motion.div>
+
+          {/* Subtitle */}
           <motion.p
             variants={fadeInUp}
-            className="max-w-xl mx-auto sm:mx-0 text-muted-foreground text-lg md:text-xl leading-relaxed"
-            style={{ whiteSpace: 'pre-line' }}
+            className="text-gray-500 text-base md:text-lg leading-relaxed"
           >
-            {settings.text}
+            Discover the right career path, top courses
+            <br />
+            and opportunities that match your interests,
+            <br />
+            skills and goals.
           </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={fadeInUp}
+            className="flex flex-col sm:flex-row gap-3"
+          >
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              animate={{
+                boxShadow: [
+                  '0 0 0 0px rgba(99,80,230,0.5)',
+                  '0 0 0 10px rgba(99,80,230,0)',
+                ],
+              }}
+              transition={{
+                boxShadow: { repeat: Infinity, duration: 1.8, ease: 'easeOut' },
+                scale: { type: 'spring', stiffness: 300, damping: 20 },
+              }}
+              className="rounded-xl"
+            >
+              <Link href="/mock-test">
+                <Button className="rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
+                  <Search size={16} className="relative z-10" />
+                  <span className="relative z-10">Take Free Career Assessment</span>
+                  <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                </Button>
+              </Link>
+            </motion.div>
+
+            <Link href="/courses">
+              <Button
+                variant="outline"
+                className="rounded-xl px-7 h-13 font-bold text-sm border-2 border-gray-200 bg-white hover:border-primary/20 hover:bg-primary/5 text-gray-700 hover:text-primary flex items-center gap-2 transition-all shadow-sm"
+              >
+                <BookOpen size={16} />
+                Explore Courses
+              </Button>
+            </Link>
+          </motion.div>
 
           {/* Search Bar */}
           {isMounted && (
-            <motion.div
-              variants={fadeInUp}
-              className="relative max-w-lg mx-auto sm:mx-0 pt-2 pb-4"
-            >
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (searchQuery.trim()) {
-                    router.push(
-                      `/courses?search=${encodeURIComponent(searchQuery.trim())}`,
-                    );
-                  }
-                }}
-                className="relative group"
-              >
+            <motion.div variants={fadeInUp} className="space-y-2 max-w-lg">
+              <div className="relative group">
                 <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                   <Search
-                    size={20}
-                    className="text-muted-foreground group-focus-within:text-primary transition-colors"
+                    size={18}
+                    className="text-gray-400 group-focus-within:text-primary transition-colors"
                   />
                 </div>
                 <Input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search careers, courses, or skills..."
-                  className="w-full h-14 pl-12 pr-32 rounded-2xl bg-white border-2 border-gray-100 focus:border-primary/20 focus:ring-4 focus:ring-primary/5 shadow-xl shadow-[rgba(0,0,0,0.05)] text-base font-medium transition-all"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && searchQuery.trim()) {
+                      router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+                    }
+                  }}
+                  placeholder="Search Careers, courses or skills..."
+                  className="w-full h-13 pl-11 pr-28 rounded-2xl bg-white border border-gray-200 focus:border-primary/40 focus:ring-4 focus:ring-primary/8 shadow-sm text-sm text-gray-600 placeholder:text-gray-400 transition-all"
                 />
                 <Button
-                  type="submit"
-                  className="absolute right-2 top-2 bottom-2 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95"
+                  onClick={() => {
+                    if (searchQuery.trim()) {
+                      router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+                    }
+                  }}
+                  className="absolute right-2 top-2 bottom-2 px-5 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm transition-all"
                 >
                   Search
                 </Button>
-              </form>
+              </div>
+
+              {/* Popular Searches */}
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span className="text-xs text-gray-400 font-medium">
+                  Popular Searches:
+                </span>
+                {POPULAR_SEARCHES.map((term, i) => (
+                  <span key={term} className="flex items-center gap-x-1.5">
+                    <button
+                      onClick={() =>
+                        router.push(`/courses?search=${encodeURIComponent(term)}`)
+                      }
+                      className="text-xs text-primary font-semibold hover:underline"
+                    >
+                      {term}
+                    </button>
+                    {i < POPULAR_SEARCHES.length - 1 && (
+                      <span className="text-gray-300 text-xs">|</span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           )}
 
+          {/* Stats Row */}
           <motion.div
             variants={fadeInUp}
-            className="hidden sm:flex flex-row gap-4 justify-center sm:justify-start"
+            className="flex flex-wrap gap-x-8 gap-y-3 pt-1"
           >
-            {/* Mock test button hidden temporarily
-                        <Link href="/mock-test">
-                            <Button className="w-full sm:w-auto rounded-lg px-6 h-12 bg-accent hover:bg-accent-hover text-white font-bold text-sm shadow-xl shadow-[rgba(0,208,132,0.35)] transition-all">
-                                Start Free Assessment
-                            </Button>
-                        </Link>
-                        */}
-            <motion.div
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              animate={{
-                boxShadow: [
-                  '0 0 0 0px rgba(70,53,177,0.55)',
-                  '0 0 0 9px rgba(70,53,177,0)',
-                ],
-              }}
-              transition={{
-                boxShadow: { repeat: Infinity, duration: 1.7, ease: 'easeOut' },
-                scale: { type: 'spring', stiffness: 300, damping: 20 },
-              }}
-              className="rounded-lg"
-            >
-              <Link href="/courses">
-                <Button className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold text-sm bg-primary text-white shadow-lg shadow-primary/30 relative overflow-hidden group">
-                  <span className="relative z-10">Explore Career Courses</span>
-                  <span className="relative z-10 ml-2 bg-white/20 text-white px-2 py-0.5 rounded-md text-xs font-black tracking-wide">
-                    ₹149
-                  </span>
-                  {/* shimmer sweep on hover */}
-                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                </Button>
-              </Link>
-            </motion.div>
-            {/* <Link href="/contact">
-              <Button
-                variant="ghost"
-                className="w-full sm:w-auto rounded-lg px-6 h-12 font-bold text-primary border border-primary/30 hover:bg-primary/10 hover:text-primary-foreground transition-all text-sm flex items-center gap-2"
-              >
-                Talk to an Expert
-              </Button>
-            </Link> */}
+            {STATS.map(({ icon: Icon, value, label }) => (
+              <div key={label} className="flex items-center gap-2.5">
+                <Icon size={20} className="text-primary flex-shrink-0" />
+                <div>
+                  <p className="text-base font-black text-gray-900 leading-tight">{value}</p>
+                  <p className="text-xs text-gray-400 leading-tight">{label}</p>
+                </div>
+              </div>
+            ))}
           </motion.div>
 
-          {/* Partners Logo Marquee - Just Below Button */}
-          <motion.div
-            variants={fadeInUp}
-            className="w-full max-w-2xl mx-auto sm:mx-0 pt-6"
-          >
-            <p className="text-xs text-muted-foreground mb-3 text-center sm:text-left">
+          {/* Partners Strip */}
+          <motion.div variants={fadeInUp} className="pt-2">
+            <p className="text-xs text-gray-400 mb-3">
               Trusted by leading organizations
             </p>
-            <div className="relative overflow-hidden rounded-lg border border-primary/10 bg-primary/1 py-4 px-4">
-              <div 
+            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden">
+              <div
                 dangerouslySetInnerHTML={{
                   __html: `
-                    <marquee behavior="scroll" direction="left" scrollamount="2" style="display: flex; gap: 2rem;">
-                      <div style="display: flex; gap: 2rem; align-items: center;">
-                        <img src="/partners/amrita-online-ahead-logo.webp" alt="Amrita Online Ahead" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/atlas-skilltech-university-logo.webp" alt="Atlas Skilltech University" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/bimtech-logo-with-upgrad.webp" alt="BIMtech Logo with Upgrad" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/chandigarh-online-university-logo.webp" alt="Chandigarh University" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/datta-meghe-institute-of-higher-education-online-logo.webp" alt="Datta Meghe Institute of Higher Education Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/deakin-business-school-logo-with-upgrad.webp" alt="Deakin Business School Logo with Upgrad" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/dy-patil-vidyapeeth-university-online.webp" alt="Dy Patil Vidyapeeth University Online" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/GLA-University-Online-logo.webp" alt="GLA University Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/graphics-era-online-logo.webp" alt="Graphics Era Online Logo" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/ignou-logo.webp" alt="Ignou Logo" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/iim-raipur.webp" alt="IIM Raipur" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/Jain-University-logo.webp" alt="Jain University Logo" style="width: 96px; height: 48px; object-fit: contain;" />
+                    <marquee behavior="scroll" direction="left" scrollamount="2">
+                      <div style="display:flex;gap:2.5rem;align-items:center;">
+                        <img src="/partners/GLA-University-Online-logo.webp"                         alt="GLA University"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/bimtech-logo-with-upgrad.webp"                           alt="upGrad"            style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/dy-patil-vidyapeeth-university-online.webp"              alt="DPU Online"        style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/datta-meghe-institute-of-higher-education-online-logo.webp" alt="Datta Meghe"   style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/deakin-business-school-logo-with-upgrad.webp"            alt="Deakin"            style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/chandigarh-online-university-logo.webp"                  alt="Chandigarh Uni"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/manipal-online-university-logo.webp"                     alt="Manipal Online"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/Jain-University-logo.webp"                               alt="Jain University"   style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/ignou-logo.webp"                                         alt="IGNOU"             style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/UPES-University-logo.webp"                               alt="UPES"              style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
+                        <img src="/partners/Symbiosis-SCDL-logo.webp"                                alt="Symbiosis SCDL"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
                       </div>
                     </marquee>
-                    <marquee behavior="scroll" direction="right" scrollamount="2" style="display: flex; gap: 2rem;">
-                      <div style="display: flex; gap: 2rem; align-items: center;">
-                        <img src="/partners/Lovely-Professional-University-Online-logo.webp" alt="Lovely-Professional-University-Online-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/Maharishi-Markandeshwar-Deemed-to-be-University-logo.webp" alt="Maharishi-Markandeshwar-Deemed-to-be-University-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/manipal-online-university-logo.webp" alt="manipal-online-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/online-chitkara-university-logo.webp" alt="online-chitkara-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/parul-university-logo.webp" alt="parul-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/sastra-online-university-with-tcs-logo.webp" alt="sastra-online-university-with-tcs-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/shoolini-university-online-logo.webp" alt="shoolini-university-online-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/svg-university-logo.webp" alt="svg-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/Symbiosis-SCDL-logo.webp" alt="Symbiosis-SCDL-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/UPES-University-logo.webp" alt="UPES-University-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/uttaranchal-online-university-logo.webp" alt="uttaranchal-online-university-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                        <img src="/partners/Vignans-Foundation-For-Science-Technology-And-Research-logo.webp" alt="Vignans-Foundation-For-Science-Technology-And-Research-logo.webp" style="width: 96px; height: 48px; object-fit: contain;" />
-                      </div>
-                    </marquee>
-                  `
+                  `,
                 }}
               />
             </div>
           </motion.div>
+        </div>
 
-          <motion.div
+        {/* ── RIGHT COLUMN ── */}
+        <div className="relative hidden lg:flex flex-col items-center pt-6 min-h-[620px]">
+          {/* Career Matches Card — top right */}
+          {/* <motion.div
             variants={fadeInUp}
-            className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-4"
-          >
-            <div className="flex -space-x-3">
-              {[
-                '/assets/avatars/user-1.jpg',
-                '/assets/avatars/user-2.jpg',
-                '/assets/avatars/user-3.jpg',
-                '/assets/avatars/user-4.jpg',
-              ].map((src, i) => (
+            className="absolute top-0 right-0 w-[420px] bg-white rounded-3xl shadow-2xl p-6 z-20"
+          > */}
+            {/* <div className="flex items-center justify-between mb-5">
+              <h3 className="text-base font-bold text-gray-900">
+                Top Career Matches For You
+              </h3>
+              <Link href="/careers" className="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
+                View All Careers
+                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            </div> */}
+
+            {/* <div className="divide-y divide-gray-50">
+              {CAREER_MATCHES.map((career) => (
                 <div
-                  key={i}
-                  className="h-8 w-8 rounded-full border-2 border-white overflow-hidden relative shadow-sm"
-                  style={{ backgroundColor: 'var(--color-muted)' }}
+                  key={career.title}
+                  className="flex items-center gap-4 py-4 first:pt-0 last:pb-0 cursor-pointer hover:bg-gray-50/60 rounded-xl px-2 -mx-2 transition-colors"
                 >
-                  <Image
-                    src={src}
-                    alt={`User ${i + 1}`}
-                    fill
-                    sizes="32px"
-                    className="object-cover"
-                  />
+                  <div className={`flex-shrink-0 h-12 w-12 rounded-xl ${career.bgColor} flex items-center justify-center`}>
+                    {career.icon}
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-bold text-sm text-gray-900">{career.title}</p>
+                    <p className={`text-xs font-semibold mt-0.5 ${career.badgeColor}`}>{career.badge}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-black text-primary">{career.salary}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">Avg. Salary</p>
+                  </div>
                 </div>
               ))}
-            </div>
-            <div className="text-xs font-medium text-primary">
-              <span className="font-bold">Launching May 15, 2026</span>
+            </div> */}
+          {/* </motion.div> */}
+
+          {/* Large purple blob behind students */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full bg-primary/10 blur-0" style={{ borderRadius: '60% 40% 70% 30% / 50% 60% 40% 60%' }} />
+
+          {/* Students image — large, bleeding bottom */}
+          <motion.div
+            variants={fadeInUp}
+            className="absolute bottom-0 left-0 right-0 flex justify-center z-10"
+            style={{ height: '520px' }}
+          >
+            <div className="relative w-full h-full">
+              <Image
+                src="/assets/eduwala_hero.png"
+                alt="Happy Students"
+                fill
+                className="object-contain object-bottom"
+                loading="eager"
+                priority
+                sizes="50vw"
+              />
             </div>
           </motion.div>
         </div>
-
-        <motion.div
-          variants={fadeInUp}
-          className="relative mx-auto lg:ml-auto w-full max-w-md lg:max-w-lg"
-        >
-          <div className="relative">
-            {/* Main background card */}
-            <div
-              className="relative w-full aspect-square md:aspect-[4/5] rounded-[32px] border border-[rgba(70,53,177,0.15)] overflow-hidden"
-              style={{ backgroundColor: 'var(--color-ed-blue-light)' }}
-            >
-              {/* Blue organic shape */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div
-                  className="w-[78%] h-[88%] rounded-[46px] -rotate-[15deg] shadow-[0_30px_80px_rgba(0,0,0,0.25)]"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, var(--color-ed-blue-primary), var(--color-ed-accent-vibrant))',
-                  }}
-                ></div>
-              </div>
-
-              {/* Student image */}
-              <div className="absolute inset-0 z-10 flex items-center justify-center">
-                <div className="relative w-[85%] h-[85%] -translate-y-[5%]">
-                  <Image
-                    src="/assets/eduwala_her.jpeg"
-                    alt="Student"
-                    fill
-                    className="object-contain"
-                    loading="eager"
-                    priority
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Floating UI Elements */}
-
-            {/* Lightning Icon */}
-            <div
-              className="absolute -top-5 -right-5 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_25px_70px_rgba(0,0,0,0.25)]"
-              style={{ backgroundColor: 'var(--color-ed-green-light)' }}
-            >
-              <svg
-                className="h-7 w-7 text-[var(--color-ed-green-growth)]"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-            </div>
-
-            {/* Book Icon */}
-            <div
-              className="absolute top-1/2 -left-5 transform -translate-y-1/2 h-14 w-14 rounded-xl flex items-center justify-center z-20 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
-              style={{ backgroundColor: 'var(--color-ed-blue-light)' }}
-            >
-              <svg
-                className="h-7 w-7 text-[var(--color-ed-blue-primary)]"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                />
-              </svg>
-            </div>
-
-            {/* Users Badge */}
-            {/* <div
-              className="absolute top-20 -right-5 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)' }}
-            >
-              <div
-                className="flex-shrink-0 h-10 w-10 rounded-lg flex items-center justify-center text-sm font-bold"
-                style={{
-                  backgroundColor: 'var(--color-ed-green-light)',
-                  color: 'var(--color-ed-green-growth)',
-                }}
-              >
-                5K+
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Users
-                </p>
-                <p className="text-sm font-bold text-primary">Happy Students</p>
-              </div>
-            </div> */}
-
-            {/* Tutors Badge */}
-            {/* <div
-              className="absolute bottom-20 -left-5 rounded-xl flex items-center gap-4 border border-white/20 shadow-2xl z-20 px-3 py-2"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)' }}
-            >
-              <div
-                className="flex-shrink-0 h-10 w-10 rounded-lg flex items-center justify-center text-sm font-bold"
-                style={{
-                  backgroundColor: 'var(--color-ed-blue-light)',
-                  color: 'var(--color-ed-blue-primary)',
-                }}
-              >
-                10+
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Experts
-                </p>
-                <p className="text-sm font-bold text-primary">Career Mentors</p>
-              </div>
-            </div> */}
-          </div>
-        </motion.div>
       </motion.div>
-
-      
-      
     </section>
   );
 }

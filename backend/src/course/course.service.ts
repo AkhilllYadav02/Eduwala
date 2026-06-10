@@ -111,21 +111,31 @@ export class CourseService {
     });
   }
 
-  async createModule(courseId: string, title: string) {
+  async createModule(courseId: string, title: string, description?: string) {
     // Auto-assign orderNumber = count of existing modules
     const count = await this.prisma.module.count({ where: { courseId } });
     // First module (orderNumber 0) is unlocked by default, rest are locked
     const isFirstModule = count === 0;
     return this.prisma.module.create({
-      data: { courseId, title, orderNumber: count, isLocked: !isFirstModule },
+      data: {
+        courseId,
+        title,
+        description: description?.trim() || null,
+        orderNumber: count,
+        isLocked: !isFirstModule,
+      },
       include: { _count: { select: { videos: true } } },
     });
   }
 
-  async updateModule(moduleId: string, data: { title?: string; isLocked?: boolean; orderNumber?: number }) {
+  async updateModule(moduleId: string, data: { title?: string; description?: string | null; isLocked?: boolean; orderNumber?: number }) {
+    const normalizedData = {
+      ...data,
+      ...(data.description !== undefined && { description: data.description?.trim() || null }),
+    };
     return this.prisma.module.update({
       where: { id: moduleId },
-      data,
+      data: normalizedData,
       include: { _count: { select: { videos: true } } },
     });
   }

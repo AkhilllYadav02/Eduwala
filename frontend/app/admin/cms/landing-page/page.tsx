@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import adminService from "@/services/admin.service";
-import { Layout, Plus, Save, Trash, HelpCircle, Users, Loader2 } from "lucide-react";
+import { Layout, Plus, Save, Trash, HelpCircle, Users, Loader2, Video } from "lucide-react";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 
 interface FAQ {
@@ -22,6 +22,13 @@ interface Partner {
     logo: string;
 }
 
+interface PromoVideo {
+    title: string;
+    description: string;
+    url: string;
+    source: string;
+}
+
 export default function LandingPageCMS() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
@@ -32,12 +39,13 @@ export default function LandingPageCMS() {
     const [heroText, setHeroText] = useState("");
     const [partners, setPartners] = useState<Partner[]>([]);
     const [faqs, setFaqs] = useState<FAQ[]>([]);
+    const [promoVideos, setPromoVideos] = useState<PromoVideo[]>([]);
 
     useEffect(() => {
         fetchSettings();
     }, []);
 
-    const fetchSettings = async () => {
+    async function fetchSettings() {
         setIsLoading(true);
         try {
             const settings = await adminService.getLandingSettings();
@@ -66,13 +74,23 @@ export default function LandingPageCMS() {
                     setFaqs([]);
                 }
             }
+
+            if (settings.LANDING_PROMO_VIDEOS) {
+                try {
+                    const promoString = settings.LANDING_PROMO_VIDEOS.replace(/'/g, '"');
+                    setPromoVideos(JSON.parse(promoString) || []);
+                } catch (e) {
+                    console.error("Failed to parse promo videos", e);
+                    setPromoVideos([]);
+                }
+            }
         } catch (error) {
             console.error("Failed to fetch landing settings", error);
             toast.error("Failed to load settings");
         } finally {
             setIsLoading(false);
         }
-    };
+    }
 
     const handleSaveGeneral = async () => {
         setIsSaving(true);
@@ -83,7 +101,7 @@ export default function LandingPageCMS() {
                 adminService.updateLandingSetting('LANDING_HERO_TEXT', heroText)
             ]);
             toast.success("General settings saved");
-        } catch (error) {
+        } catch {
             toast.error("Failed to save general settings");
         } finally {
             setIsSaving(false);
@@ -95,7 +113,7 @@ export default function LandingPageCMS() {
         try {
             await adminService.updateLandingSetting('LANDING_PARTNERS', JSON.stringify(partners));
             toast.success("Partners updated");
-        } catch (error) {
+        } catch {
             toast.error("Failed to update partners");
         } finally {
             setIsSaving(false);
@@ -107,8 +125,20 @@ export default function LandingPageCMS() {
         try {
             await adminService.updateLandingSetting('LANDING_FAQS', JSON.stringify(faqs));
             toast.success("FAQs updated");
-        } catch (error) {
+        } catch {
             toast.error("Failed to update FAQs");
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    const handleSavePromoVideos = async () => {
+        setIsSaving(true);
+        try {
+            await adminService.updateLandingSetting('LANDING_PROMO_VIDEOS', JSON.stringify(promoVideos));
+            toast.success("Promo videos updated");
+        } catch {
+            toast.error("Failed to update promo videos");
         } finally {
             setIsSaving(false);
         }
@@ -120,6 +150,14 @@ export default function LandingPageCMS() {
         const newFaqs = [...faqs];
         newFaqs[index][field] = value;
         setFaqs(newFaqs);
+    };
+
+    const addPromoVideo = () => setPromoVideos([...promoVideos, { title: "", description: "", url: "", source: "" }]);
+    const removePromoVideo = (index: number) => setPromoVideos(promoVideos.filter((_, i) => i !== index));
+    const updatePromoVideo = (index: number, field: keyof PromoVideo, value: string) => {
+        const newVideos = [...promoVideos];
+        newVideos[index][field] = value;
+        setPromoVideos(newVideos);
     };
 
     const addPartner = () => setPartners([...partners, { name: "", logo: "" }]);
@@ -156,6 +194,9 @@ export default function LandingPageCMS() {
                     </TabsTrigger>
                     <TabsTrigger value="partners" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold px-6">
                         <Users className="w-4 h-4 mr-2" /> Partners
+                    </TabsTrigger>
+                    <TabsTrigger value="promo-videos" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold px-6">
+                        <Video className="w-4 h-4 mr-2" /> Promo Videos
                     </TabsTrigger>
                     <TabsTrigger value="faqs" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold px-6">
                         <HelpCircle className="w-4 h-4 mr-2" /> FAQs
@@ -276,6 +317,89 @@ export default function LandingPageCMS() {
                                     className="bg-emerald-600 hover:bg-emerald-700 font-bold px-10 h-12 shadow-lg shadow-emerald-500/20 rounded-xl"
                                 >
                                     <Save className="w-4 h-4 mr-2" /> {isSaving ? "Updating..." : "Update Partner List"}
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+
+                {/* Promo Videos Section */}
+                <TabsContent value="promo-videos">
+                    <Card className="border-none shadow-sm rounded-2xl overflow-hidden">
+                        <CardHeader className="bg-white border-b border-gray-50 flex flex-row items-center justify-between py-6">
+                            <CardTitle className="text-xl font-black text-[#0F172A]">Promo Video Strip</CardTitle>
+                            <Button onClick={addPromoVideo} size="sm" className="gap-2 bg-slate-900 hover:bg-slate-800 rounded-lg">
+                                <Plus className="w-4 h-4" /> Add Video
+                            </Button>
+                        </CardHeader>
+                        <CardContent className="p-8">
+                            <div className="space-y-6">
+                                {promoVideos.length === 0 && (
+                                    <div className="text-center py-12 border-2 border-dashed rounded-2xl border-gray-100 italic text-muted-foreground">
+                                        No promo videos yet. Add Instagram reels or YouTube links here.
+                                    </div>
+                                )}
+                                {promoVideos.map((video, idx) => (
+                                    <div key={idx} className="p-6 bg-white border border-gray-100 rounded-2xl space-y-4 group transition-all hover:border-slate-200 hover:shadow-md relative">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-[10px] font-black uppercase text-slate-600 tracking-widest bg-slate-50 px-3 py-1 rounded-full">Video #{idx + 1}</span>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="h-8 text-gray-400 hover:text-destructive hover:bg-destructive/5 rounded-lg"
+                                                onClick={() => removePromoVideo(idx)}
+                                            >
+                                                <Trash className="w-3.5 h-3.5 mr-1" /> Delete
+                                            </Button>
+                                        </div>
+                                        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                                            <div className="space-y-2">
+                                                <Label className="text-xs font-bold text-gray-500">Title</Label>
+                                                <Input
+                                                    value={video.title}
+                                                    onChange={(e) => updatePromoVideo(idx, 'title', e.target.value)}
+                                                    className="font-bold border-gray-200 focus:border-slate-200 rounded-lg h-11"
+                                                    placeholder="Campus reel, YouTube teaser..."
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs font-bold text-gray-500">Short Description</Label>
+                                                <Textarea
+                                                    value={video.description}
+                                                    onChange={(e) => updatePromoVideo(idx, 'description', e.target.value)}
+                                                    className="font-medium border-gray-200 focus:border-slate-200 rounded-lg min-h-[2.75rem]"
+                                                    placeholder="Tell viewers what this clip shows..."
+                                                />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs font-bold text-gray-500">Source</Label>
+                                                <Input
+                                                    value={video.source}
+                                                    onChange={(e) => updatePromoVideo(idx, 'source', e.target.value)}
+                                                    className="font-bold border-gray-200 focus:border-slate-200 rounded-lg h-11"
+                                                    placeholder="Instagram Reel / YouTube / Short"
+                                                />
+                                            </div>
+                                            <div className="space-y-2 md:col-span-2 xl:col-span-1">
+                                                <Label className="text-xs font-bold text-gray-500">Video URL</Label>
+                                                <Input
+                                                    value={video.url}
+                                                    onChange={(e) => updatePromoVideo(idx, 'url', e.target.value)}
+                                                    className="font-medium border-gray-200 rounded-lg h-11"
+                                                    placeholder="https://www.instagram.com/reel/... or https://youtu.be/..."
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="mt-8 border-t border-gray-100 pt-8">
+                                <Button
+                                    onClick={handleSavePromoVideos}
+                                    disabled={isSaving}
+                                    className="bg-slate-900 hover:bg-slate-800 font-bold px-10 h-12 shadow-lg shadow-slate-500/20 rounded-xl"
+                                >
+                                    <Save className="w-4 h-4 mr-2" /> {isSaving ? "Updating..." : "Update Promo Videos"}
                                 </Button>
                             </div>
                         </CardContent>

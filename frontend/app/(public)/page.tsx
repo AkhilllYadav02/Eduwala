@@ -35,7 +35,7 @@ export default async function Home() {
       <FeaturedCourses initialCourses={featuredCourses} />
       {/* <TestimonialsSection /> */}
       <ValueProposition />
-      <StatsBanner initialStats={stats} />
+      {/* <StatsBanner initialStats={stats} /> */}
       {/* <PartnerSection /> */}
       <FAQSection initialFaqs={settings?.LANDING_FAQS} />
       <BlogSection initialBlogs={blogs} />

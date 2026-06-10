@@ -25,7 +25,8 @@ const publicService = {
             'LANDING_HERO_HEADING',
             'LANDING_HERO_TEXT',
             'LANDING_PARTNERS',
-            'LANDING_FAQS'
+            'LANDING_FAQS',
+            'LANDING_PROMO_VIDEOS'
         ];
         const response = await api.get('/settings');
         const settings = response.data;
@@ -34,7 +35,7 @@ const publicService = {
         if (Array.isArray(settings)) {
             settings.forEach((s: any) => {
                 if (keys.includes(s.key)) {
-                    if (s.key.includes('PARTNERS') || s.key.includes('FAQS')) {
+                    if (s.key.includes('PARTNERS') || s.key.includes('FAQS') || s.key.includes('PROMO_VIDEOS')) {
                         try {
                             landingSettings[s.key] = JSON.parse(s.value);
                         } catch {

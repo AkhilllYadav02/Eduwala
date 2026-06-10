@@ -177,9 +177,9 @@ export class CourseController {
   @RequirePermissions('manage:courses')
   createModule(
     @Param('courseId') courseId: string,
-    @Body() body: { title: string },
+    @Body() body: { title: string; description?: string },
   ) {
-    return this.courseService.createModule(courseId, body.title);
+    return this.courseService.createModule(courseId, body.title, body.description);
   }
 
   @Patch(':courseId/modules/reorder')
@@ -195,7 +195,7 @@ export class CourseController {
   @RequirePermissions('manage:courses')
   updateModule(
     @Param('moduleId') moduleId: string,
-    @Body() body: { title?: string; isLocked?: boolean; orderNumber?: number },
+    @Body() body: { title?: string; description?: string | null; isLocked?: boolean; orderNumber?: number },
   ) {
     return this.courseService.updateModule(moduleId, body);
   }

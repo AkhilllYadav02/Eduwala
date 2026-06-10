@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
-import { Star, Clock, BookOpen, Heart } from 'lucide-react';
+import { Star, Clock, BookOpen, User } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { resolveImageUrl } from '@/utils/image';
@@ -27,7 +27,6 @@ export function FeaturedCourses({
   const gridRef = useGsapStagger(0.1);
 
   useEffect(() => {
-    // Fetch categories from the DB (public endpoint — no auth required)
     publicService.getCategories()
       .then((data) => {
         if (Array.isArray(data)) setCategoryNames(data.map((c: any) => c.name));
@@ -54,7 +53,6 @@ export function FeaturedCourses({
     fetchCourses();
   }, []);
 
-  // Only show category tabs that have at least one course
   const categories = useMemo(() => {
     if (courses.length === 0) return ['All Courses', ...categoryNames];
     const courseCategories = new Set(courses.map((c) => c.category).filter(Boolean));
@@ -62,46 +60,44 @@ export function FeaturedCourses({
     return ['All Courses', ...populated];
   }, [courses, categoryNames]);
 
-  // Filter logic
   const filteredCourses = useMemo(() => {
     if (activeTab === 'All Courses') return courses;
     return courses.filter((c) => c.category === activeTab);
   }, [courses, activeTab]);
 
   return (
-    <section className="py-12 md:py-16 bg-muted/30 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[20px_20px] mask-[radial-gradient(ellipse_60%_60%_at_50%_0%,black_70%,transparent_100%)] opacity-30 pointer-events-none" />
-
+    <section className="py-12 md:py-16 bg-gray-50 relative overflow-hidden">
       <div className="container relative z-10">
-        <div ref={headerRef} className="text-center mb-8 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-accent/10 border border-accent/20 text-accent text-[10px] font-bold uppercase tracking-widest">
-            <Star className="h-3 w-3 fill-current" />
-            Featured Courses
+        {/* Header */}
+        <div ref={headerRef} className="text-center mb-10 space-y-4">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold tracking-wide">
+            <Star className="h-3 w-3 fill-indigo-500 text-indigo-500" />
+            FEATURED COURSES
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-primary tracking-tight">
+
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
             Your Path to Mastery Starts Here
           </h2>
-          <p className="text-muted-foreground max-w-lg mx-auto text-sm">
+          <p className="text-gray-500 max-w-xl mx-auto text-sm leading-relaxed">
             Handpicked courses designed to equip you with in-demand skills and
-            accelerate your career. Find the perfect fit and start learning
-            today.
+            accelerate your career. Find the perfect fit and start learning today.
           </p>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mt-6">
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
             {loading
-              ? [1, 2, 3, 4].map((i) => (
-                  <Skeleton key={i} className="h-8 w-24 rounded-full" />
+              ? [1, 2, 3, 4, 5].map((i) => (
+                  <Skeleton key={i} className="h-10 w-32 rounded-full" />
                 ))
               : categories.map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`px-5 py-2 rounded-sm text-xs font-bold transition-all duration-300 ${
+                    className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                       activeTab === tab
-                        ? 'bg-primary text-white shadow-lg shadow-primary/25 scale-105'
-                        : 'bg-white text-muted-foreground border border-gray-100 hover:border-primary/20 hover:text-primary shadow-sm'
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                        : 'bg-white text-gray-600 border border-gray-200 hover:border-indigo-300 hover:text-indigo-600'
                     }`}
                   >
                     {tab}
@@ -110,17 +106,17 @@ export function FeaturedCourses({
           </div>
         </div>
 
+        {/* Course Grid — 3 columns matching screenshot */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {loading ? (
-            // Loading Skeletons
-            [...Array(4)].map((_, i) => (
+            [...Array(3)].map((_, i) => (
               <div key={i} className="flex flex-col space-y-3">
-                <Skeleton className="h-55 w-full rounded-2xl" />
+                <Skeleton className="h-52 w-full rounded-2xl" />
                 <div className="space-y-2 px-1">
-                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-5 w-3/4" />
                   <Skeleton className="h-4 w-1/2" />
                 </div>
               </div>
@@ -130,32 +126,21 @@ export function FeaturedCourses({
               <div className="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-gray-400">
                 <BookOpen className="h-8 w-8" />
               </div>
-              <h3 className="text-lg font-bold text-primary">
-                No courses found
-              </h3>
-              <p className="text-muted-foreground text-sm">
-                Try selecting a different category.
-              </p>
+              <h3 className="text-lg font-bold text-gray-800">No courses found</h3>
+              <p className="text-gray-400 text-sm">Try selecting a different category.</p>
             </div>
           ) : (
             filteredCourses.slice(0, 8).map((course) => (
               <Card
                 key={course.id}
-                className="group border-none shadow-[0_2px_8px_-2px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.12)] transition-all duration-500 rounded-sm overflow-hidden bg-white flex flex-col h-full hover:-translate-y-1"
+                className="group border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 rounded-2xl overflow-hidden bg-white flex flex-col h-full"
               >
-                <div className="relative aspect-4/3 overflow-hidden bg-gray-100">
-                  {/* Badge */}
-                  <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-md text-primary px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                    {course.category}
+                {/* Thumbnail */}
+                <div className="relative aspect-video overflow-hidden bg-gray-100">
+                  {/* SELF-PACED badge */}
+                  <div className="absolute top-3 left-3 z-10 bg-indigo-600 text-white px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">
+                    SELF-PACED
                   </div>
-                  {/* Like Button */}
-                  <button
-                    type="button"
-                    aria-label={`Save ${course.title}`}
-                    className="absolute top-4 right-4 z-10 h-8 w-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-white transition-all shadow-sm active:scale-95"
-                  >
-                    <Heart className="h-4 w-4" />
-                  </button>
 
                   <Image
                     src={resolveImageUrl(
@@ -164,65 +149,41 @@ export function FeaturedCourses({
                     )}
                     alt={course.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-fill group-hover:scale-110 transition-transform duration-700"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
                   />
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[2px]">
-                    <Link href={`/courses/${course.id}`}>
-                      <Button className="rounded-sm bg-white text-primary hover:bg-accent hover:text-white font-bold text-xs h-10 px-6 shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                        View Details
-                      </Button>
-                    </Link>
-                  </div>
                 </div>
 
-                <CardContent className="p-5 flex-1 flex flex-col gap-3">
-                  <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="h-3 w-3 text-accent" />
-                      <span>Self-paced</span>
-                    </div>
-                    <span className="bg-orange-500 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">New</span>
-                  </div>
-
-                  <Link
-                    href={`/courses/${course.id}`}
-                    className="block flex-1 group/title"
-                  >
-                    <h3 className="font-bold text-primary text-lg leading-tight group-hover/title:text-accent transition-colors line-clamp-2">
+                {/* Card Body */}
+                <CardContent className="p-5 flex-1 flex flex-col gap-4">
+                  {/* Title */}
+                  <Link href={`/courses/${course.id}`} className="block">
+                    <h3 className="font-bold text-gray-900 text-lg leading-snug line-clamp-2 hover:text-indigo-600 transition-colors">
                       {course.title}
                     </h3>
                   </Link>
 
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground border-t border-dashed border-gray-100 pt-3 mt-auto">
-                    <div className="h-6 w-6 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-[10px] border border-primary/10">
-                      {course.instructor?.[0] || 'T'}
-                    </div>
-                    <span className="font-medium truncate max-w-30">
-                      {course.instructor || 'EduWala Instructor'}
+                  {/* Instructor */}
+                  <div className="flex items-center gap-2 text-sm text-gray-500 border-t border-dashed border-gray-100 pt-3 mt-auto">
+                    <User className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                    <span className="truncate">
+                      {course.instructor || 'Industry Experts'}
                     </span>
                   </div>
                 </CardContent>
 
-                <CardFooter className="p-5 pt-0 flex items-center justify-between">
-                  <div>
-                    <div className="font-bold text-lg text-primary">
-                      {'\u20B9'}
-                      {course.price}
-                    </div>
-                    {(course.creditReward ?? 0) > 0 && (
-                      <p className="text-[11px] text-muted-foreground mt-1">
-                        Earn {course.creditReward} credits for mock tests.
-                      </p>
-                    )}
+                {/* Card Footer */}
+                <CardFooter className="px-5 pb-5 pt-0 flex items-center justify-between">
+                  <div className="font-extrabold text-xl text-indigo-600">
+                    ₹{course.price}
                   </div>
                   <Link href={`/courses/${course.id}`}>
                     <Button
                       size="sm"
-                      className="rounded-sm h-9 text-xs font-bold bg-primary/5 text-primary hover:bg-primary hover:text-white shadow-none hover:shadow-lg transition-all"
+                      variant="outline"
+                      className="rounded-full h-9 px-5 text-sm font-semibold border-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all"
                     >
-                      Join Now &rarr;
+                      Join Now →
                     </Button>
                   </Link>
                 </CardFooter>
@@ -231,14 +192,15 @@ export function FeaturedCourses({
           )}
         </div>
 
-        {!loading && filteredCourses.length > 8 && (
+        {/* View All Courses */}
+        {!loading && (
           <div className="mt-12 text-center">
             <Link href="/courses">
               <Button
                 variant="outline"
-                className="rounded-sm px-6 h-10 border-primary/20 text-primary font-bold hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm hover:shadow-md"
+                className="rounded-full px-8 h-11 border-gray-300 text-gray-700 font-semibold text-sm hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all shadow-sm"
               >
-                View All Courses
+                View All Courses →
               </Button>
             </Link>
           </div>
