@@ -10,9 +10,9 @@ import cookieParser from 'cookie-parser';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Allow large video file uploads (up to 600 MB)
-  app.use(require('express').json({ limit: '650mb' }));
-  app.use(require('express').urlencoded({ limit: '650mb', extended: true }));
+  // Allow large video file uploads (up to 2 GB)
+  app.use(require('express').json({ limit: '2100mb' }));
+  app.use(require('express').urlencoded({ limit: '2100mb', extended: true }));
 
   // Middleware
   app.use(cookieParser());
@@ -76,4 +76,3 @@ async function bootstrap() {
   console.log(`🚀 Backend is running on: http://127.0.0.1:${port}`);
 }
 bootstrap();
-

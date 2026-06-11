@@ -156,8 +156,8 @@ export default function VideoLibraryPage() {
             return;
         }
 
-        if (file.size > 600 * 1024 * 1024) {
-            toast.error("File exceeds the 600 MB limit.");
+        if (file.size > 2000 * 1024 * 1024) {
+            toast.error("File exceeds the 2 GB limit.");
             return;
         }
 
@@ -334,7 +334,7 @@ export default function VideoLibraryPage() {
                                             </div>
                                             <div className="text-center">
                                                 <p className="text-sm font-semibold text-gray-600 group-hover:text-primary transition-colors">Click to choose a video</p>
-                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — max 600MB · Stored on Bunny CDN</p>
+                                                <p className="text-xs text-gray-400 mt-0.5">MP4, MOV, AVI, MKV — max 2GB · Stored on Bunny CDN</p>
                                             </div>
                                         </button>
                                     )}
