@@ -63,8 +63,8 @@ export function VideoUpload({
             toast.error("Please upload a video file");
             return;
         }
-        if (file.size > 600 * 1024 * 1024) {
-            toast.error("Video file is too large (max 600MB)");
+        if (file.size > 2000 * 1024 * 1024) {
+            toast.error("Video file is too large (max 2GB)");
             return;
         }
         setIsUploading(true);
@@ -156,7 +156,7 @@ export function VideoUpload({
                             <>
                                 <Upload className="w-5 h-5" />
                                 <span className="text-xs font-bold">Click to upload video</span>
-                                <span className="text-[10px]">Stored securely on Bunny CDN — max 600MB</span>
+                                <span className="text-[10px]">Stored securely on Bunny CDN — max 2GB</span>
                             </>
                         )}
                     </button>

@@ -12,7 +12,7 @@ import { BunnyModule } from '../bunny/bunny.module';
     MulterModule.register({
       storage: memoryStorage(),
       limits: {
-        fileSize: 600 * 1024 * 1024, // 600 MB
+        fileSize: 2000 * 1024 * 1024, // 2 GB
       },
     }),
   ],
