@@ -39,23 +39,34 @@ export class CourseController {
   @Roles('ADMIN')
   @RequirePermissions('manage:courses')
   async create(@Body() createCourseDto: CreateCourseDto, @Request() req: any) {
-    const result = await this.courseService.create({
-      ...createCourseDto,
-      type: createCourseDto.type || 'COURSE',
-      isApproved: true,
-    });
+    try {
+      console.log('📝 [CourseController] Admin Create Request:', {
+        userId: req.user.id,
+        payload: createCourseDto,
+      });
 
-    await this.auditLogService.log({
-      adminId: req.user?.sub,
-      action: AuditAction.CREATE_COURSE,
-      resource: 'Course',
-      resourceId: result.id,
-      changes: { after: createCourseDto },
-      status: 'SUCCESS',
-      request: req,
-    });
+      const result = await this.courseService.create({
+        ...createCourseDto,
+        type: createCourseDto.type || 'COURSE',
+        isApproved: true,
+      });
 
-    return result;
+      await this.auditLogService.log({
+        adminId: req.user?.sub,
+        action: AuditAction.CREATE_COURSE,
+        resource: 'Course',
+        resourceId: result.id,
+        changes: { after: createCourseDto },
+        status: 'SUCCESS',
+        request: req,
+      });
+
+      console.log('✅ [CourseController] Admin Create Success:', result.id);
+      return result;
+    } catch (error) {
+      console.error('❌ [CourseController] Admin Create ERROR:', error);
+      throw error;
+    }
   }
 
   @Public()
