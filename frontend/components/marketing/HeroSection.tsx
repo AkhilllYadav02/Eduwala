@@ -19,12 +19,12 @@ const POPULAR_SEARCHES = [
   'Digital Marketing',
 ];
 
-const STATS = [
-  { icon: Users,    value: '50,000+', label: 'Students Guided' },
-  { icon: BookOpen, value: '1,200+',  label: 'Courses Available' },
-  { icon: Briefcase,value: '500+',    label: 'Career Paths' },
-  { icon: Star,     value: '95%',     label: 'Satisfaction Rate' },
-];
+// const STATS = [
+//   { icon: Users,    value: '50,000+', label: 'Students Guided' },
+//   { icon: BookOpen, value: '1,200+',  label: 'Courses Available' },
+//   { icon: Briefcase,value: '500+',    label: 'Career Paths' },
+//   { icon: Star,     value: '95%',     label: 'Satisfaction Rate' },
+// ];
 
 const CAREER_MATCHES = [
   {
@@ -247,20 +247,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
           )}
 
           {/* Stats Row */}
-          <motion.div
-            variants={fadeInUp}
-            className="flex flex-wrap gap-x-8 gap-y-3 pt-1"
-          >
-            {STATS.map(({ icon: Icon, value, label }) => (
-              <div key={label} className="flex items-center gap-2.5">
-                <Icon size={20} className="text-primary flex-shrink-0" />
-                <div>
-                  <p className="text-base font-black text-gray-900 leading-tight">{value}</p>
-                  <p className="text-xs text-gray-400 leading-tight">{label}</p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
+          
 
           {/* Partners Strip */}
           <motion.div variants={fadeInUp} className="pt-2">

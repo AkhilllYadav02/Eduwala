@@ -120,7 +120,7 @@ export class CourseService {
       data: {
         courseId,
         title,
-        description: description?.trim() || null,
+        // description: description?.trim() || null,
         orderNumber: count,
         isLocked: !isFirstModule,
       },
