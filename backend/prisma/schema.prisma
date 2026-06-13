@@ -152,6 +152,10 @@ model InstitutionProfile {
   mode                String?  @default("Online")
   brochureUrl         String?
   gallery             String[]
+  rankings            Json?
+  benefits            Json?
+  hiringPartners      Json?
+  faq                 Json?
   isPublished         Boolean  @default(false)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
