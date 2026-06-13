@@ -44,7 +44,7 @@ const stats = [
             </svg>
         ),
         iconBg: "#ede9fe",
-        value: "50,000+",
+        value: "200+",
         label: "Students Guided",
         valueColor: "#6366f1",
     },
@@ -56,7 +56,7 @@ const stats = [
             </svg>
         ),
         iconBg: "#dcfce7",
-        value: "1,200+",
+        value: "3 Core",
         label: "Courses Available",
         valueColor: "#22c55e",
     },
@@ -79,7 +79,7 @@ const stats = [
             </svg>
         ),
         iconBg: "#ede9fe",
-        value: "500+",
+        value: "75+",
         label: "Career Paths",
         valueColor: "#6366f1",
     },

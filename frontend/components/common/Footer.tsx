@@ -22,7 +22,7 @@ const stats = [
         <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: '500+',
+    value: '3 Core',
     label: 'Courses',
   },
   {
@@ -33,7 +33,7 @@ const stats = [
         <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: '10,000+',
+    value: '200+',
     label: 'Students Guided',
   },
   {
@@ -44,7 +44,7 @@ const stats = [
         <path d="M2 12h20" stroke="#4f46e5" strokeWidth="2"/>
       </svg>
     ),
-    value: 'Study Abroad',
+    value: 'Career Support',
     label: 'Support',
     highlight: true,
   },

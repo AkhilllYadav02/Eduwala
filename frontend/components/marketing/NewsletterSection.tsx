@@ -62,7 +62,7 @@ const stats = [
         <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: "50,000+",
+    value: "200+",
     label: "Students Guided",
   },
   {
@@ -72,7 +72,7 @@ const stats = [
         <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: "1,200+",
+    value: "3 Core",
     label: "Courses Available",
   },
   {
@@ -240,7 +240,7 @@ export function NewsletterSection() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-gray-800">50,000+ students</p>
+                    <p className="text-sm font-bold text-gray-800">200+ students</p>
                     <p className="text-xs text-gray-400">have already found their perfect path</p>
                   </div>
                 </div>
