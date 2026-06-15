@@ -55,7 +55,7 @@ export class CounsellingPopupService {
     const { keyId, keySecret } = await this.getRazorpayCredentials();
     const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
 
-    const amountInPaise = 399 * 100;
+    const amountInPaise = 999 * 100;
     let razorpayOrder: any;
     try {
       razorpayOrder = await razorpay.orders.create({
@@ -70,7 +70,7 @@ export class CounsellingPopupService {
     }
 
     const lead = await this.prisma.counsellingPopupLead.create({
-      data: { name, phone, email, orderId: razorpayOrder.id, amount: 399 },
+      data: { name, phone, email, orderId: razorpayOrder.id, amount: 999 },
     });
 
     return {
@@ -124,7 +124,7 @@ export class CounsellingPopupService {
             <p>Our counsellor will reach out to you on <strong>${lead.phone}</strong> within 24 hours to schedule your session.</p>
             <div style="background:#F5F3FF;border-radius:12px;padding:20px;margin:20px 0;">
               <p style="margin:0;font-weight:bold;color:#4F46E5;">Session Details</p>
-              <p style="margin:8px 0 0;">Amount Paid: ₹399</p>
+              <p style="margin:8px 0 0;">Amount Paid: ₹999</p>
               <p style="margin:4px 0 0;">Payment ID: ${body.razorpayPaymentId}</p>
             </div>
             <p style="color:#6B7280;font-size:14px;">For queries, reply to this email or WhatsApp us.<br/>— The Eduwala Team</p>

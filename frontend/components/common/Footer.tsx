@@ -297,11 +297,11 @@ export function Footer() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-                  <a href="mailto:support@eduwala.com" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">support@eduwala.in</a>
+                  <a href="mailto:support@eduwala.in" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">support@eduwala.in</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-                  <a href="tel:+919876543210" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">+91 82996 59968</a>
+                  <a href="tel:+918299659968" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">+91 82996 59968</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />

@@ -21,8 +21,8 @@ export default function SettingsPage() {
     const [isFetching2FA, setIsFetching2FA] = useState(false);
     const [settings, setSettings] = useState({
         siteName: "EduWala",
-        supportEmail: "support@eduwala.com",
-        supportPhone: "",
+        supportEmail: "support@eduwala.in",
+        supportPhone: "+91 82996 59968",
         address: "",
         facebookUrl: "",
         twitterUrl: "",
