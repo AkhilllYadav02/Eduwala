@@ -18,8 +18,8 @@ const stats = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
     value: '3 Core',
@@ -28,9 +28,9 @@ const stats = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="9" cy="7" r="4" stroke="#4f46e5" strokeWidth="2"/>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="9" cy="7" r="4" stroke="#4f46e5" strokeWidth="2" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
     value: '200+',
@@ -39,9 +39,9 @@ const stats = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="10" stroke="#4f46e5" strokeWidth="2"/>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#4f46e5" strokeWidth="2"/>
-        <path d="M2 12h20" stroke="#4f46e5" strokeWidth="2"/>
+        <circle cx="12" cy="12" r="10" stroke="#4f46e5" strokeWidth="2" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#4f46e5" strokeWidth="2" />
+        <path d="M2 12h20" stroke="#4f46e5" strokeWidth="2" />
       </svg>
     ),
     value: 'Career Support',
@@ -98,29 +98,29 @@ const trustedItems = [
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="9" cy="7" r="4" stroke="#4f46e5" strokeWidth="2"/>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="9" cy="7" r="4" stroke="#4f46e5" strokeWidth="2" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
     title: 'Students Across India',
-    sub: '10,000+ learners guided',
+    sub: '200+ learners guided',
   },
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="12" cy="7" r="4" stroke="#4f46e5" strokeWidth="2"/>
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="7" r="4" stroke="#4f46e5" strokeWidth="2" />
       </svg>
     ),
-    title: 'Industry Mentors',
-    sub: '500+ expert mentors',
+    title: 'Industry Counsellors',
+    sub: '50+ Expert Counsellors',
   },
   {
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="8" r="6" stroke="#4f46e5" strokeWidth="2"/>
-        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="12" cy="8" r="6" stroke="#4f46e5" strokeWidth="2" />
+        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
     title: 'Certified Counselors',
@@ -297,11 +297,11 @@ export function Footer() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-                  <a href="mailto:support@eduwala.com" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">support@eduwala.com</a>
+                  <a href="mailto:support@eduwala.com" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">support@eduwala.in</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-                  <a href="tel:+919876543210" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">+91 98765 43210</a>
+                  <a href="tel:+919876543210" className="text-sm text-gray-600 hover:text-indigo-600 transition-colors">+91 82996 59968</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
@@ -316,7 +316,7 @@ export function Footer() {
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Popular Courses</h4>
@@ -338,8 +338,8 @@ export function Footer() {
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M9 12l2 2 4-4" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M9 12l2 2 4-4" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Trusted By</h4>
@@ -361,15 +361,15 @@ export function Footer() {
               {/* Rating badge */}
               <div className="mt-4 flex items-center gap-3 bg-amber-50 border border-amber-100 rounded-xl px-4 py-3">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5"/>
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5" />
                 </svg>
                 <div>
                   <div className="flex items-center gap-1">
                     <span className="font-bold text-gray-800 text-sm">4.8/5</span>
                     <div className="flex">
-                      {[1,2,3,4,5].map(i => (
+                      {[1, 2, 3, 4, 5].map(i => (
                         <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="none">
-                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5"/>
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5" />
                         </svg>
                       ))}
                     </div>

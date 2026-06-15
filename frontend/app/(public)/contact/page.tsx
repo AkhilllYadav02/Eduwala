@@ -75,21 +75,21 @@ export default function ContactPage() {
                                 {
                                     icon: MapPin,
                                     label: "Address",
-                                    value: "Education Lane, Tech City, Bangalore",
+                                    value: "Lucknow, Uttar Pradesh",
                                     color: "text-primary",
                                     bg: "bg-[rgba(70,53,177,0.1)]"
                                 },
                                 {
                                     icon: Mail,
                                     label: "Email Support",
-                                    value: "concierge@eduwala.com",
+                                    value: "support@eduwala.in",
                                     color: "text-accent",
                                     bg: "bg-[rgba(0,208,132,0.1)]"
                                 },
                                 {
                                     icon: Phone,
-                                    label: "Hotline",
-                                    value: "+91 98765 43210",
+                                    label: "Call/WhatsApp",
+                                    value: "+91 82996 59968",
                                     color: "text-primary",
                                     bg: "bg-[rgba(70,53,177,0.1)]"
                                 },

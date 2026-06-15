@@ -37,10 +37,10 @@ const stats = [
     {
         icon: (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <circle cx="9" cy="7" r="4" stroke="#6366f1" strokeWidth="2"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="9" cy="7" r="4" stroke="#6366f1" strokeWidth="2" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
         ),
         iconBg: "#ede9fe",
@@ -51,8 +51,8 @@ const stats = [
     {
         icon: (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="18" height="18" rx="2" stroke="#22c55e" strokeWidth="2"/>
-                <path d="M3 9h18M9 21V9" stroke="#22c55e" strokeWidth="2" strokeLinecap="round"/>
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="#22c55e" strokeWidth="2" />
+                <path d="M3 9h18M9 21V9" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
             </svg>
         ),
         iconBg: "#dcfce7",
@@ -63,7 +63,7 @@ const stats = [
     {
         icon: (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#facc15" stroke="#facc15" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
         ),
         iconBg: "#fef9c3",
@@ -74,8 +74,8 @@ const stats = [
     {
         icon: (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9" stroke="#6366f1" strokeWidth="2"/>
-                <path d="M12 8v4l3 3" stroke="#6366f1" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="12" cy="12" r="9" stroke="#6366f1" strokeWidth="2" />
+                <path d="M12 8v4l3 3" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
             </svg>
         ),
         iconBg: "#ede9fe",
@@ -121,11 +121,10 @@ function FaqItem({ item, isOpen, onToggle }: {
 
     return (
         <div
-            className={`rounded-xl bg-white overflow-hidden transition-shadow duration-300 ${
-                isOpen
-                    ? "shadow-[0_2px_16px_rgba(99,102,241,0.10)] ring-1 ring-indigo-100"
-                    : "shadow-[0_1px_6px_rgba(0,0,0,0.06)]"
-            }`}
+            className={`rounded-xl bg-white overflow-hidden transition-shadow duration-300 ${isOpen
+                ? "shadow-[0_2px_16px_rgba(99,102,241,0.10)] ring-1 ring-indigo-100"
+                : "shadow-[0_1px_6px_rgba(0,0,0,0.06)]"
+                }`}
         >
             <button
                 onClick={onToggle}
@@ -134,11 +133,10 @@ function FaqItem({ item, isOpen, onToggle }: {
                 {/* Left: circle icon + question */}
                 <div className="flex items-center gap-3">
                     <span
-                        className={`flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full border-2 transition-colors duration-200 ${
-                            isOpen
-                                ? "bg-indigo-600 border-indigo-600"
-                                : "bg-white border-indigo-400 group-hover:border-indigo-600"
-                        }`}
+                        className={`flex-shrink-0 flex items-center justify-center w-7 h-7 rounded-full border-2 transition-colors duration-200 ${isOpen
+                            ? "bg-indigo-600 border-indigo-600"
+                            : "bg-white border-indigo-400 group-hover:border-indigo-600"
+                            }`}
                     >
                         {isOpen ? (
                             // Minus icon when open
@@ -149,9 +147,8 @@ function FaqItem({ item, isOpen, onToggle }: {
                         )}
                     </span>
                     <span
-                        className={`font-semibold text-sm transition-colors duration-200 ${
-                            isOpen ? "text-gray-900" : "text-gray-800 group-hover:text-gray-900"
-                        }`}
+                        className={`font-semibold text-sm transition-colors duration-200 ${isOpen ? "text-gray-900" : "text-gray-800 group-hover:text-gray-900"
+                            }`}
                     >
                         {item.q}
                     </span>
@@ -160,9 +157,8 @@ function FaqItem({ item, isOpen, onToggle }: {
                 {/* Right: chevron */}
                 <ChevronDown
                     ref={chevronRef}
-                    className={`h-4 w-4 flex-shrink-0 ml-3 transition-colors duration-200 ${
-                        isOpen ? "text-gray-500" : "text-gray-400 group-hover:text-gray-600"
-                    }`}
+                    className={`h-4 w-4 flex-shrink-0 ml-3 transition-colors duration-200 ${isOpen ? "text-gray-500" : "text-gray-400 group-hover:text-gray-600"
+                        }`}
                     style={{ transform: "rotate(0deg)" }}
                 />
             </button>
@@ -196,7 +192,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
             f =>
                 f.q.toLowerCase().includes(search.toLowerCase()) ||
                 f.a.toLowerCase().includes(search.toLowerCase())
-          )
+        )
         : faqs;
 
     useEffect(() => {
@@ -302,7 +298,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
 
                         {/* Chat on WhatsApp */}
                         <a
-                            href="https://wa.me/919999999999"
+                            href="https://wa.me/918299659968"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 px-6 py-5 hover:bg-gray-50 transition-colors group"
@@ -318,7 +314,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
 
                         {/* Book a Call */}
                         <a
-                            href="tel:+919999999999"
+                            href="tel:+918299659968"
                             className="flex items-center gap-3 px-6 py-5 hover:bg-gray-50 transition-colors group"
                         >
                             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#d1fae5" }}>
@@ -332,7 +328,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
 
                         {/* Email Us */}
                         <a
-                            href="mailto:contact@eduwala.in"
+                            href="mailto:support@eduwala.in"
                             className="flex items-center gap-3 px-6 py-5 hover:bg-gray-50 transition-colors group"
                         >
                             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#ede9fe" }}>
@@ -340,7 +336,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                             </div>
                             <div>
                                 <p className="font-semibold text-sm text-gray-800 group-hover:text-indigo-600 transition-colors">Email Us</p>
-                                <p className="text-xs text-gray-400">contact@eduwala.in</p>
+                                <p className="text-xs text-gray-400">support@eduwala.in</p>
                             </div>
                         </a>
                     </div>
