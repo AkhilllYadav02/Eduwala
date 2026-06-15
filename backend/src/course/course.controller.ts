@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { CourseService } from './course.service';
 import { BunnyService } from '../bunny/bunny.service';
+import { JwtService } from '@nestjs/jwt';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -33,6 +34,7 @@ export class CourseController {
     private readonly courseService: CourseService,
     private readonly auditLogService: AuditLogService,
     private readonly bunnyService: BunnyService,
+    private readonly jwtService: JwtService,
   ) {}
 
   @Post()
@@ -110,18 +112,46 @@ export class CourseController {
 
   @Public()
   @Get(':id')
-  async findOne(@Param('id') id: string) {
+  async findOne(@Param('id') id: string, @Request() req: any) {
+    let userId: string | null = null;
+    let userRole: string | null = null;
+
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.substring(7);
+      try {
+        const decoded = this.jwtService.verify(token);
+        userId = decoded.sub;
+        userRole = decoded.role;
+      } catch (error) {
+        console.warn('⚠️ [CourseController] Failed to verify JWT token in findOne:', error.message);
+      }
+    }
+
     const course = await this.courseService.findOne(id);
     if (!course) return null;
 
-    // For public view: null out non-preview URLs, sign preview Bunny URLs
+    let canAccessAllVideos = false;
+    if (userId) {
+      if (userRole === 'ADMIN') {
+        canAccessAllVideos = true;
+      } else if (userRole === 'INSTITUTION' && course.institutionId === userId) {
+        canAccessAllVideos = true;
+      } else {
+        const enrollment = await this.courseService.checkEnrollment(userId, id);
+        if (enrollment) {
+          canAccessAllVideos = true;
+        }
+      }
+    }
+
     return {
       ...course,
       modules: course.modules.map((mod: any) => ({
         ...mod,
         videos: mod.videos.map((video: any) => ({
           ...video,
-          url: video.isPreview
+          url: (video.isPreview || canAccessAllVideos)
             ? (this.bunnyService.isBunnyPath(video.url)
                 ? this.bunnyService.generateSignedUrl(video.url)
                 : video.url)

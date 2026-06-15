@@ -50,6 +50,10 @@ export default function InstitutionProfile() {
         mode: "Online",
         brochureUrl: "",
         isPublished: false,
+        rankings: [],
+        benefits: [],
+        hiringPartners: [],
+        faq: [],
     });
 
     useEffect(() => {
@@ -79,6 +83,10 @@ export default function InstitutionProfile() {
                         mode: data.mode || "Online",
                         brochureUrl: data.brochureUrl || "",
                         isPublished: data.isPublished || false,
+                        rankings: data.rankings || [],
+                        benefits: data.benefits || [],
+                        hiringPartners: data.hiringPartners || [],
+                        faq: data.faq || [],
                     });
                 }
             } catch (error) {
@@ -318,6 +326,30 @@ export default function InstitutionProfile() {
                                     <Input value={formData.brochureUrl} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData(p => ({ ...p, brochureUrl: e.target.value }))}
                                         placeholder="https://... or upload link"
                                         className="h-10 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Rankings (JSON)</Label>
+                                    <Textarea value={JSON.stringify(formData.rankings, null, 2)} onChange={(e) => setFormData(p => ({ ...p, rankings: JSON.parse(e.target.value) }))}
+                                        placeholder='[{"name": "NAAC", "value": "A"}]'
+                                        className="h-24 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Benefits (JSON)</Label>
+                                    <Textarea value={JSON.stringify(formData.benefits, null, 2)} onChange={(e) => setFormData(p => ({ ...p, benefits: JSON.parse(e.target.value) }))}
+                                        placeholder='[{"title": "Placement Support"}]'
+                                        className="h-24 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Hiring Partners (JSON)</Label>
+                                    <Textarea value={JSON.stringify(formData.hiringPartners, null, 2)} onChange={(e) => setFormData(p => ({ ...p, hiringPartners: JSON.parse(e.target.value) }))}
+                                        placeholder='[{"name": "Google", "logo": "url"}]'
+                                        className="h-24 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">FAQ (JSON)</Label>
+                                    <Textarea value={JSON.stringify(formData.faq, null, 2)} onChange={(e) => setFormData(p => ({ ...p, faq: JSON.parse(e.target.value) }))}
+                                        placeholder='[{"question": "Q?", "answer": "A."}]'
+                                        className="h-24 bg-slate-50/50 border-slate-200 rounded-xl text-xs font-bold text-slate-600" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label className="text-[9px] font-black text-slate-300 uppercase tracking-widest ml-1">Accreditation</Label>

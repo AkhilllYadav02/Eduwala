@@ -55,6 +55,7 @@ function getSourceBadge(source: string) {
         case 'INSTITUTION_APPLY': return <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-purple-200 text-purple-600 bg-purple-50/50 py-0 h-4 px-1.5 rounded-sm flex items-center gap-1"><Building2 size={8}/> Apply</Badge>;
         case 'INSTITUTION_COUNSELLING': return <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-orange-200 text-orange-600 bg-orange-50/50 py-0 h-4 px-1.5 rounded-sm flex items-center gap-1"><MessageSquare size={8}/> Counselling</Badge>;
         case 'INSTITUTION_ELIGIBILITY': return <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-teal-200 text-teal-600 bg-teal-50/50 py-0 h-4 px-1.5 rounded-sm flex items-center gap-1"><ShieldCheck size={8}/> Eligibility</Badge>;
+        case 'CAREER_GUIDANCE': return <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-sky-200 text-sky-600 bg-sky-50/50 py-0 h-4 px-1.5 rounded-sm flex items-center gap-1"><HelpCircle size={8}/> Guidance</Badge>;
         default: return <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-blue-100 text-blue-500 bg-blue-50/50 py-0 h-4 px-1.5 rounded-sm flex items-center gap-1"><MousePointer2 size={8}/> Inquiry</Badge>;
     }
 }
@@ -79,11 +80,29 @@ export default function AdminLeadsPage() {
     const fetchLeads = useCallback(async () => {
         setLoading(true);
         try {
-            const data = await adminService.getAllLeads({
-                status: statusFilter !== "ALL" ? statusFilter : undefined,
-                institutionId: institutionFilter !== "ALL" ? institutionFilter : undefined,
-            });
-            setLeads(data);
+            const [leadsData, contactsData] = await Promise.all([
+                adminService.getAllLeads({
+                    status: statusFilter !== "ALL" ? statusFilter : undefined,
+                    institutionId: institutionFilter !== "ALL" ? institutionFilter : undefined,
+                }),
+                adminService.getContactMessages()
+            ]);
+
+            const formattedContacts = contactsData.map((c: any) => ({
+                ...c,
+                source: 'CAREER_GUIDANCE',
+                // Ensure compatibility with existing lead structure
+                course: null,
+                institution: null,
+                eligibilityStatus: null,
+                status: 'NEW', // Or map from a contact status if available
+            }));
+
+            const combinedData = [...leadsData, ...formattedContacts];
+            // Sort by creation date, newest first
+            combinedData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+            setLeads(combinedData);
         } catch {
             toast.error("Failed to fetch leads");
         } finally {

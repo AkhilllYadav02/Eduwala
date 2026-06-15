@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Textarea } from "@/components/ui/textarea";
 
 interface InstitutionProfile {
     id: string;
@@ -43,6 +44,13 @@ interface InstitutionProfile {
     email?: string;
     address?: string;
     banner?: string;
+    rankings?: any;
+    benefits?: any;
+    hiringPartners?: any;
+    faq?: any;
+    admissionProcess?: any;
+    fees?: any;
+    degreeCertificate?: any;
 }
 
 interface Institution {
@@ -140,6 +148,13 @@ export default function InstitutionsPage() {
             email: formData.get("email") as string,
             contactNumber: formData.get("contactNumber") as string,
             address: formData.get("address") as string,
+            rankings: JSON.parse(formData.get("rankings") as string),
+            benefits: JSON.parse(formData.get("benefits") as string),
+            hiringPartners: JSON.parse(formData.get("hiringPartners") as string),
+            faq: JSON.parse(formData.get("faq") as string),
+            admissionProcess: JSON.parse(formData.get("admissionProcess") as string),
+            fees: JSON.parse(formData.get("fees") as string),
+            degreeCertificate: JSON.parse(formData.get("degreeCertificate") as string),
         };
 
         try {
@@ -171,7 +186,7 @@ export default function InstitutionsPage() {
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight text-[#0F172A]">Institution Management</h1>
                     <p className="text-muted-foreground mt-1">
-                        Oversee all educational partners, manage their profiles, and monitor their performance.
+                        Oversee all educational partners and manage their public profiles.
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -353,6 +368,12 @@ export default function InstitutionsPage() {
                                                         <MessageSquare className="h-4 w-4 mr-2" /> View Leads
                                                     </DropdownMenuItem>
                                                     <DropdownMenuSeparator />
+                                                    <DropdownMenuItem asChild>
+                                                        <a href={`/institution/${inst.id}`} target="_blank" rel="noopener noreferrer">
+                                                            <ExternalLink className="h-4 w-4 mr-2" /> View Public Page
+                                                        </a>
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuSeparator />
                                                     <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => handleDelete(inst.id)}>
                                                         <Trash2 className="h-4 w-4 mr-2" /> Delete Institution
                                                     </DropdownMenuItem>
@@ -373,16 +394,16 @@ export default function InstitutionsPage() {
                         <Button
                             variant="outline"
                             size="sm"
+                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                             disabled={currentPage === 1}
-                            onClick={() => setCurrentPage(prev => prev - 1)}
                         >
                             Previous
                         </Button>
                         <Button
                             variant="outline"
                             size="sm"
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                             disabled={currentPage === totalPages}
-                            onClick={() => setCurrentPage(prev => prev + 1)}
                         >
                             Next
                         </Button>
@@ -390,95 +411,72 @@ export default function InstitutionsPage() {
                 </div>
             </Card>
 
-            {/* Edit Dialog */}
-            <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
-                <DialogContent className="max-w-2xl">
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2">
-                            <Edit className="h-5 w-5 text-pink-600" />
-                            Edit Institutional Profile
-                        </DialogTitle>
-                        <DialogDescription>
-                            Update the public profile information for {editingInstitution?.profile?.instituteName || editingInstitution?.name}.
-                        </DialogDescription>
-                    </DialogHeader>
-                    
-                    <form onSubmit={handleUpdateProfile} className="space-y-6 py-4">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {editingInstitution && (
+                <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+                    <DialogContent className="max-w-4xl">
+                        <DialogHeader>
+                            <DialogTitle>Edit Profile: {editingInstitution.profile?.instituteName || editingInstitution.name}</DialogTitle>
+                            <DialogDescription>Update the institution's public profile information.</DialogDescription>
+                        </DialogHeader>
+                        <form onSubmit={handleUpdateProfile} className="grid grid-cols-2 gap-6 pt-4">
                             <div className="space-y-2">
                                 <Label htmlFor="instituteName">Institute Name</Label>
-                                <Input 
-                                    id="instituteName" 
-                                    name="instituteName" 
-                                    defaultValue={editingInstitution?.profile?.instituteName || editingInstitution?.name}
-                                    required
-                                />
+                                <Input id="instituteName" name="instituteName" defaultValue={editingInstitution.profile?.instituteName || ""} />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="email">Public Contact Email</Label>
-                                <Input 
-                                    id="email" 
-                                    name="email" 
-                                    type="email"
-                                    defaultValue={editingInstitution?.profile?.email || editingInstitution?.email}
-                                />
+                                <Label htmlFor="email">Contact Email</Label>
+                                <Input id="email" name="email" type="email" defaultValue={editingInstitution.profile?.email || ""} />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="contactNumber">Contact Number</Label>
-                                <Input 
-                                    id="contactNumber" 
-                                    name="contactNumber" 
-                                    defaultValue={editingInstitution?.profile?.contactNumber}
-                                />
+                                <Label htmlFor="contactNumber">Contact Phone</Label>
+                                <Input id="contactNumber" name="contactNumber" defaultValue={editingInstitution.profile?.contactNumber || ""} />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="address">Address / Location</Label>
-                                <Input 
-                                    id="address" 
-                                    name="address" 
-                                    defaultValue={editingInstitution?.profile?.address}
-                                />
+                                <Label htmlFor="address">Address</Label>
+                                <Input id="address" name="address" defaultValue={editingInstitution.profile?.address || ""} />
                             </div>
-                        </div>
 
-                        <div className="p-4 bg-gray-50 border rounded-lg space-y-3">
-                            <h4 className="text-sm font-semibold flex items-center gap-2 text-gray-700">
-                                <Globe className="h-4 w-4" /> Branding Assets
-                            </h4>
-                            <p className="text-xs text-muted-foreground">
-                                Logo and Banner updates are handled by the institution themselves in their settings portal. 
-                                Admins can currently only update textual information.
-                            </p>
-                            <div className="flex items-center gap-4 pt-2">
-                                <div className="flex flex-col items-center gap-1">
-                                    <Avatar className="h-16 w-16 border-2 border-white shadow-sm">
-                                        <AvatarImage src={editingInstitution?.profile?.logo} />
-                                        <AvatarFallback>Logo</AvatarFallback>
-                                    </Avatar>
-                                    <span className="text-[10px] uppercase font-bold text-gray-400 font-mono">Current Logo</span>
+                            <div className="col-span-2 grid grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="rankings">Rankings (JSON)</Label>
+                                    <Textarea id="rankings" name="rankings" defaultValue={JSON.stringify(editingInstitution?.profile?.rankings || [], null, 2)} className="h-24" />
                                 </div>
-                                {editingInstitution?.profile?.banner && (
-                                    <div className="flex flex-col items-center gap-1 flex-1">
-                                        <div className="w-full h-16 rounded-md border border-dashed bg-gray-100 overflow-hidden relative">
-                                            <img src={editingInstitution.profile.banner} className="w-full h-full object-cover" alt="Banner" />
-                                        </div>
-                                        <span className="text-[10px] uppercase font-bold text-gray-400 font-mono">Current Banner</span>
-                                    </div>
-                                )}
+                                <div className="space-y-2">
+                                    <Label htmlFor="benefits">Benefits (JSON)</Label>
+                                    <Textarea id="benefits" name="benefits" defaultValue={JSON.stringify(editingInstitution?.profile?.benefits || [], null, 2)} className="h-24" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="hiringPartners">Hiring Partners (JSON)</Label>
+                                    <Textarea id="hiringPartners" name="hiringPartners" defaultValue={JSON.stringify(editingInstitution?.profile?.hiringPartners || [], null, 2)} className="h-24" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="faq">FAQ (JSON)</Label>
+                                    <Textarea id="faq" name="faq" defaultValue={JSON.stringify(editingInstitution?.profile?.faq || [], null, 2)} className="h-24" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="admissionProcess">Admission Process (JSON)</Label>
+                                    <Textarea id="admissionProcess" name="admissionProcess" defaultValue={JSON.stringify(editingInstitution?.profile?.admissionProcess || [], null, 2)} className="h-24" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="fees">Fees (JSON)</Label>
+                                    <Textarea id="fees" name="fees" defaultValue={JSON.stringify(editingInstitution?.profile?.fees || [], null, 2)} className="h-24" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="degreeCertificate">Degree Certificate (JSON)</Label>
+                                    <Textarea id="degreeCertificate" name="degreeCertificate" defaultValue={JSON.stringify(editingInstitution?.profile?.degreeCertificate || [], null, 2)} className="h-24" />
+                                </div>
                             </div>
-                        </div>
 
-                        <DialogFooter>
-                            <Button type="button" variant="ghost" onClick={() => setIsEditOpen(false)}>
-                                Cancel
-                            </Button>
-                            <Button type="submit" disabled={isSubmitting} className="bg-pink-600 hover:bg-pink-700 min-w-32">
-                                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save Changes"}
-                            </Button>
-                        </DialogFooter>
-                    </form>
-                </DialogContent>
-            </Dialog>
+                            <DialogFooter className="col-span-2 mt-4">
+                                <Button type="button" variant="outline" onClick={() => setIsEditOpen(false)}>Cancel</Button>
+                                <Button type="submit" disabled={isSubmitting} className="bg-pink-600 hover:bg-pink-700">
+                                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Save Changes
+                                </Button>
+                            </DialogFooter>
+                        </form>
+                    </DialogContent>
+                </Dialog>
+            )}
         </div>
     );
 }

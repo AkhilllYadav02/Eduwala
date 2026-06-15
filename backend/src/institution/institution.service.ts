@@ -176,6 +176,14 @@ export class InstitutionService {
       throw new NotFoundException('Institution not found');
     }
 
+    const parseJson = (json: any) => {
+      try {
+        return typeof json === 'string' ? JSON.parse(json) : json;
+      } catch (e) {
+        return [];
+      }
+    };
+
     return {
       id: profile.userId,
       profileId: profile.id,
@@ -196,6 +204,13 @@ export class InstitutionService {
       mode: profile.mode,
       brochureUrl: profile.brochureUrl,
       gallery: profile.gallery,
+      rankings: parseJson((profile as any).rankings),
+      benefits: parseJson((profile as any).benefits),
+      hiringPartners: parseJson((profile as any).hiringPartners),
+      faq: parseJson((profile as any).faq),
+      admissionProcess: parseJson((profile as any).admissionProcess),
+      fees: parseJson((profile as any).fees),
+      degreeCertificate: parseJson((profile as any).degreeCertificate),
       courses: profile.user.managedCourses,
     };
   }

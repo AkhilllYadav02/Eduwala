@@ -16,6 +16,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import institutionService from "@/services/institution.service";
 import { EnquiryFormDialog } from "@/components/marketing/EnquiryFormDialog";
+import { Rankings } from "@/components/institution/Rankings";
+import { AdmissionProcess } from "@/components/institution/AdmissionProcess";
+import { Fees } from "@/components/institution/Fees";
+import { Benefits } from "@/components/institution/Benefits";
+import { DegreeCertificate } from "@/components/institution/DegreeCertificate";
+import { HiringPartners } from "@/components/institution/HiringPartners";
+import { Faq } from "@/components/institution/Faq";
+import { StickyNav } from "@/components/institution/StickyNav";
+import Courses from "@/components/institution/Courses";
+
 
 export default function InstitutionDetailPage() {
     const params = useParams();
@@ -66,12 +76,7 @@ export default function InstitutionDetailPage() {
         );
     }
 
-    const whatYouLearnItems = institution.whatYouLearn
-        ? institution.whatYouLearn.split("\n").filter(Boolean)
-        : [];
-    const careerItems = institution.careerOpportunities
-        ? institution.careerOpportunities.split("\n").filter(Boolean)
-        : [];
+
 
     return (
         <div className="min-h-screen bg-background">
@@ -158,12 +163,16 @@ export default function InstitutionDetailPage() {
 
             {/* Main content */}
             <div className="container px-4 md:px-6 py-10">
-                <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-                    {/* Left column */}
+                <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
+                    {/* Left column (Sticky Nav) */}
+                    <div className="sticky top-6">
+                        <StickyNav />
+                    </div>
+
+                    {/* Right column (Content) */}
                     <div className="space-y-12">
-                        {/* About */}
                         {institution.description && (
-                            <section className="space-y-4">
+                            <section id="about" className="space-y-4">
                                 <h2 className="details-text text-2xl font-black text-slate-900">About the Institute</h2>
                                 <p className="text-slate-600 leading-relaxed text-base whitespace-pre-line">
                                     {institution.description}
@@ -171,226 +180,31 @@ export default function InstitutionDetailPage() {
                             </section>
                         )}
 
-                        {/* What you will learn */}
-                        {whatYouLearnItems.length > 0 && (
-                            <section className="space-y-4">
-                                <h2 className="details-text text-2xl font-black text-slate-900">What You Will Learn</h2>
-                                <div className="grid sm:grid-cols-2 gap-3">
-                                    {whatYouLearnItems.map((item: string, i: number) => (
-                                        <div key={i} className="flex gap-3 p-4 rounded-2xl border border-slate-100 bg-white">
-                                            <CheckCircle2 size={18} className="text-accent mt-0.5 flex-shrink-0" />
-                                            <span className="text-slate-600 text-sm font-medium">{item}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </section>
-                        )}
-
-                        {/* Courses offered */}
-                        {institution.courses?.length > 0 && (
-                            <section className="space-y-4">
-                                <h2 className="details-text text-2xl font-black text-slate-900">Courses Offered</h2>
-                                <div className="space-y-3">
-                                    {institution.courses.map((course: any) => (
-                                        <Link key={course.id} href={`/courses/${course.id}`} className="group block">
-                                            <div className="flex items-center justify-between p-5 rounded-2xl border border-slate-100 bg-white hover:border-primary/30 hover:shadow-md transition-all">
-                                                <div className="flex items-center gap-4">
-                                                    <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                                                        <PlayCircle size={20} className="text-primary" />
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-bold text-slate-900 group-hover:text-primary transition-colors">
-                                                            {course.title}
-                                                        </p>
-                                                        <div className="flex items-center gap-3 mt-1 text-xs text-slate-400 font-medium">
-                                                            {course.duration && <span className="flex items-center gap-1"><Clock size={10} />{course.duration}</span>}
-                                                            {course.mode && <Badge variant="outline" className="text-[10px] font-bold py-0 h-4">{course.mode}</Badge>}
-                                                            {course.level && <span>{course.level}</span>}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right flex-shrink-0">
-                                                    <p className="font-black text-primary text-lg">₹{course.price?.toLocaleString()}</p>
-                                                    <ChevronRight size={16} className="text-slate-300 ml-auto mt-1 group-hover:text-primary transition-colors" />
-                                                </div>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </section>
-                        )}
-
-                        {/* Placement details */}
-                        {institution.placementDetails && (
-                            <section className="space-y-4">
-                                <h2 className="details-text text-2xl font-black text-slate-900">Placement & Support</h2>
-                                <p className="text-slate-600 leading-relaxed whitespace-pre-line">{institution.placementDetails}</p>
-                            </section>
-                        )}
-
-                        {/* Career opportunities */}
-                        {careerItems.length > 0 && (
-                            <section className="space-y-4">
-                                <h2 className="details-text text-2xl font-black text-slate-900">Career Opportunities</h2>
-                                <div className="flex flex-wrap gap-2">
-                                    {careerItems.map((item: string, i: number) => (
-                                        <span key={i} className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent/10 text-accent font-bold text-sm border border-accent/20">
-                                            <Briefcase size={12} /> {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            </section>
-                        )}
-
-                        {/* Certifications */}
-                        {institution.certifications && (
-                            <section className="space-y-4">
-                                <h2 className="details-text text-2xl font-black text-slate-900">Certifications</h2>
-                                <p className="text-slate-600 leading-relaxed whitespace-pre-line">{institution.certifications}</p>
-                            </section>
-                        )}
+                        <Courses courses={institution.courses} />
+                        <Rankings rankings={institution.rankings} id="rankings-accreditations" />
+                        <AdmissionProcess steps={institution.admissionProcess} id="admission-process" />
+                        <Fees fees={institution.fees} id="fees-scholarships" />
+                        <Benefits benefits={institution.benefits} id="why-join" />
+                        <DegreeCertificate 
+                            imageUrl={institution.degreeCertificate?.imageUrl} 
+                            description={institution.degreeCertificate?.description} 
+                            id="degree-placements" 
+                        />
+                        <HiringPartners partners={institution.hiringPartners} id="hiring-partners" />
+                        <Faq faqs={institution.faq} id="faq" />
                     </div>
 
-                    {/* Right sidebar */}
-                    <div className="space-y-6">
-                        {/* CTA Card */}
-                        <Card className="border border-slate-100 rounded-3xl shadow-xl shadow-primary/5 bg-white sticky top-6">
-                            <CardContent className="p-6 space-y-4">
-                                <h3 className="font-black text-slate-900 text-lg">Get Started Today</h3>
 
-                                <Button
-                                    onClick={() => openEnquiry("apply")}
-                                    className="banner-btn w-full h-12 rounded-2xl bg-primary text-white font-black text-sm shadow-lg shadow-primary/20 hover:bg-primary/90"
-                                >
-                                    Apply Now
-                                </Button>
-                                <Button
-                                    onClick={() => openEnquiry("counselling")}
-                                    variant="outline"
-                                    className="w-full h-12 rounded-2xl font-black border-primary/30 text-primary hover:bg-primary/5 text-sm"
-                                >
-                                    Book Counselling
-                                </Button>
-                                <Button
-                                    onClick={() => openEnquiry("eligibility")}
-                                    variant="outline"
-                                    className="w-full h-12 rounded-2xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary text-sm"
-                                >
-                                    Check Eligibility
-                                </Button>
-
-                                <div className="border-t border-slate-100" />
-
-                                {/* Quick info */}
-                                <div className="space-y-3 text-sm">
-                                    {institution.admissionDeadline && (
-                                        <div className="flex items-start gap-3 text-slate-600">
-                                            <CalendarDays size={15} className="text-primary mt-0.5 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Admission Deadline</p>
-                                                <p className="font-bold">{institution.admissionDeadline}</p>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {institution.mode && (
-                                        <div className="flex items-start gap-3 text-slate-600">
-                                            <Globe size={15} className="text-primary mt-0.5 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mode</p>
-                                                <p className="font-bold">{institution.mode}</p>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {institution.contactNumber && (
-                                        <div className="flex items-start gap-3 text-slate-600">
-                                            <Phone size={15} className="text-primary mt-0.5 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Phone</p>
-                                                <p className="font-bold">{institution.contactNumber}</p>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {institution.email && (
-                                        <div className="flex items-start gap-3 text-slate-600">
-                                            <Mail size={15} className="text-primary mt-0.5 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email</p>
-                                                <p className="font-bold break-all">{institution.email}</p>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {institution.website && (
-                                        <div className="flex items-start gap-3 text-slate-600">
-                                            <Globe size={15} className="text-primary mt-0.5 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Website</p>
-                                                <a href={institution.website} target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline break-all">
-                                                    {institution.website}
-                                                </a>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {institution.brochureUrl && (
-                                        <a
-                                            href={institution.brochureUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-2 mt-2 text-sm font-bold text-accent hover:underline"
-                                        >
-                                            <FileText size={14} /> Download Brochure
-                                        </a>
-                                    )}
-                                </div>
-                            </CardContent>
-                        </Card>
-
-                        {/* Accreditation & Certifications */}
-                        {(institution.accreditation || institution.certifications) && (
-                            <Card className="border border-slate-100 rounded-3xl bg-white">
-                                <CardContent className="p-6 space-y-3">
-                                    <h3 className="font-black text-slate-900 flex items-center gap-2">
-                                        <Award size={16} className="text-accent" /> Credentials
-                                    </h3>
-                                    {institution.accreditation && (
-                                        <div>
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Accreditation</p>
-                                            <p className="text-sm font-medium text-slate-600 mt-1">{institution.accreditation}</p>
-                                        </div>
-                                    )}
-                                    {institution.certifications && (
-                                        <div>
-                                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Certifications</p>
-                                            <p className="text-sm font-medium text-slate-600 mt-1">{institution.certifications}</p>
-                                        </div>
-                                    )}
-                                </CardContent>
-                            </Card>
-                        )}
-                    </div>
                 </div>
             </div>
-
-            {/* Mobile CTA bar */}
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-2xl border-t border-gray-100 px-4 py-4 z-50 flex gap-2">
-                <Button onClick={() => openEnquiry("apply")} className="banner-btn flex-1 h-12 rounded-2xl bg-primary text-white font-black text-sm">
-                    Apply Now
-                </Button>
-                <Button onClick={() => openEnquiry("counselling")} variant="outline" className="flex-1 h-12 rounded-2xl font-black border-primary/30 text-primary text-sm">
-                    Book Counselling
-                </Button>
-                <Button onClick={() => openEnquiry("eligibility")} variant="outline" className="h-12 px-3 rounded-2xl font-black border-slate-200 text-slate-600 text-xs">
-                    Eligibility
-                </Button>
-            </div>
-            <div className="lg:hidden h-24" />
 
             <EnquiryFormDialog
                 isOpen={enquiryOpen}
                 onClose={() => setEnquiryOpen(false)}
-                institutionName={institution.instituteName}
-                courses={institution.courses || []}
                 enquiryType={enquiryType}
                 institutionId={institution.id}
+                institutionName={institution.instituteName}
+                courses={(institution.courses || []).map((c: any) => ({ id: c.id, title: c.title || c.name || "" }))}
             />
         </div>
     );

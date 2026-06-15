@@ -103,6 +103,16 @@ export class CourseService {
     });
   }
 
+  async checkEnrollment(userId: string, courseId: string) {
+    return this.prisma.enrollment.findFirst({
+      where: {
+        userId,
+        courseId,
+      },
+    });
+  }
+
+
   async getModules(courseId: string) {
     return this.prisma.module.findMany({
       where: { courseId },

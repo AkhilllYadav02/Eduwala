@@ -294,7 +294,7 @@ export default function CoursePlayerPage() {
 
     useEffect(() => {
         if (!selectedVideo) { setStreamUrl(null); return; }
-        if (selectedVideo.url.startsWith('/courses/')) {
+        if (selectedVideo.url && selectedVideo.url.startsWith('/courses/')) {
             adminService.getVideoStreamUrl(selectedVideo.id)
                 .then(({ url }) => setStreamUrl(url))
                 .catch(() => setStreamUrl(selectedVideo.url));
@@ -328,7 +328,10 @@ export default function CoursePlayerPage() {
 
                 // Auto-select first video from first visible (unlocked) module
                 const firstMod = data.modules?.find(
-                    (m: IModule) => !m.isLocked && (m.videos ?? []).length > 0,
+                    (m: IModule, idx: number, arr: IModule[]) => {
+                        const isUnlocked = !m.isLocked || idx === 0 || completions.includes(arr[idx - 1]?.id);
+                        return isUnlocked && (m.videos ?? []).length > 0;
+                    }
                 );
                 if (firstMod) {
                     setSelectedVideo(firstMod.videos[0]);
@@ -352,8 +355,13 @@ export default function CoursePlayerPage() {
         if (session?.user?.id) fetchData();
     }, [params?.id, session?.user?.id, status, router]);
 
-    // Only show unlocked modules to students (visibility lock, admin-controlled)
-    const visibleModules = (course?.modules ?? []).filter((m) => !m.isLocked);
+    // Only show unlocked modules to students (sequential lock & admin-controlled)
+    const visibleModules = (course?.modules ?? []).filter((m, idx, arr) => {
+        if (!m.isLocked) return true;
+        if (idx === 0) return true;
+        const prevModule = arr[idx - 1];
+        return completedModuleIds.includes(prevModule.id);
+    });
 
     const handleMarkModuleComplete = async (moduleId: string) => {
         if (!session?.user?.id || isMarkingComplete) return;

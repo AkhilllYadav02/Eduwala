@@ -6,8 +6,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeIn } from '@/lib/animations';
 import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
 import { Search, Users, BookOpen, Briefcase, Star, X } from 'lucide-react';
 import publicService from '@/services/public.service';
+import contactService from '@/services/contact.service';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 
@@ -365,12 +367,23 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             </div>
 
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                console.log('Form submitted:', formData);
-                // TODO: Submit to backend
-                setShowCareerForm(false);
-                setFormData({ name: '', email: '', phone: '' });
+                try {
+                  await contactService.submitMessage({
+                    name: formData.name,
+                    email: formData.email,
+                    subject: 'Career Guidance Request',
+                    message: `Phone: ${formData.phone}`,
+                  });
+                  toast.success('Your request has been submitted successfully!');
+                } catch (error) {
+                  console.error('Failed to submit career guidance form', error);
+                  toast.error('There was an error submitting your request. Please try again later.');
+                } finally {
+                  setShowCareerForm(false);
+                  setFormData({ name: '', email: '', phone: '' });
+                }
               }}
               className="space-y-4"
             >

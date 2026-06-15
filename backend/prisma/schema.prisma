@@ -156,6 +156,9 @@ model InstitutionProfile {
   benefits            Json?
   hiringPartners      Json?
   faq                 Json?
+  admissionProcess    Json?
+  fees                Json?
+  degreeCertificate   Json?
   isPublished         Boolean  @default(false)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt

@@ -382,6 +382,13 @@ const adminService = {
         return (data && typeof data === 'object') ? data : {};
     },
 
+    getContactMessages: async () => {
+        const response = await api.get('/contact/admin');
+        const data = response.data;
+        return Array.isArray(data.items) ? data.items : [];
+    },
+
+
     getTestAnalytics: async () => {
         const response = await api.get('/mock-test/analytics');
         const data = response.data;
