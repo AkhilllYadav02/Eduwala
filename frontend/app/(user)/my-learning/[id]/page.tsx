@@ -29,6 +29,10 @@ function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string
     if (ytMatch) {
         return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
     }
+    // Bunny Stream / CDN
+    if (url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) {
+        return { type: "iframe", src: url };
+    }
     return { type: "video", src: url };
 }
 

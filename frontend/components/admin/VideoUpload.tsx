@@ -21,7 +21,7 @@ function detectSource(url: string): "gdrive" | "youtube" | "cloudinary" | "bunny
     if (url.includes("drive.google.com")) return "gdrive";
     if (url.includes("youtube.com") || url.includes("youtu.be")) return "youtube";
     if (url.includes("cloudinary.com")) return "cloudinary";
-    if (url.startsWith("/courses/")) return "bunny";
+    if (url.startsWith("/courses/") || url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) return "bunny";
     return "other";
 }
 
@@ -30,6 +30,7 @@ function getEmbedUrl(url: string): string | null {
     if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
     const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
     if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    if (url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) return url;
     return null;
 }
 

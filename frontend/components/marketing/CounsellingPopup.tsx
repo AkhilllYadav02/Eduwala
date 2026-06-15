@@ -220,7 +220,7 @@ function FormView({
                             </>
                         ) : (
                             <>
-                                Book Now - ₹399 <ArrowRight size={16} />
+                                Book Now - ₹999<ArrowRight size={16} />
                             </>
                         )}
                     </Button>
@@ -273,7 +273,7 @@ function FormView({
                         </h2>
                         <p className="mt-3 text-indigo-100 font-medium text-sm leading-relaxed">
                             Book a <strong className="text-white">1:1 expert counselling session</strong> at just{" "}
-                            <span className="text-yellow-300 font-black text-lg">₹399</span>
+                            <span className="text-yellow-300 font-black text-lg">₹999</span>
                         </p>
                     </div>
 

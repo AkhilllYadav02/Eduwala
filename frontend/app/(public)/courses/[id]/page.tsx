@@ -48,6 +48,10 @@ function getVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
     if (instaMatch) {
         return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/` };
     }
+    // Bunny Stream / CDN
+    if (url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) {
+        return { type: "iframe", src: url };
+    }
     // Direct video file (Cloudinary, etc.)
     return { type: "video", src: url };
 }
