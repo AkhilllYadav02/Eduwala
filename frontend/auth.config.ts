@@ -145,6 +145,7 @@ export const authConfig: NextAuthOptions = {
                         // Attach accessToken to the user object so it can be picked up by the jwt callback
                         (user as any).accessToken = data.access_token;
                         (user as any).role = data.user.role;
+                        user.id = data.user.id;
                         return true;
                     }
                     console.error("[Google Auth] Backend callback failed:", response.status);
