@@ -296,17 +296,30 @@ export default function CoursePlayerPage() {
     // Video navigation
     const [selectedVideo, setSelectedVideo] = useState<IVideo | null>(null);
     const [streamUrl, setStreamUrl] = useState<string | null>(null);
+    const [streamLoading, setStreamLoading] = useState(false);
     const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
     const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
 
     useEffect(() => {
-        if (!selectedVideo) { setStreamUrl(null); return; }
-        if (selectedVideo.url && selectedVideo.url.startsWith('/courses/')) {
+        if (!selectedVideo) { setStreamUrl(null); setStreamLoading(false); return; }
+
+        const rawUrl = selectedVideo.url as string | null;
+
+        // If url is null (withheld by server for non-enrolled users) or is a raw
+        // Bunny storage path, always fetch via the dedicated stream-URL endpoint
+        // which validates enrollment and returns a signed CDN URL.
+        if (!rawUrl || rawUrl.startsWith('/courses/')) {
+            setStreamLoading(true);
             adminService.getVideoStreamUrl(selectedVideo.id)
-                .then(({ url }) => setStreamUrl(url))
-                .catch(() => setStreamUrl(selectedVideo.url));
+                .then(({ url }) => { setStreamUrl(url); setStreamLoading(false); })
+                .catch(() => {
+                    // If still a valid non-null URL, use it directly; otherwise null
+                    setStreamUrl(rawUrl && !rawUrl.startsWith('/courses/') ? rawUrl : null);
+                    setStreamLoading(false);
+                });
         } else {
-            setStreamUrl(selectedVideo.url);
+            // External URL (YouTube, Google Drive, already-signed Bunny URL, etc.)
+            setStreamUrl(rawUrl);
         }
     }, [selectedVideo]);
 
@@ -535,7 +548,12 @@ export default function CoursePlayerPage() {
                     <div className="max-w-5xl mx-auto space-y-6">
                         {/* Video Player */}
                         <div className="aspect-video bg-slate-900 rounded-[32px] md:rounded-[48px] overflow-hidden shadow-2xl shadow-blue-900/10 border-8 border-white relative">
-                            {selectedVideo && streamUrl ? (
+                            {streamLoading ? (
+                                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#1E293B] gap-4">
+                                    <div className="h-12 w-12 rounded-full border-4 border-white/10 border-t-accent animate-spin" />
+                                    <p className="text-white/40 text-sm font-medium">Loading video...</p>
+                                </div>
+                            ) : selectedVideo && streamUrl ? (
                                 <VideoPlayer
                                     url={streamUrl}
                                     title={selectedVideo.title}
