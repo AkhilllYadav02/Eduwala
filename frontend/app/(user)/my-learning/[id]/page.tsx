@@ -18,7 +18,9 @@ import { UserDetailsForm } from "@/components/user/UserDetailsForm";
 import { CourseInquiryForm } from "@/components/student/CourseInquiryForm";
 import { toast } from "sonner";
 
-function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
+function resolveVideoEmbed(url: string | null | undefined): { type: "iframe" | "video"; src: string } {
+    // Guard: return empty video if url is null/undefined/empty
+    if (!url) return { type: "video", src: "" };
     // Google Drive
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
     if (driveMatch) {
@@ -37,6 +39,7 @@ function resolveVideoEmbed(url: string): { type: "iframe" | "video"; src: string
 }
 
 function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEnded?: () => void }) {
+    if (!url) return null;
     const embed = resolveVideoEmbed(url);
     const firedRef = useRef(false);
 
@@ -331,7 +334,7 @@ export default function CoursePlayerPage() {
                 setCompletedModuleIds(completions);
 
                 // Auto-select first video from first visible (unlocked) module
-                const firstMod = data.modules?.find(
+                const firstMod = data?.modules?.find(
                     (m: IModule, idx: number, arr: IModule[]) => {
                         const isUnlocked = !m.isLocked || idx === 0 || completions.includes(arr[idx - 1]?.id);
                         return isUnlocked && (m.videos ?? []).length > 0;
