@@ -35,6 +35,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface InstitutionProfile {
     id: string;
@@ -44,6 +45,17 @@ interface InstitutionProfile {
     email?: string;
     address?: string;
     banner?: string;
+    description?: string;
+    website?: string;
+    admissionDeadline?: string;
+    placementDetails?: string;
+    certifications?: string;
+    accreditation?: string;
+    careerOpportunities?: string;
+    whatYouLearn?: string;
+    mode?: string;
+    brochureUrl?: string;
+    isPublished?: boolean;
     rankings?: any;
     benefits?: any;
     hiringPartners?: any;
@@ -91,6 +103,62 @@ export default function InstitutionsPage() {
     const [editingInstitution, setEditingInstitution] = useState<Institution | null>(null);
     const [isEditOpen, setIsEditOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [rankings, setRankings] = useState<any[]>([]);
+    const [benefits, setBenefits] = useState<any[]>([]);
+    const [hiringPartners, setHiringPartners] = useState<any[]>([]);
+    const [faq, setFaq] = useState<any[]>([]);
+    const [admissionProcess, setAdmissionProcess] = useState<any[]>([]);
+    const [fees, setFees] = useState<any[]>([]);
+    const [degreeCertificate, setDegreeCertificate] = useState<any>({ imageUrl: "", description: "" });
+
+    useEffect(() => {
+        if (editingInstitution && editingInstitution.profile) {
+            const parseField = (val: any) => {
+                if (!val) return [];
+                if (typeof val === 'string') {
+                    try {
+                        return JSON.parse(val);
+                    } catch (e) {
+                        return [];
+                    }
+                }
+                return val;
+            };
+            setRankings(parseField(editingInstitution.profile.rankings));
+            setBenefits(parseField(editingInstitution.profile.benefits));
+            setHiringPartners(parseField(editingInstitution.profile.hiringPartners));
+            setFaq(parseField(editingInstitution.profile.faq));
+            setAdmissionProcess(parseField(editingInstitution.profile.admissionProcess));
+            setFees(parseField(editingInstitution.profile.fees));
+            
+            const dc = editingInstitution.profile.degreeCertificate;
+            if (dc) {
+                if (typeof dc === 'string') {
+                    try {
+                        setDegreeCertificate(JSON.parse(dc));
+                    } catch (e) {
+                        setDegreeCertificate({ imageUrl: "", description: "" });
+                    }
+                } else {
+                    setDegreeCertificate({
+                        imageUrl: dc.imageUrl || "",
+                        description: dc.description || ""
+                    });
+                }
+            } else {
+                setDegreeCertificate({ imageUrl: "", description: "" });
+            }
+        } else {
+            setRankings([]);
+            setBenefits([]);
+            setHiringPartners([]);
+            setFaq([]);
+            setAdmissionProcess([]);
+            setFees([]);
+            setDegreeCertificate({ imageUrl: "", description: "" });
+        }
+    }, [editingInstitution]);
 
     const fetchInstitutions = useCallback(async (page: number) => {
         setIsLoading(true);
@@ -143,18 +211,32 @@ export default function InstitutionsPage() {
         if (!editingInstitution) return;
         setIsSubmitting(true);
         const formData = new FormData(e.currentTarget);
+
         const data = {
             instituteName: formData.get("instituteName") as string,
             email: formData.get("email") as string,
             contactNumber: formData.get("contactNumber") as string,
             address: formData.get("address") as string,
-            rankings: JSON.parse(formData.get("rankings") as string),
-            benefits: JSON.parse(formData.get("benefits") as string),
-            hiringPartners: JSON.parse(formData.get("hiringPartners") as string),
-            faq: JSON.parse(formData.get("faq") as string),
-            admissionProcess: JSON.parse(formData.get("admissionProcess") as string),
-            fees: JSON.parse(formData.get("fees") as string),
-            degreeCertificate: JSON.parse(formData.get("degreeCertificate") as string),
+            logo: formData.get("logo") as string || null,
+            banner: formData.get("banner") as string || null,
+            description: formData.get("description") as string || null,
+            website: formData.get("website") as string || null,
+            admissionDeadline: formData.get("admissionDeadline") as string || null,
+            placementDetails: formData.get("placementDetails") as string || null,
+            certifications: formData.get("certifications") as string || null,
+            accreditation: formData.get("accreditation") as string || null,
+            careerOpportunities: formData.get("careerOpportunities") as string || null,
+            whatYouLearn: formData.get("whatYouLearn") as string || null,
+            mode: formData.get("mode") as string || "Online",
+            brochureUrl: formData.get("brochureUrl") as string || null,
+            isPublished: formData.get("isPublished") === "true",
+            rankings: rankings,
+            benefits: benefits,
+            hiringPartners: hiringPartners,
+            faq: faq,
+            admissionProcess: admissionProcess,
+            fees: fees,
+            degreeCertificate: degreeCertificate,
         };
 
         try {
@@ -369,7 +451,7 @@ export default function InstitutionsPage() {
                                                     </DropdownMenuItem>
                                                     <DropdownMenuSeparator />
                                                     <DropdownMenuItem asChild>
-                                                        <a href={`/institution/${inst.id}`} target="_blank" rel="noopener noreferrer">
+                                                        <a href={`/institutions/${inst.id}`} target="_blank" rel="noopener noreferrer">
                                                             <ExternalLink className="h-4 w-4 mr-2" /> View Public Page
                                                         </a>
                                                     </DropdownMenuItem>
@@ -413,7 +495,7 @@ export default function InstitutionsPage() {
 
             {editingInstitution && (
                 <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
-                    <DialogContent className="max-w-4xl">
+                    <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                         <DialogHeader>
                             <DialogTitle>Edit Profile: {editingInstitution.profile?.instituteName || editingInstitution.name}</DialogTitle>
                             <DialogDescription>Update the institution's public profile information.</DialogDescription>
@@ -421,7 +503,7 @@ export default function InstitutionsPage() {
                         <form onSubmit={handleUpdateProfile} className="grid grid-cols-2 gap-6 pt-4">
                             <div className="space-y-2">
                                 <Label htmlFor="instituteName">Institute Name</Label>
-                                <Input id="instituteName" name="instituteName" defaultValue={editingInstitution.profile?.instituteName || ""} />
+                                <Input id="instituteName" name="instituteName" defaultValue={editingInstitution.profile?.instituteName || ""} required />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="email">Contact Email</Label>
@@ -436,34 +518,491 @@ export default function InstitutionsPage() {
                                 <Input id="address" name="address" defaultValue={editingInstitution.profile?.address || ""} />
                             </div>
 
-                            <div className="col-span-2 grid grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <Label htmlFor="rankings">Rankings (JSON)</Label>
-                                    <Textarea id="rankings" name="rankings" defaultValue={JSON.stringify(editingInstitution?.profile?.rankings || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="benefits">Benefits (JSON)</Label>
-                                    <Textarea id="benefits" name="benefits" defaultValue={JSON.stringify(editingInstitution?.profile?.benefits || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="hiringPartners">Hiring Partners (JSON)</Label>
-                                    <Textarea id="hiringPartners" name="hiringPartners" defaultValue={JSON.stringify(editingInstitution?.profile?.hiringPartners || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="faq">FAQ (JSON)</Label>
-                                    <Textarea id="faq" name="faq" defaultValue={JSON.stringify(editingInstitution?.profile?.faq || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="admissionProcess">Admission Process (JSON)</Label>
-                                    <Textarea id="admissionProcess" name="admissionProcess" defaultValue={JSON.stringify(editingInstitution?.profile?.admissionProcess || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="fees">Fees (JSON)</Label>
-                                    <Textarea id="fees" name="fees" defaultValue={JSON.stringify(editingInstitution?.profile?.fees || [], null, 2)} className="h-24" />
-                                </div>
-                                <div className="space-y-2">
-                                    <Label htmlFor="degreeCertificate">Degree Certificate (JSON)</Label>
-                                    <Textarea id="degreeCertificate" name="degreeCertificate" defaultValue={JSON.stringify(editingInstitution?.profile?.degreeCertificate || [], null, 2)} className="h-24" />
+                            <div className="space-y-2">
+                                <Label htmlFor="logo">Logo URL</Label>
+                                <Input id="logo" name="logo" defaultValue={editingInstitution.profile?.logo || ""} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="banner">Banner URL</Label>
+                                <Input id="banner" name="banner" defaultValue={editingInstitution.profile?.banner || ""} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="website">Website Link</Label>
+                                <Input id="website" name="website" defaultValue={editingInstitution.profile?.website || ""} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="brochureUrl">Brochure Link</Label>
+                                <Input id="brochureUrl" name="brochureUrl" defaultValue={editingInstitution.profile?.brochureUrl || ""} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="mode">Mode of Education</Label>
+                                <Input id="mode" name="mode" defaultValue={editingInstitution.profile?.mode || "Online"} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="admissionDeadline">Admission Deadline</Label>
+                                <Input id="admissionDeadline" name="admissionDeadline" defaultValue={editingInstitution.profile?.admissionDeadline || ""} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="isPublished">Publish Status</Label>
+                                <select 
+                                    id="isPublished" 
+                                    name="isPublished" 
+                                    defaultValue={editingInstitution.profile?.isPublished ? "true" : "false"}
+                                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <option value="false">Hidden / Draft</option>
+                                    <option value="true">Published</option>
+                                </select>
+                            </div>
+
+                            <div className="col-span-2 space-y-2">
+                                <Label htmlFor="description">Short Description</Label>
+                                <Textarea id="description" name="description" defaultValue={editingInstitution.profile?.description || ""} className="h-20" />
+                            </div>
+
+                            <div className="col-span-2 space-y-6">
+                                <div className="border-t pt-6">
+                                    <h3 className="text-lg font-bold text-slate-900 mb-4">Interactive Detail Sections</h3>
+                                    <Tabs defaultValue="rankings" className="w-full">
+                                        <TabsList className="grid grid-cols-4 lg:grid-cols-7 h-auto p-1 bg-slate-100 rounded-xl mb-4 gap-1">
+                                            <TabsTrigger value="rankings" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Rankings</TabsTrigger>
+                                            <TabsTrigger value="benefits" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Benefits</TabsTrigger>
+                                            <TabsTrigger value="partners" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Partners</TabsTrigger>
+                                            <TabsTrigger value="faq" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">FAQ</TabsTrigger>
+                                            <TabsTrigger value="admission" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Admission</TabsTrigger>
+                                            <TabsTrigger value="fees" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Fees</TabsTrigger>
+                                            <TabsTrigger value="degree" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Degree</TabsTrigger>
+                                        </TabsList>
+                                        
+                                        <TabsContent value="rankings" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Rankings & Accreditations</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setRankings([...rankings, { source: "", rank: "", year: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add Ranking
+                                                </Button>
+                                            </div>
+                                            {rankings.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No rankings added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {rankings.map((r, i) => (
+                                                        <div key={i} className="flex gap-3 items-end p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-3 gap-3 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Source</Label>
+                                                                    <Input 
+                                                                        value={r.source || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...rankings];
+                                                                            updated[i].source = e.target.value;
+                                                                            setRankings(updated);
+                                                                        }}
+                                                                        placeholder="E.g., NIRF / Times Higher"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Rank</Label>
+                                                                    <Input 
+                                                                        value={r.rank || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...rankings];
+                                                                            updated[i].rank = e.target.value;
+                                                                            setRankings(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Rank 45 / A++"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Year</Label>
+                                                                    <Input 
+                                                                        value={r.year || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...rankings];
+                                                                            updated[i].year = e.target.value;
+                                                                            setRankings(updated);
+                                                                        }}
+                                                                        placeholder="E.g., 2025"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setRankings(rankings.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="benefits" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Why Choose Us (Benefits)</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setBenefits([...benefits, { title: "", description: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add Benefit
+                                                </Button>
+                                            </div>
+                                            {benefits.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No benefits added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {benefits.map((b, i) => (
+                                                        <div key={i} className="flex gap-3 items-start p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-1 gap-2 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Benefit Title</Label>
+                                                                    <Input 
+                                                                        value={b.title || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...benefits];
+                                                                            updated[i].title = e.target.value;
+                                                                            setBenefits(updated);
+                                                                        }}
+                                                                        placeholder="E.g., World Class Faculty"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Description</Label>
+                                                                    <Textarea 
+                                                                        value={b.description || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...benefits];
+                                                                            updated[i].description = e.target.value;
+                                                                            setBenefits(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Learn from industry leaders and academic pioneers."
+                                                                        className="h-16 bg-white resize-none"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setBenefits(benefits.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl mt-6"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="partners" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Hiring Partners</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setHiringPartners([...hiringPartners, { name: "", logo: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add Partner
+                                                </Button>
+                                            </div>
+                                            {hiringPartners.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No hiring partners added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {hiringPartners.map((hp, i) => (
+                                                        <div key={i} className="flex gap-3 items-end p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-2 gap-3 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Partner Name</Label>
+                                                                    <Input 
+                                                                        value={hp.name || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...hiringPartners];
+                                                                            updated[i].name = e.target.value;
+                                                                            setHiringPartners(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Google"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Logo URL</Label>
+                                                                    <Input 
+                                                                        value={hp.logo || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...hiringPartners];
+                                                                            updated[i].logo = e.target.value;
+                                                                            setHiringPartners(updated);
+                                                                        }}
+                                                                        placeholder="E.g., /partners/google.webp"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setHiringPartners(hiringPartners.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="faq" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Frequently Asked Questions (FAQ)</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setFaq([...faq, { question: "", answer: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add FAQ
+                                                </Button>
+                                            </div>
+                                            {faq.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No FAQs added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {faq.map((item, i) => (
+                                                        <div key={i} className="flex gap-3 items-start p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-1 gap-2 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Question</Label>
+                                                                    <Input 
+                                                                        value={item.question || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...faq];
+                                                                            updated[i].question = e.target.value;
+                                                                            setFaq(updated);
+                                                                        }}
+                                                                        placeholder="E.g., What is the course duration?"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Answer</Label>
+                                                                    <Textarea 
+                                                                        value={item.answer || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...faq];
+                                                                            updated[i].answer = e.target.value;
+                                                                            setFaq(updated);
+                                                                        }}
+                                                                        placeholder="E.g., It takes approximately 12 months to complete."
+                                                                        className="h-16 bg-white resize-none"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setFaq(faq.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl mt-6"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="admission" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Admission Steps</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setAdmissionProcess([...admissionProcess, { title: "", description: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add Step
+                                                </Button>
+                                            </div>
+                                            {admissionProcess.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No admission steps added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {admissionProcess.map((step, i) => (
+                                                        <div key={i} className="flex gap-3 items-start p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-1 gap-2 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Step Title</Label>
+                                                                    <Input 
+                                                                        value={step.title || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...admissionProcess];
+                                                                            updated[i].title = e.target.value;
+                                                                            setAdmissionProcess(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Fill online application"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Description</Label>
+                                                                    <Textarea 
+                                                                        value={step.description || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...admissionProcess];
+                                                                            updated[i].description = e.target.value;
+                                                                            setAdmissionProcess(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Complete the registration form on our website."
+                                                                        className="h-16 bg-white resize-none"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setAdmissionProcess(admissionProcess.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl mt-6"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="fees" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Fees & Financials</h4>
+                                                <Button 
+                                                    type="button" 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    onClick={() => setFees([...fees, { program: "", amount: 0, details: "" }])}
+                                                    className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                                >
+                                                    <Plus className="h-3 w-3 mr-1" /> Add Fee Option
+                                                </Button>
+                                            </div>
+                                            {fees.length === 0 ? (
+                                                <p className="text-xs text-muted-foreground text-center py-4">No fee info added yet.</p>
+                                            ) : (
+                                                <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                                                    {fees.map((fee, i) => (
+                                                        <div key={i} className="flex gap-3 items-end p-3 rounded-xl border bg-slate-50/50">
+                                                            <div className="grid grid-cols-3 gap-3 flex-1">
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Program</Label>
+                                                                    <Input 
+                                                                        value={fee.program || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...fees];
+                                                                            updated[i].program = e.target.value;
+                                                                            setFees(updated);
+                                                                        }}
+                                                                        placeholder="E.g., MBA Online"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Amount (INR)</Label>
+                                                                    <Input 
+                                                                        type="number"
+                                                                        value={fee.amount || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...fees];
+                                                                            updated[i].amount = Number(e.target.value);
+                                                                            setFees(updated);
+                                                                        }}
+                                                                        placeholder="E.g., 150000"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Details</Label>
+                                                                    <Input 
+                                                                        value={fee.details || ""} 
+                                                                        onChange={(e) => {
+                                                                            const updated = [...fees];
+                                                                            updated[i].details = e.target.value;
+                                                                            setFees(updated);
+                                                                        }}
+                                                                        placeholder="E.g., Paid in 4 installments"
+                                                                        className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <Button 
+                                                                type="button" 
+                                                                variant="ghost" 
+                                                                size="icon" 
+                                                                onClick={() => setFees(fees.filter((_, idx) => idx !== i))}
+                                                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9 rounded-xl"
+                                                            >
+                                                                <Trash2 className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </TabsContent>
+                                        
+                                        <TabsContent value="degree" className="space-y-4">
+                                            <div className="flex items-center justify-between border-b pb-2">
+                                                <h4 className="font-bold text-slate-800 text-sm">Degree & Placements</h4>
+                                            </div>
+                                            <div className="grid grid-cols-1 gap-3 p-3 rounded-xl border bg-slate-50/50">
+                                                <div className="space-y-1">
+                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Certificate Image URL</Label>
+                                                    <Input 
+                                                        value={degreeCertificate.imageUrl || ""} 
+                                                        onChange={(e) => {
+                                                            setDegreeCertificate({ ...degreeCertificate, imageUrl: e.target.value });
+                                                        }}
+                                                        placeholder="E.g., /certificates/sample.jpg"
+                                                        className="h-9 bg-white"
+                                                    />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Certificate Description</Label>
+                                                    <Textarea 
+                                                        value={degreeCertificate.description || ""} 
+                                                        onChange={(e) => {
+                                                            setDegreeCertificate({ ...degreeCertificate, description: e.target.value });
+                                                        }}
+                                                        placeholder="Description of the degree & accreditation."
+                                                        className="h-16 bg-white resize-none"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </TabsContent>
+                                    </Tabs>
                                 </div>
                             </div>
 
