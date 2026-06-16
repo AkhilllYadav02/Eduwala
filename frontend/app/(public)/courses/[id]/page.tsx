@@ -11,6 +11,7 @@ import {
     ChevronRight,
     AlertCircle,
     BookOpen,
+    Lock,
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
 import Image from "next/image";
@@ -32,42 +33,84 @@ function resolveGDriveImageUrl(url: string): string {
     return url;
 }
 
-function getVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
+type VideoEmbed = {
+    type: "iframe" | "video";
+    src: string;
+    platform: "youtube" | "gdrive" | "instagram" | "bunny" | "direct";
+};
+
+function getVideoEmbed(url: string): VideoEmbed {
     // Google Drive: convert /view to /preview
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
     if (driveMatch) {
-        return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+        return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`, platform: "gdrive" };
     }
     // YouTube
     const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
     if (ytMatch) {
-        return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+        return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}`, platform: "youtube" };
     }
     // Instagram reels / posts
     const instaMatch = url.match(/instagram\.com\/(?:reel|p)\/([^/?#]+)/);
     if (instaMatch) {
-        return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/` };
+        return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`, platform: "instagram" };
     }
-    // Bunny Stream / CDN
-    if (url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) {
-        return { type: "iframe", src: url };
+    // Bunny CDN — stored path (/courses/...) or signed CDN URL (https://eduwala.b-cdn.net/...)
+    // These are direct video files served via CDN, NOT embeddable iframe pages
+    if (
+        url.startsWith("/courses/") ||
+        url.includes("b-cdn.net") ||
+        url.includes("mediadelivery.net") ||
+        url.includes("bunnycdn.com")
+    ) {
+        return { type: "video", src: url, platform: "bunny" };
     }
     // Direct video file (Cloudinary, etc.)
-    return { type: "video", src: url };
+    return { type: "video", src: url, platform: "direct" };
 }
 
-function addAutoplay(src: string): string {
-    const separator = src.includes("?") ? "&" : "?";
-    if (src.includes("autoplay")) return src;
-    return `${src}${separator}autoplay=1`;
+/** Build an autoplay-ready src URL, respecting each platform's requirements */
+function buildAutoplaySrc(embed: VideoEmbed): string {
+    const { src, platform } = embed;
+    const sep = src.includes("?") ? "&" : "?";
+    if (platform === "youtube") {
+        // YouTube requires both autoplay=1 AND mute=1 (browser autoplay policy)
+        let result = src;
+        if (!result.includes("autoplay")) result += `${sep}autoplay=1`;
+        if (!result.includes("mute")) result += "&mute=1";
+        return result;
+    }
+    if (platform === "gdrive") {
+        // Google Drive iframes use autoplay=true
+        if (src.includes("autoplay")) return src;
+        return `${src}${sep}autoplay=true`;
+    }
+    // Instagram and other iframes — no reliable autoplay param
+    return src;
 }
 
-function CourseVideoPlayer({ url, thumbnail, title }: { url: string; thumbnail?: string; title: string }) {
+/**
+ * CourseVideoPlayer
+ * - autoplay=true  → used for the course-level PREVIEW video (hero card)
+ * - autoplay=false → used for lesson / modal videos (user-triggered)
+ */
+function CourseVideoPlayer({
+    url,
+    thumbnail,
+    title,
+    autoplay = false,
+}: {
+    url: string;
+    thumbnail?: string;
+    title: string;
+    autoplay?: boolean;
+}) {
     const embed = getVideoEmbed(url);
     if (embed.type === "iframe") {
+        const iframeSrc = autoplay ? buildAutoplaySrc(embed) : embed.src;
         return (
             <iframe
-                src={addAutoplay(embed.src)}
+                src={iframeSrc}
                 title={title}
                 className="w-full h-full rounded-[28px]"
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -75,12 +118,13 @@ function CourseVideoPlayer({ url, thumbnail, title }: { url: string; thumbnail?:
             />
         );
     }
+    // Native <video> — autoplay only for the course preview, always muted to satisfy browser policy
     return (
         <video
             src={embed.src}
             controls
-            autoPlay
-            muted
+            autoPlay={autoplay}
+            muted={autoplay}
             className="w-full h-full rounded-[28px] bg-black"
             poster={thumbnail || undefined}
             preload="metadata"
@@ -349,7 +393,7 @@ export default function CourseDetailsPage() {
         if (status !== "authenticated" || !session?.user?.id || !id) return;
         studentService.getEnrolledCourses(session.user.id).then((enrollments) => {
             setIsEnrolled(enrollments.some((e) => e.courseId === id));
-        }).catch(() => {});
+        }).catch(() => { });
     }, [status, session?.user?.id, id]);
 
     useEffect(() => {
@@ -489,7 +533,8 @@ export default function CourseDetailsPage() {
                         <Card className="rounded-[32px] border border-[rgba(70,53,177,0.15)] bg-white/90 shadow-[0_30px_80px_rgba(70,53,177,0.15)] p-4">
                             <div className="rounded-[28px] overflow-hidden relative aspect-[1.25] mb-6">
                                 {course.videoUrl ? (
-                                    <CourseVideoPlayer url={course.videoUrl} thumbnail={course.thumbnail} title={course.title} />
+                                    // course.videoUrl = course-level preview video (signed Bunny URL or external link)
+                                    <CourseVideoPlayer url={course.videoUrl} thumbnail={course.thumbnail} title={course.title} autoplay={true} />
                                 ) : course.thumbnail ? (
                                     <div className="relative w-full h-full bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-accent-vibrant)] flex items-center justify-center">
                                         <Image src={course.thumbnail} alt={course.title} fill className="object-cover opacity-80" />
@@ -596,16 +641,17 @@ export default function CourseDetailsPage() {
                                                             <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
                                                         </div>
                                                         <div className="flex items-center gap-6">
-                                                            {lesson.isPreview && lesson.url && (
+                                                            {isEnrolled && lesson.url ? (
                                                                 <button
                                                                     onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
                                                                     className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full hover:bg-accent hover:text-white transition-all flex items-center gap-1"
                                                                 >
-                                                                    <PlayCircle className="h-3 w-3" /> Free Preview
+                                                                    <PlayCircle className="h-3 w-3" /> Play
                                                                 </button>
-                                                            )}
-                                                            {lesson.isPreview && !lesson.url && (
-                                                                <span className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full">Free Preview</span>
+                                                            ) : (
+                                                                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider bg-gray-100/80 px-3 py-1 rounded-full flex items-center gap-1">
+                                                                    <Lock className="h-3 w-3" /> Locked
+                                                                </span>
                                                             )}
                                                             <span className="text-sm font-black text-muted-foreground/50">{lesson.duration}</span>
                                                         </div>
@@ -667,7 +713,7 @@ export default function CourseDetailsPage() {
                             const isInstagram = /instagram\.com\/(?:reel|p)\//.test(video.url);
                             return isYouTube || isInstagram;
                         });
-                        
+
                         return filteredVideos.length > 0 && (
                             <div className="mt-20 mb-10">
                                 <div className="flex flex-col gap-3 mb-8">
@@ -799,7 +845,7 @@ export default function CourseDetailsPage() {
                 )}
             </div>
 
-            <LeadFormDialog 
+            <LeadFormDialog
                 isOpen={isLeadDialogOpen}
                 onClose={() => setIsLeadDialogOpen(false)}
                 courseId={id}

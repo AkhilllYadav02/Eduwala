@@ -147,11 +147,16 @@ export class CourseController {
 
     return {
       ...course,
+      // Course-level preview video: signed for ALL visitors (public autoplay)
+      videoUrl: course.videoUrl && this.bunnyService.isBunnyPath(course.videoUrl)
+        ? this.bunnyService.generateSignedUrl(course.videoUrl)
+        : course.videoUrl,
       modules: course.modules.map((mod: any) => ({
         ...mod,
         videos: mod.videos.map((video: any) => ({
           ...video,
-          url: (video.isPreview || canAccessAllVideos)
+          // Module videos require purchase/enrollment — no free preview of lesson content
+          url: canAccessAllVideos
             ? (this.bunnyService.isBunnyPath(video.url)
                 ? this.bunnyService.generateSignedUrl(video.url)
                 : video.url)
