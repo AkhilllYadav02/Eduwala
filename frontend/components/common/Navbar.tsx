@@ -177,11 +177,7 @@ export function Navbar() {
             ) : session ? (
               <div className="flex items-center gap-3">
                 <Link
-                  href={
-                    session.user.role === 'INSTITUTION'
-                      ? '/institution/dashboard'
-                      : '/dashboard'
-                  }
+                  href="/dashboard"
                 >
                   <Button
                     size="sm"
@@ -320,11 +316,7 @@ export function Navbar() {
                     <>
                       <SheetClose asChild>
                         <Link
-                          href={
-                            session.user.role === 'INSTITUTION'
-                              ? '/institution/dashboard'
-                              : '/dashboard'
-                          }
+                          href="/dashboard"
                         >
                           <Button className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 h-12 font-semibold text-base flex items-center gap-2">
                             <LayoutDashboard className="h-5 w-5" /> Dashboard

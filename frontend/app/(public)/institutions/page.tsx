@@ -103,7 +103,7 @@ export default function InstitutionsPage() {
                         </p>
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             {filtered.map((inst) => (
-                                <Link key={inst.id} href={`/institution/${inst.id}`} className="group block">
+                                <Link key={inst.id} href={`/institutions/${inst.id}`} className="group block">
                                     <Card className="overflow-hidden border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white h-full">
                                         {/* Banner */}
                                         <div className="relative h-40 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden">

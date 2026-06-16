@@ -136,9 +136,7 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             const sessionData = await sessionRes.json();
             const role = sessionData?.user?.role;
 
-            if (role === 'INSTITUTION') {
-                window.location.href = '/institution/dashboard';
-            } else if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
+            if (callbackUrl !== '/' && !callbackUrl.includes('login')) {
                 window.location.href = callbackUrl;
             } else {
                 window.location.href = role && adminRoles.includes(role)
@@ -198,7 +196,7 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             const data = await response.json();
 
             if (data.user?.role === 'INSTITUTION') {
-                toast.error('This account belongs to an institution. Please use the Institution Portal to login.');
+                toast.error('Institutional accounts are managed directly by the administrator.');
                 return;
             }
 

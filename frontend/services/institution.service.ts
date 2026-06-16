@@ -85,7 +85,7 @@ const institutionService = {
     },
 
     getPublicInstitutionById: async (userId: string) => {
-        const response = await axios.get(`${API_URL}/institutions/public/${userId}`);
+        const response = await axios.get(`${API_URL}/institution/public/${userId}`);
         return response.data;
     },
 };

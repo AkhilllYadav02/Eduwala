@@ -25,6 +25,7 @@ import { HiringPartners } from "@/components/institution/HiringPartners";
 import { Faq } from "@/components/institution/Faq";
 import { StickyNav } from "@/components/institution/StickyNav";
 import Courses from "@/components/institution/Courses";
+import { CompareColleges } from "@/components/institution/CompareColleges";
 
 
 export default function InstitutionDetailPage() {
@@ -78,6 +79,39 @@ export default function InstitutionDetailPage() {
 
 
 
+    // Dynamically construct the visible sections list
+    const visibleSections = [];
+    if (institution.description) {
+        visibleSections.push({ id: "about", label: "About" });
+    }
+    if (institution.courses && institution.courses.length > 0) {
+        visibleSections.push({ id: "courses", label: "Courses Offered" });
+    }
+    if (institution.rankings && institution.rankings.length > 0) {
+        visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
+    }
+    if (institution.admissionProcess && institution.admissionProcess.length > 0) {
+        visibleSections.push({ id: "admission-process", label: "Admission Process" });
+    }
+    if (institution.fees && institution.fees.length > 0) {
+        visibleSections.push({ id: "fees", label: "Fees & Scholarships" });
+    }
+    if (institution.benefits && institution.benefits.length > 0) {
+        visibleSections.push({ id: "benefits", label: "Why Join" });
+    }
+    // Compare Colleges is always shown as long as other colleges are available
+    visibleSections.push({ id: "compare-colleges", label: "Compare Colleges" });
+
+    if (institution.degreeCertificate?.imageUrl) {
+        visibleSections.push({ id: "degree-certificate", label: "Degree & Placements" });
+    }
+    if (institution.hiringPartners && institution.hiringPartners.length > 0) {
+        visibleSections.push({ id: "hiring-partners", label: "Hiring Partners" });
+    }
+    if (institution.faq && institution.faq.length > 0) {
+        visibleSections.push({ id: "faq", label: "FAQ" });
+    }
+
     return (
         <div className="min-h-screen bg-background">
             {/* Back */}
@@ -101,7 +135,7 @@ export default function InstitutionDetailPage() {
                 <div className="container px-4 md:px-6">
                     <div className="relative -mt-16 flex flex-col md:flex-row md:items-end gap-6 pb-6">
                         {/* Logo */}
-                        <div className="h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div className="relative h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
                             {institution.logo ? (
                                 <Image src={institution.logo} alt="logo" fill className="object-contain p-2" />
                             ) : (
@@ -166,7 +200,7 @@ export default function InstitutionDetailPage() {
                 <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
                     {/* Left column (Sticky Nav) */}
                     <div className="sticky top-6">
-                        <StickyNav />
+                        <StickyNav sections={visibleSections} />
                     </div>
 
                     {/* Right column (Content) */}
@@ -181,20 +215,19 @@ export default function InstitutionDetailPage() {
                         )}
 
                         <Courses courses={institution.courses} />
-                        <Rankings rankings={institution.rankings} id="rankings-accreditations" />
+                        <Rankings rankings={institution.rankings} id="rankings" />
                         <AdmissionProcess steps={institution.admissionProcess} id="admission-process" />
-                        <Fees fees={institution.fees} id="fees-scholarships" />
-                        <Benefits benefits={institution.benefits} id="why-join" />
+                        <Fees fees={institution.fees} id="fees" />
+                        <Benefits benefits={institution.benefits} id="benefits" />
+                        <CompareColleges currentInstitution={institution} id="compare-colleges" />
                         <DegreeCertificate 
                             imageUrl={institution.degreeCertificate?.imageUrl} 
                             description={institution.degreeCertificate?.description} 
-                            id="degree-placements" 
+                            id="degree-certificate" 
                         />
                         <HiringPartners partners={institution.hiringPartners} id="hiring-partners" />
                         <Faq faqs={institution.faq} id="faq" />
                     </div>
-
-
                 </div>
             </div>
 
