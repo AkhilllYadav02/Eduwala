@@ -38,6 +38,7 @@ export default function InstitutionDetailPage() {
     const [error, setError] = useState(false);
     const [enquiryOpen, setEnquiryOpen] = useState(false);
     const [enquiryType, setEnquiryType] = useState<"apply" | "counselling" | "eligibility">("apply");
+    const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
 
     useEffect(() => {
         if (!id) return;
@@ -46,6 +47,29 @@ export default function InstitutionDetailPage() {
             .catch(() => setError(true))
             .finally(() => setLoading(false));
     }, [id]);
+
+    const getBannerImages = () => {
+        const rawBanner = institution?.banner || "";
+        if (!rawBanner) return [];
+        if (rawBanner.startsWith('[') && rawBanner.endsWith(']')) {
+            try {
+                return JSON.parse(rawBanner);
+            } catch (e) {
+                return rawBanner.split(',').map((b: string) => b.trim()).filter(Boolean);
+            }
+        }
+        return rawBanner.split(',').map((b: string) => b.trim()).filter(Boolean);
+    };
+
+    const bannerImages = getBannerImages();
+
+    useEffect(() => {
+        if (bannerImages.length <= 1) return;
+        const interval = setInterval(() => {
+            setCurrentBannerIndex((prev) => (prev + 1) % bannerImages.length);
+        }, 4500);
+        return () => clearInterval(interval);
+    }, [bannerImages.length]);
 
     const openEnquiry = (type: "apply" | "counselling" | "eligibility") => {
         setEnquiryType(type);
@@ -119,12 +143,22 @@ export default function InstitutionDetailPage() {
             {/* Banner + Header */}
             <div className="relative mt-4">
                 <div className="h-56 md:h-72 relative overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20">
-                    {institution.banner ? (
-                        <Image src={institution.banner} alt={institution.instituteName} fill className="object-cover" />
+                    {bannerImages.length > 0 ? (
+                        bannerImages.map((src: string, index: number) => (
+                            <Image
+                                key={src + index}
+                                src={src}
+                                alt={institution.instituteName}
+                                fill
+                                className={`object-cover transition-opacity duration-1000 ease-in-out absolute inset-0 ${
+                                    index === currentBannerIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+                                }`}
+                            />
+                        ))
                     ) : (
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/10 to-accent/20" />
                     )}
-                    <div className="absolute inset-0 bg-black/30" />
+                    <div className="absolute inset-0 bg-black/30 z-20" />
                 </div>
 
                 <div className="container px-4 md:px-6">

@@ -157,7 +157,7 @@ export default function InstitutionsPage() {
     const [fees, setFees] = useState<any[]>([]);
     const [degreeCertificate, setDegreeCertificate] = useState<any>({ imageUrl: "", description: "" });
     const [logoUrl, setLogoUrl] = useState("");
-    const [bannerUrl, setBannerUrl] = useState("");
+    const [banners, setBanners] = useState<string[]>([]);
 
     useEffect(() => {
         if (editingInstitution && editingInstitution.profile) {
@@ -197,7 +197,21 @@ export default function InstitutionsPage() {
                 setDegreeCertificate({ imageUrl: "", description: "" });
             }
             setLogoUrl(editingInstitution.profile.logo || "");
-            setBannerUrl(editingInstitution.profile.banner || "");
+            
+            const rawBanner = editingInstitution.profile.banner || "";
+            if (rawBanner) {
+                if (rawBanner.startsWith('[') && rawBanner.endsWith(']')) {
+                    try {
+                        setBanners(JSON.parse(rawBanner));
+                    } catch (e) {
+                        setBanners(rawBanner.split(',').map(b => b.trim()).filter(Boolean));
+                    }
+                } else {
+                    setBanners(rawBanner.split(',').map(b => b.trim()).filter(Boolean));
+                }
+            } else {
+                setBanners([]);
+            }
         } else {
             setRankings([]);
             setBenefits([]);
@@ -207,7 +221,7 @@ export default function InstitutionsPage() {
             setFees([]);
             setDegreeCertificate({ imageUrl: "", description: "" });
             setLogoUrl("");
-            setBannerUrl("");
+            setBanners([]);
         }
     }, [editingInstitution]);
 
@@ -269,7 +283,7 @@ export default function InstitutionsPage() {
             contactNumber: formData.get("contactNumber") as string,
             address: formData.get("address") as string,
             logo: logoUrl || null,
-            banner: bannerUrl || null,
+            banner: banners.length > 0 ? JSON.stringify(banners) : null,
             description: formData.get("description") as string || null,
             website: formData.get("website") as string || null,
             admissionDeadline: formData.get("admissionDeadline") as string || null,
@@ -604,13 +618,49 @@ export default function InstitutionsPage() {
                                     placeholder="Upload logo image..."
                                 />
                             </div>
-                            <div className="space-y-2">
-                                <ImageUpload
-                                    label="Banner"
-                                    value={bannerUrl}
-                                    onChange={setBannerUrl}
-                                    placeholder="Upload banner image..."
-                                />
+                            <div className="space-y-3 col-span-2 border p-4 rounded-xl bg-slate-50/50">
+                                <div className="flex items-center justify-between border-b pb-2">
+                                    <Label className="font-bold text-slate-800">Banner Images (Slideshow)</Label>
+                                    <Button 
+                                        type="button" 
+                                        variant="outline" 
+                                        size="sm" 
+                                        onClick={() => setBanners([...banners, ""])}
+                                        className="h-8 border-pink-200 text-pink-600 hover:bg-pink-50 rounded-xl"
+                                    >
+                                        <Plus className="h-3 w-3 mr-1" /> Add Banner
+                                    </Button>
+                                </div>
+                                {banners.length === 0 ? (
+                                    <p className="text-xs text-muted-foreground text-center py-4">No banners uploaded. A default gradient banner will be shown.</p>
+                                ) : (
+                                    <div className="space-y-3 max-h-[250px] overflow-y-auto pr-1">
+                                        {banners.map((b, i) => (
+                                            <div key={i} className="flex gap-3 items-end p-2 rounded-lg bg-white border">
+                                                <ImageUpload
+                                                    label={`Banner #${i + 1}`}
+                                                    value={b}
+                                                    onChange={(val) => {
+                                                        const updated = [...banners];
+                                                        updated[i] = val;
+                                                        setBanners(updated);
+                                                    }}
+                                                    placeholder="Upload banner image..."
+                                                    className="flex-1"
+                                                />
+                                                <Button 
+                                                    type="button" 
+                                                    variant="ghost" 
+                                                    size="icon" 
+                                                    onClick={() => setBanners(banners.filter((_, idx) => idx !== i))}
+                                                    className="text-red-500 hover:text-red-700 hover:bg-red-50 h-10 w-10 rounded-lg"
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                </Button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="website">Website Link</Label>
