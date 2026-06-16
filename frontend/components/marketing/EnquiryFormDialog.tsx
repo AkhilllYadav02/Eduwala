@@ -199,10 +199,10 @@ export function EnquiryFormDialog({
                                         </Select>
                                     </div>
                                     <div className="space-y-2">
-                                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Interested Course *</Label>
+                                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Program *</Label>
                                         <Select value={formData.interestedCourse} onValueChange={(v) => set("interestedCourse", v)}>
                                             <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-medium">
-                                                <SelectValue placeholder="Select course" />
+                                                <SelectValue placeholder="Select program" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {courses.length === 0 ? (

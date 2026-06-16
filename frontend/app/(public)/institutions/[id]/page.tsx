@@ -90,17 +90,12 @@ export default function InstitutionDetailPage() {
     if (institution.rankings && institution.rankings.length > 0) {
         visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
     }
-    if (institution.admissionProcess && institution.admissionProcess.length > 0) {
-        visibleSections.push({ id: "admission-process", label: "Admission Process" });
-    }
     if (institution.fees && institution.fees.length > 0) {
         visibleSections.push({ id: "fees", label: "Fees & Scholarships" });
     }
     if (institution.benefits && institution.benefits.length > 0) {
         visibleSections.push({ id: "benefits", label: "Why Join" });
     }
-    // Compare Colleges is always shown as long as other colleges are available
-    visibleSections.push({ id: "compare-colleges", label: "Compare Colleges" });
 
     if (institution.degreeCertificate?.imageUrl) {
         visibleSections.push({ id: "degree-certificate", label: "Degree & Placements" });
@@ -216,10 +211,8 @@ export default function InstitutionDetailPage() {
 
                         <Courses courses={institution.courses} />
                         <Rankings rankings={institution.rankings} id="rankings" />
-                        <AdmissionProcess steps={institution.admissionProcess} id="admission-process" />
                         <Fees fees={institution.fees} id="fees" />
                         <Benefits benefits={institution.benefits} id="benefits" />
-                        <CompareColleges currentInstitution={institution} id="compare-colleges" />
                         <DegreeCertificate 
                             imageUrl={institution.degreeCertificate?.imageUrl} 
                             description={institution.degreeCertificate?.description} 
