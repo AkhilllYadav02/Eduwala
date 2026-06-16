@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter
 } from "@/components/ui/dialog";
@@ -46,11 +46,27 @@ export function EnquiryFormDialog({
         phone: "",
         city: "",
         qualification: "",
-        interestedCourse: courses[0]?.id || "",
+        interestedCourse: "",
         budget: "",
         workExperience: "",
         message: "",
     });
+
+    useEffect(() => {
+        if (isOpen) {
+            setFormData({
+                name: "",
+                email: "",
+                phone: "",
+                city: "",
+                qualification: "",
+                interestedCourse: courses[0]?.id || "",
+                budget: "",
+                workExperience: "",
+                message: "",
+            });
+        }
+    }, [isOpen, courses]);
 
     const set = (key: string, value: string) =>
         setFormData((prev) => ({ ...prev, [key]: value }));
@@ -189,9 +205,13 @@ export function EnquiryFormDialog({
                                                 <SelectValue placeholder="Select course" />
                                             </SelectTrigger>
                                             <SelectContent>
-                                                {courses.map((c) => (
-                                                    <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
-                                                ))}
+                                                {courses.length === 0 ? (
+                                                    <SelectItem value="none" disabled>No courses available</SelectItem>
+                                                ) : (
+                                                    courses.map((c) => (
+                                                        <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>
+                                                    ))
+                                                )}
                                             </SelectContent>
                                         </Select>
                                     </div>
