@@ -126,6 +126,7 @@ export const studentService = {
 
     async createLead(data: {
         courseId: string;
+        institutionId?: string;
         name: string;
         email: string;
         phone?: string;

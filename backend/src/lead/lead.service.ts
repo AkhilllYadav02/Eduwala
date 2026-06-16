@@ -6,21 +6,65 @@ export class LeadService {
   constructor(private prisma: PrismaService) {}
 
   async create(data: any) {
-    const course = await this.prisma.course.findUnique({
-      where: { id: data.courseId },
-      select: { institutionId: true },
-    });
+    let courseId = data.courseId;
+    let institutionId = data.institutionId;
+    let course: any = null;
 
-    if (!course || !course.institutionId) {
-      throw new NotFoundException('Course or Institution not found');
+    // 1. If courseId is provided and valid (not starting with 'none-'), try to find it
+    if (courseId && !courseId.startsWith('none-')) {
+      course = await this.prisma.course.findUnique({
+        where: { id: courseId },
+        select: { id: true, institutionId: true },
+      });
     }
 
-    const { courseId, name, phone, email, message, source, city, qualification, budget, workExperience } = data;
+    // 2. If course was found, make sure we have institutionId
+    if (course && course.institutionId) {
+      institutionId = course.institutionId;
+      courseId = course.id;
+    } else {
+      // Course not found or not valid. We need institutionId to proceed.
+      if (!institutionId) {
+        throw new NotFoundException('Institution information is required to submit enquiry.');
+      }
+
+      // Find any course belonging to this institution
+      let existingCourse = await this.prisma.course.findFirst({
+        where: { institutionId },
+        select: { id: true }
+      });
+
+      if (!existingCourse) {
+        // Create a default placeholder course for this institution on the fly
+        try {
+          existingCourse = await this.prisma.course.create({
+            data: {
+              title: 'General Inquiry / Institutional Programs',
+              description: 'Default placeholder course for institutional inquiries',
+              institutionId: institutionId,
+              published: true,
+              isApproved: true,
+              price: 0,
+              category: 'General',
+              instructor: 'Institution',
+            },
+            select: { id: true }
+          });
+        } catch (e) {
+          console.error('Failed to create default shadow course for institution during lead creation:', e);
+          throw new NotFoundException('Failed to initialize institution courses for enquiry.');
+        }
+      }
+
+      courseId = existingCourse.id;
+    }
+
+    const { name, phone, email, message, source, city, qualification, budget, workExperience } = data;
 
     return this.prisma.lead.create({
       data: {
         courseId,
-        institutionId: course.institutionId,
+        institutionId,
         name,
         phone,
         email,

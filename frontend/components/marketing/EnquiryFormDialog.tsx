@@ -93,9 +93,8 @@ export function EnquiryFormDialog({
                 if (selected.fallbackId) {
                     courseIdToSend = selected.fallbackId;
                 } else {
-                    toast.error("No valid courses available for this institution to submit enquiry.");
-                    setLoading(false);
-                    return;
+                    // Let backend handle it using institutionId and any/default courses
+                    courseIdToSend = selected.id;
                 }
             }
         }
@@ -107,6 +106,7 @@ export function EnquiryFormDialog({
         try {
             await studentService.createLead({
                 courseId: courseIdToSend,
+                institutionId: institutionId,
                 name: formData.name,
                 email: formData.email,
                 phone: formData.phone,
