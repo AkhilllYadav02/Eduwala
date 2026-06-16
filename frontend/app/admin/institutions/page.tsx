@@ -36,6 +36,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 interface InstitutionProfile {
     id: string;
@@ -155,6 +156,8 @@ export default function InstitutionsPage() {
     const [admissionProcess, setAdmissionProcess] = useState<any[]>([]);
     const [fees, setFees] = useState<any[]>([]);
     const [degreeCertificate, setDegreeCertificate] = useState<any>({ imageUrl: "", description: "" });
+    const [logoUrl, setLogoUrl] = useState("");
+    const [bannerUrl, setBannerUrl] = useState("");
 
     useEffect(() => {
         if (editingInstitution && editingInstitution.profile) {
@@ -193,6 +196,8 @@ export default function InstitutionsPage() {
             } else {
                 setDegreeCertificate({ imageUrl: "", description: "" });
             }
+            setLogoUrl(editingInstitution.profile.logo || "");
+            setBannerUrl(editingInstitution.profile.banner || "");
         } else {
             setRankings([]);
             setBenefits([]);
@@ -201,6 +206,8 @@ export default function InstitutionsPage() {
             setAdmissionProcess([]);
             setFees([]);
             setDegreeCertificate({ imageUrl: "", description: "" });
+            setLogoUrl("");
+            setBannerUrl("");
         }
     }, [editingInstitution]);
 
@@ -261,8 +268,8 @@ export default function InstitutionsPage() {
             email: formData.get("email") as string,
             contactNumber: formData.get("contactNumber") as string,
             address: formData.get("address") as string,
-            logo: formData.get("logo") as string || null,
-            banner: formData.get("banner") as string || null,
+            logo: logoUrl || null,
+            banner: bannerUrl || null,
             description: formData.get("description") as string || null,
             website: formData.get("website") as string || null,
             admissionDeadline: formData.get("admissionDeadline") as string || null,
@@ -590,12 +597,20 @@ export default function InstitutionsPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="logo">Logo URL</Label>
-                                <Input id="logo" name="logo" defaultValue={editingInstitution.profile?.logo || ""} />
+                                <ImageUpload
+                                    label="Logo"
+                                    value={logoUrl}
+                                    onChange={setLogoUrl}
+                                    placeholder="Upload logo image..."
+                                />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="banner">Banner URL</Label>
-                                <Input id="banner" name="banner" defaultValue={editingInstitution.profile?.banner || ""} />
+                                <ImageUpload
+                                    label="Banner"
+                                    value={bannerUrl}
+                                    onChange={setBannerUrl}
+                                    placeholder="Upload banner image..."
+                                />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="website">Website Link</Label>
@@ -702,6 +717,18 @@ export default function InstitutionsPage() {
                                                                         }}
                                                                         placeholder="E.g., 2025"
                                                                         className="h-9 bg-white"
+                                                                    />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <ImageUpload
+                                                                        label="Accreditation Image / Badge"
+                                                                        value={r.imageUrl || ""}
+                                                                        onChange={(val) => {
+                                                                            const updated = [...rankings];
+                                                                            updated[i].imageUrl = val;
+                                                                            setRankings(updated);
+                                                                        }}
+                                                                        placeholder="Upload badge..."
                                                                     />
                                                                 </div>
                                                             </div>
@@ -816,16 +843,15 @@ export default function InstitutionsPage() {
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Logo URL</Label>
-                                                                    <Input 
-                                                                        value={hp.logo || ""} 
-                                                                        onChange={(e) => {
+                                                                    <ImageUpload
+                                                                        label="Partner Logo"
+                                                                        value={hp.logo || ""}
+                                                                        onChange={(val) => {
                                                                             const updated = [...hiringPartners];
-                                                                            updated[i].logo = e.target.value;
+                                                                            updated[i].logo = val;
                                                                             setHiringPartners(updated);
                                                                         }}
-                                                                        placeholder="E.g., /partners/google.webp"
-                                                                        className="h-9 bg-white"
+                                                                        placeholder="Upload partner logo..."
                                                                     />
                                                                 </div>
                                                             </div>
@@ -1050,14 +1076,11 @@ export default function InstitutionsPage() {
                                             </div>
                                             <div className="grid grid-cols-1 gap-3 p-3 rounded-xl border bg-slate-50/50">
                                                 <div className="space-y-1">
-                                                    <Label className="text-[10px] uppercase font-bold text-slate-500">Certificate Image URL</Label>
-                                                    <Input 
-                                                        value={degreeCertificate.imageUrl || ""} 
-                                                        onChange={(e) => {
-                                                            setDegreeCertificate({ ...degreeCertificate, imageUrl: e.target.value });
-                                                        }}
-                                                        placeholder="E.g., /certificates/sample.jpg"
-                                                        className="h-9 bg-white"
+                                                    <ImageUpload
+                                                        label="Certificate Image"
+                                                        value={degreeCertificate.imageUrl || ""}
+                                                        onChange={(val) => setDegreeCertificate({ ...degreeCertificate, imageUrl: val })}
+                                                        placeholder="Upload certificate image..."
                                                     />
                                                 </div>
                                                 <div className="space-y-1">
