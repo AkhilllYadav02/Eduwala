@@ -55,12 +55,15 @@ function getVideoEmbed(url: string): VideoEmbed {
     if (instaMatch) {
         return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`, platform: "instagram" };
     }
+    // Bunny Stream embed player (mediadelivery.net iframe)
+    if (url.includes("mediadelivery.net")) {
+        return { type: "iframe", src: url, platform: "bunny" };
+    }
     // Bunny CDN — stored path (/courses/...) or signed CDN URL (https://eduwala.b-cdn.net/...)
     // These are direct video files served via CDN, NOT embeddable iframe pages
     if (
         url.startsWith("/courses/") ||
         url.includes("b-cdn.net") ||
-        url.includes("mediadelivery.net") ||
         url.includes("bunnycdn.com")
     ) {
         return { type: "video", src: url, platform: "bunny" };
@@ -84,6 +87,12 @@ function buildAutoplaySrc(embed: VideoEmbed): string {
         // Google Drive iframes use autoplay=true
         if (src.includes("autoplay")) return src;
         return `${src}${sep}autoplay=true`;
+    }
+    if (platform === "bunny") {
+        // Bunny Stream iframe embeds use autoplay=true
+        let result = src;
+        if (!result.includes("autoplay")) result += `${sep}autoplay=true`;
+        return result;
     }
     // Instagram and other iframes — no reliable autoplay param
     return src;
@@ -212,6 +221,12 @@ export default function CourseDetailsPage() {
     const [promoVideos, setPromoVideos] = useState<Array<{ title: string; description?: string; url: string; source?: string }>>([]);
 
     const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
+
+    const previewLessonUrl = course?.curriculum
+        ?.flatMap((mod: any) => mod.lessons || [])
+        ?.find((lesson: any) => lesson.isPreview && lesson.url)?.url || "";
+
+    const activePreviewUrl = course?.videoUrl || previewLessonUrl;
 
     const handleApply = () => {
         setIsLeadDialogOpen(true);
@@ -533,9 +548,9 @@ export default function CourseDetailsPage() {
 
                         <Card className="rounded-[32px] border border-[rgba(70,53,177,0.15)] bg-white/90 shadow-[0_30px_80px_rgba(70,53,177,0.15)] p-4">
                             <div className="rounded-[28px] overflow-hidden relative aspect-[1.25] mb-6">
-                                {course.videoUrl ? (
-                                    // course.videoUrl = course-level preview video (signed Bunny URL or external link)
-                                    <CourseVideoPlayer url={course.videoUrl} thumbnail={course.thumbnail} title={course.title} autoplay={true} />
+                                {activePreviewUrl ? (
+                                    // course-level preview video (signed Bunny URL or external link) or curriculum preview video fallback
+                                    <CourseVideoPlayer url={activePreviewUrl} thumbnail={course.thumbnail} title={course.title} autoplay={true} />
                                 ) : course.thumbnail ? (
                                     <div className="relative w-full h-full bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-accent-vibrant)] flex items-center justify-center">
                                         <Image src={course.thumbnail} alt={course.title} fill className="object-cover opacity-80" />
@@ -642,7 +657,7 @@ export default function CourseDetailsPage() {
                                                             <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
                                                         </div>
                                                         <div className="flex items-center gap-6">
-                                                            {isEnrolled && lesson.url ? (
+                                                            {(isEnrolled || lesson.isPreview) && lesson.url ? (
                                                                 <button
                                                                     onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
                                                                     className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full hover:bg-accent hover:text-white transition-all flex items-center gap-1"
