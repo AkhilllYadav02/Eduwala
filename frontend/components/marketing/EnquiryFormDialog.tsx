@@ -21,7 +21,7 @@ interface EnquiryFormDialogProps {
     onClose: () => void;
     institutionName: string;
     institutionId: string;
-    courses: { id: string; title: string }[];
+    courses: { id: string; title: string; fallbackId?: string }[];
     enquiryType: "apply" | "counselling" | "eligibility";
 }
 
@@ -78,13 +78,35 @@ export function EnquiryFormDialog({
             return;
         }
         if (!formData.interestedCourse) {
-            toast.error("Please select an interested course");
+            toast.error("Please select a program");
             return;
         }
         setLoading(true);
+
+        const selected = courses.find(c => c.id === formData.interestedCourse);
+        let courseIdToSend = formData.interestedCourse;
+        let selectedProgramText = "";
+
+        if (selected) {
+            selectedProgramText = selected.title;
+            if (selected.id.startsWith("none-")) {
+                if (selected.fallbackId) {
+                    courseIdToSend = selected.fallbackId;
+                } else {
+                    toast.error("No valid courses available for this institution to submit enquiry.");
+                    setLoading(false);
+                    return;
+                }
+            }
+        }
+
+        const finalMessage = formData.message
+            ? `${formData.message}\n\nSelected Program: ${selectedProgramText}`
+            : `Selected Program: ${selectedProgramText}`;
+
         try {
             await studentService.createLead({
-                courseId: formData.interestedCourse,
+                courseId: courseIdToSend,
                 name: formData.name,
                 email: formData.email,
                 phone: formData.phone,
@@ -92,7 +114,7 @@ export function EnquiryFormDialog({
                 qualification: formData.qualification,
                 budget: formData.budget,
                 workExperience: formData.workExperience,
-                message: formData.message,
+                message: finalMessage,
                 source: enquiryType === "apply" ? "INSTITUTION_APPLY"
                     : enquiryType === "counselling" ? "INSTITUTION_COUNSELLING"
                     : "INSTITUTION_ELIGIBILITY",

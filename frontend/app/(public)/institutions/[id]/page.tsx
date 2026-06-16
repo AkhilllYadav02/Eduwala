@@ -162,9 +162,9 @@ export default function InstitutionDetailPage() {
                 </div>
 
                 <div className="container px-4 md:px-6">
-                    <div className="relative -mt-16 flex flex-col md:flex-row md:items-end gap-6 pb-6">
+                    <div className="relative z-30 -mt-16 flex flex-col md:flex-row items-start md:items-end gap-6 pb-6">
                         {/* Logo */}
-                        <div className="relative h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div className="relative z-30 h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
                             {institution.logo ? (
                                 <Image src={institution.logo} alt="logo" fill className="object-contain p-2" />
                             ) : (
@@ -174,15 +174,15 @@ export default function InstitutionDetailPage() {
                             )}
                         </div>
 
-                        <div className="flex-1 space-y-2">
-                            <h1 className="bannerTitle text-3xl md:text-4xl font-black text-slate-900 leading-tight">
+                        <div className="flex-1 space-y-2 w-full">
+                            <h1 className="bannerTitle text-2xl md:text-4xl font-black text-slate-900 leading-tight">
                                 {institution.instituteName}
                             </h1>
                             <div className="flex flex-wrap gap-3 text-sm text-slate-500 font-medium">
                                 {institution.address && (
-                                    <span className="flex items-center gap-1.5">
-                                        <MapPin size={13} className="text-primary" /> {institution.address}
-                                    </span>
+                                     <span className="flex items-center gap-1.5">
+                                         <MapPin size={13} className="text-primary" /> {institution.address}
+                                     </span>
                                 )}
                                 {institution.courses?.length > 0 && (
                                     <Badge className="bg-primary/10 text-primary border-primary/20 font-bold text-xs">
@@ -194,6 +194,32 @@ export default function InstitutionDetailPage() {
                                         <Award size={13} className="text-accent" /> {institution.accreditation}
                                     </span>
                                 )}
+                            </div>
+
+                            {/* CTAs — mobile */}
+                            <div className="flex flex-col sm:flex-row gap-2 w-full md:hidden pt-2">
+                                <Button
+                                    onClick={() => openEnquiry("apply")}
+                                    className="w-full rounded-xl bg-primary text-white font-black py-2.5 shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                >
+                                    Apply Now
+                                </Button>
+                                <div className="grid grid-cols-2 gap-2 w-full">
+                                    <Button
+                                        onClick={() => openEnquiry("counselling")}
+                                        variant="outline"
+                                        className="w-full rounded-xl font-black border-primary/30 text-primary hover:bg-primary/5 py-2.5 text-xs"
+                                    >
+                                        Book Counselling
+                                    </Button>
+                                    <Button
+                                        onClick={() => openEnquiry("eligibility")}
+                                        variant="outline"
+                                        className="w-full rounded-xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary py-2.5 text-xs"
+                                    >
+                                        Check Eligibility
+                                    </Button>
+                                </div>
                             </div>
                         </div>
 
@@ -264,7 +290,26 @@ export default function InstitutionDetailPage() {
                 enquiryType={enquiryType}
                 institutionId={institution.id}
                 institutionName={institution.instituteName}
-                courses={(institution.courses || []).map((c: any) => ({ id: c.id, title: c.title || c.name || "" }))}
+                courses={(() => {
+                    const feesList = institution?.fees || [];
+                    const coursesList = institution?.courses || [];
+                    
+                    if (feesList.length === 0) {
+                        return coursesList.map((c: any) => ({ id: c.id, title: c.title || c.name || "" }));
+                    }
+
+                    return feesList.map((f: any, idx: number) => {
+                        const matched = coursesList.find((c: any) => 
+                            (c.title || "").toLowerCase().includes((f.program || "").toLowerCase()) ||
+                            (f.program || "").toLowerCase().includes((c.title || "").toLowerCase())
+                        );
+                        return {
+                            id: matched?.id || coursesList[0]?.id || `none-${idx}`,
+                            title: f.program || "",
+                            fallbackId: coursesList[0]?.id
+                        };
+                    });
+                })()}
             />
         </div>
     );

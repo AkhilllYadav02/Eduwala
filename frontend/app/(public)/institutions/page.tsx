@@ -34,6 +34,22 @@ export default function InstitutionsPage() {
         return matchSearch && matchMode;
     });
 
+    const getFirstBanner = (bannerField: string) => {
+        if (!bannerField) return "";
+        if (bannerField.startsWith('[') && bannerField.endsWith(']')) {
+            try {
+                const parsed = JSON.parse(bannerField);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed[0];
+                }
+            } catch (e) {
+                // fallback
+            }
+        }
+        const split = bannerField.split(',').map((b: string) => b.trim()).filter(Boolean);
+        return split[0] || "";
+    };
+
     return (
         <div className="min-h-screen bg-background">
             {/* Hero */}
@@ -102,21 +118,23 @@ export default function InstitutionsPage() {
                             Showing <span className="text-slate-900 font-bold">{filtered.length}</span> institution{filtered.length !== 1 ? "s" : ""}
                         </p>
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {filtered.map((inst) => (
-                                <Link key={inst.id} href={`/institutions/${inst.id}`} className="group block">
-                                    <Card className="overflow-hidden border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white h-full">
-                                        {/* Banner */}
-                                        <div className="relative h-40 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden">
-                                            {inst.banner ? (
-                                                <Image
-                                                    src={inst.banner}
-                                                    alt={inst.instituteName}
-                                                    fill
-                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                />
-                                            ) : (
-                                                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/20" />
-                                            )}
+                            {filtered.map((inst) => {
+                                const bannerUrl = getFirstBanner(inst.banner);
+                                return (
+                                    <Link key={inst.id} href={`/institutions/${inst.id}`} className="group block">
+                                        <Card className="overflow-hidden border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white h-full">
+                                            {/* Banner */}
+                                            <div className="relative h-40 bg-gradient-to-br from-primary/20 to-accent/20 overflow-hidden">
+                                                {bannerUrl ? (
+                                                    <Image
+                                                        src={bannerUrl}
+                                                        alt={inst.instituteName}
+                                                        fill
+                                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    />
+                                                ) : (
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/20" />
+                                                )}
                                             <div className="absolute inset-0 bg-black/10" />
                                             {/* Logo */}
                                             <div className="absolute bottom-4 left-4 h-14 w-14 rounded-2xl bg-white shadow-lg border border-white overflow-hidden flex items-center justify-center">
@@ -168,7 +186,8 @@ export default function InstitutionsPage() {
                                         </CardContent>
                                     </Card>
                                 </Link>
-                            ))}
+                                );
+                            })}
                         </div>
                     </>
                 )}

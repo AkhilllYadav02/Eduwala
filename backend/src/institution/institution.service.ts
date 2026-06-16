@@ -128,18 +128,31 @@ export class InstitutionService {
       orderBy: { updatedAt: 'desc' },
     });
 
-    return profiles.map((p) => ({
-      id: p.userId,
-      profileId: p.id,
-      instituteName: p.instituteName,
-      logo: p.logo,
-      banner: p.banner,
-      description: p.description,
-      address: p.address,
-      mode: p.mode,
-      courseCount: p.user.managedCourses.length,
-      courses: p.user.managedCourses,
-    }));
+    return profiles.map((p) => {
+      let feesList = [];
+      try {
+        if (p.fees) {
+          feesList = typeof p.fees === 'string' ? JSON.parse(p.fees as any) : p.fees;
+        }
+      } catch (e) {
+        feesList = [];
+      }
+      if (!Array.isArray(feesList)) {
+        feesList = [];
+      }
+      return {
+        id: p.userId,
+        profileId: p.id,
+        instituteName: p.instituteName,
+        logo: p.logo,
+        banner: p.banner,
+        description: p.description,
+        address: p.address,
+        mode: p.mode,
+        courseCount: feesList.length > 0 ? feesList.length : p.user.managedCourses.length,
+        courses: p.user.managedCourses,
+      };
+    });
   }
 
   // Public: single institution detail by userId
