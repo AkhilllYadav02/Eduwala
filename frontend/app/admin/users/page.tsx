@@ -381,7 +381,6 @@ export default function UsersPage() {
                                             <SelectContent>
                                                 <SelectItem value="ADMIN"><div className="flex items-center gap-2"><Shield className="h-4 w-4 text-purple-500" /><span>Admin</span></div></SelectItem>
                                                 <SelectItem value="MARKETING_MANAGER"><div className="flex items-center gap-2"><Megaphone className="h-4 w-4 text-pink-500" /><span>Marketing Manager</span></div></SelectItem>
-                                                <SelectItem value="INSTITUTION"><div className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-emerald-500" /><span>Institution</span></div></SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -677,12 +676,6 @@ export default function UsersPage() {
                                             <div className="flex items-center gap-2">
                                                 <Megaphone className="h-4 w-4 text-pink-500" />
                                                 <span>Marketing Manager</span>
-                                            </div>
-                                        </SelectItem>
-                                        <SelectItem value="INSTITUTION">
-                                            <div className="flex items-center gap-2">
-                                                <GraduationCap className="h-4 w-4 text-emerald-500" />
-                                                <span>Institution</span>
                                             </div>
                                         </SelectItem>
                                     </SelectContent>

@@ -103,6 +103,50 @@ export default function InstitutionsPage() {
     const [editingInstitution, setEditingInstitution] = useState<Institution | null>(null);
     const [isEditOpen, setIsEditOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isAddOpen, setIsAddOpen] = useState(false);
+
+    const handleCreateInstitution = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        const formData = new FormData(e.currentTarget);
+        const instituteName = formData.get("newInstituteName") as string;
+        const email = formData.get("newEmail") as string;
+        const contactNumber = formData.get("newContactNumber") as string;
+        const address = formData.get("newAddress") as string;
+        const website = formData.get("newWebsite") as string;
+
+        // Auto-generate a secure random password for the shadow user
+        const generatedPassword = Math.random().toString(36).slice(-10) + 'A1!';
+
+        try {
+            // 1. Create the shadow user with Role INSTITUTION
+            const userResult = await adminService.createUser({
+                name: instituteName,
+                email: email,
+                password: generatedPassword,
+                role: "INSTITUTION"
+            });
+
+            // 2. Initialize the profile with details
+            await adminService.updateInstitutionProfile(userResult.id, {
+                instituteName,
+                email,
+                contactNumber,
+                address,
+                website,
+                isPublished: true
+            });
+
+            toast.success("Institution added successfully!");
+            setIsAddOpen(false);
+            fetchInstitutions(currentPage);
+        } catch (error: any) {
+            console.error("Failed to add institution", error);
+            toast.error(error.response?.data?.message || "Failed to create institution.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     const [rankings, setRankings] = useState<any[]>([]);
     const [benefits, setBenefits] = useState<any[]>([]);
@@ -275,22 +319,49 @@ export default function InstitutionsPage() {
                     <Button variant="outline" className="gap-2">
                         <LayoutGrid className="h-4 w-4" /> Grid View
                     </Button>
-                    <Dialog>
+                    <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
                         <DialogTrigger asChild>
                             <Button className="gap-2 bg-pink-600 hover:bg-pink-700">
                                 <Plus className="h-4 w-4" /> Add Institution
                             </Button>
                         </DialogTrigger>
-                        <DialogContent>
+                        <DialogContent className="max-w-md">
                             <DialogHeader>
                                 <DialogTitle>Add New Institution</DialogTitle>
                                 <DialogDescription>
-                                    Create a new institutional partner account. They will be able to log in and manage their own courses and leads.
+                                    Create a new institutional partner. This will create their information profile directly.
                                 </DialogDescription>
                             </DialogHeader>
-                            <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-sm">
-                                To add an institution, please use the <strong>Add Staff</strong> button in the <a href="/admin/users" className="underline font-semibold">User Management</a> page and select the <strong>Institution</strong> role.
-                            </div>
+                            <form onSubmit={handleCreateInstitution} className="space-y-4 pt-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="newInstituteName">Institute Name</Label>
+                                    <Input id="newInstituteName" name="newInstituteName" placeholder="E.g. Harvard University" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="newEmail">Contact Email</Label>
+                                    <Input id="newEmail" name="newEmail" type="email" placeholder="E.g. info@harvard.edu" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="newContactNumber">Contact Phone</Label>
+                                    <Input id="newContactNumber" name="newContactNumber" placeholder="E.g. +1 123 456 7890" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="newAddress">Address</Label>
+                                    <Input id="newAddress" name="newAddress" placeholder="E.g. Cambridge, MA, USA" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="newWebsite">Website Link</Label>
+                                    <Input id="newWebsite" name="newWebsite" placeholder="E.g. https://harvard.edu" />
+                                </div>
+                                <DialogFooter className="pt-4">
+                                    <Button type="button" variant="ghost" onClick={() => setIsAddOpen(false)}>
+                                        Cancel
+                                    </Button>
+                                    <Button type="submit" disabled={isSubmitting} className="bg-pink-600 hover:bg-pink-700">
+                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Institution"}
+                                    </Button>
+                                </DialogFooter>
+                            </form>
                         </DialogContent>
                     </Dialog>
                 </div>
