@@ -196,6 +196,20 @@ export default function InstitutionDetailPage() {
                                 )}
                             </div>
 
+                            {/* Floated Accreditations/Rankings Badges */}
+                            {institution.rankings?.filter((r: any) => r.imageUrl).length > 0 && (
+                                <div className="flex flex-wrap gap-2 pt-1">
+                                    {institution.rankings.filter((r: any) => r.imageUrl).map((ranking: any, index: number) => (
+                                        <div key={index} className="inline-flex items-center gap-2 px-3 py-1 rounded-xl border border-slate-100 bg-white/80 backdrop-blur-sm shadow-sm text-xs font-extrabold text-slate-700" title={`${ranking.source}: ${ranking.rank}`}>
+                                            <div className="relative h-5 w-5 flex-shrink-0">
+                                                <Image src={ranking.imageUrl} alt={ranking.source} fill className="object-contain" />
+                                            </div>
+                                            <span className="text-slate-800">{ranking.source} {ranking.rank}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
                             {/* CTAs — mobile */}
                             <div className="flex flex-col sm:flex-row gap-2 w-full md:hidden pt-2">
                                 <Button
