@@ -56,12 +56,18 @@ function getVideoEmbed(url: string): { type: "iframe" | "video"; src: string } {
     return { type: "video", src: url };
 }
 
+function addAutoplay(src: string): string {
+    const separator = src.includes("?") ? "&" : "?";
+    if (src.includes("autoplay")) return src;
+    return `${src}${separator}autoplay=1`;
+}
+
 function CourseVideoPlayer({ url, thumbnail, title }: { url: string; thumbnail?: string; title: string }) {
     const embed = getVideoEmbed(url);
     if (embed.type === "iframe") {
         return (
             <iframe
-                src={embed.src}
+                src={addAutoplay(embed.src)}
                 title={title}
                 className="w-full h-full rounded-[28px]"
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -73,6 +79,8 @@ function CourseVideoPlayer({ url, thumbnail, title }: { url: string; thumbnail?:
         <video
             src={embed.src}
             controls
+            autoPlay
+            muted
             className="w-full h-full rounded-[28px] bg-black"
             poster={thumbnail || undefined}
             preload="metadata"
