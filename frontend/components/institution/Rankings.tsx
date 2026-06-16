@@ -17,7 +17,7 @@ interface RankingsProps {
 }
 
 export function Rankings({ rankings, accreditation, id }: RankingsProps) {
-    const hasRankings = rankings && rankings.length > 0;
+    const hasRankings = Array.isArray(rankings) && rankings.length > 0;
     const hasAccreditation = !!accreditation;
 
     if (!hasRankings && !hasAccreditation) {

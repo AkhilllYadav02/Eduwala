@@ -111,23 +111,23 @@ export default function InstitutionDetailPage() {
     if (institution.courses && institution.courses.length > 0) {
         visibleSections.push({ id: "courses", label: "Courses Offered" });
     }
-    if ((institution.rankings && institution.rankings.length > 0) || institution.accreditation) {
+    if ((Array.isArray(institution.rankings) && institution.rankings.length > 0) || institution.accreditation) {
         visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
     }
-    if (institution.fees && institution.fees.length > 0) {
+    if (Array.isArray(institution.fees) && institution.fees.length > 0) {
         visibleSections.push({ id: "fees", label: "Fees & Scholarships" });
     }
-    if (institution.benefits && institution.benefits.length > 0) {
+    if (Array.isArray(institution.benefits) && institution.benefits.length > 0) {
         visibleSections.push({ id: "benefits", label: "Why Join" });
     }
 
     if (institution.degreeCertificate?.imageUrl) {
         visibleSections.push({ id: "degree-certificate", label: "Degree & Placements" });
     }
-    if (institution.hiringPartners && institution.hiringPartners.length > 0) {
+    if (Array.isArray(institution.hiringPartners) && institution.hiringPartners.length > 0) {
         visibleSections.push({ id: "hiring-partners", label: "Hiring Partners" });
     }
-    if (institution.faq && institution.faq.length > 0) {
+    if (Array.isArray(institution.faq) && institution.faq.length > 0) {
         visibleSections.push({ id: "faq", label: "FAQ" });
     }
 
@@ -197,9 +197,9 @@ export default function InstitutionDetailPage() {
                             </div>
 
                             {/* Floated Accreditations/Rankings Badges */}
-                            {institution.rankings?.filter((r: any) => r.imageUrl).length > 0 && (
+                            {Array.isArray(institution.rankings) && institution.rankings.filter((r: any) => r?.imageUrl).length > 0 && (
                                 <div className="flex flex-wrap gap-2 pt-1">
-                                    {institution.rankings.filter((r: any) => r.imageUrl).map((ranking: any, index: number) => (
+                                    {institution.rankings.filter((r: any) => r?.imageUrl).map((ranking: any, index: number) => (
                                         <div key={index} className="inline-flex items-center gap-2 px-3 py-1 rounded-xl border border-slate-100 bg-white/80 backdrop-blur-sm shadow-sm text-xs font-extrabold text-slate-700" title={`${ranking.source}: ${ranking.rank}`}>
                                             <div className="relative h-5 w-5 flex-shrink-0">
                                                 <Image src={ranking.imageUrl} alt={ranking.source} fill className="object-contain" />
