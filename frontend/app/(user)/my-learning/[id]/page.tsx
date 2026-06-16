@@ -31,9 +31,13 @@ function resolveVideoEmbed(url: string | null | undefined): { type: "iframe" | "
     if (ytMatch) {
         return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
     }
-    // Bunny Stream / CDN
-    if (url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) {
+    // Bunny Stream embed player (mediadelivery.net iframe)
+    if (url.includes("mediadelivery.net")) {
         return { type: "iframe", src: url };
+    }
+    // Bunny CDN direct signed URL (b-cdn.net or bunnycdn.com) — play as native video
+    if (url.includes("b-cdn.net") || url.includes("bunnycdn.com")) {
+        return { type: "video", src: url };
     }
     return { type: "video", src: url };
 }
@@ -297,29 +301,38 @@ export default function CoursePlayerPage() {
     const [selectedVideo, setSelectedVideo] = useState<IVideo | null>(null);
     const [streamUrl, setStreamUrl] = useState<string | null>(null);
     const [streamLoading, setStreamLoading] = useState(false);
+    const [streamError, setStreamError] = useState<string | null>(null);
     const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
     const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
 
     useEffect(() => {
-        if (!selectedVideo) { setStreamUrl(null); setStreamLoading(false); return; }
+        if (!selectedVideo) { setStreamUrl(null); setStreamLoading(false); setStreamError(null); return; }
 
         const rawUrl = selectedVideo.url as string | null;
 
-        // If url is null (withheld by server for non-enrolled users) or is a raw
-        // Bunny storage path, always fetch via the dedicated stream-URL endpoint
-        // which validates enrollment and returns a signed CDN URL.
-        if (!rawUrl || rawUrl.startsWith('/courses/')) {
+        // Always fetch a fresh signed URL from the server for Bunny-hosted videos.
+        // This avoids playback failures due to expired signed URLs (15-min TTL).
+        // Also handles the case where url is null (non-enrolled users get url: null from the API).
+        if (!rawUrl || rawUrl.startsWith('/courses/') || rawUrl.includes('b-cdn.net') || rawUrl.includes('bunnycdn.com')) {
             setStreamLoading(true);
+            setStreamError(null);
             adminService.getVideoStreamUrl(selectedVideo.id)
                 .then(({ url }) => { setStreamUrl(url); setStreamLoading(false); })
-                .catch(() => {
-                    // If still a valid non-null URL, use it directly; otherwise null
-                    setStreamUrl(rawUrl && !rawUrl.startsWith('/courses/') ? rawUrl : null);
+                .catch((err) => {
+                    console.error('Failed to get stream URL:', err);
+                    const status = err?.response?.status;
+                    if (status === 403) {
+                        setStreamError('Access denied. Please ensure your purchase was completed.');
+                    } else {
+                        setStreamError('Failed to load video. Please refresh and try again.');
+                    }
+                    setStreamUrl(null);
                     setStreamLoading(false);
                 });
         } else {
-            // External URL (YouTube, Google Drive, already-signed Bunny URL, etc.)
+            // External URL (YouTube, Google Drive, etc.) — use directly
             setStreamUrl(rawUrl);
+            setStreamError(null);
         }
     }, [selectedVideo]);
 
@@ -552,6 +565,16 @@ export default function CoursePlayerPage() {
                                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#1E293B] gap-4">
                                     <div className="h-12 w-12 rounded-full border-4 border-white/10 border-t-accent animate-spin" />
                                     <p className="text-white/40 text-sm font-medium">Loading video...</p>
+                                </div>
+                            ) : streamError ? (
+                                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#1E293B] gap-6 text-center p-8">
+                                    <div className="h-20 w-20 rounded-full bg-red-500/10 flex items-center justify-center">
+                                        <Info className="h-10 w-10 text-red-400" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-white font-black text-xl mb-2">Playback Error</h3>
+                                        <p className="text-white/50 text-sm max-w-xs font-medium mx-auto">{streamError}</p>
+                                    </div>
                                 </div>
                             ) : selectedVideo && streamUrl ? (
                                 <VideoPlayer
