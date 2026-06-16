@@ -19,7 +19,19 @@ export class BunnyService {
   }
 
   isBunnyPath(url: string): boolean {
-    return typeof url === 'string' && url.startsWith('/courses/');
+    return typeof url === 'string' && (url.startsWith('/courses/') || url.includes('/courses/'));
+  }
+
+  extractBunnyPath(url: string): string {
+    if (!url) return url;
+    if (url.startsWith('/courses/')) {
+      return url;
+    }
+    const match = url.match(/\/courses\/[^?#]+/);
+    if (match) {
+      return match[0];
+    }
+    return url;
   }
 
   generateSignedUrl(filePath: string, expiresInSeconds = 15 * 60): string {

@@ -49,6 +49,7 @@ export class CourseController {
 
       const result = await this.courseService.create({
         ...createCourseDto,
+        videoUrl: createCourseDto.videoUrl ? this.bunnyService.extractBunnyPath(createCourseDto.videoUrl) : createCourseDto.videoUrl,
         type: createCourseDto.type || 'COURSE',
         isApproved: true,
       });
@@ -174,7 +175,11 @@ export class CourseController {
     @Body() updateCourseDto: any,
     @Request() req: any,
   ) {
-    const result = await this.courseService.update(id, updateCourseDto);
+    const updateData = { ...updateCourseDto };
+    if (updateData.videoUrl) {
+      updateData.videoUrl = this.bunnyService.extractBunnyPath(updateData.videoUrl);
+    }
+    const result = await this.courseService.update(id, updateData);
 
     await this.auditLogService.log({
       adminId: req.user?.sub,
@@ -266,6 +271,7 @@ export class CourseController {
 
       const result = await this.courseService.create({
         ...body,
+        videoUrl: body.videoUrl ? this.bunnyService.extractBunnyPath(body.videoUrl) : body.videoUrl,
         institutionId: req.user.id,
         published: false,
         isApproved: false,
@@ -303,7 +309,11 @@ export class CourseController {
         throw new Error('Unauthorized');
       }
 
-      const result = await this.courseService.update(id, body);
+      const updateData = { ...body };
+      if (updateData.videoUrl) {
+        updateData.videoUrl = this.bunnyService.extractBunnyPath(updateData.videoUrl);
+      }
+      const result = await this.courseService.update(id, updateData);
       console.log('✅ [CourseController] Institution Update Success:', id);
       return result;
     } catch (error) {

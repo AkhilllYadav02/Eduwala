@@ -21,7 +21,7 @@ function detectSource(url: string): "gdrive" | "youtube" | "cloudinary" | "bunny
     if (url.includes("drive.google.com")) return "gdrive";
     if (url.includes("youtube.com") || url.includes("youtu.be")) return "youtube";
     if (url.includes("cloudinary.com")) return "cloudinary";
-    if (url.startsWith("/courses/") || url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) return "bunny";
+    if (url.startsWith("/courses/") || url.includes("b-cdn.net") || url.includes("mediadelivery.net") || url.includes("bunnycdn.com")) return "bunny";
     return "other";
 }
 
@@ -52,9 +52,11 @@ export function VideoUpload({
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [isUploading, setIsUploading] = useState(false);
     const [tab, setTab] = useState<"link" | "upload">("link");
+    const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
 
-    const source = detectSource(value);
-    const embedUrl = value ? getEmbedUrl(value) : null;
+    const displayUrl = localPreviewUrl || value;
+    const source = detectSource(displayUrl);
+    const embedUrl = displayUrl ? getEmbedUrl(displayUrl) : null;
     const sourceInfo = SOURCE_LABELS[source];
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -74,6 +76,9 @@ export function VideoUpload({
                 // future: expose progress
             });
             onChange(result.url);
+            if (result.previewUrl) {
+                setLocalPreviewUrl(result.previewUrl);
+            }
             toast.success("Video uploaded to Bunny CDN — access-controlled");
             setTab("link");
         } catch {
@@ -113,17 +118,27 @@ export function VideoUpload({
             {tab === "link" ? (
                 <div className="space-y-2">
                     <div className="relative">
-                        <Input
-                            placeholder={placeholder}
-                            value={value}
-                            onChange={(e) => onChange(e.target.value)}
-                            className="pr-10 font-medium h-10 rounded-lg border-gray-200"
-                        />
+                        {value?.startsWith('/courses/') ? (
+                            <div className="flex items-center gap-2 h-10 px-3 rounded-lg border border-orange-200 bg-orange-50 text-orange-700 font-medium text-sm">
+                                <span>Bunny CDN Video Attached</span>
+                                <span className="text-xs opacity-70 truncate flex-1">({value})</span>
+                            </div>
+                        ) : (
+                            <Input
+                                placeholder={placeholder}
+                                value={value}
+                                onChange={(e) => onChange(e.target.value)}
+                                className="pr-10 font-medium h-10 rounded-lg border-gray-200"
+                            />
+                        )}
                         {value && (
                             <button
                                 type="button"
-                                onClick={() => onChange("")}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-destructive"
+                                onClick={() => {
+                                    onChange("");
+                                    setLocalPreviewUrl(null);
+                                }}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-destructive bg-white/80 p-0.5 rounded-full"
                             >
                                 <X className="w-4 h-4" />
                             </button>
@@ -173,7 +188,7 @@ export function VideoUpload({
                         </span>
                         <button
                             type="button"
-                            onClick={() => window.open(value, "_blank")}
+                            onClick={() => window.open(displayUrl, "_blank")}
                             className="text-slate-400 hover:text-primary transition-colors"
                             title="Open in new tab"
                         >
@@ -190,7 +205,7 @@ export function VideoUpload({
                         />
                     ) : (
                         <video
-                            src={value}
+                            src={displayUrl}
                             controls
                             className="w-full aspect-video bg-black"
                             preload="metadata"

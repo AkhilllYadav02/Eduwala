@@ -125,8 +125,9 @@ function CourseVideoPlayer({
             controls
             autoPlay={autoplay}
             muted={autoplay}
+            playsInline={autoplay}
             className="w-full h-full rounded-[28px] bg-black"
-            poster={thumbnail || undefined}
+            poster={thumbnail ? resolveGDriveImageUrl(thumbnail) : undefined}
             preload="metadata"
         />
     );

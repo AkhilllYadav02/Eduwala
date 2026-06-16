@@ -100,6 +100,7 @@ export class UploadController {
 
     return {
       url: filePath,
+      previewUrl: this.bunnyService.generateSignedUrl(filePath),
       filename: filePath,
       mimetype: file.mimetype,
       size: file.size,
