@@ -189,6 +189,40 @@ export class InstitutionService {
       throw new NotFoundException('Institution not found');
     }
 
+    let courses = profile.user.managedCourses;
+    if (courses.length === 0) {
+      try {
+        const defaultCourse = await this.prisma.course.create({
+          data: {
+            title: 'General Inquiry / Institutional Programs',
+            description: 'Default placeholder course for institutional inquiries',
+            institutionId: userId,
+            published: true,
+            isApproved: true,
+            price: 0,
+            category: 'General',
+            instructor: 'Institution',
+          },
+        });
+        courses = [{
+          id: defaultCourse.id,
+          title: defaultCourse.title,
+          description: defaultCourse.description,
+          price: defaultCourse.price,
+          category: defaultCourse.category,
+          duration: defaultCourse.duration,
+          mode: defaultCourse.mode,
+          location: defaultCourse.location,
+          level: defaultCourse.level,
+          thumbnail: defaultCourse.thumbnail,
+          rating: 0 as any,
+          studentsCount: 0,
+        }];
+      } catch (e) {
+        console.error('Failed to create default shadow course for institution', e);
+      }
+    }
+
     const parseJson = (json: any) => {
       try {
         return typeof json === 'string' ? JSON.parse(json) : json;
@@ -224,7 +258,7 @@ export class InstitutionService {
       admissionProcess: parseJson((profile as any).admissionProcess),
       fees: parseJson((profile as any).fees),
       degreeCertificate: parseJson((profile as any).degreeCertificate),
-      courses: profile.user.managedCourses,
+      courses,
     };
   }
 }
