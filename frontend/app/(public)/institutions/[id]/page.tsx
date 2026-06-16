@@ -111,7 +111,7 @@ export default function InstitutionDetailPage() {
     if (institution.courses && institution.courses.length > 0) {
         visibleSections.push({ id: "courses", label: "Courses Offered" });
     }
-    if (institution.rankings && institution.rankings.length > 0) {
+    if ((institution.rankings && institution.rankings.length > 0) || institution.accreditation) {
         visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
     }
     if (institution.fees && institution.fees.length > 0) {
@@ -284,7 +284,7 @@ export default function InstitutionDetailPage() {
                         )}
 
                         <Courses courses={institution.courses} />
-                        <Rankings rankings={institution.rankings} id="rankings" />
+                        <Rankings rankings={institution.rankings} accreditation={institution.accreditation} id="rankings" />
                         <Fees fees={institution.fees} id="fees" />
                         <Benefits benefits={institution.benefits} id="benefits" />
                         <DegreeCertificate 

@@ -205,6 +205,7 @@ function transformCourseData(apiData: any) {
         institution: apiData.institution ? {
             name: apiData.institution.name,
             logo: apiData.institution.institutionProfile?.logo,
+            accreditation: apiData.institution.institutionProfile?.accreditation,
             rankings: (() => {
                 const r = apiData.institution.institutionProfile?.rankings;
                 if (!r) return [];
@@ -702,9 +703,9 @@ export default function CourseDetailsPage() {
                     </div>
 
                     {/* Rankings & Accreditations */}
-                    {course.institution?.rankings && course.institution.rankings.length > 0 && (
+                    {((course.institution?.rankings && course.institution.rankings.length > 0) || course.institution?.accreditation) && (
                         <div className="mb-20">
-                            <Rankings rankings={course.institution.rankings} id="rankings" />
+                            <Rankings rankings={course.institution.rankings} accreditation={course.institution.accreditation} id="rankings" />
                         </div>
                     )}
 
