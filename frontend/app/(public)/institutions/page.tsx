@@ -120,6 +120,16 @@ export default function InstitutionsPage() {
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             {filtered.map((inst) => {
                                 const bannerUrl = getFirstBanner(inst.banner);
+                                const parsedFees = (() => {
+                                    if (!inst.fees) return [];
+                                    try {
+                                        return typeof inst.fees === 'string' ? JSON.parse(inst.fees) : inst.fees;
+                                    } catch (e) {
+                                        return [];
+                                    }
+                                })();
+                                const totalCoursesCount = parsedFees.length > 0 ? parsedFees.length : (inst.courseCount || 0);
+
                                 return (
                                     <Link key={inst.id} href={`/institutions/${inst.id}`} className="group block">
                                         <Card className="overflow-hidden border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white h-full">
@@ -177,7 +187,7 @@ export default function InstitutionsPage() {
                                             <div className="flex items-center justify-between pt-2 border-t border-slate-50">
                                                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                                                     <BookOpen size={12} className="text-primary" />
-                                                    <span>{inst.courseCount || 0} Course{inst.courseCount !== 1 ? "s" : ""}</span>
+                                                    <span>{totalCoursesCount} Course{totalCoursesCount !== 1 ? "s" : ""}</span>
                                                 </div>
                                                 <span className="text-[10px] font-black text-primary uppercase tracking-wider group-hover:underline">
                                                     View Details →

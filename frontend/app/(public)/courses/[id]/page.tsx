@@ -14,6 +14,7 @@ import {
     Lock,
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
+import { Rankings } from "@/components/institution/Rankings";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -200,7 +201,20 @@ function transformCourseData(apiData: any) {
                 duration: "10:00",
                 isPreview: vid.isPreview === true
             }))
-        }))
+        })),
+        institution: apiData.institution ? {
+            name: apiData.institution.name,
+            logo: apiData.institution.institutionProfile?.logo,
+            rankings: (() => {
+                const r = apiData.institution.institutionProfile?.rankings;
+                if (!r) return [];
+                try {
+                    return typeof r === 'string' ? JSON.parse(r) : r;
+                } catch (e) {
+                    return [];
+                }
+            })()
+        } : null
     };
 }
 
@@ -686,6 +700,13 @@ export default function CourseDetailsPage() {
                             )}
                         </div>
                     </div>
+
+                    {/* Rankings & Accreditations */}
+                    {course.institution?.rankings && course.institution.rankings.length > 0 && (
+                        <div className="mb-20">
+                            <Rankings rankings={course.institution.rankings} id="rankings" />
+                        </div>
+                    )}
 
                     {/* Mentor Info */}
                     {course.mentor?.name && (

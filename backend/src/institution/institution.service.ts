@@ -151,6 +151,7 @@ export class InstitutionService {
         mode: p.mode,
         courseCount: feesList.length > 0 ? feesList.length : p.user.managedCourses.length,
         courses: p.user.managedCourses,
+        fees: p.fees,
       };
     });
   }
