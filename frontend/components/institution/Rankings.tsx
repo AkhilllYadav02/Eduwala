@@ -64,6 +64,8 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                         </div>
                     ))}
                 </div>
+            )}
+
             {!hasRankings && !hasAccreditation && (
                 <div className="p-6 rounded-2xl border border-slate-100 bg-slate-50/50 text-center">
                     <p className="text-slate-400 font-bold text-sm">No rankings or accreditations added yet.</p>
