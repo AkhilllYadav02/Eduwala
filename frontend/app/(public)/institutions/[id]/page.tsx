@@ -1,24 +1,19 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
-    MapPin, Phone, Mail, Globe, BookOpen, Award, Briefcase,
-    GraduationCap, Clock, CheckCircle2, Building2, ArrowLeft,
-    CalendarDays, FileText, AlertCircle, Loader2, ChevronRight,
-    PlayCircle
+    MapPin, Award, ArrowLeft,
+    AlertCircle, Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { toast } from "sonner";
 import institutionService from "@/services/institution.service";
 import { EnquiryFormDialog } from "@/components/marketing/EnquiryFormDialog";
 import { Rankings } from "@/components/institution/Rankings";
 import { resolveImageUrl } from "@/utils/image";
-import { AdmissionProcess } from "@/components/institution/AdmissionProcess";
 import { Fees } from "@/components/institution/Fees";
 import { Benefits } from "@/components/institution/Benefits";
 import { DegreeCertificate } from "@/components/institution/DegreeCertificate";
@@ -26,7 +21,6 @@ import { HiringPartners } from "@/components/institution/HiringPartners";
 import { Faq } from "@/components/institution/Faq";
 import { StickyNav } from "@/components/institution/StickyNav";
 import Courses from "@/components/institution/Courses";
-import { CompareColleges } from "@/components/institution/CompareColleges";
 
 
 export default function InstitutionDetailPage() {
@@ -49,20 +43,18 @@ export default function InstitutionDetailPage() {
             .finally(() => setLoading(false));
     }, [id]);
 
-    const getBannerImages = () => {
+    const bannerImages = useMemo(() => {
         const rawBanner = institution?.banner || "";
-        if (!rawBanner) return [];
+        if (!rawBanner) return [] as string[];
         if (rawBanner.startsWith('[') && rawBanner.endsWith(']')) {
             try {
-                return JSON.parse(rawBanner);
-            } catch (e) {
+                return JSON.parse(rawBanner) as string[];
+            } catch {
                 return rawBanner.split(',').map((b: string) => b.trim()).filter(Boolean);
             }
         }
         return rawBanner.split(',').map((b: string) => b.trim()).filter(Boolean);
-    };
-
-    const bannerImages = getBannerImages();
+    }, [institution?.banner]);
 
     useEffect(() => {
         if (bannerImages.length <= 1) return;
@@ -70,7 +62,7 @@ export default function InstitutionDetailPage() {
             setCurrentBannerIndex((prev) => (prev + 1) % bannerImages.length);
         }, 4500);
         return () => clearInterval(interval);
-    }, [bannerImages.length]);
+    }, [bannerImages]);
 
     const memoizedCourses = useMemo(() => {
         const feesList = institution?.fees || [];
