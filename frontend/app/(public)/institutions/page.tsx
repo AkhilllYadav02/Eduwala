@@ -84,8 +84,8 @@ export default function InstitutionsPage() {
                                 key={m}
                                 onClick={() => setModeFilter(m)}
                                 className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border ${modeFilter === m
-                                        ? "bg-primary text-white border-primary shadow-md"
-                                        : "bg-white text-slate-500 border-slate-200 hover:border-primary hover:text-primary"
+                                    ? "bg-primary text-white border-primary shadow-md"
+                                    : "bg-white text-slate-500 border-slate-200 hover:border-primary hover:text-primary"
                                     }`}
                             >
                                 {m}
@@ -188,10 +188,6 @@ export default function InstitutionsPage() {
                                                 )}
 
                                                 <div className="flex items-center justify-between pt-2 border-t border-slate-50">
-                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                                                        <BookOpen size={12} className="text-primary" />
-                                                        <span>{totalCoursesCount} Course{totalCoursesCount !== 1 ? "s" : ""}</span>
-                                                    </div>
                                                     <span className="text-[10px] font-black text-primary uppercase tracking-wider group-hover:underline">
                                                         View Details →
                                                     </span>
