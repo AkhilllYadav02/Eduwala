@@ -25,7 +25,6 @@ import Courses from "@/components/institution/Courses";
 
 export default function InstitutionDetailPage() {
     const params = useParams();
-    const router = useRouter();
     const id = params?.id as string;
 
     const [institution, setInstitution] = useState<any>(null);
