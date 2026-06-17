@@ -65,7 +65,11 @@ export function CompareColleges({ currentInstitution, id }: CompareCollegesProps
                             return [];
                         }
                     })();
-                    const totalCoursesCount = parsedFees.length > 0 ? parsedFees.length : (college.courses?.length || 0);
+                    const totalCoursesCount = Math.max(
+                        parsedFees.length,
+                        college.courses?.length || 0,
+                        college.courseCount || 0
+                    );
 
                     return (
                         <Card 

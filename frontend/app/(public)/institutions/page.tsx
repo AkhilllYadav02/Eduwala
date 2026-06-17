@@ -128,7 +128,11 @@ export default function InstitutionsPage() {
                                         return [];
                                     }
                                 })();
-                                const totalCoursesCount = parsedFees.length > 0 ? parsedFees.length : (inst.courseCount || 0);
+                                const totalCoursesCount = Math.max(
+                                    parsedFees.length,
+                                    inst.courses?.length || 0,
+                                    inst.courseCount || 0
+                                );
 
                                 return (
                                     <Link key={inst.id} href={`/institutions/${inst.id}`} className="group block">

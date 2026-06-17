@@ -122,13 +122,13 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="container relative z-10 grid gap-8 lg:grid-cols-2 lg:items-start"
+        className="container w-full relative z-10 grid gap-8 lg:grid-cols-2 lg:items-start"
       >
         {/* ── LEFT COLUMN ── */}
-        <div className="space-y-5 pt-6 pb-10 text-left max-w-xl">
+        <div className="space-y-5 pt-6 pb-10 text-left max-w-xl w-full min-w-0">
           {/* Heading */}
           <motion.div variants={fadeInUp}>
-            <h1 className="text-5xl font-black tracking-tight md:text-6xl leading-[1.1] text-gray-900">
+            <h1 className="text-4xl font-black tracking-tight sm:text-5xl md:text-6xl leading-[1.1] text-gray-900">
               Career Confusion
               <br />
               <span className="text-primary">Ends Here</span>
@@ -157,17 +157,17 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             variants={fadeInUp}
             className="text-gray-500 text-base md:text-lg leading-relaxed"
           >
-            Discover the right career path, top courses
-            <br />
-            and opportunities that match your interests,
-            <br />
+            Discover the right career path, top courses{' '}
+            <br className="hidden sm:inline" />
+            and opportunities that match your interests,{' '}
+            <br className="hidden sm:inline" />
             skills and goals.
           </motion.p>
 
           {/* CTA Buttons */}
           <motion.div
             variants={fadeInUp}
-            className="flex flex-col sm:flex-row gap-3"
+            className="flex flex-col sm:flex-row gap-3 w-full"
           >
             <motion.div
               whileHover={{ scale: 1.03 }}
@@ -184,7 +184,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               }}
               className="rounded-xl w-full sm:w-fit"
             >
-              <Button onClick={() => setShowCareerForm(true)} className="w-full rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
+              <Button onClick={() => setShowCareerForm(true)} className="w-full rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center justify-center gap-2 relative overflow-hidden group">
                 <Search size={16} className="relative z-10" />
                 <span className="relative z-10">Click to Career Guidance</span>
                 <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -194,10 +194,10 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               </Button>
             </motion.div>
 
-            <Link href="/courses">
+            <Link href="/courses" className="w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="rounded-xl px-7 h-13 font-bold text-sm border-2 border-gray-200 bg-white hover:border-primary/20 hover:bg-primary/5 text-gray-700 hover:text-primary flex items-center gap-2 transition-all shadow-sm"
+                className="w-full rounded-xl px-7 h-13 font-bold text-sm border-2 border-gray-200 bg-white hover:border-primary/20 hover:bg-primary/5 text-gray-700 hover:text-primary flex items-center justify-center gap-2 transition-all shadow-sm"
               >
                 <BookOpen size={16} />
                 Explore Courses
@@ -207,8 +207,8 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
 
           {/* Search Bar */}
           {isMounted && (
-            <motion.div variants={fadeInUp} className="space-y-2 max-w-lg">
-              <div className="relative group">
+            <motion.div variants={fadeInUp} className="space-y-2 max-w-lg w-full">
+              <div className="relative group w-full">
                 <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                   <Search
                     size={18}
@@ -240,7 +240,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               </div>
 
               {/* Popular Searches */}
-              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 w-full">
                 <span className="text-xs text-gray-400 font-medium">
                   Popular Searches:
                 </span>
@@ -267,15 +267,15 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
 
 
           {/* Partners Strip */}
-          <motion.div variants={fadeInUp} className="pt-2">
+          <motion.div variants={fadeInUp} className="pt-2 w-full max-w-full">
             <p className="text-xs text-gray-400 mb-3">
               Trusted by leading organizations
             </p>
-            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden relative">
+            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden relative w-full max-w-full">
               <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
               <div className="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-              <div className="flex gap-10 overflow-hidden select-none">
+              <div className="flex gap-10 overflow-hidden select-none w-full max-w-full">
                 <div className="flex gap-10 items-center justify-around min-w-full shrink-0 animate-marquee">
                   {PARTNERS.map((partner, idx) => (
                     <img
