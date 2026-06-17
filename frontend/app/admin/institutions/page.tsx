@@ -679,6 +679,10 @@ export default function InstitutionsPage() {
                                 <Input id="admissionDeadline" name="admissionDeadline" defaultValue={editingInstitution.profile?.admissionDeadline || ""} />
                             </div>
                             <div className="space-y-2">
+                                <Label htmlFor="accreditation">Accreditation</Label>
+                                <Input id="accreditation" name="accreditation" defaultValue={editingInstitution.profile?.accreditation || ""} placeholder="E.g., NAAC A+ / UGC Approved" />
+                            </div>
+                            <div className="space-y-2">
                                 <Label htmlFor="isPublished">Publish Status</Label>
                                 <select 
                                     id="isPublished" 
@@ -706,7 +710,7 @@ export default function InstitutionsPage() {
                                             <TabsTrigger value="partners" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Partners</TabsTrigger>
                                             <TabsTrigger value="faq" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">FAQ</TabsTrigger>
                                             <TabsTrigger value="admission" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Admission</TabsTrigger>
-                                            <TabsTrigger value="fees" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Fees</TabsTrigger>
+                                            <TabsTrigger value="fees" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Courses & Fees</TabsTrigger>
                                             <TabsTrigger value="degree" className="text-xs py-2 rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 font-bold uppercase tracking-wider">Degree</TabsTrigger>
                                         </TabsList>
                                         
@@ -729,7 +733,7 @@ export default function InstitutionsPage() {
                                                 <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
                                                     {rankings.map((r, i) => (
                                                         <div key={i} className="flex gap-3 items-end p-3 rounded-xl border bg-slate-50/50">
-                                                            <div className="grid grid-cols-3 gap-3 flex-1">
+                                                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 flex-1">
                                                                 <div className="space-y-1">
                                                                     <Label className="text-[10px] uppercase font-bold text-slate-500">Source</Label>
                                                                     <Input 
@@ -1046,7 +1050,7 @@ export default function InstitutionsPage() {
                                         
                                         <TabsContent value="fees" className="space-y-4">
                                             <div className="flex items-center justify-between border-b pb-2">
-                                                <h4 className="font-bold text-slate-800 text-sm">Fees & Financials</h4>
+                                                <h4 className="font-bold text-slate-800 text-sm">Courses & Fees</h4>
                                                 <Button 
                                                     type="button" 
                                                     variant="outline" 

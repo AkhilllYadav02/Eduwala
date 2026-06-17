@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { resolveImageUrl } from "@/utils/image";
 
 interface Partner {
     name: string;
@@ -24,7 +25,7 @@ export function HiringPartners({ partners, id }: HiringPartnersProps) {
                 {partners.map((partner, index) => (
                     <div key={index} className="flex flex-col items-center justify-center p-4 rounded-2xl border border-slate-100 bg-white">
                         <div className="relative h-16 w-full">
-                            <Image src={partner.logo} alt={partner.name} fill className="object-contain" />
+                            <Image src={resolveImageUrl(partner.logo)} alt={partner.name} fill className="object-contain" />
                         </div>
                         <p className="text-sm font-bold text-slate-600 mt-2 text-center">{partner.name}</p>
                     </div>

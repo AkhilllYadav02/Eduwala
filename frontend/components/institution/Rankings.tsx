@@ -2,6 +2,7 @@
 
 import { Award } from "lucide-react";
 import Image from "next/image";
+import { resolveImageUrl } from "@/utils/image";
 
 interface Ranking {
     source: string;
@@ -47,7 +48,7 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                             {ranking.imageUrl ? (
                                 <div className="relative h-12 w-12 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-slate-50 border border-slate-100">
                                     <Image
-                                        src={ranking.imageUrl}
+                                        src={resolveImageUrl(ranking.imageUrl)}
                                         alt={ranking.source}
                                         fill
                                         className="object-contain p-1"

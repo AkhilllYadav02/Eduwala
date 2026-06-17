@@ -7,6 +7,7 @@ import { Building2, ChevronRight, HelpCircle } from "lucide-react";
 import institutionService from "@/services/institution.service";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { resolveImageUrl } from "@/utils/image";
 
 interface CompareCollegesProps {
     currentInstitution: any;
@@ -55,6 +56,16 @@ export function CompareColleges({ currentInstitution, id }: CompareCollegesProps
                 {allColleges.map((college, idx) => {
                     const isCurrent = college.id === currentInstitution.id;
                     const courseModes = [...new Set((college.courses || []).map((c: any) => c.mode).filter(Boolean))];
+                    
+                    const parsedFees = (() => {
+                        if (!college.fees) return [];
+                        try {
+                            return typeof college.fees === 'string' ? JSON.parse(college.fees) : college.fees;
+                        } catch (e) {
+                            return [];
+                        }
+                    })();
+                    const totalCoursesCount = parsedFees.length > 0 ? parsedFees.length : (college.courses?.length || 0);
 
                     return (
                         <Card 
@@ -63,11 +74,11 @@ export function CompareColleges({ currentInstitution, id }: CompareCollegesProps
                                 isCurrent 
                                     ? "border-primary ring-2 ring-primary/20 bg-primary/5/10" 
                                     : "border-slate-100 hover:border-slate-200 bg-white"
-                            }`}
+                             }`}
                         >
                             <div className="relative h-28 bg-gradient-to-r from-slate-100 to-slate-200">
                                 {college.banner ? (
-                                    <Image src={college.banner} alt={college.instituteName} fill className="object-cover" />
+                                    <Image src={resolveImageUrl(college.banner)} alt={college.instituteName} fill className="object-cover" />
                                 ) : (
                                     <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10" />
                                 )}
@@ -79,7 +90,7 @@ export function CompareColleges({ currentInstitution, id }: CompareCollegesProps
                                 )}
                                 <div className="absolute -bottom-6 left-4 h-14 w-14 rounded-2xl bg-white shadow-md border-2 border-white overflow-hidden flex items-center justify-center">
                                     {college.logo ? (
-                                        <Image src={college.logo} alt="logo" fill className="object-contain p-1" />
+                                        <Image src={resolveImageUrl(college.logo)} alt="logo" fill className="object-contain p-1" />
                                     ) : (
                                         <span className="text-primary font-black text-lg">
                                             {college.instituteName?.charAt(0) || "E"}
@@ -108,7 +119,7 @@ export function CompareColleges({ currentInstitution, id }: CompareCollegesProps
                                     <div className="py-2.5 flex justify-between items-center">
                                         <span className="text-slate-400 text-xs font-semibold">COURSES</span>
                                         <span className="font-bold text-slate-800 text-xs">
-                                            {college.courses?.length || 0} Offered
+                                            {totalCoursesCount} Offered
                                         </span>
                                     </div>
                                     <div className="py-2.5 flex justify-between items-center">

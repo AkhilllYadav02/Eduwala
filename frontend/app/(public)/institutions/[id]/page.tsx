@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import institutionService from "@/services/institution.service";
 import { EnquiryFormDialog } from "@/components/marketing/EnquiryFormDialog";
 import { Rankings } from "@/components/institution/Rankings";
+import { resolveImageUrl } from "@/utils/image";
 import { AdmissionProcess } from "@/components/institution/AdmissionProcess";
 import { Fees } from "@/components/institution/Fees";
 import { Benefits } from "@/components/institution/Benefits";
@@ -147,7 +148,7 @@ export default function InstitutionDetailPage() {
                         bannerImages.map((src: string, index: number) => (
                             <Image
                                 key={src + index}
-                                src={src}
+                                src={resolveImageUrl(src)}
                                 alt={institution.instituteName}
                                 fill
                                 className={`object-cover transition-opacity duration-1000 ease-in-out absolute inset-0 ${
@@ -166,7 +167,7 @@ export default function InstitutionDetailPage() {
                         {/* Logo */}
                         <div className="relative z-30 h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
                             {institution.logo ? (
-                                <Image src={institution.logo} alt="logo" fill className="object-contain p-2" />
+                                <Image src={resolveImageUrl(institution.logo)} alt="logo" fill className="object-contain p-2" />
                             ) : (
                                 <span className="text-primary font-black text-3xl">
                                     {institution.instituteName?.charAt(0) || "E"}
@@ -202,7 +203,7 @@ export default function InstitutionDetailPage() {
                                     {institution.rankings.filter((r: any) => r?.imageUrl).map((ranking: any, index: number) => (
                                         <div key={index} className="inline-flex items-center gap-2 px-3 py-1 rounded-xl border border-slate-100 bg-white/80 backdrop-blur-sm shadow-sm text-xs font-extrabold text-slate-700" title={`${ranking.source}: ${ranking.rank}`}>
                                             <div className="relative h-5 w-5 flex-shrink-0">
-                                                <Image src={ranking.imageUrl} alt={ranking.source} fill className="object-contain" />
+                                                <Image src={resolveImageUrl(ranking.imageUrl)} alt={ranking.source} fill className="object-contain" />
                                             </div>
                                             <span className="text-slate-800">{ranking.source} {ranking.rank}</span>
                                         </div>

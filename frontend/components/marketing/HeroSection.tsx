@@ -67,6 +67,21 @@ const CAREER_MATCHES = [
   },
 ];
 
+const PARTNERS = [
+  { src: '/partners/GLA-University-Online-logo.webp', alt: 'GLA University' },
+  { src: '/partners/bimtech-logo-with-upgrad.webp', alt: 'upGrad' },
+  { src: '/partners/dy-patil-vidyapeeth-university-online.webp', alt: 'DPU Online' },
+  { src: '/partners/datta-meghe-institute-of-higher-education-online-logo.webp', alt: 'Datta Meghe' },
+  { src: '/partners/deakin-business-school-logo-with-upgrad.webp', alt: 'Deakin' },
+  { src: '/partners/chandigarh-online-university-logo.webp', alt: 'Chandigarh Uni' },
+  { src: '/partners/manipal-online-university-logo.webp', alt: 'Manipal Online' },
+  { src: '/partners/Jain-University-logo.webp', alt: 'Jain University' },
+  { src: '/partners/ignou-logo.webp', alt: 'IGNOU' },
+  { src: '/partners/UPES-University-logo.webp', alt: 'UPES' },
+  { src: '/partners/Symbiosis-SCDL-logo.webp', alt: 'Symbiosis SCDL' },
+];
+
+
 export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
@@ -167,9 +182,9 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                 boxShadow: { repeat: Infinity, duration: 1.8, ease: 'easeOut' },
                 scale: { type: 'spring', stiffness: 300, damping: 20 },
               }}
-              className="rounded-xl"
+              className="rounded-xl w-full sm:w-fit"
             >
-              <Button onClick={() => setShowCareerForm(true)} className="rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
+              <Button onClick={() => setShowCareerForm(true)} className="w-full rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center gap-2 relative overflow-hidden group">
                 <Search size={16} className="relative z-10" />
                 <span className="relative z-10">Click to Career Guidance</span>
                 <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -249,35 +264,39 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
           )}
 
           {/* Stats Row */}
-          
+
 
           {/* Partners Strip */}
           <motion.div variants={fadeInUp} className="pt-2">
             <p className="text-xs text-gray-400 mb-3">
               Trusted by leading organizations
             </p>
-            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: `
-                    <marquee behavior="scroll" direction="left" scrollamount="2">
-                      <div style="display:flex;gap:2.5rem;align-items:center;">
-                        <img src="/partners/GLA-University-Online-logo.webp"                         alt="GLA University"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/bimtech-logo-with-upgrad.webp"                           alt="upGrad"            style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/dy-patil-vidyapeeth-university-online.webp"              alt="DPU Online"        style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/datta-meghe-institute-of-higher-education-online-logo.webp" alt="Datta Meghe"   style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/deakin-business-school-logo-with-upgrad.webp"            alt="Deakin"            style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/chandigarh-online-university-logo.webp"                  alt="Chandigarh Uni"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/manipal-online-university-logo.webp"                     alt="Manipal Online"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/Jain-University-logo.webp"                               alt="Jain University"   style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/ignou-logo.webp"                                         alt="IGNOU"             style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/UPES-University-logo.webp"                               alt="UPES"              style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                        <img src="/partners/Symbiosis-SCDL-logo.webp"                                alt="Symbiosis SCDL"    style="height:40px;width:auto;object-fit:contain;opacity:0.85;" />
-                      </div>
-                    </marquee>
-                  `,
-                }}
-              />
+            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden relative">
+              <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+              <div className="flex gap-10 overflow-hidden select-none">
+                <div className="flex gap-10 items-center justify-around min-w-full shrink-0 animate-marquee">
+                  {PARTNERS.map((partner, idx) => (
+                    <img
+                      key={idx}
+                      src={partner.src}
+                      alt={partner.alt}
+                      style={{ height: '40px', width: 'auto', objectFit: 'contain', opacity: 0.85 }}
+                    />
+                  ))}
+                </div>
+                <div className="flex gap-10 items-center justify-around min-w-full shrink-0 animate-marquee" aria-hidden="true">
+                  {PARTNERS.map((partner, idx) => (
+                    <img
+                      key={`dup-${idx}`}
+                      src={partner.src}
+                      alt={partner.alt}
+                      style={{ height: '40px', width: 'auto', objectFit: 'contain', opacity: 0.85 }}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -289,7 +308,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             variants={fadeInUp}
             className="absolute top-0 right-0 w-[420px] bg-white rounded-3xl shadow-2xl p-6 z-20"
           > */}
-            {/* <div className="flex items-center justify-between mb-5">
+          {/* <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-gray-900">
                 Top Career Matches For You
               </h3>
@@ -301,7 +320,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               </Link>
             </div> */}
 
-            {/* <div className="divide-y divide-gray-50">
+          {/* <div className="divide-y divide-gray-50">
               {CAREER_MATCHES.map((career) => (
                 <div
                   key={career.title}
