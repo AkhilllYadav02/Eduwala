@@ -236,11 +236,11 @@ export function NewsletterSection() {
                       className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white"
                       style={{ background: "#4f46e5" }}
                     >
-                      10K+
+                      500+
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-gray-800">200+ students</p>
+                    <p className="text-sm font-bold text-gray-800">students</p>
                     <p className="text-xs text-gray-400">have already found their perfect path</p>
                   </div>
                 </div>
