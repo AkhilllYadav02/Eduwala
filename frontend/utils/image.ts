@@ -10,7 +10,11 @@ export const resolveImageUrl = (path?: string | null, fallback: string = "/asset
 
     // If it's a backend upload path (starts with /uploads/)
     if (path.startsWith("/uploads/")) {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+        if (!baseUrl) {
+            console.error("NEXT_PUBLIC_API_URL is not set. Cannot resolve backend image path.");
+            return fallback;
+        }
         // Ensure we don't have double slashes if baseUrl ends with /
         const normalizedBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
         return `${normalizedBase}${path}`;

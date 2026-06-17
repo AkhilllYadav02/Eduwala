@@ -17,11 +17,53 @@ export class InstitutionService {
   }
 
   async updateProfile(userId: string, data: any) {
+    const processedData = this.processImageUrls(data);
     return this.prisma.institutionProfile.upsert({
       where: { userId },
-      update: data,
-      create: { ...data, userId },
+      update: processedData,
+      create: { ...processedData, userId },
     });
+  }
+
+  private processImageUrls(data: any): any {
+    const processed = { ...data };
+    const fieldsToProcess = ['rankings', 'hiringPartners', 'gallery', 'benefits', 'degreeCertificate'];
+    const publicUrl = process.env.NEXT_PUBLIC_API_URL;
+
+    if (!publicUrl) {
+      console.error("NEXT_PUBLIC_API_URL is not set. Cannot fully resolve image URLs.");
+      return data;
+    }
+
+    const resolveUrl = (path: string) => {
+      if (!path || path.startsWith('http')) return path;
+      if (path.startsWith('/uploads/')) {
+        return `${publicUrl.replace(/\/$/, '')}${path}`;
+      }
+      return path;
+    }
+
+    // Process gallery (array of strings)
+    if (Array.isArray(processed.gallery)) {
+      processed.gallery = processed.gallery.map(resolveUrl);
+    }
+
+    // Process degreeCertificate (object with imageUrl)
+    if (processed.degreeCertificate && processed.degreeCertificate.imageUrl) {
+      processed.degreeCertificate.imageUrl = resolveUrl(processed.degreeCertificate.imageUrl);
+    }
+
+    // Process rankings, hiringPartners, benefits (array of objects with imageUrl)
+    ['rankings', 'hiringPartners', 'benefits'].forEach(field => {
+      if (Array.isArray(processed[field])) {
+        processed[field] = processed[field].map((item: any) => ({
+          ...item,
+          imageUrl: item.imageUrl ? resolveUrl(item.imageUrl) : undefined,
+        }));
+      }
+    });
+
+    return processed;
   }
 
   async getStats(institutionId: string) {
