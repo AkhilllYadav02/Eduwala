@@ -236,6 +236,7 @@ export default function CourseDetailsPage() {
     const [promoVideos, setPromoVideos] = useState<Array<{ title: string; description?: string; url: string; source?: string }>>([]);
 
     const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
+    const [isReturning, setIsReturning] = useState(false);
 
     const previewLessonUrl = course?.curriculum
         ?.flatMap((mod: any) => mod.lessons || [])
@@ -260,7 +261,10 @@ export default function CourseDetailsPage() {
     const handleEnroll = async () => {
         if (status !== "authenticated" || !session?.user?.id) {
             toast.error("Please login to enroll in this course");
-            router.push("/login");
+            if (typeof window !== "undefined") {
+                sessionStorage.setItem("pendingEnrollCourseId", id);
+            }
+            router.push(`/login?callbackUrl=${encodeURIComponent(`/courses/${id}`)}`);
             return;
         }
 
@@ -270,7 +274,7 @@ export default function CourseDetailsPage() {
             try {
                 await studentService.enrollCourse(session.user.id, id);
                 toast.success("Successfully enrolled!");
-                router.push("/my-learning");
+                router.push(`/my-learning/${id}`);
             } catch {
                 toast.error("Failed to enroll. You might already be enrolled.");
             } finally {
@@ -337,6 +341,49 @@ export default function CourseDetailsPage() {
             toast.error("Could not initiate payment. Please try again.");
             setIsEnrolling(false);
         }
+    };
+
+    const renderCTAButtons = (classNameExtra = "") => {
+        if (course.institutionId) {
+            return (
+                <Button
+                    onClick={handleApply}
+                    disabled={isApplying}
+                    className={`rounded-2xl px-6 py-3 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white text-sm font-black shadow-[0_20px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02] ${classNameExtra}`}
+                >
+                    {isApplying ? "Processing..." : "Apply Now"}
+                </Button>
+            );
+        }
+
+        if (isEnrolled) {
+            return (
+                <Link href={`/my-learning/${id}`} className="w-full">
+                    <Button className={`w-full rounded-2xl px-6 py-3 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white text-sm font-black shadow-[0_20px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02] flex items-center justify-center gap-2 ${classNameExtra}`}>
+                        <BookOpen className="h-4 w-4" />
+                        Continue Learning
+                    </Button>
+                </Link>
+            );
+        }
+
+        return (
+            <div className={`flex flex-col sm:flex-row gap-4 w-full ${classNameExtra}`}>
+                <Button
+                    onClick={handleEnroll}
+                    disabled={isEnrolling}
+                    className="flex-1 rounded-2xl px-6 py-3 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white text-sm font-black shadow-[0_20px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]"
+                >
+                    {isEnrolling ? "Processing..." : course.price > 0 ? `Enroll Now — ₹${course.price}` : "Enroll Now (Free)"}
+                </Button>
+                <Button
+                    variant="outline"
+                    className="rounded-2xl px-6 py-3 text-sm font-black border-[rgba(70,53,177,0.35)] text-primary hover:border-[var(--color-ed-green-growth)] hover:text-[var(--color-ed-green-growth)]"
+                >
+                    Add to Learning Path
+                </Button>
+            </div>
+        );
     };
 
     /* Data transformation to match UI needs
@@ -427,6 +474,17 @@ export default function CourseDetailsPage() {
         }).catch(() => { });
     }, [status, session?.user?.id, id]);
 
+    // Auto-enroll if pending enroll stored in sessionStorage
+    useEffect(() => {
+        if (status === "authenticated" && session?.user?.id && id && course && !isEnrolled && !isLoading) {
+            const pendingEnroll = sessionStorage.getItem("pendingEnrollCourseId");
+            if (pendingEnroll === id) {
+                sessionStorage.removeItem("pendingEnrollCourseId");
+                handleEnroll();
+            }
+        }
+    }, [status, session, id, course, isEnrolled, isLoading]);
+
     useEffect(() => {
         const loadPromoVideos = async () => {
             try {
@@ -512,39 +570,8 @@ export default function CourseDetailsPage() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-wrap gap-4">
-                                {course.institutionId ? (
-                                    <Button
-                                        onClick={handleApply}
-                                        disabled={isApplying}
-                                        className="rounded-2xl px-6 py-3 bg-primary text-white text-sm font-black shadow-[0_20px_60px_rgba(70,53,177,0.35)] hover:bg-primary/90 transition-all"
-                                    >
-                                        {isApplying ? "Processing..." : "Take Your First Step"}
-                                    </Button>
-                                ) : isEnrolled ? (
-                                    <Link href="/my-learning">
-                                        <Button className="rounded-2xl px-6 py-3 bg-primary text-white text-sm font-black shadow-[0_20px_60px_rgba(70,53,177,0.35)] hover:bg-primary/90 transition-all flex items-center gap-2">
-                                            <BookOpen className="h-4 w-4" />
-                                            Continue Learning
-                                        </Button>
-                                    </Link>
-                                ) : (
-                                    <>
-                                        <Button
-                                            onClick={handleEnroll}
-                                            disabled={isEnrolling}
-                                            className="rounded-2xl px-6 py-3 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white text-sm font-black shadow-[0_20px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]"
-                                        >
-                                            {isEnrolling ? "Processing..." : course.price > 0 ? `Enroll — ₹${course.price}` : "Enroll for Free"}
-                                        </Button>
-                                        <Button
-                                            variant="outline"
-                                            className="rounded-2xl px-6 py-3 text-sm font-black border-[rgba(70,53,177,0.35)] text-primary hover:border-[var(--color-ed-green-growth)] hover:text-[var(--color-ed-green-growth)]"
-                                        >
-                                            Add to Learning Path
-                                        </Button>
-                                    </>
-                                )}
+                            <div className="hidden lg:flex flex-wrap gap-4">
+                                {renderCTAButtons()}
                             </div>
                             {course.creditReward > 0 && (
                                 <div className="rounded-2xl border border-slate-100 bg-white/80 px-6 py-4 mt-6 text-sm space-y-1 shadow-sm">
@@ -563,9 +590,18 @@ export default function CourseDetailsPage() {
 
                         <Card className="rounded-[32px] border border-[rgba(70,53,177,0.15)] bg-white/90 shadow-[0_30px_80px_rgba(70,53,177,0.15)] p-4">
                             <div className="rounded-[28px] overflow-hidden relative aspect-[1.25] mb-6">
-                                {activePreviewUrl ? (
+                                {isEnrolling ? (
+                                    <div className="relative w-full h-full bg-slate-900 flex items-center justify-center rounded-[28px]">
+                                        {course.thumbnail && <Image src={course.thumbnail} alt={course.title} fill className="object-cover opacity-60" />}
+                                        <div className="absolute inset-0 bg-black/40" />
+                                        <div className="relative z-10 flex flex-col items-center gap-2 text-center p-4">
+                                            <Loader2 className="h-10 w-10 text-white animate-spin" />
+                                            <span className="text-xs font-black text-white uppercase tracking-[0.15em]">Opening Checkout...</span>
+                                        </div>
+                                    </div>
+                                ) : activePreviewUrl ? (
                                     // course-level preview video (signed Bunny URL or external link) or curriculum preview video fallback
-                                    <CourseVideoPlayer url={activePreviewUrl} thumbnail={course.thumbnail} title={course.title} autoplay={true} />
+                                    <CourseVideoPlayer url={activePreviewUrl} thumbnail={course.thumbnail} title={course.title} autoplay={isReturning} />
                                 ) : course.thumbnail ? (
                                     <div className="relative w-full h-full bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-accent-vibrant)] flex items-center justify-center">
                                         <Image src={course.thumbnail} alt={course.title} fill className="object-cover opacity-80" />
@@ -594,6 +630,10 @@ export default function CourseDetailsPage() {
                                     <div className="text-sm text-muted-foreground">
                                         Prices inclusive of all course materials and tech support.
                                     </div>
+                                </div>
+
+                                <div className="w-full">
+                                    {renderCTAButtons("w-full")}
                                 </div>
 
                                 <div className="space-y-3">
@@ -862,23 +902,23 @@ export default function CourseDetailsPage() {
                     <Button
                         onClick={handleApply}
                         disabled={isApplying}
-                        className="banner-btn bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] disabled:opacity-70"
+                        className="banner-btn bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] disabled:opacity-70"
                     >
                         {isApplying ? "Wait..." : "Apply Now"}
                     </Button>
                 ) : isEnrolled ? (
-                    <Link href="/my-learning">
-                        <Button className="bg-primary hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(70,53,177,0.25)] flex items-center gap-2">
-                            <BookOpen className="h-5 w-5" /> Continue
+                    <Link href={`/my-learning/${id}`}>
+                        <Button className="bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] flex items-center gap-2">
+                            <BookOpen className="h-5 w-5" /> Continue Learning
                         </Button>
                     </Link>
                 ) : (
                     <Button
                         onClick={handleEnroll}
                         disabled={isEnrolling}
-                        className="bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] disabled:opacity-70"
+                        className="bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white hover:opacity-90 px-10 h-16 text-md font-black rounded-2xl shadow-[0_20px_60px_rgba(0,208,132,0.25)] disabled:opacity-70"
                     >
-                        {isEnrolling ? "Wait..." : course.price > 0 ? "Pay & Enroll" : "Enroll Free"}
+                        {isEnrolling ? "Wait..." : course.price > 0 ? "Enroll Now" : "Enroll Free"}
                     </Button>
                 )}
             </div>

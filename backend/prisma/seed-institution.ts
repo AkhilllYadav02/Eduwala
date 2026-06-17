@@ -163,7 +163,7 @@ async function main() {
   const coursesToSeed = [
     {
       title: 'B.Tech Computer Science & Engineering',
-      description: 'Four-year comprehensive undergraduate program in computer engineering, coding, databases, and system architectures.',
+      description: 'You will master computer engineering, code advanced software, manage complex databases, and architect scalable systems in this comprehensive program.',
       price: 250000,
       category: 'Development',
       categoryId: category.id,
@@ -177,13 +177,13 @@ async function main() {
       institutionId: institutionId,
       instructor: 'Dr. Ramesh Sharma',
       shortDesc: 'Complete CSE degree with Cloud & AI specialization.',
-      fullDesc: 'Prepare for the future of tech with our deep CSE program, focusing on cloud infrastructures, machine learning, and standard software engineering.',
+      fullDesc: 'You will prepare for the future of tech by building cloud infrastructures, developing machine learning models, and mastering modern software engineering practices.',
       creditReward: 100,
       level: 'Advanced'
     },
     {
       title: 'Advanced Full Stack Web Development Program',
-      description: 'Become a professional full-stack engineer. Master React, Node.js, Next.js, and cloud deployments.',
+      description: 'You will build production-grade web applications with React, Node.js, Next.js, and deploy them confidently to cloud platforms.',
       price: 95000,
       category: 'Development',
       categoryId: category.id,
@@ -197,7 +197,7 @@ async function main() {
       institutionId: institutionId,
       instructor: 'Prateek Shukla',
       shortDesc: 'Job ready full stack engineering program.',
-      fullDesc: 'Learn complete modern JavaScript ecosystem. Build real production grade applications and get hire-ready.',
+      fullDesc: 'You will master the modern JavaScript ecosystem, build real production-grade applications, and graduate hire-ready.',
       creditReward: 50,
       level: 'Beginner'
     }

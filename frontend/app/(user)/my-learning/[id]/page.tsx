@@ -46,6 +46,19 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
     if (!url) return null;
     const embed = resolveVideoEmbed(url);
     const firedRef = useRef(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [isReturning, setIsReturning] = useState(false);
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            const returning = localStorage.getItem("user-returning");
+            if (returning === "true") {
+                setIsReturning(true);
+            } else {
+                localStorage.setItem("user-returning", "true");
+            }
+        }
+    }, []);
 
     // Reset fired flag when the video URL changes
     useEffect(() => {
@@ -105,6 +118,31 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
         focusStartRef.current = null;
     }, [url]);
 
+    // Save currentTime every 3 seconds to localStorage
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        const interval = setInterval(() => {
+            if (video && !video.paused) {
+                localStorage.setItem(`video-time-${url}`, video.currentTime.toString());
+            }
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [url]);
+
+    // Restore currentTime on load
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        const savedTime = localStorage.getItem(`video-time-${url}`);
+        if (savedTime) {
+            video.currentTime = parseFloat(savedTime);
+        }
+    }, [url]);
+
     if (embed.type === "iframe") {
         let iframeSrc = embed.src;
         if (iframeSrc.includes("youtube.com/embed")) {
@@ -133,8 +171,10 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
     return (
         <video
             key={url}
+            ref={videoRef}
             src={url}
             controls
+            autoPlay={isReturning}
             className="w-full h-full"
             controlsList="nodownload"
             onContextMenu={(e) => e.preventDefault()}
@@ -151,10 +191,12 @@ function CounsellingPopup({
     onClose,
     onPaid,
     userId,
+    hasNextModule,
 }: {
     onClose: () => void;
     onPaid: () => void;
     userId: string;
+    hasNextModule: boolean;
 }) {
     const [step, setStep] = useState<"offer" | "loading" | "success">("offer");
 
@@ -240,10 +282,15 @@ function CounsellingPopup({
                             <Trophy className="h-8 w-8 text-accent" />
                         </div>
                         <h2 className="text-2xl font-black text-primary mb-2 tracking-tight">
-                            Course Completed! 🎉
+                            Module Completed! 🎉
                         </h2>
+                        {hasNextModule && (
+                            <p className="text-xs font-black text-accent uppercase tracking-[0.2em] mb-4">
+                                Next module unlocked
+                            </p>
+                        )}
                         <p className="text-gray-500 font-medium leading-relaxed mb-6">
-                            Congratulations on finishing the course. Take the next step — book a
+                            Great! You’ve finished this module. Take the next step — book a
                             personalised 1-on-1 counselling session with our expert.
                         </p>
 
@@ -359,17 +406,43 @@ export default function CoursePlayerPage() {
                 setCourse(data);
                 setCompletedModuleIds(completions);
 
-                // Auto-select first video from first visible (unlocked) module
-                const firstMod = data?.modules?.find(
-                    (m: IModule, idx: number, arr: IModule[]) => {
-                        const isUnlocked = !m.isLocked || idx === 0 || completions.includes(arr[idx - 1]?.id);
-                        return isUnlocked && (m.videos ?? []).length > 0;
+                // Check if there is a last watched video stored in localStorage for this course
+                let restoredVideo = null;
+                let restoredModuleId = null;
+                try {
+                    const stored = localStorage.getItem(`last-watched-${params.id}`);
+                    if (stored) {
+                        const { moduleId, videoId } = JSON.parse(stored);
+                        const targetMod = data?.modules?.find((m: any) => m.id === moduleId);
+                        if (targetMod) {
+                            const targetVid = targetMod.videos?.find((v: any) => v.id === videoId);
+                            if (targetVid) {
+                                restoredVideo = targetVid;
+                                restoredModuleId = moduleId;
+                            }
+                        }
                     }
-                );
-                if (firstMod) {
-                    setSelectedVideo(firstMod.videos[0]);
-                    setSelectedModuleId(firstMod.id);
-                    setExpandedModules(new Set([firstMod.id]));
+                } catch (e) {
+                    console.error("Failed to restore playback position", e);
+                }
+
+                if (restoredVideo && restoredModuleId) {
+                    setSelectedVideo(restoredVideo);
+                    setSelectedModuleId(restoredModuleId);
+                    setExpandedModules(new Set([restoredModuleId]));
+                } else {
+                    // Auto-select first video from first visible (unlocked) module
+                    const firstMod = data?.modules?.find(
+                        (m: IModule, idx: number, arr: IModule[]) => {
+                            const isUnlocked = !m.isLocked || idx === 0 || completions.includes(arr[idx - 1]?.id);
+                            return isUnlocked && (m.videos ?? []).length > 0;
+                        }
+                    );
+                    if (firstMod) {
+                        setSelectedVideo(firstMod.videos[0]);
+                        setSelectedModuleId(firstMod.id);
+                        setExpandedModules(new Set([firstMod.id]));
+                    }
                 }
 
                 try {
@@ -513,6 +586,7 @@ export default function CoursePlayerPage() {
                     onClose={() => setShowCounsellingPopup(false)}
                     onPaid={() => setCounsellingPaid(true)}
                     userId={session?.user?.id as string}
+                    hasNextModule={completedModuleIds.length < (course?.modules?.length ?? 0)}
                 />
             )}
 
@@ -560,7 +634,7 @@ export default function CoursePlayerPage() {
                 <div className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar relative z-10">
                     <div className="max-w-5xl mx-auto space-y-6">
                         {/* Video Player */}
-                        <div className="aspect-video bg-slate-900 rounded-[32px] md:rounded-[48px] overflow-hidden shadow-2xl shadow-blue-900/10 border-8 border-white relative">
+                        <div className="sticky top-0 z-20 xl:relative aspect-video bg-slate-900 rounded-[32px] md:rounded-[48px] overflow-hidden shadow-2xl shadow-blue-900/10 border-8 border-white">
                             {streamLoading ? (
                                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] to-[#1E293B] gap-4">
                                     <div className="h-12 w-12 rounded-full border-4 border-white/10 border-t-accent animate-spin" />

@@ -337,7 +337,7 @@ function UnifiedLoginForm({ callbackUrl }: { callbackUrl: string }) {
             <CardFooter className="bg-muted/30 p-6 flex justify-center border-t border-muted/50">
                 <p className="text-sm font-semibold text-muted-foreground">
                     New here?{' '}
-                    <Link href="/register" className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
+                    <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
                         Create a Student Account
                     </Link>
                 </p>

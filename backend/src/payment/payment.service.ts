@@ -189,19 +189,46 @@ export class PaymentService {
           if (user?.email && course?.title) {
             await this.mailerService.sendMail({
               to: user.email,
-              subject: `Welcome to ${course.title}!`,
+              subject: `Enrollment Confirmed: Welcome to ${course.title}!`,
               html: `
-                <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
-                  <h2 style="color:#4F46E5;">You're enrolled! 🎉</h2>
+                <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;border:1px solid #e2e8f0;border-radius:12px;background-color:#ffffff;">
+                  <div style="text-align:center;margin-bottom:24px;">
+                    <h2 style="color:#4F46E5;margin:0;">Enrollment Confirmed! 🎉</h2>
+                    <p style="color:#64748b;margin:4px 0 0 0;">You're ready to start your learning journey</p>
+                  </div>
+                  
                   <p>Hi ${user.name || 'there'},</p>
-                  <p>Your payment was successful and you now have full access to <strong>${course.title}</strong>.</p>
-                  <p>
-                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/my-learning"
-                       style="display:inline-block;background:#4F46E5;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">
-                      Start Learning →
+                  <p>Congratulations! Your payment was successful and you have successfully enrolled in <strong>${course.title}</strong>.</p>
+                  
+                  <div style="background-color:#f8fafc;padding:16px;border-radius:8px;margin:20px 0;">
+                    <h3 style="margin-top:0;color:#0f172a;font-size:16px;">Course Access Details</h3>
+                    <table style="width:100%;font-size:14px;color:#475569;">
+                      <tr>
+                        <td style="padding:4px 0;font-weight:bold;width:80px;">Program:</td>
+                        <td style="padding:4px 0;">${course.title}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:4px 0;font-weight:bold;width:80px;">Access:</td>
+                        <td style="padding:4px 0;">Lifetime / Self-paced</td>
+                      </tr>
+                    </table>
+                  </div>
+                  
+                  <p style="text-align:center;margin:30px 0;">
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/my-learning/${body.courseId}"
+                       style="display:inline-block;background:#4F46E5;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:bold;box-shadow:0 4px 6px -1px rgba(79, 70, 229, 0.2);">
+                      Continue Learning →
                     </a>
                   </p>
-                  <p style="color:#6B7280;font-size:14px;">Happy learning!<br/>The Eduwala Team</p>
+                  
+                  <p style="color:#64748b;font-size:14px;line-height:1.5;">
+                    To resume your progress anytime, click the link above or head to your dashboard under "My Learning".
+                  </p>
+                  
+                  <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0;" />
+                  <p style="color:#94a3b8;font-size:12px;text-align:center;margin:0;">
+                    Happy learning!<br/>The Eduwala Team
+                  </p>
                 </div>
               `,
             });

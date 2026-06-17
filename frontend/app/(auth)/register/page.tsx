@@ -10,14 +10,24 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { User, Mail, Lock, Eye, EyeOff, Loader2, ArrowLeft, Sparkles, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import axios from "axios";
 import { signIn } from "next-auth/react";
 
 export default function RegisterPage() {
+    return (
+        <Suspense>
+            <Register />
+        </Suspense>
+    );
+}
+
+function Register() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams?.get("callbackUrl") || "/dashboard";
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -47,14 +57,14 @@ export default function RegisterPage() {
                 redirect: false,
                 email,
                 password,
-                callbackUrl: '/dashboard'
+                callbackUrl: callbackUrl
             });
 
             if (result?.ok) {
-                router.push("/dashboard");
+                router.push(callbackUrl);
             } else {
                 toast.error("Auto-login failed. Please sign in manually.");
-                router.push("/login");
+                router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
             }
         } catch (error: any) {
             toast.error(error.response?.data?.message || "Something went wrong. Please try again.");
@@ -178,7 +188,7 @@ export default function RegisterPage() {
                                     type="button"
                                     variant="outline"
                                     className="w-full h-14 rounded-2xl border-muted bg-white hover:bg-muted/30 font-bold text-lg transition-all hover:scale-[1.01] active:scale-[0.99] gap-3"
-                                    onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
+                                    onClick={() => signIn('google', { callbackUrl: callbackUrl })}
                                 >
                                     <svg className="h-5 w-5" viewBox="0 0 24 24">
                                         <path
@@ -276,7 +286,7 @@ export default function RegisterPage() {
                         <CardFooter className="bg-muted/30 p-6 flex justify-center border-t border-muted/50">
                             <p className="text-sm font-semibold text-muted-foreground">
                                 Already have an account?{" "}
-                                <Link href="/login" className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
+                                <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="text-accent font-black hover:text-accent-hover underline decoration-accent/30 underline-offset-4">
                                     Student Sign In
                                 </Link>
                             </p>
