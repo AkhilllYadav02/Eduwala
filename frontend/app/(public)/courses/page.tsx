@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";import Image from "next/image";
 import { resolveImageUrl } from "@/utils/image";
 const statHighlights = [
-    { label: "Expert Instructors", value: "400+ mentors", icon: Users },
+    { label: "Expert Instructors", value: "40+ mentors", icon: Users },
     { label: "Career Success", value: "98% placement support", icon: Sparkles },
     { label: "AI Guided", value: "Tailored for your goals", icon: Star },
 ];

@@ -195,7 +195,7 @@ export function BlogSection({ initialBlogs }: { initialBlogs?: BlogPost[] }) {
                 {/* Bottom Stats Bar */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                        { icon: BookOpen, color: "text-indigo-500 bg-indigo-50", label: "150+ Articles", sub: "In-depth guides and insights" },
+                        { icon: BookOpen, color: "text-indigo-500 bg-indigo-50", label: "5+ Articles", sub: "In-depth guides and insights" },
                         { icon: RefreshCw, color: "text-green-500 bg-green-50", label: "Updated Weekly", sub: "Fresh content every week" },
                         { icon: Users, color: "text-orange-500 bg-orange-50", label: "Expert Contributors", sub: "Industry experts & mentors" },
                         { icon: Bookmark, color: "text-purple-500 bg-purple-50", label: "Save & Bookmark", sub: "Bookmark your favorite reads" },

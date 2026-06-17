@@ -68,7 +68,7 @@ const stats = [
   {
     icon: "💼",
     iconBg: "bg-amber-600",
-    number: "50+",
+    number: "40+",
     label: "EXPERT PROFESSIONALS",
     labelColor: "text-orange-400",
     desc: "Industry experts and mentors here to support you.",

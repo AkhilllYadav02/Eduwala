@@ -44,7 +44,7 @@ const stats = [
             </svg>
         ),
         iconBg: "#ede9fe",
-        value: "200+",
+        value: "500+",
         label: "Students Guided",
         valueColor: "#6366f1",
     },

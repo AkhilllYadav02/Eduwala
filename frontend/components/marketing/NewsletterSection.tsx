@@ -62,7 +62,7 @@ const stats = [
         <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: "200+",
+    value: "500+",
     label: "Students Guided",
   },
   {
@@ -91,19 +91,19 @@ const stats = [
         <path d="M9 12l2 2 4-4" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    value: "Expert",
+    value: "40+ Expert",
     label: "Counsellors",
   },
 ];
 
 // Placeholder avatar circles
-const avatars = [
-  "https://i.pravatar.cc/32?img=1",
-  "https://i.pravatar.cc/32?img=2",
-  "https://i.pravatar.cc/32?img=3",
-  "https://i.pravatar.cc/32?img=4",
-  "https://i.pravatar.cc/32?img=5",
-];
+// const avatars = [
+//   "https://i.pravatar.cc/32?img=1",
+//   "https://i.pravatar.cc/32?img=2",
+//   "https://i.pravatar.cc/32?img=3",
+//   "https://i.pravatar.cc/32?img=4",
+//   "https://i.pravatar.cc/32?img=5",
+// ];
 
 export function NewsletterSection() {
   const [contact, setContact] = useState('');
@@ -224,14 +224,14 @@ export function NewsletterSection() {
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-2">
-                    {avatars.map((src, i) => (
+                    {/* {avatars.map((src, i) => (
                       <img
                         key={i}
                         src={src}
                         alt="student"
                         className="w-8 h-8 rounded-full border-2 border-white object-cover"
                       />
-                    ))}
+                    ))} */}
                     <div
                       className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white"
                       style={{ background: "#4f46e5" }}
