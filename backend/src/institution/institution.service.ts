@@ -128,18 +128,16 @@ export class InstitutionService {
       orderBy: { updatedAt: 'desc' },
     });
 
-    return profiles.map((p) => {
-      let feesList = [];
+    const parseJson = (json: any) => {
       try {
-        if (p.fees) {
-          feesList = typeof p.fees === 'string' ? JSON.parse(p.fees as any) : p.fees;
-        }
+        return typeof json === 'string' ? JSON.parse(json) : json;
       } catch (e) {
-        feesList = [];
+        return [];
       }
-      if (!Array.isArray(feesList)) {
-        feesList = [];
-      }
+    };
+
+    return profiles.map((p) => {
+      const feesList = parseJson(p.fees) || [];
       return {
         id: p.userId,
         profileId: p.id,
@@ -151,7 +149,8 @@ export class InstitutionService {
         mode: p.mode,
         courseCount: feesList.length > 0 ? feesList.length : p.user.managedCourses.length,
         courses: p.user.managedCourses,
-        fees: p.fees,
+        fees: feesList,
+        rankings: parseJson(p.rankings),
       };
     });
   }

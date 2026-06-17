@@ -505,6 +505,10 @@ export class AdminService {
       where: { userId },
     });
 
+    if (data.rankings) {
+      data.rankings = JSON.stringify(data.rankings);
+    }
+
     if (profile) {
       return this.prisma.institutionProfile.update({
         where: { userId },
