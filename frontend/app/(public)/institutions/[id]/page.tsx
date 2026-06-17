@@ -70,6 +70,8 @@ export default function InstitutionDetailPage() {
             setCurrentBannerIndex((prev) => (prev + 1) % bannerImages.length);
         }, 4500);
         return () => clearInterval(interval);
+    }, [bannerImages.length]);
+
     const memoizedCourses = useMemo(() => {
         const feesList = institution?.fees || [];
         const coursesList = institution?.courses || [];
