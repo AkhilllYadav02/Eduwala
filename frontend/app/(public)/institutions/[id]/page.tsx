@@ -70,7 +70,26 @@ export default function InstitutionDetailPage() {
             setCurrentBannerIndex((prev) => (prev + 1) % bannerImages.length);
         }, 4500);
         return () => clearInterval(interval);
-    }, [bannerImages.length]);
+    const memoizedCourses = useMemo(() => {
+        const feesList = institution?.fees || [];
+        const coursesList = institution?.courses || [];
+
+        if (feesList.length === 0) {
+            return coursesList.map((c: any) => ({ id: c.id, title: c.title || c.name || "" }));
+        }
+
+        return feesList.map((f: any, idx: number) => {
+            const matched = coursesList.find((c: any) =>
+                (c.title || "").toLowerCase().includes((f.program || "").toLowerCase()) ||
+                (f.program || "").toLowerCase().includes((c.title || "").toLowerCase())
+            );
+            return {
+                id: matched?.id || coursesList[0]?.id || `none-${idx}`,
+                title: f.program || "",
+                fallbackId: coursesList[0]?.id
+            };
+        });
+    }, [institution]);
 
     const openEnquiry = (type: "apply" | "counselling" | "eligibility") => {
         setEnquiryType(type);
@@ -104,26 +123,7 @@ export default function InstitutionDetailPage() {
 
 
 
-    const memoizedCourses = useMemo(() => {
-        const feesList = institution?.fees || [];
-        const coursesList = institution?.courses || [];
 
-        if (feesList.length === 0) {
-            return coursesList.map((c: any) => ({ id: c.id, title: c.title || c.name || "" }));
-        }
-
-        return feesList.map((f: any, idx: number) => {
-            const matched = coursesList.find((c: any) =>
-                (c.title || "").toLowerCase().includes((f.program || "").toLowerCase()) ||
-                (f.program || "").toLowerCase().includes((c.title || "").toLowerCase())
-            );
-            return {
-                id: matched?.id || coursesList[0]?.id || `none-${idx}`,
-                title: f.program || "",
-                fallbackId: coursesList[0]?.id
-            };
-        });
-    }, [institution]);
 
     // Dynamically construct the visible sections list
     const visibleSections = [];
