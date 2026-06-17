@@ -83,11 +83,10 @@ export default function InstitutionsPage() {
                             <button
                                 key={m}
                                 onClick={() => setModeFilter(m)}
-                                className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border ${
-                                    modeFilter === m
+                                className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all border ${modeFilter === m
                                         ? "bg-primary text-white border-primary shadow-md"
                                         : "bg-white text-slate-500 border-slate-200 hover:border-primary hover:text-primary"
-                                }`}
+                                    }`}
                             >
                                 {m}
                             </button>
@@ -149,57 +148,57 @@ export default function InstitutionsPage() {
                                                 ) : (
                                                     <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/20" />
                                                 )}
-                                            <div className="absolute inset-0 bg-black/10" />
-                                            {/* Logo */}
-                                            <div className="absolute bottom-4 left-4 h-14 w-14 rounded-2xl bg-white shadow-lg border border-white overflow-hidden flex items-center justify-center">
-                                                {inst.logo ? (
-                                                    <Image src={inst.logo} alt="logo" fill className="object-contain p-1" />
-                                                ) : (
-                                                    <span className="text-primary font-black text-lg">
-                                                        {inst.instituteName?.charAt(0) || "E"}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            {inst.courses?.length > 0 && (
-                                                <div className="absolute top-3 right-3">
-                                                    <Badge className="bg-white/90 text-primary text-[10px] font-black uppercase tracking-wider border-0 shadow-sm">
-                                                        {[...new Set(inst.courses.map((c: any) => c.mode).filter(Boolean))].join(' / ')}
-                                                    </Badge>
+                                                <div className="absolute inset-0 bg-black/10" />
+                                                {/* Logo */}
+                                                <div className="absolute bottom-4 left-4 h-14 w-14 rounded-2xl bg-white shadow-lg border border-white overflow-hidden flex items-center justify-center">
+                                                    {inst.logo ? (
+                                                        <Image src={inst.logo} alt="logo" fill className="object-contain p-1" />
+                                                    ) : (
+                                                        <span className="text-primary font-black text-lg">
+                                                            {inst.instituteName?.charAt(0) || "E"}
+                                                        </span>
+                                                    )}
                                                 </div>
-                                            )}
-                                        </div>
-
-                                        <CardContent className="p-5 space-y-3">
-                                            <div>
-                                                <h3 className="font-black text-slate-900 text-lg leading-tight group-hover:text-primary transition-colors">
-                                                    {inst.instituteName}
-                                                </h3>
-                                                {inst.address && (
-                                                    <div className="flex items-center gap-1.5 text-slate-400 text-xs font-medium mt-1">
-                                                        <MapPin size={11} />
-                                                        <span>{inst.address}</span>
+                                                {inst.courses?.length > 0 && (
+                                                    <div className="absolute top-3 right-3">
+                                                        <Badge className="bg-white/90 text-primary text-[10px] font-black uppercase tracking-wider border-0 shadow-sm">
+                                                            {[...new Set(inst.courses.map((c: any) => c.mode).filter(Boolean))].join(' / ')}
+                                                        </Badge>
                                                     </div>
                                                 )}
                                             </div>
 
-                                            {inst.description && (
-                                                <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">
-                                                    {inst.description}
-                                                </p>
-                                            )}
-
-                                            <div className="flex items-center justify-between pt-2 border-t border-slate-50">
-                                                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                                                    <BookOpen size={12} className="text-primary" />
-                                                    <span>{totalCoursesCount} Course{totalCoursesCount !== 1 ? "s" : ""}</span>
+                                            <CardContent className="p-5 space-y-3">
+                                                <div>
+                                                    <h3 className="font-black text-slate-900 text-lg leading-tight group-hover:text-primary transition-colors">
+                                                        {inst.instituteName}
+                                                    </h3>
+                                                    {inst.address && (
+                                                        <div className="flex items-center gap-1.5 text-slate-400 text-xs font-medium mt-1">
+                                                            <MapPin size={11} />
+                                                            <span>{inst.address}</span>
+                                                        </div>
+                                                    )}
                                                 </div>
-                                                <span className="text-[10px] font-black text-primary uppercase tracking-wider group-hover:underline">
-                                                    View Details →
-                                                </span>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                </Link>
+
+                                                {inst.description && (
+                                                    <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">
+                                                        {inst.description}
+                                                    </p>
+                                                )}
+
+                                                <div className="flex items-center justify-between pt-2 border-t border-slate-50">
+                                                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
+                                                        <BookOpen size={12} className="text-primary" />
+                                                        <span>{totalCoursesCount} Course{totalCoursesCount !== 1 ? "s" : ""}</span>
+                                                    </div>
+                                                    <span className="text-[10px] font-black text-primary uppercase tracking-wider group-hover:underline">
+                                                        View Details →
+                                                    </span>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    </Link>
                                 );
                             })}
                         </div>

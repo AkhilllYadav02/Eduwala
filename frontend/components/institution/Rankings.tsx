@@ -21,9 +21,7 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
     const hasRankings = Array.isArray(rankings) && rankings.length > 0;
     const hasAccreditation = !!accreditation;
 
-    if (!hasRankings && !hasAccreditation) {
-        return null;
-    }
+
 
     return (
         <section id={id} className="space-y-4">
@@ -65,6 +63,10 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                             </div>
                         </div>
                     ))}
+                </div>
+            {!hasRankings && !hasAccreditation && (
+                <div className="p-6 rounded-2xl border border-slate-100 bg-slate-50/50 text-center">
+                    <p className="text-slate-400 font-bold text-sm">No rankings or accreditations added yet.</p>
                 </div>
             )}
         </section>

@@ -66,7 +66,8 @@ export function EnquiryFormDialog({
                 message: "",
             });
         }
-    }, [isOpen, courses]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isOpen]);
 
     const set = (key: string, value: string) =>
         setFormData((prev) => ({ ...prev, [key]: value }));

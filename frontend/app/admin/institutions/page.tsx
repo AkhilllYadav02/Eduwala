@@ -111,7 +111,10 @@ export default function InstitutionsPage() {
         setIsSubmitting(true);
         const formData = new FormData(e.currentTarget);
         const instituteName = formData.get("newInstituteName") as string;
-        const email = formData.get("newEmail") as string;
+        let email = formData.get("newEmail") as string;
+        if (!email || !email.trim()) {
+            email = `inst_${Math.random().toString(36).slice(2, 11)}_${Date.now()}@eduwala.placeholder`;
+        }
         const contactNumber = formData.get("newContactNumber") as string;
         const address = formData.get("newAddress") as string;
         const website = formData.get("newWebsite") as string;
@@ -359,8 +362,8 @@ export default function InstitutionsPage() {
                                     <Input id="newInstituteName" name="newInstituteName" placeholder="E.g. Harvard University" required />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="newEmail">Contact Email</Label>
-                                    <Input id="newEmail" name="newEmail" type="email" placeholder="E.g. info@harvard.edu" required />
+                                    <Label htmlFor="newEmail">Contact Email (Optional)</Label>
+                                    <Input id="newEmail" name="newEmail" type="email" placeholder="Leave blank to auto-generate" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="newContactNumber">Contact Phone</Label>

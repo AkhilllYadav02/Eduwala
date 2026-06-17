@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -104,6 +104,27 @@ export default function InstitutionDetailPage() {
 
 
 
+    const memoizedCourses = useMemo(() => {
+        const feesList = institution?.fees || [];
+        const coursesList = institution?.courses || [];
+
+        if (feesList.length === 0) {
+            return coursesList.map((c: any) => ({ id: c.id, title: c.title || c.name || "" }));
+        }
+
+        return feesList.map((f: any, idx: number) => {
+            const matched = coursesList.find((c: any) =>
+                (c.title || "").toLowerCase().includes((f.program || "").toLowerCase()) ||
+                (f.program || "").toLowerCase().includes((c.title || "").toLowerCase())
+            );
+            return {
+                id: matched?.id || coursesList[0]?.id || `none-${idx}`,
+                title: f.program || "",
+                fallbackId: coursesList[0]?.id
+            };
+        });
+    }, [institution]);
+
     // Dynamically construct the visible sections list
     const visibleSections = [];
     if (institution.description) {
@@ -112,9 +133,7 @@ export default function InstitutionDetailPage() {
     if (institution.courses && institution.courses.length > 0) {
         visibleSections.push({ id: "courses", label: "Courses Offered" });
     }
-    if ((Array.isArray(institution.rankings) && institution.rankings.length > 0) || institution.accreditation) {
-        visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
-    }
+    visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
     if (Array.isArray(institution.fees) && institution.fees.length > 0) {
         visibleSections.push({ id: "fees", label: "Fees & Scholarships" });
     }
@@ -151,9 +170,8 @@ export default function InstitutionDetailPage() {
                                 src={resolveImageUrl(src)}
                                 alt={institution.instituteName}
                                 fill
-                                className={`object-cover transition-opacity duration-1000 ease-in-out absolute inset-0 ${
-                                    index === currentBannerIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-                                }`}
+                                className={`object-cover transition-opacity duration-1000 ease-in-out absolute inset-0 ${index === currentBannerIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+                                    }`}
                             />
                         ))
                     ) : (
@@ -181,9 +199,9 @@ export default function InstitutionDetailPage() {
                             </h1>
                             <div className="flex flex-wrap gap-3 text-sm text-slate-500 font-medium">
                                 {institution.address && (
-                                     <span className="flex items-center gap-1.5">
-                                         <MapPin size={13} className="text-primary" /> {institution.address}
-                                     </span>
+                                    <span className="flex items-center gap-1.5">
+                                        <MapPin size={13} className="text-primary" /> {institution.address}
+                                    </span>
                                 )}
                                 {institution.courses?.length > 0 && (
                                     <Badge className="bg-primary/10 text-primary border-primary/20 font-bold text-xs">
@@ -288,10 +306,10 @@ export default function InstitutionDetailPage() {
                         <Rankings rankings={institution.rankings} accreditation={institution.accreditation} id="rankings" />
                         <Fees fees={institution.fees} id="fees" />
                         <Benefits benefits={institution.benefits} id="benefits" />
-                        <DegreeCertificate 
-                            imageUrl={institution.degreeCertificate?.imageUrl} 
-                            description={institution.degreeCertificate?.description} 
-                            id="degree-certificate" 
+                        <DegreeCertificate
+                            imageUrl={institution.degreeCertificate?.imageUrl}
+                            description={institution.degreeCertificate?.description}
+                            id="degree-certificate"
                         />
                         <HiringPartners partners={institution.hiringPartners} id="hiring-partners" />
                         <Faq faqs={institution.faq} id="faq" />
@@ -305,26 +323,7 @@ export default function InstitutionDetailPage() {
                 enquiryType={enquiryType}
                 institutionId={institution.id}
                 institutionName={institution.instituteName}
-                courses={(() => {
-                    const feesList = institution?.fees || [];
-                    const coursesList = institution?.courses || [];
-                    
-                    if (feesList.length === 0) {
-                        return coursesList.map((c: any) => ({ id: c.id, title: c.title || c.name || "" }));
-                    }
-
-                    return feesList.map((f: any, idx: number) => {
-                        const matched = coursesList.find((c: any) => 
-                            (c.title || "").toLowerCase().includes((f.program || "").toLowerCase()) ||
-                            (f.program || "").toLowerCase().includes((c.title || "").toLowerCase())
-                        );
-                        return {
-                            id: matched?.id || coursesList[0]?.id || `none-${idx}`,
-                            title: f.program || "",
-                            fallbackId: coursesList[0]?.id
-                        };
-                    });
-                })()}
+                courses={memoizedCourses}
             />
         </div>
     );
