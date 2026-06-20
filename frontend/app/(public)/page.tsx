@@ -9,6 +9,7 @@ import { FAQSection } from "@/components/marketing/FAQSection";
 import { BlogSection } from "@/components/marketing/BlogSection";
 import { NewsletterSection } from "@/components/marketing/NewsletterSection";
 import { PartnerSection } from "@/components/marketing/PartnerSection";
+import { CoFounderVideoBubble } from "@/components/marketing/CoFounderVideoBubble";
 import serverService from "@/services/server.service";
 
 export default async function Home() {
@@ -40,6 +41,7 @@ export default async function Home() {
       <FAQSection initialFaqs={settings?.LANDING_FAQS} />
       <BlogSection initialBlogs={blogs} />
       <NewsletterSection />
+      <CoFounderVideoBubble />
     </div>
   );
 }
