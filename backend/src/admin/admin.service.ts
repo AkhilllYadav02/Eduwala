@@ -505,23 +505,72 @@ export class AdminService {
       where: { userId },
     });
 
-    if (data.rankings) {
-      data.rankings = JSON.stringify(data.rankings);
-    }
+    const processedData = this.processInstitutionImages(data);
 
     if (profile) {
       return this.prisma.institutionProfile.update({
         where: { userId },
-        data,
+        data: processedData,
       });
     } else {
       return this.prisma.institutionProfile.create({
         data: {
-          ...data,
+          ...processedData,
           userId,
         },
       });
     }
+  }
+
+  private processInstitutionImages(data: any): any {
+    const processed = { ...data };
+    const publicUrl = process.env.NEXT_PUBLIC_API_URL;
+
+    if (!publicUrl) {
+      return processed;
+    }
+
+    const resolveUrl = (path: string) => {
+      if (!path || path.startsWith('http')) return path;
+      if (path.startsWith('/uploads/')) {
+        return `${publicUrl.replace(/\/$/, '')}${path}`;
+      }
+      return path;
+    };
+
+    const normalizeImageField = (item: any) => {
+      if (!item || typeof item !== 'object') return item;
+      const imageValue = item.imageUrl || item.image || item.logo || item.badgeUrl;
+      return {
+        ...item,
+        imageUrl: imageValue ? resolveUrl(imageValue) : item.imageUrl,
+      };
+    };
+
+    if (Array.isArray(processed.rankings)) {
+      processed.rankings = processed.rankings.map(normalizeImageField);
+    }
+
+    if (Array.isArray(processed.benefits)) {
+      processed.benefits = processed.benefits.map(normalizeImageField);
+    }
+
+    if (Array.isArray(processed.hiringPartners)) {
+      processed.hiringPartners = processed.hiringPartners.map(normalizeImageField);
+    }
+
+    if (processed.degreeCertificate?.imageUrl) {
+      processed.degreeCertificate = {
+        ...processed.degreeCertificate,
+        imageUrl: resolveUrl(processed.degreeCertificate.imageUrl),
+      };
+    }
+
+    if (Array.isArray(processed.gallery)) {
+      processed.gallery = processed.gallery.map(resolveUrl);
+    }
+
+    return processed;
   }
 
   async getUserChurnAnalysis() {

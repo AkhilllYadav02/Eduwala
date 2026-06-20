@@ -9,6 +9,9 @@ interface Ranking {
     rank: string;
     year: string;
     imageUrl?: string;
+    image?: string;
+    logo?: string;
+    badgeUrl?: string;
 }
 
 interface RankingsProps {
@@ -20,6 +23,7 @@ interface RankingsProps {
 export function Rankings({ rankings, accreditation, id }: RankingsProps) {
     const hasRankings = Array.isArray(rankings) && rankings.length > 0;
     const hasAccreditation = !!accreditation;
+    const getRankingImage = (ranking: Ranking) => ranking.imageUrl || ranking.image || ranking.logo || ranking.badgeUrl || "";
 
 
 
@@ -41,12 +45,14 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
 
             {hasRankings && (
                 <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {rankings.map((ranking, index) => (
+                    {rankings.map((ranking, index) => {
+                        const imageSrc = getRankingImage(ranking);
+                        return (
                         <div key={index} className="flex items-center gap-3 p-4 rounded-2xl border border-slate-100 bg-white">
-                            {ranking.imageUrl ? (
+                            {imageSrc ? (
                                 <div className="relative h-12 w-12 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-slate-50 border border-slate-100">
                                     <Image
-                                        src={resolveImageUrl(ranking.imageUrl)}
+                                        src={resolveImageUrl(imageSrc)}
                                         alt={ranking.source}
                                         fill
                                         className="object-contain p-1"
@@ -62,7 +68,8 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                                 <p className="text-sm text-slate-500">Rank: {ranking.rank} ({ranking.year})</p>
                             </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 
