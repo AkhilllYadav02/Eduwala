@@ -211,6 +211,11 @@ export function AdminSidebar() {
     // Build the filtered nav tree based on current user's permissions
     const visibleSections = navSections
         .map((section): NavSection | null => {
+            // If the user's role is MARKETING_MANAGER, they can only see the "Marketing & Growth" section.
+            if (role === "MARKETING_MANAGER" && section.label !== "Marketing & Growth") {
+                return null;
+            }
+
             const filteredItems = section.items
                 .map((item): SidebarItem | null => {
                     if (item.roles && (!role || !item.roles.includes(role))) return null;

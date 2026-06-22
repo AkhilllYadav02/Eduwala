@@ -26,8 +26,7 @@ const rolePermissions = {
     'view:student_progress', 'manage:certificates', 'view:enrollments', 'manage:blog', 'manage:cms'
   ],
   MARKETING_MANAGER: [
-    'view:courses', 'view:enrollments', 'view:revenue', 'view:marketing', 'manage:campaigns',
-    'manage:coupons', 'view:leads', 'view:conversion_rates', 'view:course_performance', 'view:traffic_source'
+    'manage:blog', 'manage:cms', 'view:conversion_rates', 'manage:campaigns', 'view:contact_messages'
   ],
   SALES_TEAM: [
     'view:leads', 'manage:leads', 'view:enrollments', 'manage:coupons', 'view:student_profile', 'view:payment_status'
@@ -81,7 +80,7 @@ const sidebarItems = [
 
 // Check if page exists
 function pageExists(pathname) {
-  const fullPath = path.join('d:\\Project\\EduWala\\frontend\\app', pathname);
+  const fullPath = path.join('d:\\Eduwala\\frontend\\app', pathname);
   try {
     const stats = fs.statSync(fullPath);
     return stats.isDirectory();
@@ -151,7 +150,7 @@ for (const role of roles) {
 console.log('\n\n🔍 PAGES WITHOUT SIDEBAR MENU');
 console.log('─'.repeat(60) + '\n');
 
-const adminDir = 'd:\\Project\\EduWala\\frontend\\app\\admin';
+const adminDir = 'd:\\Eduwala\\frontend\\app\\admin';
 const allDirs = fs.readdirSync(adminDir).filter(f => {
   const fullPath = path.join(adminDir, f);
   return fs.statSync(fullPath).isDirectory();

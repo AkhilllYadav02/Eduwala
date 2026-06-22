@@ -82,17 +82,15 @@ const roleToVisiblePanels = {
     ]
   },
   MARKETING_MANAGER: {
-    perms: 10,
-    panels: 7,
+    perms: 5,
+    panels: 5,
     coverage: '100%',
     items: [
-      'Dashboard',
-      'Traffic Source ✨ (NEW)',
-      'Engagement',
-      'Analytics',
-      'Courses',
-      'Coupons & Offers',
-      'Newsletter'
+      'Blog',
+      'CMS (with 2 sub-items)',
+      'Newsletter',
+      'User Reviews',
+      'Support Inbox'
     ]
   },
   SALES_TEAM: {

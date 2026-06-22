@@ -55,17 +55,11 @@ const DEFAULT_ROLE_MATRIX: Partial<Record<Role, string[]>> = {
   STUDENT: [],
   ADMIN: ALL_PERMISSIONS.map((p) => p.key),
   MARKETING_MANAGER: [
-    'view:courses',
-    'view:enrollments',
-    'view:revenue',
-    'view:marketing',
-    'manage:campaigns',
-    'manage:coupons',
-    'view:leads',
-    'view:conversion_rates',
-    'view:course_performance',
-    'view:traffic_source',
     'manage:blog',
+    'manage:cms',
+    'view:conversion_rates',
+    'manage:campaigns',
+    'view:contact_messages',
   ],
   INSTITUTION: ['view:courses', 'manage:courses', 'view:leads', 'manage:leads'],
 };
@@ -94,6 +88,15 @@ export class RolesService implements OnModuleInit {
       const permissions = await this.prisma.permission.findMany({
         where: { key: { in: keys } },
       });
+      
+      // Delete obsolete mappings not in the DEFAULT_ROLE_MATRIX
+      await this.prisma.rolePermission.deleteMany({
+        where: {
+          role: role as Role,
+          permissionId: { notIn: permissions.map((p) => p.id) },
+        },
+      });
+
       for (const perm of permissions) {
         await this.prisma.rolePermission.upsert({
           where: {

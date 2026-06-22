@@ -24,6 +24,23 @@ export default withAuth(
       if (!ADMIN_ROLES.includes(role ?? "")) {
         return NextResponse.redirect(new URL("/dashboard", nextUrl));
       }
+
+      // Restrict MARKETING_MANAGER to only Marketing & Growth section paths
+      if (role === "MARKETING_MANAGER") {
+        const allowedMarketingPaths = [
+          "/admin/blog",
+          "/admin/cms",
+          "/admin/newsletter",
+          "/admin/testimonials",
+          "/admin/contact-messages",
+        ];
+        const isAllowed = allowedMarketingPaths.some((path) =>
+          nextUrl.pathname.startsWith(path)
+        );
+        if (!isAllowed) {
+          return NextResponse.redirect(new URL("/admin/blog", nextUrl));
+        }
+      }
     }
 
     // If the user is logged in and tries to access an auth page,
