@@ -5,7 +5,7 @@ async function fetchServer(endpoint: string, options: RequestInit = {}) {
     try {
         const response = await fetch(url, {
             ...options,
-            next: { revalidate: 3600 }, // Default revalidate 1 hour
+            cache: 'no-store',
         });
 
         if (!response.ok) {
