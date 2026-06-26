@@ -466,6 +466,7 @@ function ClarityLandingContent() {
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-screen-md mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
+            <Image src="/logo.png" alt="EduWala Logo" width={28} height={28} className="rounded-md object-contain" />
             <span className="font-bold text-xl tracking-tight text-[#4635B1] font-heading">EduWala</span>
             <span className="text-[10px] bg-slate-100 text-slate-500 font-medium px-2 py-0.5 rounded-full border border-slate-200">Clarity Hub</span>
           </div>
