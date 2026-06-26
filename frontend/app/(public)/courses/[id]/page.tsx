@@ -159,9 +159,130 @@ const CourseSkeleton = () => (
     </div>
 );
 
+function getCourseConfig(title: string = "", category: string = "") {
+    const t = title.toLowerCase();
+    const c = category.toLowerCase();
+    if (t.includes("ai") || t.includes("ml") || t.includes("data science") || t.includes("intelligence") || c.includes("ai") || c.includes("ml")) {
+        return {
+            whatYouWillLearn: [
+                'Whether your background makes you a strong MS candidate',
+                'Real difference between govt, private, online and international programs',
+                'How many hours per week this actually demands',
+                'Exact skills recruiters check — and how to prove you have them',
+                'Resume, GitHub and LinkedIn setup that gets you shortlisted',
+                'How to calculate your real ROI before spending on fees'
+            ],
+            forYes: [
+                'Working professionals considering a switch into AI / ML',
+                'Final-year students deciding between MS in AI and a job',
+                'Anyone shortlisting 2–3 AI programs and unable to decide'
+            ],
+            forNo: 'Not for people looking for placement guarantees — this is a clarity course, not a hiring agency.',
+            faqs: [
+                {q:'Is this a coding / technical course?',a:'No. This is a career clarity course. It answers whether AI / ML is the right path for you, not how to code in Python.'},
+                {q:'Will this guarantee me admission or a job?',a:'No course can guarantee that. This course gives you the clarity to make the right decision and prepare correctly.'},
+                {q:'I already know the basics of AI. Is this still useful?',a:'Yes — most learners know the basics but are unclear on cost, timeline, and career ROI. That\'s exactly what this covers.'},
+                {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) where we personally recommend the right institute for your budget and goals.'}
+            ]
+        };
+    }
+    if (t.includes("mba") || t.includes("business") || t.includes("management") || c.includes("business") || c.includes("management")) {
+        return {
+            whatYouWillLearn: [
+                'What an MBA actually buys you in the next 10 years',
+                'Real subjects — Finance, Marketing, Operations, Analytics, Leadership',
+                'A 60-second honest self-audit on whether you\'re ready right now',
+                'Offline vs Online vs Flexible MBA — real costs behind each',
+                'How many hours per week MBA actually demands (50–70 hrs full-time)',
+                'Exact resume and LinkedIn formula that gets MBA graduates shortlisted'
+            ],
+            forYes: [
+                'Working professionals confused between specializations — Product, Strategy, Consulting, Analytics',
+                'Final-year students deciding if MBA is the right next step',
+                'Anyone comparing offline vs online MBA formats'
+            ],
+            forNo: 'Not for people expecting a guaranteed high package — this is an honest decision-making course.',
+            faqs: [
+                {q:'Is this for a specific MBA specialization?',a:'No — it covers Product, Strategy, Consulting, and Analytics so you can decide which one actually fits you.'},
+                {q:'I\'m confused between online and offline MBA. Will this help?',a:'Yes — Module 4 breaks down both formats honestly, including real costs and trade-offs for each.'},
+                {q:'I already work full-time. Is MBA even possible for me?',a:'Module 5 covers exactly this — realistic weekly time commitment for working professionals.'},
+                {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) for a personalized recommendation on format, institute, and ROI.'}
+            ]
+        };
+    }
+    if (t.includes("full stack") || t.includes("fullstack") || t.includes("developer") || t.includes("engineering") || t.includes("coding") || c.includes("programming") || c.includes("technology")) {
+        return {
+            whatYouWillLearn: [
+                'What "senior" full-stack engineering actually means beyond writing code',
+                'The 5 pillars — Frontend, Backend, Database, Cloud, System Design',
+                'A 5-question self-test to know if you\'re ready for senior-level roles',
+                'Degrees vs Bootcamps vs Online Platforms — by actual outcomes, not marketing',
+                'Realistic weekly time commitment whether you\'re working or studying full-time',
+                'What big tech, startups and remote-first companies actually test for'
+            ],
+            forYes: [
+                'Developers with 2+ years experience aiming for senior or global remote roles',
+                'Self-taught or bootcamp-trained developers unsure if skills are senior-ready',
+                'Anyone choosing between a degree, bootcamp, or self-learning path'
+            ],
+            forNo: 'Not for people expecting a guaranteed high package — this is an honest decision-making course.',
+            faqs: [
+                {q:'Will this teach me to code?',a:'No — this is a career clarity course. It tells you what to learn and why, not how to write the code itself.'},
+                {q:'I\'m self-taught with no degree. Is this still relevant?',a:'Yes — Module 4 specifically compares degrees, bootcamps, and self-learning paths by real outcomes.'},
+                {q:'Does this help with remote / global job applications?',a:'Yes — Module 8 covers exactly what remote-first global companies test for differently from local companies.'},
+                {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) for a personalized skill-gap and career roadmap.'}
+            ]
+        };
+    }
+    // General fallback
+    return {
+        whatYouWillLearn: [
+            `Go from beginner to expert in ${title || 'this course'}, even with no prior experience.`,
+            "Build a portfolio of real-world projects that will impress recruiters.",
+            "Master the same tools and techniques used by industry professionals.",
+            "Develop the confidence to tackle complex challenges and build advanced applications.",
+            "Unlock new career opportunities and increase your earning potential."
+        ],
+        forYes: [
+            'Students wanting to explore career paths in this field',
+            'Professionals looking to switch roles or industries',
+            'Anyone who wants to learn from industry experts'
+        ],
+        forNo: 'Not for individuals expecting placement guarantees or instant job offers.',
+        faqs: [
+            {q:'Who is the instructor for this course?',a:'The course is led by industry professionals with real-world experience in the field.'},
+            {q:'Is there any certificate?',a:'Yes, you will receive an industry-verified certificate of completion upon finishing all modules.'},
+            {q:'Are there any prerequisites?',a:'No, this course is designed to be accessible to anyone interested in this career path.'}
+        ]
+    };
+}
+
+function FAQItem({ q, a }: { q: string; a: string }) {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+        <div className="border-b border-slate-100 py-5">
+            <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex w-full items-center justify-between text-left font-bold text-lg text-primary hover:text-accent transition-colors py-1"
+            >
+                <span>{q}</span>
+                <ChevronRight className={`h-5 w-5 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`} />
+            </button>
+            <div className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="overflow-hidden">
+                    <p className="text-base text-muted-foreground leading-relaxed pl-1 pb-1">
+                        {a}
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 function transformCourseData(apiData: any) {
     const modules = apiData.modules || [];
     const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.videos?.length || 0), 0);
+    const config = getCourseConfig(apiData.title, apiData.category || "General");
 
     return {
         id: apiData.id,
@@ -186,23 +307,24 @@ function transformCourseData(apiData: any) {
         creditReward: apiData.creditReward || 0,
         videoUrl: apiData.videoUrl || "",
         highlights: apiData.highlights || [],
-        whatYouWillLearn: [
-            `Go from beginner to expert in ${apiData.title}, even with no prior experience.`,
-            "Build a portfolio of real-world projects that will impress recruiters.",
-            "Master the same tools and techniques used by industry professionals.",
-            "Develop the confidence to tackle complex challenges and build advanced applications.",
-            "Unlock new career opportunities and increase your earning potential."
-        ],
-        curriculum: modules.map((mod: any) => ({
-            title: mod.title,
-            description: mod.description || "",
-            lessons: (mod.videos || []).map((vid: any) => ({
-                title: vid.title,
-                url: vid.url || "",
-                duration: "10:00",
-                isPreview: vid.isPreview === true
-            }))
-        })),
+        whatYouWillLearn: config.whatYouWillLearn,
+        forYes: config.forYes,
+        forNo: config.forNo,
+        faqs: config.faqs,
+        curriculum: modules.map((mod: any, index: number) => {
+            const tag = index < Math.ceil(modules.length / 2) ? 'core' : 'career';
+            return {
+                title: mod.title,
+                description: mod.description || "",
+                tag,
+                lessons: (mod.videos || []).map((vid: any) => ({
+                    title: vid.title,
+                    url: vid.url || "",
+                    duration: "10:00",
+                    isPreview: vid.isPreview === true
+                }))
+            };
+        }),
         institution: apiData.institution ? {
             name: apiData.institution.name,
             logo: apiData.institution.institutionProfile?.logo,
@@ -238,6 +360,7 @@ export default function CourseDetailsPage() {
 
     const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null);
     const [isReturning, setIsReturning] = useState(false);
+    const [activeTab, setActiveTab] = useState<"all" | "core" | "career">("all");
 
     const previewLessonUrl = course?.curriculum
         ?.flatMap((mod: any) => mod.lessons || [])
@@ -678,63 +801,159 @@ export default function CourseDetailsPage() {
                         </div>
                     )}
 
-                    {/* Curriculum */}
-                    <div className="mb-20">
-                        <div className="flex items-center justify-between mb-10">
-                            <h2 className="text-4xl font-black text-primary tracking-tight">Program <span className="text-accent underline decoration-accent/20 underline-offset-8">Structure</span></h2>
-                            <span className="text-xs font-black text-muted-foreground bg-gray-100 px-4 py-2 rounded-full uppercase tracking-[0.2em]">{course.lessons} Practical Lessons</span>
-                        </div>
-                        <div className="space-y-6">
-                            {course.curriculum.length > 0 ? (
-                                course.curriculum.map((section: any, idx: number) => (
-                                    <div key={idx} className="bg-white border border-[rgba(70,53,177,0.1)] rounded-[2.5rem] overflow-hidden group shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all">
-                                        <div className="p-6 flex items-center justify-between cursor-pointer group-hover:bg-gray-50/50 transition-colors">
-                                            <div className="flex items-center gap-8">
-                                                <div className="h-14 w-14 rounded-3xl bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg shadow-primary/20">0{idx + 1}</div>
-                                                <div className="min-w-0">
-                                                    <span className="block text-2xl font-black text-primary">{section.title}</span>
-                                                    {section.description && (
-                                                        <p className="mt-2 max-w-2xl text-sm font-medium text-muted-foreground leading-relaxed">{section.description}</p>
-                                                    )}
-                                                </div>
-                                            </div>
-                                            <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all">
-                                                <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5" />
-                                            </div>
+                    {/* What you'll learn */}
+                    {course.whatYouWillLearn?.length > 0 && (
+                        <div className="mb-16">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                What You'll <span className="text-accent underline decoration-accent/20 underline-offset-8">Learn</span>
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-6">
+                                {course.whatYouWillLearn.map((item: string, idx: number) => (
+                                    <div
+                                        key={idx}
+                                        className="flex gap-4 p-6 rounded-[2rem] bg-white border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.1)] transition-all hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.15)] group"
+                                    >
+                                        <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+                                            <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                                         </div>
-                                        <div className="px-6 pb-6">
-                                            {section.lessons.length > 0 ? (
-                                                section.lessons.map((lesson: any, lIdx: number) => (
-                                                    <div key={lIdx} className="flex items-center justify-between py-4 border-t border-[rgba(70,53,177,0.07)] group/lesson">
-                                                        <div className="flex items-center gap-5">
-                                                            <div className="h-10 w-10 rounded-2xl bg-accent/5 flex items-center justify-center group-hover/lesson:bg-accent/10 transition-colors">
-                                                                <PlayCircle className="h-5 w-5 text-muted-foreground group-hover/lesson:text-accent transition-colors" />
-                                                            </div>
-                                                            <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
-                                                        </div>
-                                                        <div className="flex items-center gap-6">
-                                                            {(isEnrolled || lesson.isPreview) && lesson.url ? (
-                                                                <button
-                                                                    onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
-                                                                    className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full hover:bg-accent hover:text-white transition-all flex items-center gap-1"
-                                                                >
-                                                                    <PlayCircle className="h-3 w-3" /> Play
-                                                                </button>
-                                                            ) : (
-                                                                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider bg-gray-100/80 px-3 py-1 rounded-full flex items-center gap-1">
-                                                                    <Lock className="h-3 w-3" /> Locked
-                                                                </span>
-                                                            )}
-                                                            <span className="text-sm font-black text-muted-foreground/50">{lesson.duration}</span>
-                                                        </div>
-                                                    </div>
-                                                ))
-                                            ) : (
-                                                <p className="py-4 text-sm text-gray-400 italic">No lessons in this module yet.</p>
-                                            )}
+                                        <span className="text-base font-semibold text-muted-foreground leading-relaxed">{item}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Who this is for */}
+                    {(course.forYes?.length > 0 || course.forNo) && (
+                        <div className="mb-20">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                Who This Is <span className="text-accent underline decoration-accent/20 underline-offset-8">For</span>
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-6">
+                                {course.forYes?.length > 0 && (
+                                    <div className="space-y-4">
+                                        <h3 className="text-lg font-black text-primary flex items-center gap-2">
+                                            <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                                            Ideal for:
+                                        </h3>
+                                        <div className="space-y-3">
+                                            {course.forYes.map((item: string, idx: number) => (
+                                                <div key={idx} className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/20 text-sm font-medium text-slate-700">
+                                                    {item}
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
-                                ))
+                                )}
+                                {course.forNo && (
+                                    <div className="space-y-4">
+                                        <h3 className="text-lg font-black text-primary flex items-center gap-2">
+                                            <AlertCircle className="h-5 w-5 text-amber-500" />
+                                            Who it is NOT for:
+                                        </h3>
+                                        <div className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
+                                            {course.forNo}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Curriculum */}
+                    <div className="mb-20">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                            <h2 className="text-4xl font-black text-primary tracking-tight">Program <span className="text-accent underline decoration-accent/20 underline-offset-8">Structure</span></h2>
+                            <span className="self-start sm:self-auto text-xs font-black text-muted-foreground bg-gray-100 px-4 py-2 rounded-full uppercase tracking-[0.2em]">{course.lessons} Practical Lessons</span>
+                        </div>
+
+                        {/* Module Filters */}
+                        <div className="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl mb-8 max-w-md border border-slate-200/50">
+                            <button
+                                onClick={() => setActiveTab("all")}
+                                className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                                    activeTab === "all"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-primary"
+                                }`}
+                            >
+                                All modules
+                            </button>
+                            <button
+                                onClick={() => setActiveTab("core")}
+                                className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                                    activeTab === "core"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-primary"
+                                }`}
+                            >
+                                Core concepts
+                            </button>
+                            <button
+                                onClick={() => setActiveTab("career")}
+                                className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                                    activeTab === "career"
+                                        ? "bg-white text-primary shadow-sm"
+                                        : "text-muted-foreground hover:text-primary"
+                                }`}
+                            >
+                                Career & money
+                            </button>
+                        </div>
+
+                        <div className="space-y-6">
+                            {course.curriculum.filter((section: any) => activeTab === 'all' || section.tag === activeTab).length > 0 ? (
+                                course.curriculum
+                                    .filter((section: any) => activeTab === 'all' || section.tag === activeTab)
+                                    .map((section: any, idx: number) => (
+                                        <div key={idx} className="bg-white border border-[rgba(70,53,177,0.1)] rounded-[2.5rem] overflow-hidden group shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all">
+                                            <div className="p-6 flex items-center justify-between cursor-pointer group-hover:bg-gray-50/50 transition-colors">
+                                                <div className="flex items-center gap-8">
+                                                    <div className="h-14 w-14 rounded-3xl bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg shadow-primary/20">0{idx + 1}</div>
+                                                    <div className="min-w-0">
+                                                        <span className="block text-2xl font-black text-primary">{section.title}</span>
+                                                        {section.description && (
+                                                            <p className="mt-2 max-w-2xl text-sm font-medium text-muted-foreground leading-relaxed">{section.description}</p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all">
+                                                    <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5" />
+                                                </div>
+                                            </div>
+                                            <div className="px-6 pb-6">
+                                                {section.lessons.length > 0 ? (
+                                                    section.lessons.map((lesson: any, lIdx: number) => (
+                                                        <div key={lIdx} className="flex items-center justify-between py-4 border-t border-[rgba(70,53,177,0.07)] group/lesson">
+                                                            <div className="flex items-center gap-5">
+                                                                <div className="h-10 w-10 rounded-2xl bg-accent/5 flex items-center justify-center group-hover/lesson:bg-accent/10 transition-colors">
+                                                                    <PlayCircle className="h-5 w-5 text-muted-foreground group-hover/lesson:text-accent transition-colors" />
+                                                                </div>
+                                                                <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
+                                                            </div>
+                                                            <div className="flex items-center gap-6">
+                                                                {(isEnrolled || lesson.isPreview) && lesson.url ? (
+                                                                    <button
+                                                                        onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
+                                                                        className="text-[10px] font-black text-accent uppercase tracking-widest bg-accent/5 px-3 py-1 rounded-full hover:bg-accent hover:text-white transition-all flex items-center gap-1"
+                                                                    >
+                                                                        <PlayCircle className="h-3 w-3" /> Play
+                                                                    </button>
+                                                                ) : (
+                                                                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider bg-gray-100/80 px-3 py-1 rounded-full flex items-center gap-1">
+                                                                        <Lock className="h-3 w-3" /> Locked
+                                                                    </span>
+                                                                )}
+                                                                <span className="text-sm font-black text-muted-foreground/50">{lesson.duration}</span>
+                                                            </div>
+                                                        </div>
+                                                    ))
+                                                ) : (
+                                                    <p className="py-4 text-sm text-gray-400 italic">No lessons in this module yet.</p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))
                             ) : (
                                 <div className="p-8 bg-white rounded-3xl border border-gray-100 text-center">
                                     <p className="text-gray-400 font-medium">Curriculum details coming soon.</p>
@@ -857,8 +1076,25 @@ export default function CourseDetailsPage() {
                             </div>
                         );
                     })()}
-                </div>
-            </div>
+
+                      {/* FAQ Section */}
+                      {course.faqs?.length > 0 && (
+                          <div className="mt-20 mb-10">
+                              <div className="flex flex-col gap-3 mb-8">
+                                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Questions</p>
+                                  <h2 className="text-4xl font-black text-primary tracking-tight">
+                                      Frequently Asked <span className="text-accent underline decoration-accent/20 underline-offset-8">Questions</span>
+                                  </h2>
+                              </div>
+                              <div className="bg-white border border-[rgba(70,53,177,0.1)] rounded-[2.5rem] p-8 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all">
+                                  {course.faqs.map((faq: any, idx: number) => (
+                                      <FAQItem key={idx} q={faq.q} a={faq.a} />
+                                  ))}
+                              </div>
+                          </div>
+                      )}
+                  </div>
+              </div>
 
             {/* Free Preview Video Modal */}
             <Dialog open={!!previewVideo} onOpenChange={(open) => !open && setPreviewVideo(null)}>

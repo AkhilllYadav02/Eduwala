@@ -1,380 +1,353 @@
-Perfect 👌
-Below is your **complete structured draft** for updating your LMS project.
 
-This combines:
-
-* Course Section feature
-* Role-Based Access Control (RBAC)
-* Admin hierarchy
-* Marketing/Sales access rules
-* Third-party Integrations panel
-* Security architecture
-* Next.js + PostgreSQL implementation structure
-
-You can directly use this as internal documentation for your LMS.
-
----
-
-# 📘 LMS Admin System – Full Update Draft
-
-**Tech Stack:** Next.js + PostgreSQL
-
----
-
-# 1️⃣ Course Section Implementation
-
-We will support two types of “sections”:
-
-## A) Course Category (Top-Level Classification)
-
-Used for organizing courses like:
-
-* Programming
-* AI
-* Marketing
-* Business
-
-### Database
-
-```sql
-categories
------------
-id
-name
-description
-created_at
-```
-
-```sql
-courses
------------
-id
-title
-description
-price
-thumbnail
-category_id (FK)
-is_published
-created_at
-```
-
----
-
-## B) Course Sections (Modules Inside Course)
-
-Example:
-
-* Section 1 – Introduction
-* Section 2 – Basics
-* Section 3 – Advanced
-
-### Database
-
-```sql
-course_sections
------------
-id
-course_id (FK)
-title
-order_number
-is_published
-```
-
-```sql
-lessons
------------
-id
-section_id (FK)
-title
-video_url
-duration
-is_preview
-```
-
----
-
-# 2️⃣ Role-Based Access Control (RBAC)
-
-We will implement permission-based access instead of hardcoding roles.
-
----
-
-## Database Structure
-
-```sql
-roles
------------
-id
-name
-```
-
-```sql
-permissions
------------
-id
-key
-```
-
-```sql
-role_permissions
------------
-role_id
-permission_id
-```
-
-```sql
-users
------------
-id
-email
-password
-role_id
-```
-
----
-
-# 3️⃣ Role Access Definition
-
-## 🔐 Super Admin
-
-Full platform control.
-
-### Can Access:
-
-* All users
-* Full revenue reports
-* Payment gateway settings
-* AI API usage
-* Server settings
-* Role management
-* Database backup
-* Integrations panel
-* Course creation & deletion
-* Instructor approval
-* Marketing analytics
-* System logs
-
----
-
-## 🎓 Academic Admin
-
-Focus: Content & Learning Quality
-
-### Can Access:
-
-* Create/edit/delete courses
-* Manage sections & lessons
-* Upload content
-* Manage quizzes
-* View student progress
-* Course completion stats
-* Reviews & ratings
-* Certificates
-
-### Cannot Access:
-
-* Payment gateway settings
-* Server configuration
-* Marketing campaign data
-* Financial reports
-
----
-
-## 📢 Marketing Manager
-
-Focus: Growth & Campaigns
-
-### Can Access:
-
-* Course performance (enrollments)
-* Revenue summary per course
-* Conversion rate
-* Coupon creation
-* Landing page analytics
-* Traffic source data
-* Email campaign stats
-* Lead database
-
-### Cannot Access:
-
-* Student passwords
-* Instructor payouts
-* Backend configuration
-* Delete courses
-
----
-
-## 💰 Sales Team
-
-Focus: Closing Leads
-
-### Can Access:
-
-* Lead list
-* Lead source
-* Enrollment status
-* Payment status
-* Coupon codes
-* CRM notes
-
-### Cannot Access:
-
-* Full analytics
-* System settings
-* Financial reports
-
----
-
-## 🎧 Support Team
-
-Focus: Student issues
-
-### Can Access:
-
-* Student profile
-* Enrollment status
-* Payment confirmation
-* Login history
-* Ticket system
-* Refund request status
-
-### Cannot Access:
-
-* Marketing analytics
-* Financial reports
-* Server settings
-* AI API configuration
-
----
-
-# 4️⃣ Integrations Panel (Super Admin Only)
-
-Add a dedicated section:
-
-```
-⚙ SYSTEM & INTEGRATIONS
-```
-
----
-
-## Integrations Table
-
-```sql
-integrations
------------
-id
-name
-slug
-dashboard_url
-is_active
-visible_to_role
-```
-
-Example entries:
-
-* Razorpay
-* OpenAI
-* Hostinger
-* SMTP Service
-* Cloud Storage
-
----
-
-## UI Structure
-
-```
---------------------------------
-⚙ SYSTEM & INTEGRATIONS
---------------------------------
-
-💳 Payments
-[ Razorpay Dashboard ]
-[ Payment Summary ]
-
-🤖 AI Services
-[ AI Usage ]
-[ Model Config ]
-
-🖥 Hosting
-[ VPS Status ]
-[ Deployment Logs ]
-
-📧 Email
-[ SMTP Logs ]
---------------------------------
-```
-
----
-
-# 5️⃣ Secure Environment Configuration
-
-Store secrets only in:
-
-```
-.env.local
-```
-
-
-
-Never:
-
-* Store secrets in DB
-* Send secrets to frontend
-* Expose API keys in client components
-
----
-
-
-
-Use:
-
-* Middleware for role validation
-* Server components for admin pages
-* JWT or Clerk authentication
-* Zod validation
-* Prisma ORM
-
----
-
-# 7️⃣ Advanced Monitoring (Recommended)
-
-Add dashboard metrics:
-
-### Financial
-
-* Total Revenue
-* AI API Cost
-* VPS Cost
-* Profit Margin %
-
-### Technical
-
-* CPU Usage
-* RAM Usage
-* Failed Payment Count
-* API Error Logs
-
-### Smart Alerts
-
-Trigger email if:
-
-* AI cost > threshold
-* CPU > 80%
-* Failed payments spike
-
----
-
-# 8️⃣ Security Best Practices
-
-* Role-based middleware protection
-* Activity logs (who changed what)
-* IP logging for admin login
-* Two-factor authentication for Super Admin
-* Webhook verification for Razorpay
-* API rate limiting
-* Separate `/admin` route group
-
----
-
-
-
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary);background:transparent}
+.page{max-width:680px;margin:0 auto;padding:0 0 3rem}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase}
+.badge-gen{background:#E1F5EE;color:#0F6E56}
+.badge-prem{background:#EEEDFE;color:#3C3489}
+.hero{padding:1.5rem 0 1rem}
+.hero h1{font-size:26px;font-weight:500;line-height:1.25;color:var(--text-primary);margin:.5rem 0 .75rem}
+.hero-desc{font-size:14px;color:var(--text-secondary);line-height:1.65;max-width:560px}
+.hero-meta{display:flex;gap:1rem;margin:1rem 0;flex-wrap:wrap;align-items:center}
+.hero-meta span{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px}
+.price-cta{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;margin:1rem 0}
+.price-line{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.75rem}
+.price-big{font-size:28px;font-weight:500;color:var(--text-primary)}
+.price-note{font-size:12px;color:var(--text-muted)}
+.btn-primary{display:block;width:100%;background:#4F3BDB;color:#fff;border:none;border-radius:8px;padding:.7rem 1rem;font-size:15px;font-weight:500;cursor:pointer;text-align:center;margin-bottom:.5rem}
+.btn-primary:hover{background:#3C2DB5}
+.btn-secondary{display:block;width:100%;background:transparent;color:var(--text-accent);border:0.5px solid var(--border-accent);border-radius:8px;padding:.65rem 1rem;font-size:14px;font-weight:500;cursor:pointer;text-align:center}
+.micro-trust{font-size:12px;color:var(--text-muted);text-align:center;margin-top:.5rem}
+.checkmarks{display:grid;grid-template-columns:1fr;gap:.35rem;margin-top:.75rem}
+.chk{font-size:12px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:6px}
+.chk i{color:#1D9E75;font-size:14px;margin-top:1px;flex-shrink:0}
+.section-title{font-size:17px;font-weight:500;color:var(--text-primary);margin:2rem 0 .75rem;display:flex;align-items:center;gap:.4rem}
+.section-title i{font-size:18px;color:#4F3BDB}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.learn-item{background:var(--surface-1);border:0.5px solid var(--border);border-radius:8px;padding:.65rem .75rem;font-size:13px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.learn-item i{color:#1D9E75;font-size:15px;margin-top:1px;flex-shrink:0}
+.for-section{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+.for-card{background:var(--surface-1);border:0.5px solid var(--border);border-radius:8px;padding:.65rem .75rem;font-size:13px;line-height:1.4}
+.for-yes{color:var(--text-secondary)}
+.for-no{color:var(--text-muted)}
+.for-icon{font-size:14px;margin-right:5px}
+.tab-row{display:flex;gap:.25rem;background:var(--surface-1);border-radius:8px;padding:3px;margin-bottom:1rem;border:0.5px solid var(--border)}
+.tab{flex:1;padding:.45rem .5rem;font-size:12px;font-weight:500;text-align:center;border-radius:6px;cursor:pointer;border:none;background:transparent;color:var(--text-muted)}
+.tab.active{background:var(--surface-2);color:var(--text-primary);border:0.5px solid var(--border)}
+.module-count{font-size:12px;color:var(--text-muted);float:right;margin-top:.2rem}
+.module{border:0.5px solid var(--border);border-radius:8px;margin-bottom:.4rem;overflow:hidden}
+.module-header{display:flex;align-items:center;gap:.6rem;padding:.65rem .75rem;cursor:pointer;background:var(--surface-2)}
+.module-header:hover{background:var(--surface-1)}
+.module-num{width:24px;height:24px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.module-title{font-size:13px;font-weight:500;color:var(--text-primary);flex:1;line-height:1.35}
+.module-meta{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:4px;flex-shrink:0}
+.module-body{padding:.65rem .75rem;font-size:13px;color:var(--text-secondary);line-height:1.55;border-top:0.5px solid var(--border);background:var(--surface-1);display:none}
+.module-body.open{display:block}
+.trust-box{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;margin:1.5rem 0}
+.trust-box p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.faq{margin:1.5rem 0}
+.faq-item{border-bottom:0.5px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;cursor:pointer;font-size:13px;font-weight:500;color:var(--text-primary);gap:.5rem}
+.faq-q i{color:var(--text-muted);font-size:14px;flex-shrink:0;transition:transform .2s}
+.faq-q.open i{transform:rotate(180deg)}
+.faq-a{font-size:13px;color:var(--text-secondary);line-height:1.6;padding-bottom:.75rem;display:none}
+.faq-a.open{display:block}
+.cta-final{background:#4F3BDB;border-radius:12px;padding:1.5rem;margin:2rem 0;text-align:center;color:#fff}
+.cta-final p{font-size:13px;opacity:.85;margin-bottom:.75rem;line-height:1.5}
+.cta-final h3{font-size:18px;font-weight:500;margin-bottom:.5rem}
+.btn-white{background:#fff;color:#4F3BDB;border:none;border-radius:8px;padding:.7rem 1.5rem;font-size:15px;font-weight:500;cursor:pointer;margin-top:.5rem}
+.btn-white:hover{background:#f0f0ff}
+.divider{height:0.5px;background:var(--border);margin:1.5rem 0}
+.course-selector{display:flex;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap}
+.cs-btn{padding:.35rem .75rem;font-size:12px;border:0.5px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--text-secondary)}
+.cs-btn.active{background:#4F3BDB;color:#fff;border-color:#4F3BDB}
+</style>
+<h2 class="sr-only">EduWala course page redesign — interactive preview showing hero, curriculum, trust, FAQ, and CTA sections</h2>
+
+<div class="page">
+
+<div style="margin-bottom:.75rem">
+  <p style="font-size:12px;color:var(--text-muted);margin-bottom:.4rem">Preview course:</p>
+  <div class="course-selector">
+    <button class="cs-btn active" onclick="switchCourse('ai')">MS in AI / ML</button>
+    <button class="cs-btn" onclick="switchCourse('mba')">MBA</button>
+    <button class="cs-btn" onclick="switchCourse('fs')">Full Stack</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div style="display:flex;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap">
+    <span class="badge badge-gen" id="badge1">General</span>
+    <span class="badge badge-prem" id="badge2">Premium Program</span>
+  </div>
+  <h1 id="hero-title">MS in AI / ML / Data Science — Career Clarity in 50 Minutes</h1>
+  <p class="hero-desc" id="hero-desc">Before you spend 2 years and lakhs of rupees on this degree, get honest answers from people who actually work in AI — not just educators.</p>
+  <div class="hero-meta">
+    <span><i class="ti ti-users" aria-hidden="true"></i> Led by industry experts</span>
+    <span><i class="ti ti-language" aria-hidden="true"></i> English</span>
+    <span><i class="ti ti-calendar" aria-hidden="true"></i> Updated June 2024</span>
+  </div>
+
+  <div class="price-cta">
+    <div class="price-line">
+      <span class="price-big">₹149</span>
+      <span class="price-note">one-time · all materials included</span>
+    </div>
+    <button class="btn-primary" id="enroll-btn">Get Career Clarity Now</button>
+    <button class="btn-secondary">Add to learning path</button>
+    <p class="micro-trust">10 Modules · 50 Minutes · Validated by Industry Professionals</p>
+    <div class="checkmarks">
+      <span class="chk"><i class="ti ti-check" aria-hidden="true"></i>10 practical modules</span>
+      <span class="chk"><i class="ti ti-check" aria-hidden="true"></i>Industry verified certificate</span>
+      <span class="chk"><i class="ti ti-check" aria-hidden="true"></i>Exclusive alumni network</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<p class="section-title"><i class="ti ti-list-check" aria-hidden="true"></i> What you'll learn</p>
+<div class="learn-grid" id="learn-grid"></div>
+
+<div class="divider"></div>
+
+<p class="section-title"><i class="ti ti-users" aria-hidden="true"></i> Who this is for</p>
+<div id="for-grid"></div>
+
+<div class="divider"></div>
+
+<p class="section-title"><i class="ti ti-layout-list" aria-hidden="true"></i> Program structure
+  <span class="module-count" id="lesson-count">10 practical lessons</span>
+</p>
+
+<div class="tab-row">
+  <button class="tab active" id="tab-all" onclick="filterModules('all')">All modules</button>
+  <button class="tab" id="tab-core" onclick="filterModules('core')">Core concepts</button>
+  <button class="tab" id="tab-career" onclick="filterModules('career')">Career & money</button>
+</div>
+
+<div id="modules-list"></div>
+
+<div class="divider"></div>
+
+<div class="trust-box">
+  <p class="section-title" style="margin:0 0 .5rem"><i class="ti ti-shield-check" aria-hidden="true"></i> Why trust this course?</p>
+  <p id="trust-text">Every answer in this course comes from real conversations with working AI / ML / Data Science professionals — not just course writers. We built this with one goal: give you the same honest advice a senior engineer would give a younger sibling thinking about this path.</p>
+</div>
+
+<p class="section-title"><i class="ti ti-help-circle" aria-hidden="true"></i> Frequently asked questions</p>
+<div class="faq" id="faq-list"></div>
+
+<div class="cta-final">
+  <h3>Stop guessing about your career.</h3>
+  <p id="cta-sub">10 modules. 50 minutes. Honest answers — validated by real professionals.</p>
+  <button class="btn-white" id="cta-btn">Get Career Clarity Now — ₹149</button>
+</div>
+
+</div>
+
+<script>
+const courses = {
+  ai: {
+    badge1:'General', badge2:'Premium Program',
+    title:'MS in AI / ML / Data Science — Career Clarity in 50 Minutes',
+    desc:'Before you spend 2 years and lakhs of rupees on this degree, get honest answers from people who actually work in AI — not just educators.',
+    enroll:'Get Career Clarity Now',
+    micro:'10 Modules · 50 Minutes · Validated by Industry Professionals',
+    learn:[
+      'Whether your background makes you a strong MS candidate',
+      'Real difference between govt, private, online and international programs',
+      'How many hours per week this actually demands',
+      'Exact skills recruiters check — and how to prove you have them',
+      'Resume, GitHub and LinkedIn setup that gets you shortlisted',
+      'How to calculate your real ROI before spending on fees'
+    ],
+    forYes:[
+      'Working professionals considering a switch into AI / ML',
+      'Final-year students deciding between MS in AI and a job',
+      'Anyone shortlisting 2–3 AI programs and unable to decide'
+    ],
+    forNo:'Not for people looking for placement guarantees — this is a clarity course, not a hiring agency.',
+    modules:[
+      {num:'01',title:'Introduction & Career Outlook',hook:'What an MS in AI actually is — and the real 10-year career map, not the marketing version.',tag:'core'},
+      {num:'02',title:'Subjects, Chapters & Skills',hook:'The exact subjects — Math, Core ML, Deep Learning, Applied AI — and what each means for your career.',tag:'core'},
+      {num:'03',title:'Am I the Right Candidate?',hook:'A green-flag / red-flag checklist to know honestly if you\'re ready — no sugarcoating.',tag:'core'},
+      {num:'04',title:'Where to Study',hook:'Government vs Private vs Online vs International — how to evaluate each for your budget.',tag:'core'},
+      {num:'05',title:'Time Commitment',hook:'The real number of hours per week required — not the brochure number.',tag:'core'},
+      {num:'06',title:'In-Depth Skills & Real Work',hook:'Exactly what you\'ll build, and how recruiters translate that into job tasks.',tag:'career'},
+      {num:'07',title:'Resume, Profile & Network',hook:'The exact resume formula and GitHub / LinkedIn setup that actually gets interviews.',tag:'career'},
+      {num:'08',title:'Who Hires You & How Interviews Work',hook:'Which companies, which roles, and what happens round-by-round in interviews.',tag:'career'},
+      {num:'09',title:'Life After the Job',hook:'The real stress, growth, and day-to-day reality nobody tells you before you enrol.',tag:'career'},
+      {num:'10',title:'Before You Enrol',hook:'A self-audit on budget, loans, and ROI — so you decide with money-sense, not panic.',tag:'career'}
+    ],
+    trust:'Every answer in this course comes from real conversations with working AI / ML / Data Science professionals — not just course writers. We built this with one goal: give you the same honest advice a senior engineer would give a younger sibling thinking about this path.',
+    faqs:[
+      {q:'Is this a coding / technical course?',a:'No. This is a career clarity course. It answers whether AI / ML is the right path for you, not how to code in Python.'},
+      {q:'Will this guarantee me admission or a job?',a:'No course can guarantee that. This course gives you the clarity to make the right decision and prepare correctly.'},
+      {q:'I already know the basics of AI. Is this still useful?',a:'Yes — most learners know the basics but are unclear on cost, timeline, and career ROI. That\'s exactly what this covers.'},
+      {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) where we personally recommend the right institute for your budget and goals.'}
+    ],
+    cta:'10 modules. 50 minutes. Honest answers — validated by real professionals.',
+    ctabtn:'Get Career Clarity Now — ₹149'
+  },
+  mba: {
+    badge1:'Business & Management', badge2:'Premium Program',
+    title:'MBA Career Clarity — Product, Strategy, Consulting & Analytics',
+    desc:'Before you spend 2 years and lakhs of rupees — understand exactly what an MBA will demand from you, and whether it\'s the strategic move or the emotional one.',
+    enroll:'Get MBA Clarity Now',
+    micro:'10 Modules · 50 Minutes · Validated by Working MBA Graduates',
+    learn:[
+      'What an MBA actually buys you in the next 10 years',
+      'Real subjects — Finance, Marketing, Operations, Analytics, Leadership',
+      'A 60-second honest self-audit on whether you\'re ready right now',
+      'Offline vs Online vs Flexible MBA — real costs behind each',
+      'How many hours per week MBA actually demands (50–70 hrs full-time)',
+      'Exact resume and LinkedIn formula that gets MBA graduates shortlisted'
+    ],
+    forYes:[
+      'Working professionals confused between specializations — Product, Strategy, Consulting, Analytics',
+      'Final-year students deciding if MBA is the right next step',
+      'Anyone comparing offline vs online MBA formats'
+    ],
+    forNo:'Not for people expecting a guaranteed high package — this is an honest decision-making course.',
+    modules:[
+      {num:'01',title:'Introduction & The Next 10 Years of Business Careers',hook:'What an MBA actually prepares you for — and why the MBA market you imagine no longer exists.',tag:'core'},
+      {num:'02',title:'Subjects, Chapters & Skills',hook:'Finance, Marketing, Operations, Analytics, Leadership — what each subject demands and builds.',tag:'core'},
+      {num:'03',title:'Am I the Right Candidate?',hook:'Who actually succeeds in MBA — academics, experience, and the honest self-check.',tag:'core'},
+      {num:'04',title:'Where to Study',hook:'Offline vs Online vs Flexible MBA — real costs, real trade-offs, and what fits your situation.',tag:'core'},
+      {num:'05',title:'Time Commitment',hook:'The real weekly hours — and how working professionals balance MBA with their job.',tag:'core'},
+      {num:'06',title:'In-Depth Skills & Real Work',hook:'Communication, strategic thinking, leadership — how these translate into promotions and salary.',tag:'career'},
+      {num:'07',title:'Resume, Profile & Network',hook:'Why the corporate world isn\'t fully merit-based — and how to position yourself to be noticed.',tag:'career'},
+      {num:'08',title:'Who Hires You & How Interviews Work',hook:'Marketing, Analytics, Operations, HR, Consulting roles — and how interviews actually evaluate you.',tag:'career'},
+      {num:'09',title:'Life After the Job',hook:'The real stress, promotions, and corporate growth reality after your MBA placement.',tag:'career'},
+      {num:'10',title:'Before You Enrol',hook:'Self-audit, loans, ROI, and how to avoid the most expensive MBA mistakes.',tag:'career'}
+    ],
+    trust:'This course was built from real conversations with MBA graduates working across consulting, product, analytics, and strategy roles in India — not generic theory. We focus on what actually happens after you join, not just what colleges advertise.',
+    faqs:[
+      {q:'Is this for a specific MBA specialization?',a:'No — it covers Product, Strategy, Consulting, and Analytics so you can decide which one actually fits you.'},
+      {q:'I\'m confused between online and offline MBA. Will this help?',a:'Yes — Module 4 breaks down both formats honestly, including real costs and trade-offs for each.'},
+      {q:'I already work full-time. Is MBA even possible for me?',a:'Module 5 covers exactly this — realistic weekly time commitment for working professionals.'},
+      {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) for a personalized recommendation on format, institute, and ROI.'}
+    ],
+    cta:'10 modules. 50 minutes. The honest MBA guide nobody else is giving you.',
+    ctabtn:'Get MBA Clarity Now — ₹149'
+  },
+  fs: {
+    badge1:'Technology', badge2:'Premium Program',
+    title:'Full-Stack Engineering — Senior & Global Roles Clarity',
+    desc:'Before you invest months learning the wrong stack, understand exactly what senior engineers and global remote companies are actually looking for.',
+    enroll:'Get Engineering Clarity Now',
+    micro:'10 Modules · 50 Minutes · Validated by Senior Engineers',
+    learn:[
+      'What "senior" full-stack engineering actually means beyond writing code',
+      'The 5 pillars — Frontend, Backend, Database, Cloud, System Design',
+      'A 5-question self-test to know if you\'re ready for senior-level roles',
+      'Degrees vs Bootcamps vs Online Platforms — by actual outcomes, not marketing',
+      'Realistic weekly time commitment whether you\'re working or studying full-time',
+      'What big tech, startups and remote-first companies actually test for'
+    ],
+    forYes:[
+      'Developers with 2+ years experience aiming for senior or global remote roles',
+      'Self-taught or bootcamp-trained developers unsure if skills are senior-ready',
+      'Anyone choosing between a degree, bootcamp, or self-learning path'
+    ],
+    forNo:'Not a coding tutorial — this is a career clarity course, not a programming course.',
+    modules:[
+      {num:'01',title:'Introduction & 10-Year Overview',hook:'What senior full-stack engineering really means — and the real 10-year career map.',tag:'core'},
+      {num:'02',title:'Subjects, Chapters & Skills',hook:'The 5 pillars — Frontend, Backend, Database, Cloud, System Design — explained clearly.',tag:'core'},
+      {num:'03',title:'Am I the Right Candidate?',hook:'Experience benchmarks and a 5-question self-test to check senior-readiness honestly.',tag:'core'},
+      {num:'04',title:'Where to Study',hook:'Degrees vs Bootcamps vs Online Platforms — evaluated by real outcomes, not marketing.',tag:'core'},
+      {num:'05',title:'Time Commitment',hook:'12–18 hrs / week if working, 35–45 hrs / week if studying full-time — the honest breakdown.',tag:'core'},
+      {num:'06',title:'In-Depth Skills & Real Work',hook:'System design, production engineering, security, leadership — how each builds your career.',tag:'career'},
+      {num:'07',title:'Resume, GitHub & LinkedIn',hook:'The exact formula and proof-of-work setup that gets senior engineers noticed.',tag:'career'},
+      {num:'08',title:'Who Hires You & How Interviews Work',hook:'Big tech, startups, remote-first companies — and what each tests for, round-by-round.',tag:'career'},
+      {num:'09',title:'Life After the Offer',hook:'On-call rotations, production incidents, and the real first 90 days at senior level.',tag:'career'},
+      {num:'10',title:'Before You Invest',hook:'Self-audit your current skill level and build your own personalized roadmap.',tag:'career'}
+    ],
+    trust:'Built from real conversations with senior engineers working at global product companies — covering what actually gets you hired and promoted, not just what bootcamp ads promise.',
+    faqs:[
+      {q:'Will this teach me to code?',a:'No — this is a career clarity course. It tells you what to learn and why, not how to write the code itself.'},
+      {q:'I\'m self-taught with no degree. Is this still relevant?',a:'Yes — Module 4 specifically compares degrees, bootcamps, and self-learning paths by real outcomes.'},
+      {q:'Does this help with remote / global job applications?',a:'Yes — Module 8 covers exactly what remote-first global companies test for differently from local companies.'},
+      {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) for a personalized skill-gap and career roadmap.'}
+    ],
+    cta:'10 modules. 50 minutes. Complete clarity — validated by real senior engineers.',
+    ctabtn:'Get Engineering Clarity Now — ₹149'
+  }
+};
+
+let currentTag = 'all';
+let currentCourse = 'ai';
+
+function switchCourse(key) {
+  currentCourse = key;
+  currentTag = 'all';
+  document.querySelectorAll('.cs-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderCourse(courses[key]);
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-all').classList.add('active');
+}
+
+function renderCourse(c) {
+  document.getElementById('badge1').textContent = c.badge1;
+  document.getElementById('badge2').textContent = c.badge2;
+  document.getElementById('hero-title').textContent = c.title;
+  document.getElementById('hero-desc').textContent = c.desc;
+  document.getElementById('enroll-btn').textContent = c.enroll;
+  document.getElementById('trust-text').textContent = c.trust;
+  document.getElementById('cta-sub').textContent = c.cta;
+  document.getElementById('cta-btn').textContent = c.ctabtn;
+
+  const lg = document.getElementById('learn-grid');
+  lg.innerHTML = c.learn.map(l => `<div class="learn-item"><i class="ti ti-check" aria-hidden="true"></i>${l}</div>`).join('');
+
+  const fg = document.getElementById('for-grid');
+  fg.innerHTML = `<div class="for-section">${c.forYes.map(y=>`<div class="for-card for-yes"><span class="for-icon" style="color:#1D9E75">✓</span>${y}</div>`).join('')}</div><div class="for-card for-no" style="margin-top:.4rem"><span class="for-icon" style="color:#D85A30">✗</span>${c.forNo}</div>`;
+
+  renderModules(c.modules, 'all');
+
+  const fl = document.getElementById('faq-list');
+  fl.innerHTML = c.faqs.map((f,i)=>`<div class="faq-item"><div class="faq-q" id="fq${i}" onclick="toggleFaq(${i})"><span>${f.q}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></div><div class="faq-a" id="fa${i}">${f.a}</div></div>`).join('');
+}
+
+function renderModules(mods, tag) {
+  const list = document.getElementById('modules-list');
+  const filtered = tag === 'all' ? mods : mods.filter(m => m.tag === tag);
+  list.innerHTML = filtered.map((m,i)=>`
+    <div class="module">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-num">${m.num}</div>
+        <div class="module-title">${m.title}</div>
+        <div class="module-meta"><i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      </div>
+      <div class="module-body">${m.hook}</div>
+    </div>`).join('');
+}
+
+function filterModules(tag) {
+  currentTag = tag;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+tag).classList.add('active');
+  renderModules(courses[currentCourse].modules, tag);
+}
+
+function toggleModule(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('i');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+function toggleFaq(i) {
+  const q = document.getElementById('fq'+i);
+  const a = document.getElementById('fa'+i);
+  const isOpen = a.classList.contains('open');
+  a.classList.toggle('open', !isOpen);
+  q.classList.toggle('open', !isOpen);
+}
+
+renderCourse(courses.ai);
+</script>
