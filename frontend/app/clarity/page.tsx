@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   Check, 
   X, 
@@ -19,12 +20,114 @@ import {
   Video,
   ExternalLink,
   Lock,
-  Loader2
+  Loader2,
+  Play
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import adminService from "@/services/admin.service";
 import paymentService from "@/services/payment.service";
 import { studentService } from "@/services/student.service";
+import { CoFounderVideoBubble } from "@/components/marketing/CoFounderVideoBubble";
+
+// Video Embed Helper Functions
+function resolveGDriveImageUrl(url: string): string {
+  if (!url) return "";
+  const match = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
+  if (match) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+  return url;
+}
+
+type VideoEmbed = {
+  type: "iframe" | "video";
+  src: string;
+  platform: "youtube" | "gdrive" | "instagram" | "bunny" | "direct";
+};
+
+function getVideoEmbed(url: string): VideoEmbed {
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) {
+    return { type: "iframe", src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`, platform: "gdrive" };
+  }
+  const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+  if (ytMatch) {
+    return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}`, platform: "youtube" };
+  }
+  const instaMatch = url.match(/instagram\.com\/(?:reel|p)\/([^/?#]+)/);
+  if (instaMatch) {
+    return { type: "iframe", src: `https://www.instagram.com/reel/${instaMatch[1]}/embed/`, platform: "instagram" };
+  }
+  if (url.includes("mediadelivery.net")) {
+    return { type: "iframe", src: url, platform: "bunny" };
+  }
+  if (
+    url.startsWith("/courses/") ||
+    url.includes("b-cdn.net") ||
+    url.includes("bunnycdn.com")
+  ) {
+    return { type: "video", src: url, platform: "bunny" };
+  }
+  return { type: "video", src: url, platform: "direct" };
+}
+
+function buildAutoplaySrc(embed: VideoEmbed): string {
+  const { src, platform } = embed;
+  const sep = src.includes("?") ? "&" : "?";
+  if (platform === "youtube") {
+    let result = src;
+    if (!result.includes("autoplay")) result += `${sep}autoplay=1`;
+    if (!result.includes("mute")) result += "&mute=1";
+    return result;
+  }
+  if (platform === "gdrive") {
+    if (src.includes("autoplay")) return src;
+    return `${src}${sep}autoplay=true`;
+  }
+  if (platform === "bunny") {
+    let result = src;
+    if (!result.includes("autoplay")) result += `${sep}autoplay=true`;
+    return result;
+  }
+  return src;
+}
+
+function CourseVideoPlayer({
+  url,
+  thumbnail,
+  title,
+  autoplay = false,
+}: {
+  url: string;
+  thumbnail?: string;
+  title: string;
+  autoplay?: boolean;
+}) {
+  const embed = getVideoEmbed(url);
+  if (embed.type === "iframe") {
+    const iframeSrc = autoplay ? buildAutoplaySrc(embed) : embed.src;
+    return (
+      <iframe
+        src={iframeSrc}
+        title={title}
+        className="w-full h-full rounded-2xl"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <video
+      src={embed.src}
+      controls
+      autoPlay={autoplay}
+      muted={autoplay}
+      playsInline={autoplay}
+      className="w-full h-full rounded-2xl bg-black"
+      poster={thumbnail ? resolveGDriveImageUrl(thumbnail) : undefined}
+      preload="metadata"
+    />
+  );
+}
+
 
 // Static Course Data from updation.txt
 const COURSE_TEMPLATES: Record<string, any> = {
@@ -171,6 +274,7 @@ function ClarityLandingContent() {
   const [courseList, setCourseList] = useState<any[]>([]);
   const [currentCourseId, setCurrentCourseId] = useState<string>("");
   const [currentPrice, setCurrentPrice] = useState<number>(149);
+  const [matchedCourse, setMatchedCourse] = useState<any>(null);
   const [isEnrolled, setIsEnrolled] = useState<boolean>(false);
   const [isEnrolling, setIsEnrolling] = useState<boolean>(false);
   const [moduleFilter, setModuleFilter] = useState<"all" | "core" | "career">("all");
@@ -222,10 +326,12 @@ function ClarityLandingContent() {
     if (match) {
       setCurrentCourseId(match.id);
       setCurrentPrice(match.price || 149);
+      setMatchedCourse(match);
     } else {
       // Fallback fallback id
       setCurrentCourseId("");
       setCurrentPrice(149);
+      setMatchedCourse(null);
     }
   }, [activeCourseKey, courseList]);
 
@@ -435,6 +541,23 @@ function ClarityLandingContent() {
             <span className="flex items-center gap-1">📅 Updated June 2026</span>
           </div>
         </section>
+
+        {/* Preview Video of the Course */}
+        {matchedCourse?.videoUrl ? (
+          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-black aspect-video mb-6 shadow-sm">
+            <CourseVideoPlayer url={matchedCourse.videoUrl} thumbnail={matchedCourse.thumbnail} title={courseTemplate.title} />
+          </div>
+        ) : matchedCourse?.thumbnail ? (
+          <div className="rounded-2xl overflow-hidden border border-slate-200 relative aspect-video mb-6 bg-slate-900 flex items-center justify-center">
+            <Image src={matchedCourse.thumbnail} alt={courseTemplate.title} fill className="object-cover opacity-80" />
+            <div className="absolute inset-0 bg-black/30" />
+            <div className="relative z-10 flex flex-col items-center gap-2">
+              <div className="h-16 w-16 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center border border-white/35 shadow-2xl">
+                <Play className="h-8 w-8 text-white fill-white ml-0.5" />
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {/* Price & CTA Conversion Hook */}
         <section className="bg-white border border-slate-200 rounded-2xl p-5 mb-8 shadow-sm">
@@ -660,6 +783,7 @@ function ClarityLandingContent() {
         </section>
 
       </main>
+      <CoFounderVideoBubble />
     </div>
   );
 }
