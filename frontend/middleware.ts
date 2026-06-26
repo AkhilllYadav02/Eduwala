@@ -69,6 +69,7 @@ export default withAuth(
 
         const isPublicRoute =
           nextUrl.pathname === "/" ||
+          nextUrl.pathname.startsWith("/clarity") ||
           nextUrl.pathname.startsWith("/courses") ||
           nextUrl.pathname.startsWith("/institutions") ||
           nextUrl.pathname.startsWith("/mock-test") ||
