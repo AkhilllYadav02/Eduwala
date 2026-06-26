@@ -74,8 +74,14 @@ export class CourseController {
 
   @Public()
   @Get()
-  findAll(@Query('publishedOnly') publishedOnly: string) {
-    return this.courseService.findAll(publishedOnly === 'true');
+  findAll(
+    @Query('publishedOnly') publishedOnly: string,
+    @Query('isFeatured') isFeatured: string,
+  ) {
+    return this.courseService.findAll(
+      publishedOnly === 'true',
+      isFeatured === 'true',
+    );
   }
 
   @Public()
