@@ -40,6 +40,7 @@ import {
     ResponsiveContainer, 
     Cell
 } from "recharts";
+import { trackEvent } from "@/lib/clarity";
 
 type TabType = "topic" | "difficulty" | "time" | "review";
 
@@ -64,6 +65,7 @@ export default function DetailedReportPage() {
         try {
             const response = await api.get(`/mock-test/result/${params.id}`);
             setResult(response.data);
+            trackEvent("mock_test_report_viewed");
         } catch (error) {
             console.error("Failed to fetch result:", error);
             toast.error("Failed to load detailed report.");
@@ -74,6 +76,7 @@ export default function DetailedReportPage() {
     }, [params, router]);
 
     const handleDownloadPDF = async () => {
+        trackEvent("mock_test_report_download_pdf");
         setIsPdfMode(true);
         
         // Wait for React to mount all tabs and apply explicit dimensions

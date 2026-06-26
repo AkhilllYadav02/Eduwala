@@ -74,7 +74,20 @@ export class UploadController {
   @UseInterceptors(FileInterceptor('image'))
   async uploadImage(@UploadedFile() file: Express.Multer.File) {
     if (!file) throw new BadRequestException('No file uploaded');
-    return this.uploadBufferToCloudinary(file, 'image');
+    
+    const filePath = await this.bunnyService.uploadFile(
+      file.buffer,
+      file.originalname,
+      file.mimetype,
+      'images',
+    );
+
+    return {
+      url: `https://${this.bunnyService.getHostname()}${filePath}`,
+      filename: filePath,
+      mimetype: file.mimetype,
+      size: file.size,
+    };
   }
 
   @Post('video')

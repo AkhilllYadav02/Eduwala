@@ -1,16 +1,21 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
+import { trackEvent } from "@/lib/clarity";
 
 function PaymentSuccessContent() {
     const searchParams = useSearchParams();
     const courseName = searchParams?.get("courseName") || "your course";
     const courseId = searchParams?.get("courseId");
+
+    useEffect(() => {
+        trackEvent("payment_success");
+    }, []);
 
     return (
         <div className="min-h-screen bg-muted flex items-center justify-center p-4 relative overflow-hidden">

@@ -47,13 +47,18 @@ export class BunnyService {
     return `https://${this.cdnHostname}${filePath}?token=${token}&expires=${expires}`;
   }
 
+  getHostname(): string {
+    return this.cdnHostname;
+  }
+
   async uploadFile(
     fileBuffer: Buffer,
     originalName: string,
     mimeType: string,
+    folder: string = 'courses',
   ): Promise<string> {
     const safe = originalName.replace(/[^a-zA-Z0-9._-]/g, '-').toLowerCase();
-    const filePath = `/courses/${Date.now()}-${safe}`;
+    const filePath = `/${folder}/${Date.now()}-${safe}`;
 
     await axios.put(
       `https://${this.storageHostname}/${this.storageZone}${filePath}`,

@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { trackEvent } from "@/lib/clarity";
 
 interface Question {
     id: string | number;
@@ -76,6 +77,7 @@ function MockTestContent() {
             setTestId(data.testId);
             setTimeLeft(Number(duration) * 60);
             setIsLoading(false);
+            trackEvent("mock_test_started");
         } catch (error: any) {
             console.error("Failed to fetch questions:", error);
             toast.error(error.message || "Failed to load test. Please try again.");
@@ -174,6 +176,7 @@ function MockTestContent() {
             });
 
             toast.success("Test submitted successfully!");
+            trackEvent("mock_test_submitted");
             
             // Redirect to the TestResult ID, NOT the MockTest ID
             if (response.data && response.data.id) {
