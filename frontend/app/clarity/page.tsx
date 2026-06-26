@@ -6,16 +6,16 @@ import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  Check, 
-  X, 
-  ChevronDown, 
-  Users, 
-  ShieldCheck, 
-  HelpCircle, 
-  ListTodo, 
-  BookOpen, 
-  Clock, 
+import {
+  Check,
+  X,
+  ChevronDown,
+  Users,
+  ShieldCheck,
+  HelpCircle,
+  ListTodo,
+  BookOpen,
+  Clock,
   Award,
   Video,
   ExternalLink,
@@ -133,7 +133,7 @@ function CourseVideoPlayer({
 const COURSE_TEMPLATES: Record<string, any> = {
   ai: {
     key: 'ai',
-    badge1: 'General', 
+    badge1: 'General',
     badge2: 'Premium Program',
     title: 'MS in AI / ML / Data Science — Career Clarity in 50 Minutes',
     desc: 'Before you spend 2 years and lakhs of rupees on this degree, get honest answers from people who actually work in AI — not just educators.',
@@ -177,7 +177,7 @@ const COURSE_TEMPLATES: Record<string, any> = {
   },
   mba: {
     key: 'mba',
-    badge1: 'Business & Management', 
+    badge1: 'Business & Management',
     badge2: 'Premium Program',
     title: 'MBA Career Clarity — Product, Strategy, Consulting & Analytics',
     desc: 'Before you spend 2 years and lakhs of rupees — understand exactly what an MBA will demand from you, and whether it\'s the strategic move or the emotional one.',
@@ -221,7 +221,7 @@ const COURSE_TEMPLATES: Record<string, any> = {
   },
   fs: {
     key: 'fs',
-    badge1: 'Technology', 
+    badge1: 'Technology',
     badge2: 'Premium Program',
     title: 'Full-Stack Engineering — Senior & Global Roles Clarity',
     desc: 'Before you invest months learning the wrong stack, understand exactly what senior engineers and global remote companies are actually looking for.',
@@ -258,7 +258,7 @@ const COURSE_TEMPLATES: Record<string, any> = {
       { q: 'Will this teach me to code?', a: 'No — this is a career clarity course. It tells you what to learn and why, not how to write the code itself.' },
       { q: 'I\'m self-taught with no degree. Is this still relevant?', a: 'Yes — Module 4 specifically compares degrees, bootcamps, and self-learning paths by real outcomes.' },
       { q: 'Does this help with remote / global job applications?', a: 'Yes — Module 8 covers exactly what remote-first global companies test for differently from local companies.' },
-      { q: 'What happens after I finish?', a: 'You can book a 30-minute paid counselling session (₹1,000) for a personalized skill-gap and career roadmap.'}
+      { q: 'What happens after I finish?', a: 'You can book a 30-minute paid counselling session (₹1,000) for a personalized skill-gap and career roadmap.' }
     ],
     cta: '10 modules. 50 minutes. Complete clarity — validated by real senior engineers.',
     ctabtn: 'Get Engineering Clarity Now — ₹149'
@@ -345,7 +345,7 @@ function ClarityLandingContent() {
       .then((enrollments) => {
         setIsEnrolled(enrollments.some((e) => e.courseId === currentCourseId));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [status, session, currentCourseId]);
 
   // Razorpay helper script loader
@@ -455,20 +455,18 @@ function ClarityLandingContent() {
     }
   };
 
-  const filteredModules = moduleFilter === "all" 
-    ? courseTemplate.modules 
+  const filteredModules = moduleFilter === "all"
+    ? courseTemplate.modules
     : courseTemplate.modules.filter((m: any) => m.tag === moduleFilter);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] font-sans antialiased selection:bg-[#4635B1] selection:text-white pb-20">
-      
+
       {/* Universal Standalone Ad Header */}
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-screen-md mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="EduWala Logo" width={28} height={28} className="rounded-md object-contain" />
-            <span className="font-bold text-xl tracking-tight text-[#4635B1] font-heading">EduWala</span>
-            <span className="text-[10px] bg-slate-100 text-slate-500 font-medium px-2 py-0.5 rounded-full border border-slate-200">Clarity Hub</span>
+            <Image src="/logo.png" alt="EduWala Logo" width={150} height={150} className="rounded-md object-contain" />
           </div>
           <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
@@ -484,33 +482,30 @@ function ClarityLandingContent() {
         <div className="bg-white rounded-2xl border border-slate-100 p-4 mb-6 shadow-sm">
           <p className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Choose your program path:</p>
           <div className="grid grid-cols-3 gap-2">
-            <button 
+            <button
               onClick={() => { setActiveCourseKey("ai"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${
-                activeCourseKey === "ai" 
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100" 
+              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "ai"
+                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
                   : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-              }`}
+                }`}
             >
               MS in AI / ML
             </button>
-            <button 
+            <button
               onClick={() => { setActiveCourseKey("mba"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${
-                activeCourseKey === "mba" 
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100" 
+              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "mba"
+                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
                   : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-              }`}
+                }`}
             >
               MBA Clarity
             </button>
-            <button 
+            <button
               onClick={() => { setActiveCourseKey("fs"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${
-                activeCourseKey === "fs" 
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100" 
+              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "fs"
+                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
                   : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-              }`}
+                }`}
             >
               Full Stack
             </button>
@@ -567,7 +562,7 @@ function ClarityLandingContent() {
             <span className="text-xs text-slate-400 font-semibold border-l border-slate-200 pl-2">one-time payment · lifetime access</span>
           </div>
 
-          <Button 
+          <Button
             onClick={handleEnroll}
             disabled={isEnrolling}
             className="w-full py-6 text-sm md:text-base font-bold bg-[#4635B1] hover:bg-[#372a8e] text-white rounded-xl shadow-lg shadow-indigo-100 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
@@ -660,31 +655,28 @@ function ClarityLandingContent() {
           <div className="flex p-1 bg-slate-100 rounded-xl border border-slate-200/50 mb-4">
             <button
               onClick={() => setModuleFilter("all")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${
-                moduleFilter === "all" 
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40" 
+              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "all"
+                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
                   : "text-slate-500 hover:text-slate-700"
-              }`}
+                }`}
             >
               All modules
             </button>
             <button
               onClick={() => setModuleFilter("core")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${
-                moduleFilter === "core" 
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40" 
+              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "core"
+                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
                   : "text-slate-500 hover:text-slate-700"
-              }`}
+                }`}
             >
               Core concepts
             </button>
             <button
               onClick={() => setModuleFilter("career")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${
-                moduleFilter === "career" 
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40" 
+              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "career"
+                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
                   : "text-slate-500 hover:text-slate-700"
-              }`}
+                }`}
             >
               Career & money
             </button>
