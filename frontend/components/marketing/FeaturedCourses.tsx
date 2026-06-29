@@ -17,7 +17,7 @@ export function FeaturedCourses({
 }: {
   initialCourses?: ICourse[];
 }) {
-  const [courses, setCourses] = useState<ICourse[]>(initialCourses || []);
+  const [courses, setCourses] = useState<ICourse[]>(initialCourses?.filter(c => c.title !== 'General Inquiry / Institutional Programs') || []);
   const [loading, setLoading] = useState(!initialCourses);
   const [activeTab, setActiveTab] = useState('All Courses');
   const [categoryNames, setCategoryNames] = useState<string[]>([]);
@@ -39,7 +39,7 @@ export function FeaturedCourses({
         const data = await publicService.getFeaturedCourses();
         if (Array.isArray(data)) {
           const filtered = data.filter(
-            (course) => course.published && (course.isApproved ?? true),
+            (course) => course.published && (course.isApproved ?? true) && course.title !== 'General Inquiry / Institutional Programs',
           );
           setCourses(filtered);
         }

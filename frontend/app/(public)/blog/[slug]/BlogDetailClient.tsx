@@ -26,7 +26,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
         const data = await publicService.getAllCourses();
         const curated = Array.isArray(data)
           ? data
-              .filter((course: any) => course.published && (course.isApproved ?? true))
+              .filter((course: any) => course.published && (course.isApproved ?? true) && course.title !== 'General Inquiry / Institutional Programs')
               .slice(0, 6)
               .map((course: any) => ({
                 ...course,

@@ -10,7 +10,7 @@ import publicService from "@/services/public.service";
 import { ICourse } from "@/types/course";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";import Image from "next/image";
+import { useSearchParams } from "next/navigation"; import Image from "next/image";
 import { resolveImageUrl } from "@/utils/image";
 const statHighlights = [
     { label: "Expert Instructors", value: "40+ mentors", icon: Users },
@@ -32,7 +32,7 @@ function CoursesContent() {
                     setCategories(["All", ...data.map((c: any) => c.name)]);
                 }
             })
-            .catch(() => {});
+            .catch(() => { });
     }, []);
 
     // After courses load, trim the category list to only those with courses
@@ -47,7 +47,7 @@ function CoursesContent() {
             try {
                 const data = await publicService.getAllCourses();
                 // Transform data to populate UI-only fields
-                const transformed = data.map((c: any) => ({
+                const transformed = data.filter((c: any) => c.title !== 'General Inquiry / Institutional Programs').map((c: any) => ({
                     ...c,
                     rating: c.rating || 4.5, // Mock default
                     duration: c.duration || "12h 30m", // Mock or derive
@@ -188,13 +188,13 @@ function CoursesContent() {
                                         <button
                                             key={cat}
                                             onClick={() => setActiveCategory(cat)}
-                                    className={cn(
-                                        "w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 flex items-center justify-between group",
-                                        activeCategory === cat
-                                            ? "bg-[var(--color-ed-blue-primary)]/10 text-[var(--color-ed-blue-primary)] shadow-[0_6px_20px_rgba(70,53,177,0.2)] ring-1 ring-[var(--color-ed-blue-primary)]/30"
-                                            : "text-muted-foreground hover:bg-white hover:text-primary hover:translate-x-1"
-                                    )}
-                                >
+                                            className={cn(
+                                                "w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 flex items-center justify-between group",
+                                                activeCategory === cat
+                                                    ? "bg-[var(--color-ed-blue-primary)]/10 text-[var(--color-ed-blue-primary)] shadow-[0_6px_20px_rgba(70,53,177,0.2)] ring-1 ring-[var(--color-ed-blue-primary)]/30"
+                                                    : "text-muted-foreground hover:bg-white hover:text-primary hover:translate-x-1"
+                                            )}
+                                        >
                                             {cat}
                                             {activeCategory === cat && (
                                                 <motion.div layoutId="activeCheck">
@@ -299,7 +299,7 @@ function CoursesContent() {
                                                     Book My Session Now
                                                 </Button>
                                             </Link>
-                                            
+
                                             <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">
                                                 Limited Slots Available for this Week
                                             </p>
@@ -307,86 +307,86 @@ function CoursesContent() {
                                     </div>
                                 ) : (
                                     filteredCourses.map((course, index) => (
-                                <motion.div key={course.id} variants={fadeInUp}>
-                                    <Card className="flex flex-col h-full overflow-hidden rounded-[28px] border border-[rgba(70,53,177,0.12)] bg-white/90 shadow-[0_20px_60px_rgba(70,53,177,0.15)] transition-all duration-500 hover:-translate-y-1.5">
-                                        <div className="m-4 rounded-[26px] relative overflow-hidden aspect-[16/10] bg-[var(--color-ed-blue-primary)] group">
-                                            {course.thumbnail ? (
-                                                <Image
-                                                    src={resolveImageUrl(course.thumbnail, '/placeholder-course.png')}
-                                                    alt={course.title}
-                                                    fill
-                                                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                />
-                                            ) : (
-                                                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-green-growth)] flex items-center justify-center opacity-90">
-                                                    <BookOpen className="h-14 w-14 text-white/40 group-hover:text-white/60 group-hover:rotate-12 transition-all duration-700" />
+                                        <motion.div key={course.id} variants={fadeInUp}>
+                                            <Card className="flex flex-col h-full overflow-hidden rounded-[28px] border border-[rgba(70,53,177,0.12)] bg-white/90 shadow-[0_20px_60px_rgba(70,53,177,0.15)] transition-all duration-500 hover:-translate-y-1.5">
+                                                <div className="m-4 rounded-[26px] relative overflow-hidden aspect-[16/10] bg-[var(--color-ed-blue-primary)] group">
+                                                    {course.thumbnail ? (
+                                                        <Image
+                                                            src={resolveImageUrl(course.thumbnail, '/placeholder-course.png')}
+                                                            alt={course.title}
+                                                            fill
+                                                            className="object-cover group-hover:scale-110 transition-transform duration-700"
+                                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                        />
+                                                    ) : (
+                                                        <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-ed-blue-primary)] via-[rgba(70,53,177,0.9)] to-[var(--color-ed-green-growth)] flex items-center justify-center opacity-90">
+                                                            <BookOpen className="h-14 w-14 text-white/40 group-hover:text-white/60 group-hover:rotate-12 transition-all duration-700" />
+                                                        </div>
+                                                    )}
+                                                    {index <= 1 && activeCategory === "All" && !searchQuery && (
+                                                        <div className="absolute top-4 left-4 z-10">
+                                                            <span className="bg-[var(--color-ed-green-growth)]/95 px-4 py-1.5 rounded-xl text-[9px] font-black text-white uppercase tracking-wider shadow-xl flex items-center gap-1.5">
+                                                                <Sparkles className="h-3 w-3" />
+                                                                Recommended
+                                                            </span>
+                                                        </div>
+                                                    )}
+                                                    <div className="absolute top-4 right-4 z-10">
+                                                        <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-primary flex items-center gap-1.5 shadow-md">
+                                                            <Star className="h-3 w-3 fill-[var(--color-ed-green-growth)]" />
+                                                            {course.rating}
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            )}
-                                            {index <= 1 && activeCategory === "All" && !searchQuery && (
-                                                <div className="absolute top-4 left-4 z-10">
-                                                    <span className="bg-[var(--color-ed-green-growth)]/95 px-4 py-1.5 rounded-xl text-[9px] font-black text-white uppercase tracking-wider shadow-xl flex items-center gap-1.5">
-                                                        <Sparkles className="h-3 w-3" />
-                                                        Recommended
-                                                    </span>
-                                                </div>
-                                            )}
-                                            <div className="absolute top-4 right-4 z-10">
-                                                <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-primary flex items-center gap-1.5 shadow-md">
-                                                    <Star className="h-3 w-3 fill-[var(--color-ed-green-growth)]" />
-                                                    {course.rating}
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        <CardHeader className="px-6 pb-3 pt-0">
-                                            <div className="flex items-center gap-2 mb-2">
-                                                <div className="h-6 w-6 rounded-2xl bg-[var(--color-ed-green-light)] flex items-center justify-center text-[var(--color-ed-green-growth)]">
-                                                    <Users className="h-3 w-3" />
-                                                </div>
-                                                <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                                                    {course.level}
-                                                </span>
-                                            </div>
-                                            <Link href={`/courses/${course.id}`}>
-                                                <h3 className="text-xl font-bold text-primary tracking-tight leading-tight group-hover:text-accent transition-colors cursor-pointer min-h-[3rem] line-clamp-2">
-                                                    {course.title}
-                                                </h3>
-                                            </Link>
-                                            <p className="text-[12px] text-muted-foreground font-medium mt-2">By {course.instructor}</p>
-                                        </CardHeader>
+                                                <CardHeader className="px-6 pb-3 pt-0">
+                                                    <div className="flex items-center gap-2 mb-2">
+                                                        <div className="h-6 w-6 rounded-2xl bg-[var(--color-ed-green-light)] flex items-center justify-center text-[var(--color-ed-green-growth)]">
+                                                            <Users className="h-3 w-3" />
+                                                        </div>
+                                                        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">
+                                                            {course.level}
+                                                        </span>
+                                                    </div>
+                                                    <Link href={`/courses/${course.id}`}>
+                                                        <h3 className="text-xl font-bold text-primary tracking-tight leading-tight group-hover:text-accent transition-colors cursor-pointer min-h-[3rem] line-clamp-2">
+                                                            {course.title}
+                                                        </h3>
+                                                    </Link>
+                                                    <p className="text-[12px] text-muted-foreground font-medium mt-2">By {course.instructor}</p>
+                                                </CardHeader>
 
-                                        <CardContent className="px-6 py-0">
-                                            <div className="flex items-center gap-6 text-[12px] text-muted-foreground border-t border-[rgba(15,23,42,0.08)] pt-4 mt-3">
-                                                <div className="flex items-center gap-2">
-                                                    <Clock className="h-4 w-4 text-[var(--color-ed-green-growth)]" />
-                                                    <span className="font-semibold text-primary">{course.duration}</span>
-                                                </div>
-                                                <div className="flex items-center gap-2">
-                                                    <BookOpen className="h-4 w-4 text-[var(--color-ed-blue-primary)]" />
-                                                    <span className="font-semibold text-primary">{course.lessons} Lessons</span>
-                                                </div>
-                                            </div>
-                                        </CardContent>
+                                                <CardContent className="px-6 py-0">
+                                                    <div className="flex items-center gap-6 text-[12px] text-muted-foreground border-t border-[rgba(15,23,42,0.08)] pt-4 mt-3">
+                                                        <div className="flex items-center gap-2">
+                                                            <Clock className="h-4 w-4 text-[var(--color-ed-green-growth)]" />
+                                                            <span className="font-semibold text-primary">{course.duration}</span>
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <BookOpen className="h-4 w-4 text-[var(--color-ed-blue-primary)]" />
+                                                            <span className="font-semibold text-primary">{course.lessons} Lessons</span>
+                                                        </div>
+                                                    </div>
+                                                </CardContent>
 
-                                        <CardFooter className="px-6 pb-6 pt-4 flex items-center justify-between mt-auto bg-[rgba(255,255,255,0.85)] border-t border-[rgba(70,53,177,0.1)]">
-                                            <div>
-                                                <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-1">
-                                                    Investment
-                                                </p>
-                                                <div className="font-black text-2xl text-primary">{course.price}</div>
-                                            </div>
-                                            <Link href={`/courses/${course.id}`}>
-                                                <Button
-                                                    size="sm"
-                                                    className="rounded-2xl px-6 h-12 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white font-bold text-xs shadow-[0_20px_50px_rgba(0,208,132,0.35)] transition-all hover:scale-105 active:scale-95"
-                                                >
-                                                    Enroll Now
-                                                </Button>
-                                            </Link>
-                                        </CardFooter>
-                                    </Card>
-                                </motion.div>
+                                                <CardFooter className="px-6 pb-6 pt-4 flex items-center justify-between mt-auto bg-[rgba(255,255,255,0.85)] border-t border-[rgba(70,53,177,0.1)]">
+                                                    <div>
+                                                        <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-1">
+                                                            Investment
+                                                        </p>
+                                                        <div className="font-black text-2xl text-primary">{course.price}</div>
+                                                    </div>
+                                                    <Link href={`/courses/${course.id}`}>
+                                                        <Button
+                                                            size="sm"
+                                                            className="rounded-2xl px-6 h-12 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white font-bold text-xs shadow-[0_20px_50px_rgba(0,208,132,0.35)] transition-all hover:scale-105 active:scale-95"
+                                                        >
+                                                            Enroll Now
+                                                        </Button>
+                                                    </Link>
+                                                </CardFooter>
+                                            </Card>
+                                        </motion.div>
                                     ))
                                 )}
                             </motion.div>

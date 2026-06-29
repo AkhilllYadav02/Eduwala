@@ -47,7 +47,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
 
     useEffect(() => {
         if (initialPrograms && Array.isArray(initialPrograms)) {
-             const approvedPrograms = initialPrograms.filter((course) => course.published && course.isApproved);
+             const approvedPrograms = initialPrograms.filter((course) => course.published && course.isApproved && course.title !== 'General Inquiry / Institutional Programs');
              const groupedMap = new Map();
              approvedPrograms.forEach(course => {
                  const inst = course.institution;
@@ -74,7 +74,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
             try {
                 const data = await publicService.getInstitutionalPrograms();
                 if (Array.isArray(data)) {
-                    const approvedPrograms = data.filter((course) => course.published && course.isApproved);
+                    const approvedPrograms = data.filter((course) => course.published && course.isApproved && course.title !== 'General Inquiry / Institutional Programs');
                     // Group by institution
                     const groupedMap = new Map();
                     approvedPrograms.forEach(course => {

@@ -123,7 +123,8 @@ export default function InstitutionDetailPage() {
     if (institution.description) {
         visibleSections.push({ id: "about", label: "About" });
     }
-    if (institution.courses && institution.courses.length > 0) {
+    const displayCourses = institution.courses?.filter((c: any) => c.title !== 'General Inquiry / Institutional Programs' && c.name !== 'General Inquiry / Institutional Programs') || [];
+    if (displayCourses.length > 0) {
         visibleSections.push({ id: "courses", label: "Courses Offered" });
     }
     visibleSections.push({ id: "rankings", label: "Rankings & Accreditations" });
@@ -298,7 +299,7 @@ export default function InstitutionDetailPage() {
                             </section>
                         )}
 
-                        <Courses courses={institution.courses} />
+                        <Courses courses={displayCourses} />
                         <Rankings rankings={institution.rankings} accreditation={institution.accreditation} id="rankings" />
                         <Fees fees={institution.fees} id="fees" />
                         <Benefits benefits={institution.benefits} id="benefits" />
