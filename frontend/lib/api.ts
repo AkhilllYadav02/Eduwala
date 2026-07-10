@@ -33,7 +33,16 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
     (response) => response,
-    (error) => Promise.reject(error),
+    (error) => {
+        if (error.response?.status === 401) {
+            if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
+                import('next-auth/react').then(({ signOut }) => {
+                    signOut({ callbackUrl: '/login' });
+                });
+            }
+        }
+        return Promise.reject(error);
+    }
 );
 
 export default api;
