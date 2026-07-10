@@ -25,9 +25,6 @@ export function UniversitiesSection() {
 
     if (loading || institutions.length === 0) return null;
 
-    // Create a smooth continuous marquee by repeating items if necessary
-    const displayInsts = institutions.length > 0 ? [...institutions, ...institutions, ...institutions, ...institutions, ...institutions] : [];
-
     return (
         <section className="py-12 bg-white border-y border-border overflow-hidden">
             <div ref={headerRef} className="container mb-8">
@@ -42,12 +39,9 @@ export function UniversitiesSection() {
                 </div>
             </div>
 
-            <div className="relative flex overflow-hidden group">
-                <div className="absolute inset-y-0 left-0 w-24 md:w-40 z-10 bg-gradient-to-r from-white to-transparent pointer-events-none" />
-                <div className="absolute inset-y-0 right-0 w-24 md:w-40 z-10 bg-gradient-to-l from-white to-transparent pointer-events-none" />
-
-                <div className="animate-marquee flex items-center gap-8 md:gap-12 py-4 hover:[animation-play-state:paused]">
-                    {displayInsts.map((inst, index) => (
+            <div className="container relative">
+                <div className="flex flex-wrap justify-center gap-6 md:gap-8 py-4">
+                    {institutions.map((inst, index) => (
                         <Link 
                             key={`${inst.id}-${index}`} 
                             href={`/institutions/${inst.id}`}
@@ -65,7 +59,7 @@ export function UniversitiesSection() {
                                 ) : (
                                     <div className="flex flex-col items-center text-slate-300">
                                         <Building2 size={24} />
-                                        <span className="text-[10px] mt-1 font-bold">{inst.instituteName}</span>
+                                        <span className="text-[10px] mt-1 font-bold text-center">{inst.instituteName}</span>
                                     </div>
                                 )}
                             </div>
