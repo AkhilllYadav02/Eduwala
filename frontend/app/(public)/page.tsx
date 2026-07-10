@@ -10,6 +10,7 @@ import { BlogSection } from "@/components/marketing/BlogSection";
 import { NewsletterSection } from "@/components/marketing/NewsletterSection";
 import { PartnerSection } from "@/components/marketing/PartnerSection";
 import { CoFounderVideoBubble } from "@/components/marketing/CoFounderVideoBubble";
+import { UniversitiesSection } from "@/components/marketing/UniversitiesSection";
 import serverService from "@/services/server.service";
 
 export default async function Home() {
@@ -31,6 +32,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <HeroSection initialSettings={settings} />
+      <UniversitiesSection />
       {/* <PartnersSection initialPartners={settings?.LANDING_PARTNERS} /> */}
       {/* <InstitutionalShowcase initialPrograms={institutionalPrograms} /> */}
       <FeaturedCourses initialCourses={featuredCourses} />
