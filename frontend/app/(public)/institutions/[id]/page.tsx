@@ -175,23 +175,23 @@ export default function InstitutionDetailPage() {
                 </div>
 
                 <div className="container px-4 md:px-6">
-                    <div className="relative z-30 -mt-16 flex flex-col md:flex-row items-start md:items-end gap-6 pb-6">
+                    <div className="relative z-30 -mt-14 md:-mt-16 flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 pb-6 text-center md:text-left">
                         {/* Logo */}
-                        <div className="relative z-30 h-28 w-28 rounded-3xl bg-white shadow-2xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div className="relative z-30 h-24 w-24 md:h-32 md:w-32 rounded-2xl md:rounded-3xl bg-white shadow-xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
                             {institution.logo ? (
-                                <Image src={resolveImageUrl(institution.logo)} alt="logo" fill className="object-contain p-2" />
+                                <Image src={resolveImageUrl(institution.logo)} alt="logo" fill className="object-contain p-2 md:p-3" />
                             ) : (
-                                <span className="text-primary font-black text-3xl">
+                                <span className="text-primary font-black text-3xl md:text-4xl">
                                     {institution.instituteName?.charAt(0) || "E"}
                                 </span>
                             )}
                         </div>
 
-                        <div className="flex-1 space-y-2 w-full">
-                            <h1 className="bannerTitle text-2xl md:text-4xl font-black text-slate-900 leading-tight">
+                        <div className="flex-1 space-y-3 md:space-y-2 w-full flex flex-col items-center md:items-start pt-2 md:pt-0">
+                            <h1 className="bannerTitle text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight">
                                 {institution.instituteName}
                             </h1>
-                            <div className="flex flex-wrap gap-3 text-sm text-slate-500 font-medium">
+                            <div className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3 text-xs md:text-sm text-slate-500 font-medium">
                                 {institution.address && (
                                     <span className="flex items-center gap-1.5">
                                         <MapPin size={13} className="text-primary" /> {institution.address}
@@ -211,7 +211,7 @@ export default function InstitutionDetailPage() {
 
                             {/* Floated Accreditations/Rankings Badges */}
                             {Array.isArray(institution.rankings) && institution.rankings.filter((r: any) => r?.imageUrl || r?.image || r?.logo || r?.badgeUrl).length > 0 && (
-                                <div className="flex flex-wrap gap-2 pt-1">
+                                <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
                                     {institution.rankings.filter((r: any) => r?.imageUrl || r?.image || r?.logo || r?.badgeUrl).map((ranking: any, index: number) => {
                                         const imageSrc = ranking.imageUrl || ranking.image || ranking.logo || ranking.badgeUrl;
                                         return (
@@ -227,10 +227,10 @@ export default function InstitutionDetailPage() {
                             )}
 
                             {/* CTAs — mobile */}
-                            <div className="flex flex-col sm:flex-row gap-2 w-full md:hidden pt-2">
+                            <div className="flex flex-col gap-2 w-full sm:w-auto sm:min-w-[300px] md:hidden pt-4">
                                 <Button
                                     onClick={() => openEnquiry("apply")}
-                                    className="w-full rounded-xl bg-primary text-white font-black py-2.5 shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                    className="w-full rounded-xl bg-primary text-white font-black py-5 shadow-lg shadow-primary/20 hover:bg-primary/90 text-sm"
                                 >
                                     Apply Now
                                 </Button>
@@ -238,14 +238,14 @@ export default function InstitutionDetailPage() {
                                     <Button
                                         onClick={() => openEnquiry("counselling")}
                                         variant="outline"
-                                        className="w-full rounded-xl font-black border-primary/30 text-primary hover:bg-primary/5 py-2.5 text-xs"
+                                        className="w-full rounded-xl font-black border-primary/30 text-primary hover:bg-primary/5 py-4 text-[11px] sm:text-xs"
                                     >
                                         Book Counselling
                                     </Button>
                                     <Button
                                         onClick={() => openEnquiry("eligibility")}
                                         variant="outline"
-                                        className="w-full rounded-xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary py-2.5 text-xs"
+                                        className="w-full rounded-xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary py-4 text-[11px] sm:text-xs"
                                     >
                                         Check Eligibility
                                     </Button>
@@ -254,27 +254,29 @@ export default function InstitutionDetailPage() {
                         </div>
 
                         {/* CTAs — desktop */}
-                        <div className="hidden md:flex gap-3 flex-shrink-0">
+                        <div className="hidden md:flex flex-col lg:flex-row gap-3 flex-shrink-0 mb-1 lg:mb-0">
                             <Button
                                 onClick={() => openEnquiry("apply")}
-                                className="banner-btn rounded-2xl bg-primary text-white font-black px-6 shadow-lg shadow-primary/20 hover:bg-primary/90"
+                                className="banner-btn h-12 rounded-2xl bg-primary text-white font-black px-8 shadow-lg shadow-primary/20 hover:bg-primary/90 text-sm"
                             >
                                 Apply Now
                             </Button>
-                            <Button
-                                onClick={() => openEnquiry("counselling")}
-                                variant="outline"
-                                className="rounded-2xl font-black border-primary/30 text-primary hover:bg-primary/5"
-                            >
-                                Book Counselling
-                            </Button>
-                            <Button
-                                onClick={() => openEnquiry("eligibility")}
-                                variant="outline"
-                                className="rounded-2xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary"
-                            >
-                                Check Eligibility
-                            </Button>
+                            <div className="flex gap-3">
+                                <Button
+                                    onClick={() => openEnquiry("counselling")}
+                                    variant="outline"
+                                    className="h-12 rounded-2xl font-black border-primary/30 text-primary hover:bg-primary/5 px-6"
+                                >
+                                    Counselling
+                                </Button>
+                                <Button
+                                    onClick={() => openEnquiry("eligibility")}
+                                    variant="outline"
+                                    className="h-12 rounded-2xl font-black border-slate-200 text-slate-600 hover:border-primary hover:text-primary px-6"
+                                >
+                                    Eligibility
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </div>
