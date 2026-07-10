@@ -175,9 +175,9 @@ export default function InstitutionDetailPage() {
                 </div>
 
                 <div className="container px-4 md:px-6">
-                    <div className="relative z-30 -mt-14 md:-mt-16 flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 pb-6 text-center md:text-left">
+                    <div className="relative z-30 flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 pb-6 text-center md:text-left">
                         {/* Logo */}
-                        <div className="relative z-30 h-24 w-24 md:h-32 md:w-32 rounded-2xl md:rounded-3xl bg-white shadow-xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <div className="relative z-30 -mt-12 md:-mt-16 h-24 w-24 md:h-32 md:w-32 rounded-2xl md:rounded-3xl bg-white shadow-xl border-4 border-white overflow-hidden flex items-center justify-center flex-shrink-0">
                             {institution.logo ? (
                                 <Image src={resolveImageUrl(institution.logo)} alt="logo" fill className="object-contain p-2 md:p-3" />
                             ) : (
@@ -286,7 +286,7 @@ export default function InstitutionDetailPage() {
             <div className="container px-4 md:px-6 py-10">
                 <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
                     {/* Left column (Sticky Nav) */}
-                    <div className="sticky top-6">
+                    <div className="hidden lg:block sticky top-6 z-10 bg-background/95">
                         <StickyNav sections={visibleSections} />
                     </div>
 
