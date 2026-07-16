@@ -687,20 +687,20 @@ export default function CourseDetailsPage() {
                             </h1>
 
                             <div className="space-y-4">
-                                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+                                <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-3xl">
                                     {course.description}
                                 </p>
                                 
                                 {/* Ratings & Reviews */}
-                                <div className="flex items-center gap-3">
+                                <div className="flex flex-wrap items-center gap-2 md:gap-3">
                                     <div className="flex items-center text-amber-500 gap-0.5">
                                         {[1, 2, 3, 4, 5].map((star) => (
-                                            <Star key={star} className="w-5 h-5 fill-current" />
+                                            <Star key={star} className="w-4 h-4 md:w-5 md:h-5 fill-current" />
                                         ))}
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-base font-black text-primary">4.9/5</span>
-                                        <span className="text-sm font-medium text-muted-foreground underline decoration-dashed underline-offset-4 cursor-pointer hover:text-primary transition-colors">
+                                        <span className="text-sm md:text-base font-black text-primary">4.9/5</span>
+                                        <span className="text-xs md:text-sm font-medium text-muted-foreground underline decoration-dashed underline-offset-4 cursor-pointer hover:text-primary transition-colors">
                                             (1,240+ verified reviews)
                                         </span>
                                     </div>
@@ -807,10 +807,12 @@ export default function CourseDetailsPage() {
             </div>
 
             {/* Main Content */}
-            <StatsBanner />
-            <UniversitiesSection />
+            <div className="py-8 md:py-12 space-y-8 md:space-y-12">
+                <StatsBanner />
+                <UniversitiesSection />
+            </div>
 
-            <div className="container pt-6 pb-16 px-4 md:px-6">
+            <div className="container pt-4 pb-16 px-4 md:px-6">
                 <div className="max-w-4xl lg:pr-24">
                     {/* Course Highlights */}
                     {course.highlights?.length > 0 && (
@@ -1038,78 +1040,78 @@ export default function CourseDetailsPage() {
                     )}
 
                     {/* Student Success Stories & Outcomes */}
-                    <div className="mb-20">
-                        <div className="flex flex-col gap-3 mb-8">
+                    <div className="mb-12 md:mb-20">
+                        <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
                             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Outcomes</p>
-                            <h2 className="text-4xl font-black text-primary tracking-tight">
+                            <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
                                 Learner <span className="text-accent underline decoration-accent/20 underline-offset-8">Success Stories</span>
                             </h2>
                         </div>
-                        <div className="grid md:grid-cols-3 gap-6">
+                        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                             {[
                                 { title: "Career Transition", icon: Briefcase, desc: "75% of our learners successfully transition to their desired roles within 6 months.", stat: "75%" },
                                 { title: "Salary Growth", icon: TrendingUp, desc: "Average salary hike reported by learners after completing our premium programs.", stat: "40%+" },
                                 { title: "Top Admissions", icon: GraduationCap, desc: "Students placed in Ivy League & top-tier global universities.", stat: "500+" }
                             ].map((item, idx) => (
-                                <div key={idx} className="bg-white p-8 rounded-[2rem] border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all flex flex-col items-center text-center group">
-                                    <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                                        <item.icon className="h-8 w-8 text-accent" />
+                                <div key={idx} className="bg-white p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all flex flex-col items-center text-center group">
+                                    <div className="h-12 w-12 md:h-16 md:w-16 rounded-full bg-accent/10 flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform">
+                                        <item.icon className="h-6 w-6 md:h-8 md:w-8 text-accent" />
                                     </div>
-                                    <h3 className="text-3xl font-black text-primary mb-2">{item.stat}</h3>
-                                    <h4 className="text-lg font-bold text-slate-800 mb-3">{item.title}</h4>
-                                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                                    <h3 className="text-2xl md:text-3xl font-black text-primary mb-1 md:mb-2">{item.stat}</h3>
+                                    <h4 className="text-base md:text-lg font-bold text-slate-800 mb-2 md:mb-3">{item.title}</h4>
+                                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
 
                     {/* Testimonials */}
-                    <div className="mb-20 -mx-4 md:-mx-6 px-4 md:px-6">
+                    <div className="mb-12 md:mb-20 -mx-4 md:-mx-6 px-4 md:px-6">
                         <TestimonialsSection />
                     </div>
 
                     {/* Transparent Support & Refund Information */}
-                    <div className="mb-20">
-                        <div className="bg-gradient-to-br from-primary to-[var(--color-ed-blue-dark)] rounded-[3rem] p-10 relative overflow-hidden shadow-2xl">
-                            <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-                            <div className="relative z-10 flex flex-col md:flex-row gap-10 items-center justify-between">
-                                <div className="space-y-6 max-w-2xl text-center md:text-left">
-                                    <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
-                                        <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                                        <span className="text-xs font-black uppercase tracking-wider text-white">100% Secure & Supported</span>
+                    <div className="mb-12 md:mb-20">
+                        <div className="bg-gradient-to-br from-primary to-[var(--color-ed-blue-dark)] rounded-[2rem] md:rounded-[3rem] p-6 md:p-10 relative overflow-hidden shadow-2xl">
+                            <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-white/5 rounded-full blur-[80px] md:blur-[100px] pointer-events-none" />
+                            <div className="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center justify-between">
+                                <div className="space-y-4 md:space-y-6 max-w-2xl text-center md:text-left">
+                                    <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/20">
+                                        <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
+                                        <span className="text-[10px] md:text-xs font-black uppercase tracking-wider text-white">100% Secure & Supported</span>
                                     </div>
-                                    <h2 className="text-3xl md:text-4xl font-black text-white leading-tight">
+                                    <h2 className="text-2xl md:text-4xl font-black text-white leading-tight">
                                         Enroll with Confidence
                                     </h2>
-                                    <p className="text-white/80 text-lg">
+                                    <p className="text-white/80 text-base md:text-lg">
                                         We are committed to your success. If you're not satisfied, neither are we.
                                     </p>
-                                    <div className="grid sm:grid-cols-2 gap-6 pt-4">
-                                        <div className="flex items-start gap-4">
-                                            <div className="mt-1 h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
-                                                <LifeBuoy className="w-5 h-5 text-accent" />
+                                    <div className="grid sm:grid-cols-2 gap-4 md:gap-6 pt-2 md:pt-4 text-left">
+                                        <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
+                                            <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                <LifeBuoy className="w-4 h-4 md:w-5 md:h-5 text-accent" />
                                             </div>
                                             <div>
-                                                <h4 className="text-white font-bold mb-1">Dedicated Support</h4>
-                                                <p className="text-white/60 text-sm">1:1 mentorship, career guidance, and 24/7 doubt resolution.</p>
+                                                <h4 className="text-white text-sm md:text-base font-bold mb-1">Dedicated Support</h4>
+                                                <p className="text-white/60 text-xs md:text-sm">1:1 mentorship, career guidance, and 24/7 doubt resolution.</p>
                                             </div>
                                         </div>
-                                        <div className="flex items-start gap-4">
-                                            <div className="mt-1 h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
-                                                <Trophy className="w-5 h-5 text-emerald-400" />
+                                        <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
+                                            <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                <Trophy className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
                                             </div>
                                             <div>
-                                                <h4 className="text-white font-bold mb-1">Money-Back Guarantee</h4>
-                                                <p className="text-white/60 text-sm">7-day refund policy if the program doesn't meet your expectations.</p>
+                                                <h4 className="text-white text-sm md:text-base font-bold mb-1">Money-Back Guarantee</h4>
+                                                <p className="text-white/60 text-xs md:text-sm">7-day refund policy if the program doesn't meet your expectations.</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="shrink-0 flex items-center justify-center">
-                                    <div className="relative w-48 h-48">
-                                        <div className="absolute inset-0 border-4 border-dashed border-white/20 rounded-full animate-[spin_20s_linear_infinite]" />
-                                        <div className="absolute inset-4 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 shadow-inner">
-                                            <ShieldCheck className="w-20 h-20 text-white drop-shadow-lg" />
+                                <div className="shrink-0 flex items-center justify-center mt-4 md:mt-0">
+                                    <div className="relative w-32 h-32 md:w-48 md:h-48">
+                                        <div className="absolute inset-0 border-[3px] md:border-4 border-dashed border-white/20 rounded-full animate-[spin_20s_linear_infinite]" />
+                                        <div className="absolute inset-3 md:inset-4 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 shadow-inner">
+                                            <ShieldCheck className="w-12 h-12 md:w-20 md:h-20 text-white drop-shadow-lg" />
                                         </div>
                                     </div>
                                 </div>
