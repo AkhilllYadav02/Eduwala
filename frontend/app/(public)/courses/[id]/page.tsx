@@ -712,7 +712,7 @@ export default function CourseDetailsPage() {
                                     <div className="h-10 w-10 rounded-full bg-primary/10 border border-white flex items-center justify-center text-primary text-xs font-black tracking-wider">
                                         EW
                                     </div>
-                                    <span>Led by <span className="text-accent underline decoration-accent/20 underline-offset-4">{course.mentor?.name}</span></span>
+                                    <span>by <span className="text-accent underline decoration-accent/20 underline-offset-4">Eduwala Team</span></span>
                                 </div>
                                 <div className="flex items-center gap-2 border-l border-[rgba(70,53,177,0.2)] pl-6">
                                     <Globe className="h-4 w-4 text-accent" />
@@ -1021,10 +1021,11 @@ export default function CourseDetailsPage() {
                                                 (e.currentTarget.nextElementSibling as HTMLElement)?.classList.remove("hidden");
                                             }}
                                         />
-                                    ) : null}
-                                    <div className={`w-full h-full bg-primary/10 rounded-[2.8rem] flex items-center justify-center text-primary text-2xl font-black tracking-widest ${course.mentor.image ? "hidden" : ""}`}>
-                                        {course.mentor.name.charAt(0)}
-                                    </div>
+                                    ) : (
+                                        <div className="w-full h-full bg-primary/5 rounded-[2.8rem] flex items-center justify-center p-4">
+                                            <Image src="/logo.png" alt="Eduwala Logo" width={100} height={100} className="object-contain opacity-80" />
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="space-y-6 flex-1 text-center md:text-left">
                                     <div>
@@ -1077,14 +1078,14 @@ export default function CourseDetailsPage() {
                             <TestimonialCard
                                 name="Priya Sharma"
                                 role="Data Analyst at TechCorp"
-                                image="https://i.pravatar.cc/150?u=priya"
+                                image="https://randomuser.me/api/portraits/women/44.jpg"
                                 quote="The career clarity I got from this program was unmatched. I finally knew which master's specialization actually aligned with my goals and budget."
                                 outcome="Secured Admission at Ivy League"
                             />
                             <TestimonialCard
                                 name="Rahul Verma"
                                 role="Software Engineer"
-                                image="https://i.pravatar.cc/150?u=rahul"
+                                image="https://randomuser.me/api/portraits/men/43.jpg"
                                 quote="I was confused between bootcamp and a degree. This course broke down the real ROI of each option. Highly recommended for anyone feeling stuck!"
                                 outcome="Transitioned to Senior Role"
                             />
@@ -1092,53 +1093,55 @@ export default function CourseDetailsPage() {
                     </div>
 
                     {/* Transparent Support & Refund Information */}
-                    <div className="mb-12 md:mb-20">
-                        <div className="bg-gradient-to-br from-primary to-[var(--color-ed-blue-dark)] rounded-[2rem] md:rounded-[3rem] p-6 md:p-10 relative overflow-hidden shadow-2xl">
-                            <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-white/5 rounded-full blur-[80px] md:blur-[100px] pointer-events-none" />
-                            <div className="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center justify-between">
-                                <div className="space-y-4 md:space-y-6 max-w-2xl text-center md:text-left">
-                                    <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/20">
-                                        <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
-                                        <span className="text-[10px] md:text-xs font-black uppercase tracking-wider text-white">100% Secure & Supported</span>
-                                    </div>
-                                    <h2 className="text-2xl md:text-4xl font-black text-white leading-tight">
-                                        Enroll with Confidence
-                                    </h2>
-                                    <p className="text-white/80 text-base md:text-lg">
-                                        We are committed to your success. If you're not satisfied, neither are we.
-                                    </p>
-                                    <div className="grid sm:grid-cols-2 gap-4 md:gap-6 pt-2 md:pt-4 text-left">
-                                        <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
-                                            <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
-                                                <LifeBuoy className="w-4 h-4 md:w-5 md:h-5 text-accent" />
+                    {course.price > 0 && (
+                        <div className="mb-12 md:mb-20">
+                            <div className="bg-gradient-to-br from-primary to-[var(--color-ed-blue-dark)] rounded-[2rem] md:rounded-[3rem] p-6 md:p-10 relative overflow-hidden shadow-2xl">
+                                <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-white/5 rounded-full blur-[80px] md:blur-[100px] pointer-events-none" />
+                                <div className="relative z-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center justify-between">
+                                    <div className="space-y-4 md:space-y-6 max-w-2xl text-center md:text-left">
+                                        <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/20">
+                                            <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
+                                            <span className="text-[10px] md:text-xs font-black uppercase tracking-wider text-white">100% Secure & Supported</span>
+                                        </div>
+                                        <h2 className="text-2xl md:text-4xl font-black text-white leading-tight">
+                                            Enroll with Confidence
+                                        </h2>
+                                        <p className="text-white/80 text-base md:text-lg">
+                                            We are committed to your success. If you're not satisfied, neither are we.
+                                        </p>
+                                        <div className="grid sm:grid-cols-2 gap-4 md:gap-6 pt-2 md:pt-4 text-left">
+                                            <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
+                                                <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                    <LifeBuoy className="w-4 h-4 md:w-5 md:h-5 text-accent" />
+                                                </div>
+                                                <div>
+                                                    <h4 className="text-white text-sm md:text-base font-bold mb-1">Dedicated Support</h4>
+                                                    <p className="text-white/60 text-xs md:text-sm">1:1 mentorship, career guidance, and 24/7 doubt resolution.</p>
+                                                </div>
                                             </div>
-                                            <div>
-                                                <h4 className="text-white text-sm md:text-base font-bold mb-1">Dedicated Support</h4>
-                                                <p className="text-white/60 text-xs md:text-sm">1:1 mentorship, career guidance, and 24/7 doubt resolution.</p>
+                                            <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
+                                                <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                    <Trophy className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
+                                                </div>
+                                                <div>
+                                                    <h4 className="text-white text-sm md:text-base font-bold mb-1">Money-Back Guarantee</h4>
+                                                    <p className="text-white/60 text-xs md:text-sm">7-day refund policy if the program doesn't meet your expectations.</p>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 rounded-2xl md:bg-transparent md:p-0 md:rounded-none">
-                                            <div className="mt-0.5 md:mt-1 h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
-                                                <Trophy className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
-                                            </div>
-                                            <div>
-                                                <h4 className="text-white text-sm md:text-base font-bold mb-1">Money-Back Guarantee</h4>
-                                                <p className="text-white/60 text-xs md:text-sm">7-day refund policy if the program doesn't meet your expectations.</p>
-                                            </div>
-                                        </div>
                                     </div>
-                                </div>
-                                <div className="shrink-0 flex items-center justify-center mt-4 md:mt-0">
-                                    <div className="relative w-32 h-32 md:w-48 md:h-48">
-                                        <div className="absolute inset-0 border-[3px] md:border-4 border-dashed border-white/20 rounded-full animate-[spin_20s_linear_infinite]" />
-                                        <div className="absolute inset-3 md:inset-4 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 shadow-inner">
-                                            <ShieldCheck className="w-12 h-12 md:w-20 md:h-20 text-white drop-shadow-lg" />
+                                    <div className="shrink-0 flex items-center justify-center mt-4 md:mt-0">
+                                        <div className="relative w-32 h-32 md:w-48 md:h-48">
+                                            <div className="absolute inset-0 border-[3px] md:border-4 border-dashed border-white/20 rounded-full animate-[spin_20s_linear_infinite]" />
+                                            <div className="absolute inset-3 md:inset-4 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 shadow-inner">
+                                                <ShieldCheck className="w-12 h-12 md:w-20 md:h-20 text-white drop-shadow-lg" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Video Gallery */}
                     {promoVideos.length > 0 && (() => {
