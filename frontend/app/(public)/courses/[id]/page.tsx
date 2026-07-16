@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
 import { Rankings } from "@/components/institution/Rankings";
-import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
+import { TestimonialCard } from "@/components/marketing/TestimonialCard";
 import { StatsBanner } from "@/components/marketing/StatsBanner";
 import { UniversitiesSection } from "@/components/marketing/UniversitiesSection";
 import Image from "next/image";
@@ -807,7 +807,7 @@ export default function CourseDetailsPage() {
             </div>
 
             {/* Main Content */}
-            <div className="py-8 md:py-12 space-y-8 md:space-y-12">
+            <div className="container py-8 md:py-12 space-y-8 md:space-y-12">
                 <StatsBanner />
                 <UniversitiesSection />
             </div>
@@ -1066,8 +1066,29 @@ export default function CourseDetailsPage() {
                     </div>
 
                     {/* Testimonials */}
-                    <div className="mb-12 md:mb-20 -mx-4 md:-mx-6 px-4 md:px-6">
-                        <TestimonialsSection />
+                    <div className="mb-12 md:mb-20">
+                        <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
+                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Stories</p>
+                            <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
+                                Hear From Our <span className="text-accent underline decoration-accent/20 underline-offset-8">Learners</span>
+                            </h2>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-6">
+                            <TestimonialCard
+                                name="Priya Sharma"
+                                role="Data Analyst at TechCorp"
+                                image="https://i.pravatar.cc/150?u=priya"
+                                quote="The career clarity I got from this program was unmatched. I finally knew which master's specialization actually aligned with my goals and budget."
+                                outcome="Secured Admission at Ivy League"
+                            />
+                            <TestimonialCard
+                                name="Rahul Verma"
+                                role="Software Engineer"
+                                image="https://i.pravatar.cc/150?u=rahul"
+                                quote="I was confused between bootcamp and a degree. This course broke down the real ROI of each option. Highly recommended for anyone feeling stuck!"
+                                outcome="Transitioned to Senior Role"
+                            />
+                        </div>
                     </div>
 
                     {/* Transparent Support & Refund Information */}
