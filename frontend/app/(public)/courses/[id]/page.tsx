@@ -13,9 +13,19 @@ import {
     BookOpen,
     Lock,
     Loader2,
+    Star,
+    ShieldCheck,
+    LifeBuoy,
+    Trophy,
+    GraduationCap,
+    TrendingUp,
+    Briefcase
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
 import { Rankings } from "@/components/institution/Rankings";
+import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
+import { StatsBanner } from "@/components/marketing/StatsBanner";
+import { UniversitiesSection } from "@/components/marketing/UniversitiesSection";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -250,9 +260,12 @@ function getCourseConfig(title: string = "", category: string = "") {
         ],
         forNo: 'Not for individuals expecting placement guarantees or instant job offers.',
         faqs: [
-            {q:'Who is the instructor for this course?',a:'The course is led by industry professionals with real-world experience in the field.'},
-            {q:'Is there any certificate?',a:'Yes, you will receive an industry-verified certificate of completion upon finishing all modules.'},
-            {q:'Are there any prerequisites?',a:'No, this course is designed to be accessible to anyone interested in this career path.'}
+            {q:'Is this program suitable for me?',a:'Yes, whether you are a beginner or looking to upskill, this program is designed to guide you step-by-step from foundations to advanced concepts.'},
+            {q:'What outcomes can I expect?',a:'You will gain practical skills, build a strong portfolio, and be well-prepared to transition into your desired role or secure admissions in top universities.'},
+            {q:'Will I receive career or admission support?',a:'Yes, we provide 1:1 mentorship, resume reviews, interview preparation, and dedicated career guidance.'},
+            {q:'How long will I have access?',a:'You will have lifetime access to the course materials, including all future updates and additions.'},
+            {q:'What happens after completing the program?',a:'Upon completion, you receive an industry-verified certificate and can immediately utilize our career support services to start applying.'},
+            {q:'How can I contact mentors or support?',a:'You can reach out via the 24/7 dedicated learner support channel or schedule 1:1 sessions with your mentors.'}
         ]
     };
 }
@@ -673,9 +686,26 @@ export default function CourseDetailsPage() {
                                 {course.title}
                             </h1>
 
-                            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
-                                {course.description}
-                            </p>
+                            <div className="space-y-4">
+                                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+                                    {course.description}
+                                </p>
+                                
+                                {/* Ratings & Reviews */}
+                                <div className="flex items-center gap-3">
+                                    <div className="flex items-center text-amber-500 gap-0.5">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <Star key={star} className="w-5 h-5 fill-current" />
+                                        ))}
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-base font-black text-primary">4.9/5</span>
+                                        <span className="text-sm font-medium text-muted-foreground underline decoration-dashed underline-offset-4 cursor-pointer hover:text-primary transition-colors">
+                                            (1,240+ verified reviews)
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div className="flex flex-wrap gap-6 text-sm font-semibold text-muted-foreground">
                                 <div className="flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-[rgba(70,53,177,0.15)] shadow-sm">
@@ -777,6 +807,9 @@ export default function CourseDetailsPage() {
             </div>
 
             {/* Main Content */}
+            <StatsBanner />
+            <UniversitiesSection />
+
             <div className="container pt-6 pb-16 px-4 md:px-6">
                 <div className="max-w-4xl lg:pr-24">
                     {/* Course Highlights */}
@@ -1003,6 +1036,86 @@ export default function CourseDetailsPage() {
                             </div>
                         </div>
                     )}
+
+                    {/* Student Success Stories & Outcomes */}
+                    <div className="mb-20">
+                        <div className="flex flex-col gap-3 mb-8">
+                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Outcomes</p>
+                            <h2 className="text-4xl font-black text-primary tracking-tight">
+                                Learner <span className="text-accent underline decoration-accent/20 underline-offset-8">Success Stories</span>
+                            </h2>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-6">
+                            {[
+                                { title: "Career Transition", icon: Briefcase, desc: "75% of our learners successfully transition to their desired roles within 6 months.", stat: "75%" },
+                                { title: "Salary Growth", icon: TrendingUp, desc: "Average salary hike reported by learners after completing our premium programs.", stat: "40%+" },
+                                { title: "Top Admissions", icon: GraduationCap, desc: "Students placed in Ivy League & top-tier global universities.", stat: "500+" }
+                            ].map((item, idx) => (
+                                <div key={idx} className="bg-white p-8 rounded-[2rem] border border-[rgba(70,53,177,0.1)] shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all flex flex-col items-center text-center group">
+                                    <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                        <item.icon className="h-8 w-8 text-accent" />
+                                    </div>
+                                    <h3 className="text-3xl font-black text-primary mb-2">{item.stat}</h3>
+                                    <h4 className="text-lg font-bold text-slate-800 mb-3">{item.title}</h4>
+                                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Testimonials */}
+                    <div className="mb-20 -mx-4 md:-mx-6 px-4 md:px-6">
+                        <TestimonialsSection />
+                    </div>
+
+                    {/* Transparent Support & Refund Information */}
+                    <div className="mb-20">
+                        <div className="bg-gradient-to-br from-primary to-[var(--color-ed-blue-dark)] rounded-[3rem] p-10 relative overflow-hidden shadow-2xl">
+                            <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+                            <div className="relative z-10 flex flex-col md:flex-row gap-10 items-center justify-between">
+                                <div className="space-y-6 max-w-2xl text-center md:text-left">
+                                    <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+                                        <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                                        <span className="text-xs font-black uppercase tracking-wider text-white">100% Secure & Supported</span>
+                                    </div>
+                                    <h2 className="text-3xl md:text-4xl font-black text-white leading-tight">
+                                        Enroll with Confidence
+                                    </h2>
+                                    <p className="text-white/80 text-lg">
+                                        We are committed to your success. If you're not satisfied, neither are we.
+                                    </p>
+                                    <div className="grid sm:grid-cols-2 gap-6 pt-4">
+                                        <div className="flex items-start gap-4">
+                                            <div className="mt-1 h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                <LifeBuoy className="w-5 h-5 text-accent" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-white font-bold mb-1">Dedicated Support</h4>
+                                                <p className="text-white/60 text-sm">1:1 mentorship, career guidance, and 24/7 doubt resolution.</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-start gap-4">
+                                            <div className="mt-1 h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                                                <Trophy className="w-5 h-5 text-emerald-400" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-white font-bold mb-1">Money-Back Guarantee</h4>
+                                                <p className="text-white/60 text-sm">7-day refund policy if the program doesn't meet your expectations.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="shrink-0 flex items-center justify-center">
+                                    <div className="relative w-48 h-48">
+                                        <div className="absolute inset-0 border-4 border-dashed border-white/20 rounded-full animate-[spin_20s_linear_infinite]" />
+                                        <div className="absolute inset-4 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 shadow-inner">
+                                            <ShieldCheck className="w-20 h-20 text-white drop-shadow-lg" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     {/* Video Gallery */}
                     {promoVideos.length > 0 && (() => {
