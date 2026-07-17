@@ -9,7 +9,6 @@ import { Label } from "@/components/ui/label";
 import { Phone, Mail, User, CheckCircle2, Loader2, Sparkles, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import counsellingPopupService from "@/services/counsellingPopup.service";
-import { usePopupTrigger } from "@/hooks/usePopupTrigger";
 
 declare global {
     interface Window {
@@ -33,19 +32,24 @@ function loadRazorpayScript(): Promise<boolean> {
 
 type Step = "form" | "paying" | "success";
 
-export function CounsellingPopup() {
-    const triggered = usePopupTrigger();
-    const [dismissed, setDismissed] = useState(false);
+export function CounsellingPopup({
+    isOpen,
+    onClose
+}: {
+    isOpen: boolean;
+    onClose: () => void;
+}) {
     const [step, setStep] = useState<Step>("form");
     const [loading, setLoading] = useState(false);
     const [form, setForm] = useState({ name: "", phone: "", email: "" });
 
-    const open = triggered && !dismissed;
-
     const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
         setForm((prev) => ({ ...prev, [key]: e.target.value }));
 
-    const handleDismiss = () => setDismissed(true);
+    const handleDismiss = () => {
+        onClose();
+        setStep("form");
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -112,10 +116,8 @@ export function CounsellingPopup() {
         }
     };
 
-    if (!triggered) return null;
-
     return (
-        <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && setDismissed(true)}>
+        <Dialog open={isOpen} onOpenChange={(nextOpen) => !nextOpen && handleDismiss()}>
             <DialogContent
                 className="p-0 border-none shadow-2xl overflow-hidden
                            w-[calc(100vw-2rem)] max-w-4xl

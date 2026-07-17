@@ -16,6 +16,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { UserDetailsForm } from "@/components/user/UserDetailsForm";
 import { CourseInquiryForm } from "@/components/student/CourseInquiryForm";
+import { CounsellingPopup } from "@/components/marketing/CounsellingPopup";
 import { toast } from "sonner";
 
 function resolveVideoEmbed(url: string | null | undefined): { type: "iframe" | "video"; src: string } {
@@ -186,155 +187,6 @@ function VideoPlayer({ url, title, onEnded }: { url: string; title: string; onEn
     );
 }
 
-// ─── Counselling popup ────────────────────────────────────────────────────────
-function CounsellingPopup({
-    onClose,
-    onPaid,
-    userId,
-    hasNextModule,
-}: {
-    onClose: () => void;
-    onPaid: () => void;
-    userId: string;
-    hasNextModule: boolean;
-}) {
-    const [step, setStep] = useState<"offer" | "loading" | "success">("offer");
-
-    const loadRazorpay = (): Promise<boolean> =>
-        new Promise((resolve) => {
-            if ((window as any).Razorpay) { resolve(true); return; }
-            const s = document.createElement("script");
-            s.src = "https://checkout.razorpay.com/v1/checkout.js";
-            s.onload = () => resolve(true);
-            s.onerror = () => resolve(false);
-            document.body.appendChild(s);
-        });
-
-    const handleBook = async () => {
-        setStep("loading");
-        const ok = await loadRazorpay();
-        if (!ok) {
-            toast.error("Payment system unavailable. Please try again.");
-            setStep("offer");
-            return;
-        }
-        try {
-            const order = await paymentService.createOrder(1000);
-            const rzp = new (window as any).Razorpay({
-                key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-                amount: order.amount,
-                currency: order.currency,
-                name: "EduWala",
-                description: "1-on-1 Counselling Session",
-                image: "/logo.png",
-                order_id: order.orderId,
-                handler: async (response: any) => {
-                    try {
-                        await paymentService.verifyPayment({
-                            razorpayOrderId: response.razorpay_order_id,
-                            razorpayPaymentId: response.razorpay_payment_id,
-                            razorpaySignature: response.razorpay_signature,
-                        });
-                        setStep("success");
-                        onPaid();
-                    } catch {
-                        toast.error("Payment verification failed. Contact support.");
-                        setStep("offer");
-                    }
-                },
-                modal: { ondismiss: () => setStep("offer") },
-                prefill: {},
-                theme: { color: "#4F46E5" },
-            });
-            rzp.open();
-        } catch {
-            toast.error("Could not initiate payment. Please try again.");
-            setStep("offer");
-        }
-    };
-
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="bg-white rounded-[32px] max-w-md w-full p-8 shadow-2xl relative">
-                <button
-                    onClick={onClose}
-                    className="absolute top-5 right-5 h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
-                >
-                    <X className="h-4 w-4 text-gray-500" />
-                </button>
-
-                {step === "success" ? (
-                    <div className="text-center py-4">
-                        <div className="h-16 w-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-5">
-                            <CheckCircle2 className="h-8 w-8 text-green-500" />
-                        </div>
-                        <h2 className="text-2xl font-black text-primary mb-3 tracking-tight">Session Booked!</h2>
-                        <p className="text-gray-500 font-medium leading-relaxed mb-6">
-                            Our counsellor will reach out to you within 24 hours to schedule your 1-on-1 session.
-                        </p>
-                        <Button onClick={onClose} className="rounded-xl h-12 px-8 font-bold">
-                            Close
-                        </Button>
-                    </div>
-                ) : (
-                    <div className="text-center">
-                        <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-5">
-                            <Trophy className="h-8 w-8 text-accent" />
-                        </div>
-                        <h2 className="text-2xl font-black text-primary mb-2 tracking-tight">
-                            Module Completed! 🎉
-                        </h2>
-                        {hasNextModule && (
-                            <p className="text-xs font-black text-accent uppercase tracking-[0.2em] mb-4">
-                                Next module unlocked
-                            </p>
-                        )}
-                        <p className="text-gray-500 font-medium leading-relaxed mb-6">
-                            Great! You’ve finished this module. Take the next step — book a
-                            personalised 1-on-1 counselling session with our expert.
-                        </p>
-
-                        <div className="bg-accent/5 border border-accent/20 rounded-2xl p-5 mb-6 text-left">
-                            <div className="flex items-center gap-3 mb-3">
-                                <PhoneCall className="h-5 w-5 text-accent shrink-0" />
-                                <span className="font-black text-primary">1-on-1 Expert Counselling</span>
-                            </div>
-                            {["Personalised career guidance", "Study abroad advice", "Exam strategy & planning"].map((item) => (
-                                <div key={item} className="flex items-center gap-2 mb-1.5">
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0" />
-                                    <span className="text-sm text-gray-600 font-medium">{item}</span>
-                                </div>
-                            ))}
-                            <div className="mt-4 pt-4 border-t border-accent/10 flex items-center justify-between">
-                                <span className="text-sm font-bold text-gray-500">Session fee</span>
-                                <span className="text-2xl font-black text-primary">₹1,000</span>
-                            </div>
-                        </div>
-
-                        <Button
-                            onClick={handleBook}
-                            disabled={step === "loading"}
-                            className="w-full h-12 rounded-xl font-bold text-base mb-3"
-                        >
-                            {step === "loading" ? (
-                                <><Loader2 className="h-4 w-4 animate-spin mr-2" />Processing...</>
-                            ) : (
-                                "Book Now — ₹1,000"
-                            )}
-                        </Button>
-                        <button
-                            onClick={onClose}
-                            className="text-sm text-gray-400 hover:text-gray-600 font-medium transition-colors"
-                        >
-                            Skip for now
-                        </button>
-                    </div>
-                )}
-            </div>
-        </div>
-    );
-}
-
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function CoursePlayerPage() {
     const params = useParams();
@@ -482,9 +334,10 @@ export default function CoursePlayerPage() {
             const updated = [...new Set([...completedModuleIds, moduleId])];
             setCompletedModuleIds(updated);
 
-            // Show counselling popup when all currently visible modules are done
-            const allVisibleDone = visibleModules.every((m) => updated.includes(m.id));
-            if (allVisibleDone && visibleModules.length > 0) {
+            // Show counselling popup when all modules are done
+            const totalModules = course?.modules?.length ?? 0;
+            const isCourseCompleted = updated.length === totalModules;
+            if (isCourseCompleted && totalModules > 0) {
                 setShowCounsellingPopup(true);
             } else {
                 toast.success("Module marked as completed!");
@@ -583,10 +436,8 @@ export default function CoursePlayerPage() {
             {/* Counselling popup */}
             {showCounsellingPopup && !counsellingPaid && (
                 <CounsellingPopup
+                    isOpen={showCounsellingPopup && !counsellingPaid}
                     onClose={() => setShowCounsellingPopup(false)}
-                    onPaid={() => setCounsellingPaid(true)}
-                    userId={session?.user?.id as string}
-                    hasNextModule={completedModuleIds.length < (course?.modules?.length ?? 0)}
                 />
             )}
 
