@@ -104,11 +104,10 @@ export default function AiCounselorPage() {
     recognition.start();
   };
 
-  const sendMessage = async (e?: React.FormEvent | Event) => {
-    if (e && e.preventDefault) e.preventDefault();
-    if (!input.trim() || !isEmailSet) return;
+  const handleSendText = async (textToSend: string) => {
+    if (!textToSend.trim() || !isEmailSet) return;
 
-    const userMessage = input.trim();
+    const userMessage = textToSend.trim();
     setInput('');
     setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
     setLoading(true);
@@ -131,14 +130,17 @@ export default function AiCounselorPage() {
       // Save the updated profile to backend
       await api.post('/ai-counselor/profile', { ...data.profile, email });
       
-      // Keep voice mode open if it was open, just update state implicitly by resolving loading
-      
     } catch (error) {
       console.error('Error sending message:', error);
       setMessages(prev => [...prev, { role: 'ai', content: "Sorry, I'm having trouble connecting right now." }]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const sendMessage = async (e?: React.FormEvent | Event) => {
+    if (e && e.preventDefault) e.preventDefault();
+    await handleSendText(input);
   };
 
   return (
@@ -283,7 +285,24 @@ export default function AiCounselorPage() {
                  <span className="text-3xl -rotate-6">✨</span>
               </div>
               <h2 className="text-3xl font-heading font-extrabold text-gray-900 mb-3 tracking-tight">Hello there! 👋</h2>
-              <p className="text-gray-500 max-w-sm mx-auto text-base leading-relaxed font-medium">I'm your AI admission counselor. I can help you understand your career goals and find the perfect college path for you.</p>
+              <p className="text-gray-500 max-w-sm mx-auto text-base leading-relaxed font-medium mb-8">I'm your AI admission counselor. I can help you understand your career goals and find the perfect college path for you.</p>
+              
+              <div className="flex flex-wrap justify-center gap-3 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
+                {[
+                  "I want to pursue an MS in CS abroad 🌍", 
+                  "Help me decide between MBA and MS 🤔", 
+                  "What colleges fit my profile? 🎓", 
+                  "I need help finding my career path 🚀"
+                ].map((q, i) => (
+                  <button 
+                    key={i}
+                    onClick={() => handleSendText(q)}
+                    className="px-5 py-3 bg-white border border-gray-100 text-gray-600 text-sm font-semibold rounded-[1.25rem] hover:border-ed-blue-primary/30 hover:bg-ed-blue-primary/5 hover:text-ed-blue-primary shadow-[0_4px_15px_-5px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_25px_-5px_rgba(70,53,177,0.15)] transition-all text-left hover:-translate-y-0.5"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : null}
           <div className="space-y-6 w-full flex flex-col">
