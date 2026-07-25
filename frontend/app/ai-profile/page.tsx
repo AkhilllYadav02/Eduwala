@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 
 export default function AiProfilePage() {
   const searchParams = useSearchParams();
-  const emailParam = searchParams.get('email') || '';
+  const emailParam = searchParams?.get('email') || '';
   const [email, setEmail] = useState(emailParam);
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(false);
