@@ -47,10 +47,12 @@ export default function AiCounselorPage() {
   const [isListening, setIsListening] = useState(false);
   const [isVoiceMode, setIsVoiceMode] = useState(false);
 
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const chatContainerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
   }, [messages, loading]);
 
   const startListening = () => {
@@ -239,8 +241,8 @@ export default function AiCounselorPage() {
       >
 
         {/* Chat Area */}
-        <div className="flex-1 px-5 pt-5 pb-2 md:px-8 md:pt-8 md:pb-4 overflow-y-auto scroll-smooth no-scrollbar flex flex-col">
-          <div className="max-w-5xl mx-auto space-y-6 w-full flex-1 flex flex-col">
+        <div ref={chatContainerRef} className="flex-1 px-5 pt-5 pb-2 md:px-8 md:pt-8 md:pb-4 overflow-y-auto scroll-smooth no-scrollbar flex flex-col">
+          <div className="max-w-5xl mx-auto w-full flex-1 flex flex-col">
           {!isEmailSet ? (
             <div className="flex flex-col items-center justify-center h-full w-full max-w-sm mx-auto">
               <div className="bg-white p-8 rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(0,0,0,0.05)] w-full text-center border border-white relative overflow-hidden">
@@ -274,6 +276,7 @@ export default function AiCounselorPage() {
               <p className="text-gray-500 max-w-sm mx-auto text-base leading-relaxed font-medium">I'm your AI admission counselor. I can help you understand your career goals and find the perfect college path for you.</p>
             </div>
           ) : null}
+          <div className="space-y-6 w-full flex flex-col">
           {messages.map((msg, index) => (
             <div key={index} className={`flex w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
               {msg.role !== 'user' && (
@@ -314,7 +317,7 @@ export default function AiCounselorPage() {
               </div>
             </div>
           )}
-          <div ref={messagesEndRef} />
+          </div>
           </div>
         </div>
 
