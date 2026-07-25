@@ -231,7 +231,7 @@ export default function AiCounselorPage() {
 
       {/* Main Chat Area */}
       <div 
-        className="flex flex-col flex-1 h-full max-w-5xl mx-auto relative z-10 shadow-2xl shadow-black/5 bg-white/70 backdrop-blur-3xl border-x border-white/50"
+        className="flex flex-col flex-1 h-full relative z-10 shadow-2xl shadow-black/5 bg-white/70 backdrop-blur-3xl border-l border-white/50"
         style={{
           backgroundImage: 'radial-gradient(rgba(70,53,177,0.08) 1.5px, transparent 1.5px)',
           backgroundSize: '24px 24px'
@@ -239,7 +239,8 @@ export default function AiCounselorPage() {
       >
 
         {/* Chat Area */}
-        <div className="flex-1 p-5 md:p-8 overflow-y-auto space-y-6 scroll-smooth no-scrollbar">
+        <div className="flex-1 p-5 md:p-8 overflow-y-auto scroll-smooth no-scrollbar">
+          <div className="max-w-5xl mx-auto space-y-6 w-full h-full flex flex-col">
           {!isEmailSet ? (
             <div className="flex flex-col items-center justify-center h-full w-full max-w-sm mx-auto">
               <div className="bg-white p-8 rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(0,0,0,0.05)] w-full text-center border border-white relative overflow-hidden">
@@ -314,6 +315,7 @@ export default function AiCounselorPage() {
             </div>
           )}
           <div ref={messagesEndRef} />
+          </div>
         </div>
 
         {/* Input Area */}
