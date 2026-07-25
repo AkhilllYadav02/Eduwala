@@ -239,8 +239,8 @@ export default function AiCounselorPage() {
       >
 
         {/* Chat Area */}
-        <div className="flex-1 p-5 md:p-8 overflow-y-auto scroll-smooth no-scrollbar">
-          <div className="max-w-5xl mx-auto space-y-6 w-full h-full flex flex-col">
+        <div className="flex-1 px-5 pt-5 pb-2 md:px-8 md:pt-8 md:pb-4 overflow-y-auto scroll-smooth no-scrollbar flex flex-col">
+          <div className="max-w-5xl mx-auto space-y-6 w-full flex-1 flex flex-col">
           {!isEmailSet ? (
             <div className="flex flex-col items-center justify-center h-full w-full max-w-sm mx-auto">
               <div className="bg-white p-8 rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(0,0,0,0.05)] w-full text-center border border-white relative overflow-hidden">
@@ -319,7 +319,7 @@ export default function AiCounselorPage() {
         </div>
 
         {/* Input Area */}
-        <div className="p-4 md:p-6 bg-white/80 backdrop-blur-xl border-t border-gray-100 z-10 relative">
+        <div className="px-4 py-3 md:px-6 md:pt-4 md:pb-3 bg-white/80 backdrop-blur-xl border-t border-gray-100 z-10 relative shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.03)]">
           
           
 
@@ -356,7 +356,7 @@ export default function AiCounselorPage() {
               </svg>
             </button>
           </form>
-          <div className="text-center mt-3">
+          <div className="text-center mt-2">
             <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Eduwala AI can make mistakes. Verify important info.</p>
           </div>
         </div>
