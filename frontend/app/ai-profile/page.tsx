@@ -168,3 +168,5 @@ export default function AiProfilePage() {
         </div>
       </div>
     </div>
+  );
+}
