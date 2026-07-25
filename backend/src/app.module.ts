@@ -21,6 +21,7 @@ import { AuditModule } from './audit/audit.module';
 import { PrismaModule } from './prisma.module';
 import { StudyAbroadModule } from './study-abroad/study-abroad.module';
 import { TrafficModule } from './traffic/traffic.module';
+import { AiCounselorModule } from './ai-counselor/ai-counselor.module';
 import { ContactModule } from './contact/contact.module';
 import { TestimonialModule } from './testimonial/testimonial.module';
 import { CourseInquiryModule } from './course-inquiry/course-inquiry.module';
@@ -72,6 +73,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
     CourseSectionModule,
     RolesModule,
     IntegrationsModule,
+    AiCounselorModule,
     CourseInquiryModule,
     InstitutionModule,
     LeadModule,

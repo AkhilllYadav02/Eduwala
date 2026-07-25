@@ -115,6 +115,12 @@ const navSections: NavSection[] = [
         ],
     },
     {
+        label: "Lead Management",
+        items: [
+            { icon: Users, label: "Centralized Leads", href: "/admin/leads", permission: "manage:leads" },
+        ],
+    },
+    {
         label: "Academic & Content",
         items: [
             {
@@ -125,9 +131,7 @@ const navSections: NavSection[] = [
                 submenu: [
                     { icon: BookOpen, label: "All Courses", href: "/admin/courses", permission: "view:courses" },
                     { icon: BookOpen, label: "Categories", href: "/admin/categories", permission: "manage:categories" },
-                    { icon: MessageSquareQuote, label: "Course Inquiries", href: "/admin/leads", permission: "manage:leads" },
                 ],
-
             },
             { icon: Video, label: "Library Assets", href: "/admin/videos", permission: "manage:courses" },
             {
@@ -154,6 +158,7 @@ const navSections: NavSection[] = [
                     { icon: BrainCircuit, label: "Diagnostic Pipeline", href: "/admin/ai-diagnostic", permission: "manage:ai" },
                     { icon: MessageCircle, label: "AI Chat Console", href: "/admin/ai-chat", permission: "manage:ai" },
                     { icon: MessageCircle, label: "Conversation Auditor", href: "/admin/ai-conversations", permission: "manage:ai", roles: ["ADMIN"] },
+                    { icon: Users, label: "AI Student Profiles", href: "/admin/ai-profiles", permission: "manage:ai" },
                 ],
             },
         ],

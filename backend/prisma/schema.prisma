@@ -45,6 +45,7 @@ model User {
   institutionProfile InstitutionProfile?
   managedCourses    Course[]           @relation("InstitutionCourses")
   receivedLeads     Lead[]             @relation("InstitutionLeads")
+  intelligenceProfile StudentIntelligenceProfile?
 }
 
 model OtpCode {
@@ -663,4 +664,18 @@ enum TestimonialStatus {
   PENDING
   APPROVED
   REJECTED
+}
+model StudentIntelligenceProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  academicBackground String?
+  percentage      String?
+  interest        String?
+  budget          String?
+  locationPreference String?
+  goals           String[]
+  confidenceScore Float    @default(0.0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
