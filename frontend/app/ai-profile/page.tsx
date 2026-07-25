@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-export default function AiProfilePage() {
+function AiProfileContent() {
   const searchParams = useSearchParams();
   const emailParam = searchParams?.get('email') || '';
   const [email, setEmail] = useState(emailParam);
@@ -168,5 +168,13 @@ export default function AiProfilePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AiProfilePage() {
+  return (
+    <Suspense fallback={<div className="h-screen w-full flex items-center justify-center bg-gray-50/50"><div className="animate-spin h-10 w-10 border-4 border-ed-blue-primary border-t-transparent rounded-full"></div></div>}>
+      <AiProfileContent />
+    </Suspense>
   );
 }
