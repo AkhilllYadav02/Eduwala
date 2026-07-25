@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useSession } from 'next-auth/react';
 import api from '@/lib/api';
 
 const AiWaveIcon = ({ isAnimating = false, className = "w-[1.75rem] h-[1.75rem]" }: { isAnimating?: boolean, className?: string }) => (
@@ -46,6 +47,15 @@ export default function AiCounselorPage() {
   const [isEmailSet, setIsEmailSet] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isVoiceMode, setIsVoiceMode] = useState(false);
+
+  const { data: session } = useSession();
+
+  React.useEffect(() => {
+    if (session?.user?.email && !isEmailSet && !email) {
+      setEmail(session.user.email);
+      setIsEmailSet(true);
+    }
+  }, [session, isEmailSet, email]);
 
   const chatContainerRef = React.useRef<HTMLDivElement>(null);
 
