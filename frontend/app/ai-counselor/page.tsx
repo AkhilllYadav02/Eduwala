@@ -125,10 +125,13 @@ export default function AiCounselorPage() {
 
   return (
     <div 
-      className="flex h-screen w-full bg-[#f8fafc] font-sans overflow-hidden relative"
+      className="flex h-screen w-full bg-slate-50 font-sans overflow-hidden relative"
       style={{
-        backgroundImage: 'radial-gradient(#cbd5e1 1.5px, transparent 1.5px)',
-        backgroundSize: '24px 24px'
+        backgroundImage: `
+          linear-gradient(to right, rgba(70,53,177,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(70,53,177,0.04) 1px, transparent 1px)
+        `,
+        backgroundSize: '40px 40px'
       }}
     >
       {/* Decorative background blobs */}
