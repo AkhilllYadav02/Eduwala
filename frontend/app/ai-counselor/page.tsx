@@ -224,7 +224,13 @@ export default function AiCounselorPage() {
       </div>
 
       {/* Main Chat Area */}
-      <div className="flex flex-col flex-1 h-full max-w-5xl mx-auto relative z-10 shadow-2xl shadow-black/5 bg-white/60 backdrop-blur-3xl border-x border-white/50">
+      <div 
+        className="flex flex-col flex-1 h-full max-w-5xl mx-auto relative z-10 shadow-2xl shadow-black/5 bg-white/70 backdrop-blur-3xl border-x border-white/50"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(70,53,177,0.08) 1.5px, transparent 1.5px)',
+          backgroundSize: '24px 24px'
+        }}
+      >
 
         {/* Chat Area */}
         <div className="flex-1 p-5 md:p-8 overflow-y-auto space-y-6 scroll-smooth no-scrollbar">
