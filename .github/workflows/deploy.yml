@@ -31,6 +31,7 @@ jobs:
             npx prisma generate
             npx prisma db push
             node scripts/migrate-course-config.js
+            node scripts/remove-placeholder-testimonials.js
 
             cd ../frontend
             npm install
