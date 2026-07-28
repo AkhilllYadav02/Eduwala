@@ -888,8 +888,8 @@ export default function CourseDetailsPage() {
                 <UniversitiesSection />
             </div>
 
-            <div className="container pt-4 pb-16 px-4 md:px-6">
-                <div className="max-w-4xl lg:pr-24">
+            <div className="container pt-4 pb-16 px-4 md:px-6 flex justify-center">
+                <div className="w-full max-w-5xl">
                     {/* Course Highlights */}
                     {course.highlights?.length > 0 && (
                         <div className="mb-12">
@@ -1097,32 +1097,32 @@ export default function CourseDetailsPage() {
                                 course.curriculum
                                     .filter((section: any) => activeTab === 'all' || section.tag === activeTab)
                                     .map((section: any, idx: number) => (
-                                        <div key={idx} className="bg-white border border-[rgba(70,53,177,0.1)] rounded-[2.5rem] overflow-hidden group shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all">
-                                            <div className="p-6 flex items-center justify-between cursor-pointer group-hover:bg-gray-50/50 transition-colors">
-                                                <div className="flex items-center gap-8">
-                                                    <div className="h-14 w-14 rounded-3xl bg-primary text-white flex items-center justify-center font-black text-xl shadow-lg shadow-primary/20">0{idx + 1}</div>
+                                        <div key={idx} className="bg-white border border-slate-200 rounded-3xl overflow-hidden group hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                                            <div className="p-5 md:p-6 flex items-center justify-between cursor-pointer hover:bg-slate-50/50 transition-colors">
+                                                <div className="flex items-center gap-4 md:gap-6">
+                                                    <div className="h-12 w-12 md:h-14 md:w-14 shrink-0 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center font-black text-lg md:text-xl border border-slate-100 group-hover:bg-primary/5 group-hover:text-primary group-hover:border-primary/20 transition-all">0{idx + 1}</div>
                                                     <div className="min-w-0">
-                                                        <span className="block text-2xl font-black text-primary">{section.title}</span>
+                                                        <span className="block text-xl md:text-2xl font-black text-slate-900">{section.title}</span>
                                                         {section.description && (
-                                                            <p className="mt-2 max-w-2xl text-sm font-medium text-muted-foreground leading-relaxed">{section.description}</p>
+                                                            <p className="mt-1 md:mt-2 max-w-2xl text-sm font-medium text-slate-500 leading-relaxed">{section.description}</p>
                                                         )}
                                                     </div>
                                                 </div>
-                                                <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all">
-                                                    <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-0.5" />
+                                                <div className="h-10 w-10 md:h-12 md:w-12 shrink-0 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-400 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all ml-4">
+                                                    <ChevronRight className="h-5 w-5 md:h-6 md:w-6 transition-transform group-hover:translate-x-0.5" />
                                                 </div>
                                             </div>
-                                            <div className="px-6 pb-6">
+                                            <div className="px-5 md:px-6 pb-5 md:pb-6">
                                                 {section.lessons.length > 0 ? (
                                                     section.lessons.map((lesson: any, lIdx: number) => (
-                                                        <div key={lIdx} className="flex items-center justify-between py-4 border-t border-[rgba(70,53,177,0.07)] group/lesson">
-                                                            <div className="flex items-center gap-5">
-                                                                <div className="h-10 w-10 rounded-2xl bg-accent/5 flex items-center justify-center group-hover/lesson:bg-accent/10 transition-colors">
-                                                                    <PlayCircle className="h-5 w-5 text-muted-foreground group-hover/lesson:text-accent transition-colors" />
+                                                        <div key={lIdx} className="flex flex-col sm:flex-row sm:items-center justify-between py-4 border-t border-slate-100 group/lesson gap-4 sm:gap-0">
+                                                            <div className="flex items-center gap-4 md:gap-5">
+                                                                <div className="h-10 w-10 shrink-0 rounded-xl bg-slate-50 flex items-center justify-center border border-slate-100 group-hover/lesson:bg-primary/5 group-hover/lesson:border-primary/20 transition-colors">
+                                                                    <PlayCircle className="h-5 w-5 text-slate-400 group-hover/lesson:text-primary transition-colors" />
                                                                 </div>
-                                                                <span className="text-lg font-bold text-muted-foreground group-hover/lesson:text-primary transition-colors">{lesson.title}</span>
+                                                                <span className="text-base md:text-lg font-bold text-slate-600 group-hover/lesson:text-primary transition-colors line-clamp-2">{lesson.title}</span>
                                                             </div>
-                                                            <div className="flex items-center gap-6">
+                                                            <div className="flex items-center gap-4 md:gap-6 sm:ml-14 shrink-0">
                                                                 {(isEnrolled || lesson.isPreview) && lesson.url ? (
                                                                     <button
                                                                         onClick={() => setPreviewVideo({ url: lesson.url, title: lesson.title })}
