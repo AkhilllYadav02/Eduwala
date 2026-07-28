@@ -63,6 +63,9 @@ export class InstitutionCreateCourseDto {
   @IsOptional()
   @IsString()
   videoUrl?: string;
+
+  @IsOptional()
+  pageConfig?: any;
 }
 
 import { PartialType } from '@nestjs/mapped-types';

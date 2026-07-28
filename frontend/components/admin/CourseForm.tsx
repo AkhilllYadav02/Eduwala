@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { VideoUpload } from "./VideoUpload";
 import adminService from "@/services/admin.service";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import { CoursePageConfigForm } from "./CoursePageConfigForm";
 
 interface CourseFormProps {
     initialData?: any;
@@ -45,6 +46,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
         mentorName: "",
         mentorBio: "",
         mentorImage: "",
+        pageConfig: {} as any,
     });
 
     useEffect(() => {
@@ -71,6 +73,7 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                 mentorName: initialData.mentorName || "",
                 mentorBio: initialData.mentorBio || "",
                 mentorImage: initialData.mentorImage || "",
+                pageConfig: initialData.pageConfig || {},
             });
         }
     }, [initialData]);
@@ -364,6 +367,11 @@ export default function CourseForm({ initialData, isEditing = false }: CourseFor
                         placeholder="Upload or enter video URL"
                     />
                 </div>
+
+                <CoursePageConfigForm 
+                    value={formData.pageConfig} 
+                    onChange={(val) => setFormData(prev => ({ ...prev, pageConfig: val }))} 
+                />
 
                 <div className="flex items-center justify-between rounded-xl border bg-slate-50/30 p-4">
                     <div className="space-y-0.5">

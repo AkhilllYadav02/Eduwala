@@ -4,6 +4,7 @@ import {
   IsOptional,
   IsBoolean,
   IsUrl,
+  IsObject,
 } from 'class-validator';
 
 export class CreateCourseDto {
@@ -65,4 +66,8 @@ export class CreateCourseDto {
   @IsOptional()
   @IsString()
   mentorImage?: string;
+
+  @IsOptional()
+  @IsObject()
+  pageConfig?: Record<string, any>;
 }

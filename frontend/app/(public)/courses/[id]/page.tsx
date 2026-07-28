@@ -172,6 +172,95 @@ const CourseSkeleton = () => (
 function getCourseConfig(title: string = "", category: string = "") {
     const t = title.toLowerCase();
     const c = category.toLowerCase();
+    
+    if (t.includes("mba") || t.includes("business") || t.includes("management") || c.includes("business") || c.includes("management") || t.includes("career guidance")) {
+        return {
+            heroTitle: "Is an MBA Right for You?",
+            heroDescription: "Get a 50-minute expert career roadmap that tells you — before you spend lakhs — whether an MBA is actually worth it for you.\nEverything you need to know about careers, colleges, costs, placements, ROI and long-term growth. No guesswork. No generic advice.",
+            areYouFeeling: [
+                'Parents pushing you toward one career, friends pulling you toward another',
+                'Scrolling YouTube for "is MBA worth it" videos at 1am and still no clearer',
+                'Weeks of research and you\'re more confused than when you started',
+                'Terrified of spending ₹10-25 lakhs on the wrong decision',
+                'Everyone has an opinion — nobody has your actual answer'
+            ],
+            whatYouWillLearn: [
+                'Know whether an MBA will actually increase your salary over the next 10 years',
+                'Compare real subjects — Finance, Marketing, Operations, Analytics, Leadership — in plain language',
+                'Decide offline vs online MBA using real cost and outcome data, not opinions',
+                'Get a 50-minute session built entirely around your background, goals and budget',
+                'Walk away with a research-backed roadmap, not a generic template'
+            ],
+            afterSession: [
+                'Whether this career is actually right for you',
+                'Expected salary — realistic numbers, not brochure numbers',
+                'The skills you\'ll actually need to build',
+                'Future demand for this career over the next 5-10 years',
+                'The best-fit colleges for your profile and budget',
+                'A realistic timeline from decision to placement',
+                'The real investment required — fees, living costs, opportunity cost',
+                'Your expected ROI, calculated for your specific situation'
+            ],
+            beforeAfter: [
+                { before: 'Confused about which career is right', after: 'A clear, personalized roadmap' },
+                { before: 'Watching random YouTube videos for answers', after: 'A concrete, step-by-step action plan' },
+                { before: 'Afraid of making the wrong ₹10-25L decision', after: 'Confidence backed by real data' },
+                { before: 'Listening to everyone\'s opinion', after: 'Expert, unbiased advice built for you' },
+                { before: 'No direction, no timeline', after: 'A clear path with milestones' }
+            ],
+            testimonials: [
+                {
+                    name: "Priya Sharma",
+                    role: "Marketing Analyst",
+                    quote: "The career clarity I got from this program was incredible. I finally knew which specialization suited my budget and goals.",
+                },
+                {
+                    name: "Rahul Verma",
+                    role: "Software Engineer",
+                    quote: "I was confused between backend and management. This session broke down the real ROI of each option and recommended the smartest path for me.",
+                },
+                {
+                    name: "[Name]",
+                    role: "[Current role]",
+                    quote: "[Quote — specific confusion before, specific outcome after: salary jump, college shortlist, or timeline clarity]",
+                },
+                {
+                    name: "[Name]",
+                    role: "[Current role]",
+                    quote: "[Quote — parents/peer pressure resolved by a data-backed session]",
+                }
+            ],
+            bonuses: [
+                'Bonus 1: A downloadable MBA cost-vs-ROI calculator template',
+                'Bonus 2: Access to the EduWala alumni community for peer perspectives',
+                'Bonus 3: A follow-up email with your personalized action checklist'
+            ],
+            howItWorks: [
+                '1. Enroll for ₹149 and get instant access',
+                '2. Complete the 50-minute guided session at your own pace',
+                '3. Fill a short profile form so the roadmap reflects your background and goals',
+                '4. Walk away with a personalized MBA decision roadmap — colleges, costs, ROI, timeline'
+            ],
+            forYes: [
+                'Working professionals confused between MBA specializations — Product, Strategy, Consulting, Analytics',
+                'Final-year students weighing an MBA against a job offer or another postgrad path',
+                'Anyone comparing offline vs online MBA formats and unsure which fits their goals'
+            ],
+            forNo: [
+                'Anyone expecting a guaranteed placement package — this is an honest decision-making course, not a job guarantee',
+                'Anyone who has already finalized their college and specialization and just needs application help'
+            ],
+            faqs: [
+                {q:'Is this for a specific MBA specialization?',a:'No — this session is designed to help you decide whether an MBA is right for you at all, and if so, which specialization fits your goals. It\'s not locked to one track.'},
+                {q:'I\'m confused between online and offline MBA. Will this help?',a:'Yes. The session compares both formats using real cost and outcome data so you can choose based on facts, not opinions.'},
+                {q:'I already work full-time. Is MBA even possible for me?',a:'Yes. We\'ll walk through executive and part-time MBA options alongside full-time ones, matched to your schedule and goals.'},
+                {q:'What happens after I finish?',a:'You\'ll receive a personalized roadmap covering colleges, costs, ROI and next steps, plus access to the EduWala alumni community.'},
+                {q:'Who is conducting this session, and what are their credentials?',a:'[Answer once mentor bio is finalized — reference the Meet Your Mentor section.]'},
+                {q:'Is the ₹149 fee refundable if I don\'t find it useful?',a:'[Confirm refund policy with the team before publishing.]'}
+            ]
+        };
+    }
+    
     if (t.includes("ai") || t.includes("ml") || t.includes("data science") || t.includes("intelligence") || c.includes("ai") || c.includes("ml")) {
         return {
             whatYouWillLearn: [
@@ -187,7 +276,7 @@ function getCourseConfig(title: string = "", category: string = "") {
                 'Final-year students deciding between MS in AI and a job',
                 'Anyone shortlisting 2–3 AI programs and unable to decide'
             ],
-            forNo: 'Not for people looking for placement guarantees — this is a clarity course, not a hiring agency.',
+            forNo: ['Not for people looking for placement guarantees — this is a clarity course, not a hiring agency.'],
             faqs: [
                 {q:'Is this a coding / technical course?',a:'No. This is a career clarity course. It answers whether AI / ML is the right path for you, not how to code in Python.'},
                 {q:'Will this guarantee me admission or a job?',a:'No course can guarantee that. This course gives you the clarity to make the right decision and prepare correctly.'},
@@ -196,30 +285,7 @@ function getCourseConfig(title: string = "", category: string = "") {
             ]
         };
     }
-    if (t.includes("mba") || t.includes("business") || t.includes("management") || c.includes("business") || c.includes("management")) {
-        return {
-            whatYouWillLearn: [
-                'What an MBA actually buys you in the next 10 years',
-                'Real subjects — Finance, Marketing, Operations, Analytics, Leadership',
-                'A 60-second honest self-audit on whether you\'re ready right now',
-                'Offline vs Online vs Flexible MBA — real costs behind each',
-                'How many hours per week MBA actually demands (50–70 hrs full-time)',
-                'Exact resume and LinkedIn formula that gets MBA graduates shortlisted'
-            ],
-            forYes: [
-                'Working professionals confused between specializations — Product, Strategy, Consulting, Analytics',
-                'Final-year students deciding if MBA is the right next step',
-                'Anyone comparing offline vs online MBA formats'
-            ],
-            forNo: 'Not for people expecting a guaranteed high package — this is an honest decision-making course.',
-            faqs: [
-                {q:'Is this for a specific MBA specialization?',a:'No — it covers Product, Strategy, Consulting, and Analytics so you can decide which one actually fits you.'},
-                {q:'I\'m confused between online and offline MBA. Will this help?',a:'Yes — Module 4 breaks down both formats honestly, including real costs and trade-offs for each.'},
-                {q:'I already work full-time. Is MBA even possible for me?',a:'Module 5 covers exactly this — realistic weekly time commitment for working professionals.'},
-                {q:'What happens after I finish?',a:'You can book a 30-minute paid counselling session (₹1,000) for a personalized recommendation on format, institute, and ROI.'}
-            ]
-        };
-    }
+    
     if (t.includes("full stack") || t.includes("fullstack") || t.includes("developer") || t.includes("engineering") || t.includes("coding") || c.includes("programming") || c.includes("technology")) {
         return {
             whatYouWillLearn: [
@@ -235,7 +301,7 @@ function getCourseConfig(title: string = "", category: string = "") {
                 'Self-taught or bootcamp-trained developers unsure if skills are senior-ready',
                 'Anyone choosing between a degree, bootcamp, or self-learning path'
             ],
-            forNo: 'Not for people expecting a guaranteed high package — this is an honest decision-making course.',
+            forNo: ['Not for people expecting a guaranteed high package — this is an honest decision-making course.'],
             faqs: [
                 {q:'Will this teach me to code?',a:'No — this is a career clarity course. It tells you what to learn and why, not how to write the code itself.'},
                 {q:'I\'m self-taught with no degree. Is this still relevant?',a:'Yes — Module 4 specifically compares degrees, bootcamps, and self-learning paths by real outcomes.'},
@@ -244,6 +310,7 @@ function getCourseConfig(title: string = "", category: string = "") {
             ]
         };
     }
+    
     // General fallback
     return {
         whatYouWillLearn: [
@@ -258,7 +325,7 @@ function getCourseConfig(title: string = "", category: string = "") {
             'Professionals looking to switch roles or industries',
             'Anyone who wants to learn from industry experts'
         ],
-        forNo: 'Not for individuals expecting placement guarantees or instant job offers.',
+        forNo: ['Not for individuals expecting placement guarantees or instant job offers.'],
         faqs: [
             {q:'Is this program suitable for me?',a:'Yes, whether you are a beginner or looking to upskill, this program is designed to guide you step-by-step from foundations to advanced concepts.'},
             {q:'What outcomes can I expect?',a:'You will gain practical skills, build a strong portfolio, and be well-prepared to transition into your desired role or secure admissions in top universities.'},
@@ -295,7 +362,8 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 function transformCourseData(apiData: any) {
     const modules = apiData.modules || [];
     const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.videos?.length || 0), 0);
-    const config = getCourseConfig(apiData.title, apiData.category || "General");
+    const fallbackConfig = getCourseConfig(apiData.title, apiData.category || "General");
+    const config = apiData.pageConfig || fallbackConfig;
 
     return {
         id: apiData.id,
@@ -324,6 +392,14 @@ function transformCourseData(apiData: any) {
         forYes: config.forYes,
         forNo: config.forNo,
         faqs: config.faqs,
+        heroTitle: config.heroTitle || null,
+        heroDescription: config.heroDescription || null,
+        areYouFeeling: config.areYouFeeling || null,
+        afterSession: config.afterSession || null,
+        beforeAfter: config.beforeAfter || null,
+        testimonials: config.testimonials || null,
+        bonuses: config.bonuses || null,
+        howItWorks: config.howItWorks || null,
         curriculum: modules.map((mod: any, index: number) => {
             const tag = index < Math.ceil(modules.length / 2) ? 'core' : 'career';
             return {
@@ -682,13 +758,13 @@ export default function CourseDetailsPage() {
                                 </span>
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl font-black leading-[1.1] text-primary tracking-tight">
-                                {course.title}
+                            <h1 className="text-4xl md:text-6xl font-black leading-[1.1] text-primary tracking-tight whitespace-pre-line">
+                                {course.heroTitle || course.title}
                             </h1>
 
                             <div className="space-y-4">
-                                <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-3xl">
-                                    {course.description}
+                                <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-3xl whitespace-pre-line">
+                                    {course.heroDescription || course.description}
                                 </p>
                                 
                                 {/* Ratings & Reviews */}
@@ -836,6 +912,31 @@ export default function CourseDetailsPage() {
                         </div>
                     )}
 
+                    {/* Are You Feeling... */}
+                    {course.areYouFeeling?.length > 0 && (
+                        <div className="mb-16">
+                            <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
+                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">You're Not Alone</p>
+                                <h2 className="text-4xl font-black text-primary tracking-tight">
+                                    Are You <span className="text-accent underline decoration-accent/20 underline-offset-8">Feeling...</span>
+                                </h2>
+                            </div>
+                            <div className="grid md:grid-cols-1 gap-4">
+                                {course.areYouFeeling.map((item: string, idx: number) => (
+                                    <div key={idx} className="flex gap-4 p-5 rounded-[1.5rem] bg-amber-50/50 border border-amber-100 shadow-sm">
+                                        <div className="h-8 w-8 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
+                                            <AlertCircle className="h-4 w-4 text-amber-600" />
+                                        </div>
+                                        <span className="text-base font-medium text-slate-700 leading-relaxed">{item}</span>
+                                    </div>
+                                ))}
+                            </div>
+                            <p className="mt-6 text-base text-muted-foreground font-medium italic">
+                                Thousands of students make career decisions based on other people's opinions instead of their own facts. This session exists to change that — for you, specifically.
+                            </p>
+                        </div>
+                    )}
+
                     {/* What you'll learn */}
                     {course.whatYouWillLearn?.length > 0 && (
                         <div className="mb-16">
@@ -852,6 +953,25 @@ export default function CourseDetailsPage() {
                                             <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                                         </div>
                                         <span className="text-base font-semibold text-muted-foreground leading-relaxed">{item}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* After This Session, You'll Know */}
+                    {course.afterSession?.length > 0 && (
+                        <div className="mb-16">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                After This Session, <span className="text-accent underline decoration-accent/20 underline-offset-8">You'll Know</span>
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-6">
+                                {course.afterSession.map((item: string, idx: number) => (
+                                    <div key={idx} className="flex gap-4 p-6 rounded-[2rem] bg-emerald-50/50 border border-emerald-100 shadow-sm group">
+                                        <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+                                            <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                                        </div>
+                                        <span className="text-base font-semibold text-slate-700 leading-relaxed">{item}</span>
                                     </div>
                                 ))}
                             </div>
@@ -886,11 +1006,47 @@ export default function CourseDetailsPage() {
                                             <AlertCircle className="h-5 w-5 text-amber-500" />
                                             Who it is NOT for:
                                         </h3>
-                                        <div className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
-                                            {course.forNo}
+                                        <div className="space-y-3">
+                                            {Array.isArray(course.forNo) ? course.forNo.map((item: string, idx: number) => (
+                                                <div key={idx} className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
+                                                    {item}
+                                                </div>
+                                            )) : (
+                                                <div className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
+                                                    {course.forNo}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Where You Are vs. Where You'll Be */}
+                    {course.beforeAfter?.length > 0 && (
+                        <div className="mb-20">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                Where You Are vs. <span className="text-accent underline decoration-accent/20 underline-offset-8">Where You'll Be</span>
+                            </h2>
+                            <div className="bg-white rounded-[2rem] border border-[rgba(70,53,177,0.1)] shadow-sm overflow-hidden">
+                                <div className="grid grid-cols-2 bg-slate-50 border-b border-[rgba(70,53,177,0.1)] p-4 md:p-6">
+                                    <h3 className="text-lg font-black text-slate-600 text-center">Before EduWala</h3>
+                                    <h3 className="text-lg font-black text-primary text-center">After EduWala</h3>
+                                </div>
+                                <div className="divide-y divide-slate-100">
+                                    {course.beforeAfter.map((item: any, idx: number) => (
+                                        <div key={idx} className="grid grid-cols-2 p-4 md:p-6">
+                                            <div className="text-sm md:text-base font-medium text-slate-500 pr-4 border-r border-slate-100 flex items-center">
+                                                {item.before}
+                                            </div>
+                                            <div className="text-sm md:text-base font-bold text-emerald-600 pl-4 flex items-center gap-2">
+                                                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                                                {item.after}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     )}
@@ -1075,20 +1231,35 @@ export default function CourseDetailsPage() {
                             </h2>
                         </div>
                         <div className="grid sm:grid-cols-2 gap-6">
-                            <TestimonialCard
-                                name="Priya Sharma"
-                                role="Data Analyst at TechCorp"
-                                image="https://randomuser.me/api/portraits/women/44.jpg"
-                                quote="The career clarity I got from this program was unmatched. I finally knew which master's specialization actually aligned with my goals and budget."
-                                outcome="Secured Admission at Ivy League"
-                            />
-                            <TestimonialCard
-                                name="Rahul Verma"
-                                role="Software Engineer"
-                                image="https://randomuser.me/api/portraits/men/43.jpg"
-                                quote="I was confused between bootcamp and a degree. This course broke down the real ROI of each option. Highly recommended for anyone feeling stuck!"
-                                outcome="Transitioned to Senior Role"
-                            />
+                            {course.testimonials?.length > 0 ? (
+                                course.testimonials.map((test: any, idx: number) => (
+                                    <TestimonialCard
+                                        key={idx}
+                                        name={test.name}
+                                        role={test.role}
+                                        image={`https://randomuser.me/api/portraits/${idx % 2 === 0 ? 'women' : 'men'}/${44 + idx}.jpg`}
+                                        quote={test.quote}
+                                        outcome=""
+                                    />
+                                ))
+                            ) : (
+                                <>
+                                    <TestimonialCard
+                                        name="Priya Sharma"
+                                        role="Data Analyst at TechCorp"
+                                        image="https://randomuser.me/api/portraits/women/44.jpg"
+                                        quote="The career clarity I got from this program was unmatched. I finally knew which master's specialization actually aligned with my goals and budget."
+                                        outcome="Secured Admission at Ivy League"
+                                    />
+                                    <TestimonialCard
+                                        name="Rahul Verma"
+                                        role="Software Engineer"
+                                        image="https://randomuser.me/api/portraits/men/43.jpg"
+                                        quote="I was confused between bootcamp and a degree. This course broke down the real ROI of each option. Highly recommended for anyone feeling stuck!"
+                                        outcome="Transitioned to Senior Role"
+                                    />
+                                </>
+                            )}
                         </div>
                     </div>
 
@@ -1215,6 +1386,49 @@ export default function CourseDetailsPage() {
                             </div>
                         );
                     })()}
+
+                    {/* What Else You Get */}
+                    {course.bonuses?.length > 0 && (
+                        <div className="mb-20">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                What Else <span className="text-accent underline decoration-accent/20 underline-offset-8">You Get</span>
+                            </h2>
+                            <div className="grid md:grid-cols-1 gap-4">
+                                {course.bonuses.map((item: string, idx: number) => (
+                                    <div key={idx} className="flex items-center gap-4 p-5 rounded-[1.5rem] bg-gradient-to-r from-accent/5 to-transparent border border-accent/10">
+                                        <div className="h-10 w-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 shadow-md">
+                                            <Trophy className="h-5 w-5" />
+                                        </div>
+                                        <span className="text-base font-bold text-primary">{item}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* How It Works */}
+                    {course.howItWorks?.length > 0 && (
+                        <div className="mb-20">
+                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
+                                How It <span className="text-accent underline decoration-accent/20 underline-offset-8">Works</span>
+                            </h2>
+                            <div className="space-y-6">
+                                {course.howItWorks.map((item: string, idx: number) => (
+                                    <div key={idx} className="flex gap-6 items-center relative">
+                                        {idx !== course.howItWorks.length - 1 && (
+                                            <div className="absolute top-14 bottom-[-1.5rem] left-7 w-0.5 bg-slate-200"></div>
+                                        )}
+                                        <div className="h-14 w-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-black text-xl shrink-0 border-4 border-white shadow-sm z-10 relative">
+                                            {idx + 1}
+                                        </div>
+                                        <div className="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm flex-1">
+                                            <span className="text-base font-bold text-slate-700">{item.replace(/^\d+\.\s*/, '')}</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
 
                       {/* FAQ Section */}
                       {course.faqs?.length > 0 && (
