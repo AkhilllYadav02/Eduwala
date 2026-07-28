@@ -1223,16 +1223,16 @@ export default function CourseDetailsPage() {
                     </div>
 
                     {/* Testimonials */}
-                    <div className="mb-12 md:mb-20">
-                        <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
-                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Stories</p>
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-                                Hear From Our Learners
-                            </h2>
-                        </div>
-                        <div className="grid sm:grid-cols-2 gap-6">
-                            {course.testimonials?.length > 0 ? (
-                                course.testimonials.map((test: any, idx: number) => (
+                    {course.testimonials?.length > 0 && (
+                        <div className="mb-12 md:mb-20">
+                            <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
+                                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Stories</p>
+                                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                    Hear From Our Learners
+                                </h2>
+                            </div>
+                            <div className="grid sm:grid-cols-2 gap-6">
+                                {course.testimonials.map((test: any, idx: number) => (
                                     <TestimonialCard
                                         key={idx}
                                         name={test.name}
@@ -1241,27 +1241,10 @@ export default function CourseDetailsPage() {
                                         quote={test.quote}
                                         outcome={test.outcome || ""}
                                     />
-                                ))
-                            ) : (
-                                <>
-                                    <TestimonialCard
-                                        name="Priya Sharma"
-                                        role="Data Analyst at TechCorp"
-                                        image="https://randomuser.me/api/portraits/women/44.jpg"
-                                        quote="The career clarity I got from this program was unmatched. I finally knew which master's specialization actually aligned with my goals and budget."
-                                        outcome="Secured Admission at Ivy League"
-                                    />
-                                    <TestimonialCard
-                                        name="Rahul Verma"
-                                        role="Software Engineer"
-                                        image="https://randomuser.me/api/portraits/men/43.jpg"
-                                        quote="I was confused between bootcamp and a degree. This course broke down the real ROI of each option. Highly recommended for anyone feeling stuck!"
-                                        outcome="Transitioned to Senior Role"
-                                    />
-                                </>
-                            )}
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Transparent Support & Refund Information */}
                     {course.price > 0 && (
