@@ -107,6 +107,8 @@ export function CoursePageConfigForm({ value, onChange }: { value: any; onChange
                         <div className="flex-1 grid gap-2">
                             <Input placeholder="Name" value={item.name} onChange={(e) => updateArrayField("testimonials", idx, { ...item, name: e.target.value })} />
                             <Input placeholder="Role" value={item.role} onChange={(e) => updateArrayField("testimonials", idx, { ...item, role: e.target.value })} />
+                            <Input placeholder="Image URL (Google Drive or direct)" value={item.image || ""} onChange={(e) => updateArrayField("testimonials", idx, { ...item, image: e.target.value })} />
+                            <Input placeholder="Outcome (e.g. 'Secured Admission at Ivy League')" value={item.outcome || ""} onChange={(e) => updateArrayField("testimonials", idx, { ...item, outcome: e.target.value })} />
                             <Textarea placeholder="Quote" value={item.quote} onChange={(e) => updateArrayField("testimonials", idx, { ...item, quote: e.target.value })} />
                         </div>
                         <Button type="button" variant="ghost" size="icon" onClick={() => removeFromArray("testimonials", idx)} className="text-destructive">
@@ -114,7 +116,7 @@ export function CoursePageConfigForm({ value, onChange }: { value: any; onChange
                         </Button>
                     </div>
                 ))}
-                <Button type="button" variant="outline" size="sm" onClick={() => addToArray("testimonials", { name: "", role: "", quote: "" })} className="w-fit gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => addToArray("testimonials", { name: "", role: "", image: "", outcome: "", quote: "" })} className="w-fit gap-2">
                     <Plus className="h-4 w-4" /> Add Testimonial
                 </Button>
             </div>

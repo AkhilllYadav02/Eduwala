@@ -1237,9 +1237,9 @@ export default function CourseDetailsPage() {
                                         key={idx}
                                         name={test.name}
                                         role={test.role}
-                                        image={`https://randomuser.me/api/portraits/${idx % 2 === 0 ? 'women' : 'men'}/${44 + idx}.jpg`}
+                                        image={test.image ? resolveGDriveImageUrl(test.image) : `https://randomuser.me/api/portraits/${idx % 2 === 0 ? 'women' : 'men'}/${44 + idx}.jpg`}
                                         quote={test.quote}
-                                        outcome=""
+                                        outcome={test.outcome || ""}
                                     />
                                 ))
                             ) : (
