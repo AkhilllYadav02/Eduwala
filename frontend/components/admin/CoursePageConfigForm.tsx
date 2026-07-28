@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2 } from "lucide-react";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export function CoursePageConfigForm({ value, onChange }: { value: any; onChange: (val: any) => void }) {
     const config = value || {};
@@ -107,7 +108,13 @@ export function CoursePageConfigForm({ value, onChange }: { value: any; onChange
                         <div className="flex-1 grid gap-2">
                             <Input placeholder="Name" value={item.name} onChange={(e) => updateArrayField("testimonials", idx, { ...item, name: e.target.value })} />
                             <Input placeholder="Role" value={item.role} onChange={(e) => updateArrayField("testimonials", idx, { ...item, role: e.target.value })} />
-                            <Input placeholder="Image URL (Google Drive or direct)" value={item.image || ""} onChange={(e) => updateArrayField("testimonials", idx, { ...item, image: e.target.value })} />
+                            <ImageUpload
+                                label="Learner Photo"
+                                hint="Square image (1:1)"
+                                value={item.image || ""}
+                                onChange={(val) => updateArrayField("testimonials", idx, { ...item, image: val })}
+                                placeholder="Upload or enter image URL"
+                            />
                             <Input placeholder="Outcome (e.g. 'Secured Admission at Ivy League')" value={item.outcome || ""} onChange={(e) => updateArrayField("testimonials", idx, { ...item, outcome: e.target.value })} />
                             <Textarea placeholder="Quote" value={item.quote} onChange={(e) => updateArrayField("testimonials", idx, { ...item, quote: e.target.value })} />
                         </div>
