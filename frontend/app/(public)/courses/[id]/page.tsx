@@ -893,8 +893,8 @@ export default function CourseDetailsPage() {
                     {/* Course Highlights */}
                     {course.highlights?.length > 0 && (
                         <div className="mb-12">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                Course <span className="text-accent underline decoration-accent/20 underline-offset-8">Highlights</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                Course Highlights
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6">
                                 {course.highlights.map((item: string, idx: number) => (
@@ -917,13 +917,13 @@ export default function CourseDetailsPage() {
                         <div className="mb-16">
                             <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">You're Not Alone</p>
-                                <h2 className="text-4xl font-black text-primary tracking-tight">
-                                    Are You <span className="text-accent underline decoration-accent/20 underline-offset-8">Feeling...</span>
+                                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                    Are You Feeling...
                                 </h2>
                             </div>
                             <div className="grid md:grid-cols-1 gap-4">
                                 {course.areYouFeeling.map((item: string, idx: number) => (
-                                    <div key={idx} className="flex gap-4 p-5 rounded-[1.5rem] bg-amber-50/50 border border-amber-100 shadow-sm">
+                                    <div key={idx} className="flex gap-4 p-5 rounded-[1.5rem] bg-slate-50 border border-slate-100 shadow-sm">
                                         <div className="h-8 w-8 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
                                             <AlertCircle className="h-4 w-4 text-amber-600" />
                                         </div>
@@ -940,8 +940,8 @@ export default function CourseDetailsPage() {
                     {/* What you'll learn */}
                     {course.whatYouWillLearn?.length > 0 && (
                         <div className="mb-16">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                What You'll <span className="text-accent underline decoration-accent/20 underline-offset-8">Learn</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                What You'll Learn
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6">
                                 {course.whatYouWillLearn.map((item: string, idx: number) => (
@@ -962,12 +962,12 @@ export default function CourseDetailsPage() {
                     {/* After This Session, You'll Know */}
                     {course.afterSession?.length > 0 && (
                         <div className="mb-16">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                After This Session, <span className="text-accent underline decoration-accent/20 underline-offset-8">You'll Know</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                After This Session, You'll Know
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6">
                                 {course.afterSession.map((item: string, idx: number) => (
-                                    <div key={idx} className="flex gap-4 p-6 rounded-[2rem] bg-emerald-50/50 border border-emerald-100 shadow-sm group">
+                                    <div key={idx} className="flex gap-4 p-6 rounded-[2rem] bg-slate-50 border border-slate-100 shadow-sm group">
                                         <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0">
                                             <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                                         </div>
@@ -981,8 +981,8 @@ export default function CourseDetailsPage() {
                     {/* Who this is for */}
                     {(course.forYes?.length > 0 || course.forNo) && (
                         <div className="mb-20">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                Who This Is <span className="text-accent underline decoration-accent/20 underline-offset-8">For</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                Who This Is For
                             </h2>
                             <div className="grid md:grid-cols-2 gap-6">
                                 {course.forYes?.length > 0 && (
@@ -993,7 +993,7 @@ export default function CourseDetailsPage() {
                                         </h3>
                                         <div className="space-y-3">
                                             {course.forYes.map((item: string, idx: number) => (
-                                                <div key={idx} className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/20 text-sm font-medium text-slate-700">
+                                                <div key={idx} className="p-5 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700">
                                                     {item}
                                                 </div>
                                             ))}
@@ -1008,11 +1008,11 @@ export default function CourseDetailsPage() {
                                         </h3>
                                         <div className="space-y-3">
                                             {Array.isArray(course.forNo) ? course.forNo.map((item: string, idx: number) => (
-                                                <div key={idx} className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
+                                                <div key={idx} className="p-5 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700">
                                                     {item}
                                                 </div>
                                             )) : (
-                                                <div className="p-5 rounded-2xl border border-amber-100 bg-amber-50/20 text-sm font-medium text-slate-700">
+                                                <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700">
                                                     {course.forNo}
                                                 </div>
                                             )}
@@ -1026,8 +1026,8 @@ export default function CourseDetailsPage() {
                     {/* Where You Are vs. Where You'll Be */}
                     {course.beforeAfter?.length > 0 && (
                         <div className="mb-20">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                Where You Are vs. <span className="text-accent underline decoration-accent/20 underline-offset-8">Where You'll Be</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                Where You Are vs. Where You'll Be
                             </h2>
                             <div className="bg-white rounded-[2rem] border border-[rgba(70,53,177,0.1)] shadow-sm overflow-hidden">
                                 <div className="grid grid-cols-2 bg-slate-50 border-b border-[rgba(70,53,177,0.1)] p-4 md:p-6">
@@ -1054,8 +1054,8 @@ export default function CourseDetailsPage() {
                     {/* Curriculum */}
                     <div className="mb-20">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-                            <h2 className="text-4xl font-black text-primary tracking-tight">Program <span className="text-accent underline decoration-accent/20 underline-offset-8">Structure</span></h2>
-                            <span className="self-start sm:self-auto text-xs font-black text-muted-foreground bg-gray-100 px-4 py-2 rounded-full uppercase tracking-[0.2em]">{course.lessons} Practical Lessons</span>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Program Structure</h2>
+                            <span className="self-start sm:self-auto text-xs font-black text-muted-foreground bg-slate-100 px-4 py-2 rounded-full uppercase tracking-[0.2em]">{course.lessons} Practical Lessons</span>
                         </div>
 
                         {/* Module Filters */}
@@ -1200,8 +1200,8 @@ export default function CourseDetailsPage() {
                     <div className="mb-12 md:mb-20">
                         <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
                             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Outcomes</p>
-                            <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
-                                Learner <span className="text-accent underline decoration-accent/20 underline-offset-8">Success Stories</span>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                Learner Success Stories
                             </h2>
                         </div>
                         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
@@ -1226,8 +1226,8 @@ export default function CourseDetailsPage() {
                     <div className="mb-12 md:mb-20">
                         <div className="flex flex-col gap-2 md:gap-3 mb-6 md:mb-8">
                             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Real Stories</p>
-                            <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
-                                Hear From Our <span className="text-accent underline decoration-accent/20 underline-offset-8">Learners</span>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                Hear From Our Learners
                             </h2>
                         </div>
                         <div className="grid sm:grid-cols-2 gap-6">
@@ -1326,8 +1326,8 @@ export default function CourseDetailsPage() {
                             <div className="mt-20 mb-10">
                                 <div className="flex flex-col gap-3 mb-8">
                                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Watch More</p>
-                                    <h2 className="text-4xl font-black text-primary tracking-tight">
-                                        Featured <span className="text-accent underline decoration-accent/20 underline-offset-8">Videos</span>
+                                    <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                        Featured Videos
                                     </h2>
                                 </div>
 
@@ -1390,8 +1390,8 @@ export default function CourseDetailsPage() {
                     {/* What Else You Get */}
                     {course.bonuses?.length > 0 && (
                         <div className="mb-20">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                What Else <span className="text-accent underline decoration-accent/20 underline-offset-8">You Get</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                What Else You Get
                             </h2>
                             <div className="grid md:grid-cols-1 gap-4">
                                 {course.bonuses.map((item: string, idx: number) => (
@@ -1409,8 +1409,8 @@ export default function CourseDetailsPage() {
                     {/* How It Works */}
                     {course.howItWorks?.length > 0 && (
                         <div className="mb-20">
-                            <h2 className="text-4xl font-black mb-8 text-primary tracking-tight">
-                                How It <span className="text-accent underline decoration-accent/20 underline-offset-8">Works</span>
+                            <h2 className="text-3xl md:text-4xl font-black mb-8 text-slate-900 tracking-tight">
+                                How It Works
                             </h2>
                             <div className="space-y-6">
                                 {course.howItWorks.map((item: string, idx: number) => (
@@ -1435,8 +1435,8 @@ export default function CourseDetailsPage() {
                           <div className="mt-20 mb-10">
                               <div className="flex flex-col gap-3 mb-8">
                                   <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Questions</p>
-                                  <h2 className="text-4xl font-black text-primary tracking-tight">
-                                      Frequently Asked <span className="text-accent underline decoration-accent/20 underline-offset-8">Questions</span>
+                                  <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                                      Frequently Asked Questions
                                   </h2>
                               </div>
                               <div className="bg-white border border-[rgba(70,53,177,0.1)] rounded-[2.5rem] p-8 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.1)] transition-all">
