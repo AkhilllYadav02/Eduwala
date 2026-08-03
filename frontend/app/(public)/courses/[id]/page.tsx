@@ -1005,22 +1005,35 @@ export default function CourseDetailsPage() {
                     {course.beforeAfter?.length > 0 && (
                         <div className="mb-16 md:mb-24">
                             <h2 className="text-3xl md:text-5xl font-normal mb-10 text-slate-900 tracking-tight text-center md:text-left">
-                                Where You Are vs. Where You'll Be
+                                Before EduWala vs. After EduWala
                             </h2>
-                            <div className="bg-slate-50/80 rounded-2xl p-6 md:p-10">
-                                <div className="grid grid-cols-2 gap-4 md:gap-8 mb-6 md:mb-8">
-                                    <h3 className="text-xl md:text-2xl font-normal text-slate-500 text-center">Before EduWala</h3>
-                                    <h3 className="text-xl md:text-2xl font-normal text-[var(--color-ed-blue-primary)] text-center">After EduWala</h3>
+                            <div className="rounded-2xl p-6 md:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
+                                <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+                                <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-[80px] pointer-events-none" />
+                                
+                                <div className="grid grid-cols-2 gap-4 md:gap-8 mb-6 md:mb-8 relative z-10">
+                                    <h3 className="text-xl md:text-2xl font-medium text-slate-300 text-center flex items-center justify-center gap-2">
+                                        Before EduWala
+                                    </h3>
+                                    <h3 className="text-xl md:text-2xl font-medium text-white text-center flex items-center justify-center gap-2">
+                                        <div className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
+                                            <CheckCircle2 className="h-3 w-3 md:h-4 md:w-4 text-emerald-400" />
+                                        </div>
+                                        After EduWala
+                                    </h3>
                                 </div>
-                                <div className="space-y-4">
+                                <div className="space-y-4 relative z-10">
                                     {course.beforeAfter.map((item: any, idx: number) => (
-                                        <div key={idx} className="grid grid-cols-2 items-center bg-white rounded-xl p-5 md:p-6 shadow-sm">
-                                            <div className="text-base md:text-lg font-medium text-slate-500 pr-4 md:pr-8 border-r border-slate-100">
+                                        <div key={idx} className="grid grid-cols-2 items-center bg-white/5 backdrop-blur-md rounded-xl p-5 md:p-6 border border-white/10 shadow-lg hover:bg-white/10 transition-colors group">
+                                            <div className="text-sm md:text-lg font-medium text-slate-300 pr-4 md:pr-8 border-r border-white/10 flex items-center gap-3">
+                                                <div className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-rose-500/10 flex items-center justify-center shrink-0 hidden md:flex border border-rose-500/20">
+                                                    <AlertCircle className="h-3 w-3 md:h-4 md:w-4 text-rose-400" />
+                                                </div>
                                                 {item.before}
                                             </div>
-                                            <div className="text-base md:text-lg font-normal text-emerald-600 pl-4 md:pl-8 flex items-center gap-3">
-                                                <div className="h-8 w-8 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 hidden md:flex">
-                                                    <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                                            <div className="text-sm md:text-lg font-medium text-emerald-400 pl-4 md:pl-8 flex items-center gap-3">
+                                                <div className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 hidden md:flex border border-emerald-500/20 shadow-[0_0_15px_rgba(52,211,153,0.1)] group-hover:bg-emerald-500/20 group-hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition-all">
+                                                    <CheckCircle2 className="h-3 w-3 md:h-4 md:w-4 text-emerald-400" />
                                                 </div>
                                                 {item.after}
                                             </div>
