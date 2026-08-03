@@ -8,22 +8,22 @@ import publicService from '@/services/public.service';
 
 const features = [
   {
-    icon: <Users className="w-5 h-5 text-indigo-600" />,
+    icon: <Users className="w-5 h-5 text-emerald-400" />,
     title: "1-on-1 Counselling",
     desc: "Talk to expert career counsellors",
   },
   {
-    icon: <Target className="w-5 h-5 text-indigo-600" />,
+    icon: <Target className="w-5 h-5 text-emerald-400" />,
     title: "Course Recommendations",
     desc: "Find courses that fit your goals",
   },
   {
-    icon: <Map className="w-5 h-5 text-indigo-600" />,
+    icon: <Map className="w-5 h-5 text-emerald-400" />,
     title: "Career Roadmap",
     desc: "Get a clear plan for your future",
   },
   {
-    icon: <LifeBuoy className="w-5 h-5 text-indigo-600" />,
+    icon: <LifeBuoy className="w-5 h-5 text-emerald-400" />,
     title: "Ongoing Support",
     desc: "We're here at every step",
   },
@@ -31,22 +31,22 @@ const features = [
 
 const stats = [
   {
-    icon: <Users className="w-7 h-7 text-indigo-600" />,
+    icon: <Users className="w-7 h-7 text-emerald-400" />,
     value: "500+",
     label: "Students Guided",
   },
   {
-    icon: <BookOpen className="w-7 h-7 text-indigo-600" />,
+    icon: <BookOpen className="w-7 h-7 text-emerald-400" />,
     value: "3 Core",
     label: "Courses Available",
   },
   {
-    icon: <Star className="w-7 h-7 text-indigo-600" />,
+    icon: <Star className="w-7 h-7 text-emerald-400" />,
     value: "95%",
     label: "Satisfaction Rate",
   },
   {
-    icon: <UserCheck className="w-7 h-7 text-indigo-600" />,
+    icon: <UserCheck className="w-7 h-7 text-emerald-400" />,
     value: "40+",
     label: "Expert Counsellors",
   },
@@ -83,7 +83,7 @@ export function NewsletterSection() {
   return (
     <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
       <div className="container max-w-6xl mx-auto px-4">
-        <div className="bg-white rounded-xl shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden">
+        <div className="rounded-xl shadow-2xl border border-white/10 overflow-hidden text-white" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
           <div className="grid grid-cols-1 lg:grid-cols-2">
 
             {/* ── Left ── */}
@@ -91,19 +91,19 @@ export function NewsletterSection() {
               
               <div className="space-y-4">
                 {/* Eyebrow badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-normal uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-normal uppercase tracking-wider">
                   <Target className="w-3.5 h-3.5" />
                   Take the Next Step
                 </div>
 
                 {/* Headline */}
-                <h2 className="text-3xl md:text-5xl font-normal text-slate-900 leading-[1.15] tracking-tight">
+                <h2 className="text-3xl md:text-5xl font-normal text-white leading-[1.15] tracking-tight">
                   Ready to Find the <br />
-                  Right <span className="text-indigo-600">Career Path?</span>
+                  Right <span className="text-emerald-400">Career Path?</span>
                 </h2>
 
                 {/* Subtext */}
-                <p className="text-slate-500 text-base leading-relaxed max-w-md font-medium">
+                <p className="text-white/80 text-base leading-relaxed max-w-md font-medium">
                   Get personalized career guidance, expert advice, and course
                   recommendations tailored to your unique professional goals.
                 </p>
@@ -113,12 +113,12 @@ export function NewsletterSection() {
               <div className="grid grid-cols-2 gap-6">
                 {features.map((f, i) => (
                   <div key={i} className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
                       {f.icon}
                     </div>
                     <div>
-                      <p className="text-sm font-normal text-slate-900">{f.title}</p>
-                      <p className="text-xs text-slate-500 mt-1 font-medium leading-relaxed">{f.desc}</p>
+                      <p className="text-sm font-normal text-white">{f.title}</p>
+                      <p className="text-xs text-white/80 mt-1 font-medium leading-relaxed">{f.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -152,30 +152,30 @@ export function NewsletterSection() {
                 </form>
 
                 {message ? (
-                  <p className={`text-sm font-normal ${message.type === 'success' ? 'text-emerald-600' : 'text-rose-500'}`}>
+                  <p className={`text-sm font-normal ${message.type === 'success' ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {message.text}
                   </p>
                 ) : (
-                  <div className="flex items-center gap-2 text-slate-500 text-xs font-medium">
-                    <Shield className="w-4 h-4 text-indigo-600" />
+                  <div className="flex items-center gap-2 text-white/80 text-xs font-medium">
+                    <Shield className="w-4 h-4 text-emerald-400" />
                     Your information is secure and confidential.
                   </div>
                 )}
               </div>
 
               {/* Social proof */}
-              <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-slate-100 mt-2">
+              <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-white/10 mt-2">
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-50 text-indigo-700 font-normal text-xs border border-indigo-100">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-white font-normal text-xs border border-white/20">
                     500+
                   </div>
                   <div>
-                    <p className="text-sm font-normal text-slate-900">Students Guided</p>
-                    <p className="text-xs text-slate-500 font-medium">Joined our career programs</p>
+                    <p className="text-sm font-normal text-white">Students Guided</p>
+                    <p className="text-xs text-white/80 font-medium">Joined our career programs</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-lg border border-emerald-100 text-xs font-normal">
+                <div className="flex items-center gap-2 bg-emerald-500/20 text-emerald-300 px-4 py-2 rounded-lg border border-emerald-500/30 text-xs font-normal">
                   <CheckCircle2 className="w-4 h-4" />
                   100% Free Consultation
                 </div>
@@ -192,19 +192,19 @@ export function NewsletterSection() {
                   className="object-cover"
                 />
                 {/* Subtle overlay to make image blend better in a professional setting */}
-                <div className="absolute inset-0 bg-indigo-900/10 mix-blend-multiply" />
+                <div className="absolute inset-0 bg-indigo-900/30 mix-blend-multiply" />
               </div>
 
               {/* Stats bar pinned at bottom */}
-              <div className="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200">
-                <div className="grid grid-cols-4 divide-x divide-slate-100">
+              <div className="absolute bottom-0 left-0 right-0 bg-slate-900/40 backdrop-blur-md border-t border-white/10">
+                <div className="grid grid-cols-4 divide-x divide-white/10">
                   {stats.map((s, i) => (
                     <div key={i} className="flex flex-col items-center py-6 gap-2">
-                      <div className="p-2 bg-indigo-50 rounded-lg">
+                      <div className="p-2 bg-white/10 rounded-lg border border-white/5">
                         {s.icon}
                       </div>
-                      <p className="text-lg font-normal text-slate-900 leading-none mt-1">{s.value}</p>
-                      <p className="text-[10px] font-normal text-slate-500 uppercase tracking-wider text-center">{s.label}</p>
+                      <p className="text-lg font-normal text-white leading-none mt-1">{s.value}</p>
+                      <p className="text-[10px] font-normal text-white/70 uppercase tracking-wider text-center">{s.label}</p>
                     </div>
                   ))}
                 </div>

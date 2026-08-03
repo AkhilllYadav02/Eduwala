@@ -119,7 +119,7 @@ function CoursesContent() {
             <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10" />
 
             {/* Premium Hero Section */}
-            <div className="pt-24 pb-16 relative overflow-hidden bg-[var(--color-ed-blue-primary)] text-white">
+            <div className="pt-24 pb-16 relative overflow-hidden text-white" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
                 <div className="absolute inset-0 mesh-bg opacity-30 mix-blend-overlay" />
                 <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-ed-green-growth)]/20 rounded-full blur-[100px] -z-10 animate-pulse" />
                 <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[var(--color-ed-accent-vibrant)]/20 rounded-full blur-[100px] -z-10" />
@@ -158,7 +158,8 @@ function CoursesContent() {
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
                                 <Button
-                                    className="rounded-xl px-8 h-12 bg-gradient-to-r from-[var(--color-ed-green-growth)] to-[var(--color-ed-accent-vibrant)] text-white font-normal text-sm shadow-[0_10px_30px_rgba(47,221,146,0.3)] transition-all hover:scale-105 active:scale-95 shrink-0"
+                                    className="rounded-xl px-8 h-12 text-white font-normal text-sm shadow-[0_10px_30px_rgba(37,99,235,0.3)] transition-all hover:scale-105 active:scale-95 shrink-0"
+                                    style={{ backgroundColor: '#2563eb', color: '#ffffff' }}
                                 >
                                     Search
                                 </Button>

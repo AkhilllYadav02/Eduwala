@@ -25,7 +25,7 @@ export function CoFounderVideoBubble() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.8, y: 50 }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
-                        className="fixed bottom-6 right-24 z-40 w-32 h-44 md:w-36 md:h-48 rounded-[1.5rem] border-[3px] border-[var(--color-ed-blue-primary)] bg-black shadow-2xl overflow-hidden cursor-pointer group select-none"
+                        className="fixed bottom-[4.5rem] md:bottom-6 left-4 md:left-6 z-40 w-32 h-44 md:w-36 md:h-48 rounded-[1.5rem] border-[3px] border-[var(--color-ed-blue-primary)] bg-black shadow-2xl overflow-hidden cursor-pointer group select-none"
                         onClick={() => setIsOpen(true)}
                     >
                         {/* Video preview iframe */}
@@ -84,7 +84,7 @@ export function CoFounderVideoBubble() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         onClick={() => setIsMinimized(false)}
-                        className="fixed bottom-6 right-24 z-40 px-5 py-3 rounded-full bg-[var(--color-ed-blue-primary)] hover:bg-[var(--color-ed-blue-hover)] text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
+                        className="fixed bottom-[4.5rem] md:bottom-6 left-4 md:left-6 z-40 px-5 py-3 rounded-full bg-[var(--color-ed-blue-primary)] hover:bg-[var(--color-ed-blue-hover)] text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
                     >
                         <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-ed-green-growth)] animate-pulse" />
                         Why Eduwala

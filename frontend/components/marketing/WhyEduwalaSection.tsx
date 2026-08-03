@@ -96,7 +96,7 @@ export function WhyEduwalaSection() {
         <div ref={bentoRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           {/* Box 1: Core Value / CTA */}
-          <div className="lg:col-span-1 bg-indigo-900 rounded-xl p-8 text-white relative overflow-hidden flex flex-col justify-between shadow-xl">
+          <div className="lg:col-span-1 rounded-xl p-8 text-white relative overflow-hidden flex flex-col justify-between shadow-2xl" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none" />
             
             <div className="relative z-10 mb-8">
@@ -114,7 +114,7 @@ export function WhyEduwalaSection() {
               </p>
             </div>
 
-            <Link href="/clarity" className="relative z-10 w-full">
+            <Link href="/courses" className="relative z-10 w-full">
               <Button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-normal py-6 rounded-xl shadow-lg shadow-emerald-500/20 transition-transform hover:scale-[1.02]">
                 Start Your Clarity Program
               </Button>
@@ -137,46 +137,48 @@ export function WhyEduwalaSection() {
           </div>
 
           {/* Box 3: Comparison Simple Table */}
-          <div className="lg:col-span-3 bg-white border border-gray-200 rounded-xl p-6 md:p-10 shadow-sm mt-4">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl md:text-3xl font-normal text-gray-900 mb-2">
+          <div className="lg:col-span-3 rounded-xl p-6 md:p-10 shadow-2xl mt-4 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] pointer-events-none" />
+            <div className="relative z-10 text-center mb-8">
+              <h3 className="text-2xl md:text-3xl font-normal text-white mb-2">
                 The Honest Difference
               </h3>
-              <p className="text-sm text-gray-600 max-w-2xl mx-auto">
+              <p className="text-sm text-indigo-100 max-w-2xl mx-auto">
                 Most "career counselling" is a paid ad for whichever university calls back first. We built EduWala the other way.
               </p>
             </div>
             
-            <div className="pb-4">
+            <div className="relative z-10 pb-4">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr>
-                    <th className="p-4 md:p-5 border-b-2 border-gray-200 text-gray-500 font-normal uppercase tracking-wider text-xs bg-gray-50 rounded-tl-xl w-1/3">
+                    <th className="p-4 md:p-5 border-b border-indigo-400/30 text-white/80 font-normal uppercase tracking-wider text-xs bg-indigo-950/40 rounded-tl-xl w-1/3">
                       What matters
                     </th>
-                    <th className="p-4 md:p-5 border-b-2 border-indigo-200 bg-indigo-50 text-indigo-900 font-normal text-sm w-1/3">
-                      EduWala
+                    <th className="p-4 md:p-5 border-b border-indigo-400/30 bg-indigo-600/40 text-white font-medium text-sm w-1/3 relative overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
+                      <span className="relative z-10">EduWala</span>
                     </th>
-                    <th className="p-4 md:p-5 border-b-2 border-gray-200 text-gray-500 font-normal uppercase tracking-wider text-xs bg-gray-50 rounded-tr-xl w-1/3">
+                    <th className="p-4 md:p-5 border-b border-indigo-400/30 text-white/80 font-normal uppercase tracking-wider text-xs bg-indigo-950/40 rounded-tr-xl w-1/3">
                       Typical "Free" Counselling
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonData.map((row, idx) => (
-                    <tr key={idx} className="border-b border-gray-100 last:border-0 hover:bg-gray-50/50 transition-colors">
-                      <td className="p-4 md:p-5 text-gray-800 font-semibold text-sm">
+                    <tr key={idx} className="border-b border-indigo-500/20 last:border-0 hover:bg-white/5 transition-colors">
+                      <td className="p-4 md:p-5 text-white font-semibold text-sm">
                         {row.label}
                       </td>
-                      <td className="p-4 md:p-5 bg-indigo-50/30 text-emerald-600 font-normal text-sm">
+                      <td className="p-4 md:p-5 bg-indigo-600/20 text-emerald-400 font-normal text-sm">
                         <div className="flex items-center gap-2">
-                          <Check className="w-5 h-5 text-emerald-500 shrink-0" />
+                          <Check className="w-5 h-5 text-emerald-400 shrink-0" />
                           <span>{row.eduwala}</span>
                         </div>
                       </td>
-                      <td className="p-4 md:p-5 text-gray-600 text-sm font-medium">
+                      <td className="p-4 md:p-5 text-white/70 text-sm font-medium">
                         <div className="flex items-center gap-2">
-                          <X className="w-5 h-5 text-gray-400 shrink-0" />
+                          <X className="w-5 h-5 text-rose-400 shrink-0" />
                           <span>{row.typical}</span>
                         </div>
                       </td>

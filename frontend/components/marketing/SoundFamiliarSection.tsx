@@ -18,20 +18,20 @@ const PAIN_POINTS = [
                         initial={{ height: 0 }}
                         whileInView={{ height: `${h}%` }}
                         transition={{ duration: 0.5, delay: i * 0.1 }}
-                        className="w-10 bg-slate-100 rounded-t-xl"
+                        className="w-10 bg-white/20 rounded-t-xl"
                     />
                 ))}
                 <motion.div 
                     initial={{ height: 0 }}
                     whileInView={{ height: '20%' }}
                     transition={{ duration: 0.5, delay: 0.3 }}
-                    className="w-10 bg-rose-100 rounded-t-xl relative border-2 border-rose-400"
+                    className="w-10 bg-rose-500/20 rounded-t-xl relative border-2 border-rose-400/50"
                 >
                     <motion.div 
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.8 }}
-                        className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-black text-rose-500 whitespace-nowrap bg-white px-2 py-1 rounded-md shadow-sm"
+                        className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-black text-rose-300 whitespace-nowrap bg-white/10 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-md shadow-sm"
                     >
                         -₹4L
                     </motion.div>
@@ -67,7 +67,7 @@ const PAIN_POINTS = [
                                 initial={{ scale: 0, x: -20 }}
                                 whileInView={{ scale: 1, x: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="w-10 h-10 rounded-full bg-[var(--color-ed-blue-primary)] border-2 border-white shadow-sm flex items-center justify-center text-white text-[10px] font-normal z-10"
+                                className="w-10 h-10 rounded-full bg-white/10 border-2 border-white/20 shadow-sm flex items-center justify-center text-white text-[10px] font-normal z-10"
                             >
                                 🤗
                             </motion.div>
@@ -79,9 +79,9 @@ const PAIN_POINTS = [
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
                         transition={{ duration: 0.5, delay: 0.5 }}
-                        className="w-16 h-0.5 bg-slate-200 origin-left relative"
+                        className="w-16 h-0.5 bg-white/20 origin-left relative"
                     >
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-normal bg-white px-1">Gap</div>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] text-white/60 font-normal bg-[#1e3a8a] px-1 rounded">Gap</div>
                     </motion.div>
 
                     {/* The User */}
@@ -89,14 +89,14 @@ const PAIN_POINTS = [
                         initial={{ scale: 0, x: 20 }}
                         whileInView={{ scale: 1, x: 0 }}
                         transition={{ delay: 0.8 }}
-                        className="w-10 h-10 rounded-full bg-slate-100 border-2 border-slate-200 shadow-sm ml-8 flex items-center justify-center relative"
+                        className="w-10 h-10 rounded-full bg-white/5 border-2 border-white/20 shadow-sm ml-8 flex items-center justify-center relative"
                     >
-                        <span className="text-slate-400">👤</span>
+                        <span className="text-white/60 opacity-50 grayscale">👤</span>
                         <motion.div 
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             transition={{ delay: 1.2 }}
-                            className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-black text-slate-400"
+                            className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-black text-white/60"
                         >
                             You
                         </motion.div>
@@ -113,11 +113,11 @@ const PAIN_POINTS = [
             <div className="h-32 w-full relative flex items-center justify-center overflow-hidden">
                 {/* Floating buzzwords */}
                 {[
-                    { t: "Generative AI", top: "10%", left: "10%", c: "text-blue-600 bg-blue-50" },
-                    { t: "Prompt Eng", bottom: "10%", left: "20%", c: "text-purple-600 bg-purple-50" },
-                    { t: "Web3", top: "20%", right: "15%", c: "text-rose-600 bg-rose-50" },
-                    { t: "Machine Learning", bottom: "15%", right: "5%", c: "text-emerald-600 bg-emerald-50" },
-                    { t: "Blockchain", top: "40%", left: "5%", c: "text-amber-600 bg-amber-50" }
+                    { t: "Generative AI", top: "10%", left: "10%", c: "text-blue-300 bg-blue-500/20 border-blue-500/30" },
+                    { t: "Prompt Eng", bottom: "10%", left: "20%", c: "text-purple-300 bg-purple-500/20 border-purple-500/30" },
+                    { t: "Web3", top: "20%", right: "15%", c: "text-rose-300 bg-rose-500/20 border-rose-500/30" },
+                    { t: "Machine Learning", bottom: "15%", right: "5%", c: "text-emerald-300 bg-emerald-500/20 border-emerald-500/30" },
+                    { t: "Blockchain", top: "40%", left: "5%", c: "text-amber-300 bg-amber-500/20 border-amber-500/30" }
                 ].map((word, i) => (
                     <motion.div
                         key={i}
@@ -130,7 +130,7 @@ const PAIN_POINTS = [
                         }}
                         //@ts-ignore
                         transition={{ repeat: Infinity, duration: 3 + i, ease: "linear" }}
-                        className={cn("absolute text-[10px] font-normal px-2 py-1 rounded-md border border-black/5 shadow-sm whitespace-nowrap", word.c)}
+                        className={cn("absolute text-[10px] font-normal px-2 py-1 rounded-md border shadow-sm whitespace-nowrap", word.c)}
                         style={{ top: word.top, bottom: word.bottom, left: word.left, right: word.right }}
                     >
                         {word.t}
@@ -142,7 +142,7 @@ const PAIN_POINTS = [
                     initial={{ scale: 0, rotate: -180 }}
                     whileInView={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", delay: 1 }}
-                    className="w-16 h-16 rounded-xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.1)] border-2 border-slate-100 flex items-center justify-center text-3xl z-10 relative"
+                    className="w-16 h-16 rounded-xl bg-white/10 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.2)] border-2 border-white/20 flex items-center justify-center text-3xl z-10 relative"
                 >
                     😵‍💫
                     <div className="absolute -top-2 -right-2 w-6 h-6 bg-rose-500 rounded-full text-white text-xs font-black flex items-center justify-center shadow-md">?</div>
@@ -187,21 +187,21 @@ export function SoundFamiliarSection() {
                             transition={{ duration: 0.5, delay: idx * 0.15 }}
                             className="flex h-full"
                         >
-                            <div className="w-full bg-white backdrop-blur-xl rounded-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] border-none relative flex flex-col transition-all duration-300 hover:shadow-[0_30px_70px_-15px_rgba(70,53,177,0.15)] hover:-translate-y-2 overflow-hidden">
+                            <div className="w-full text-white backdrop-blur-xl rounded-xl shadow-2xl border border-white/10 relative flex flex-col transition-all duration-300 hover:shadow-[0_30px_70px_-15px_rgba(23,37,84,0.4)] hover:-translate-y-2 overflow-hidden" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
                                 
                                 {/* Graphical Representation Area */}
-                                <div className="w-full bg-slate-50/50 border-b border-slate-100 pt-8 pb-4 relative">
+                                <div className="w-full bg-white/5 border-b border-white/10 pt-8 pb-4 relative">
                                     <point.Graphic />
                                 </div>
 
                                 <div className="p-6 sm:p-8 md:p-10 flex flex-col flex-1">
-                                    <p className="text-lg md:text-xl font-normal text-slate-900 leading-snug mb-6 md:mb-8 flex-1">
+                                    <p className="text-lg md:text-xl font-normal text-white leading-snug mb-6 md:mb-8 flex-1">
                                         "{point.quote}"
                                     </p>
                                     
                                     <div className="mt-auto">
-                                        <div className="inline-flex items-start md:items-center gap-3 px-5 py-4 rounded-xl bg-slate-50 text-slate-700 text-xs md:text-sm font-normal w-full border border-slate-100">
-                                            <point.icon className="h-4 w-4 md:h-5 md:w-5 text-rose-500 shrink-0 mt-0.5 md:mt-0" />
+                                        <div className="inline-flex items-start md:items-center gap-3 px-5 py-4 rounded-xl bg-white/10 text-white/90 text-xs md:text-sm font-normal w-full border border-white/10">
+                                            <point.icon className="h-4 w-4 md:h-5 md:w-5 text-rose-400 shrink-0 mt-0.5 md:mt-0" />
                                             <span className="leading-tight">{point.consequence}</span>
                                         </div>
                                     </div>

@@ -24,7 +24,7 @@ export function AiChatWidget() {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4 font-sans">
+        <div className="fixed bottom-[4.5rem] md:bottom-6 right-4 md:right-6 z-[100] flex flex-col items-end gap-4 font-sans">
             {/* Branded Toggle Button */}
             <button
                 onClick={handleClick}
