@@ -1317,78 +1317,7 @@ export default function CourseDetailsPage() {
                         </div>
                     )}
 
-                    {/* Video Gallery */}
-                    {promoVideos.length > 0 && (() => {
-                        const filteredVideos = promoVideos.filter((video: any) => {
-                            const isYouTube = /(?:youtube\.com\/watch\?v=|youtu\.be\/)/.test(video.url);
-                            const isInstagram = /instagram\.com\/(?:reel|p)\//.test(video.url);
-                            return isYouTube || isInstagram;
-                        });
-
-                        return filteredVideos.length > 0 && (
-                            <div className="mt-20 mb-10">
-                                <div className="flex flex-col gap-3 mb-8">
-                                    <p className="text-[10px] font-normal uppercase tracking-[0.3em] text-accent">Watch More</p>
-                                    <h2 className="text-3xl md:text-4xl font-normal text-slate-900 tracking-tight">
-                                        Featured Videos
-                                    </h2>
-                                </div>
-
-                                <div className="grid md:grid-cols-2 gap-8">
-                                    {filteredVideos.slice(0, 2).map((video: any, idx: number) => {
-                                        const embed = getVideoEmbed(video.url);
-                                        const isIframe = embed.type === "iframe";
-
-                                        return (
-                                            <Card
-                                                key={`${video.url}-${idx}`}
-                                                className="overflow-hidden rounded-xl border border-[rgba(70,53,177,0.1)] bg-white shadow-[0_20px_60px_-25px_rgba(0,0,0,0.15)] hover:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.2)] transition-all"
-                                            >
-                                                <button
-                                                    onClick={() => setPlayingVideoUrl(video.url)}
-                                                    className="aspect-video bg-black relative group cursor-pointer block w-full overflow-hidden"
-                                                >
-                                                    {isIframe ? (
-                                                        <iframe
-                                                            src={embed.src}
-                                                            title={video.title}
-                                                            className="h-full w-full pointer-events-none"
-                                                            allow="autoplay; fullscreen; picture-in-picture"
-                                                            allowFullScreen
-                                                        />
-                                                    ) : (
-                                                        <video
-                                                            src={embed.src}
-                                                            className="h-full w-full object-cover"
-                                                            preload="metadata"
-                                                        />
-                                                    )}
-                                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                                                        <div className="h-16 w-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 group-hover:bg-white/30 transition-all">
-                                                            <PlayCircle className="h-8 w-8 text-white" />
-                                                        </div>
-                                                    </div>
-                                                </button>
-                                                <CardContent className="p-6 space-y-2">
-                                                    <p className="text-[10px] font-normal uppercase tracking-[0.25em] text-accent">
-                                                        {video.source || "Video"}
-                                                    </p>
-                                                    <h3 className="text-xl font-normal text-primary leading-tight">
-                                                        {video.title}
-                                                    </h3>
-                                                    {video.description && (
-                                                        <p className="text-sm text-muted-foreground">
-                                                            {video.description}
-                                                        </p>
-                                                    )}
-                                                </CardContent>
-                                            </Card>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        );
-                    })()}
+                    {/* Video Gallery Removed */}
 
                     {/* What Else You Get */}
                     {course.bonuses?.length > 0 && (
@@ -1566,15 +1495,7 @@ export default function CourseDetailsPage() {
                 </DialogContent>
             </Dialog>
 
-            {/* Featured Videos Modal */}
-            <Dialog open={!!playingVideoUrl} onOpenChange={(open) => !open && setPlayingVideoUrl(null)}>
-                <DialogContent className="sm:max-w-4xl p-0 overflow-hidden rounded-xl border-none">
-                    <DialogTitle className="sr-only">Featured Video</DialogTitle>
-                    <div className="aspect-video w-full bg-black">
-                        {playingVideoUrl && <CourseVideoPlayer url={playingVideoUrl} title="Featured Video" />}
-                    </div>
-                </DialogContent>
-            </Dialog>
+            {/* Featured Videos Modal Removed */}
 
             {/* Sticky Mobile Buy Section */}
             <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-3xl border-t border-white/40 px-6 py-6 z-50 shadow-[0_-25px_50px_-12px_rgba(70,53,177,0.15)] rounded-t-[2.5rem] flex items-center justify-between">
