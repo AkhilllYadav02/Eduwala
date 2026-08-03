@@ -21,12 +21,12 @@ export function AiFunnelSection() {
                 <div className="max-w-6xl mx-auto">
                     <div className="grid lg:grid-cols-2 gap-10 items-center">
                         <div ref={leftRef} className="space-y-6">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-white shadow-sm border border-gray-100 text-primary text-[10px] font-bold uppercase tracking-wider">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-white shadow-sm border border-gray-100 text-primary text-[10px] font-normal uppercase tracking-wider">
                                 <Sparkles className="h-3.5 w-3.5 text-accent" />
                                 AI-Powered Career Guidance
                             </div>
 
-                            <h2 className="text-2xl md:text-3xl font-bold text-primary leading-tight tracking-tight">
+                            <h2 className="text-2xl md:text-3xl font-normal text-primary leading-tight tracking-tight">
                                 Discover Your Perfect <br />
                                 <span className="text-accent">Career Path</span>
                             </h2>
@@ -45,7 +45,7 @@ export function AiFunnelSection() {
                                             <item.icon className="h-5 w-5" />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-primary text-sm">{item.text}</h4>
+                                            <h4 className="font-normal text-primary text-sm">{item.text}</h4>
                                             <p className="text-[10px] text-muted-foreground">{item.subtitle}</p>
                                         </div>
                                     </div>
@@ -54,11 +54,11 @@ export function AiFunnelSection() {
 
                             <div className="pt-4">
                                 <Link href="/mock-test">
-                                    <Button size="lg" className="bg-primary hover:bg-primary/90 h-10 px-6 text-sm font-bold rounded-sm shadow-lg shadow-blue-900/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                                    <Button size="lg" className="bg-primary hover:bg-primary/90 h-10 px-6 text-sm font-normal rounded-sm shadow-lg shadow-blue-900/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
                                         Start My Test <ArrowRight className="ml-2 h-4 w-4" />
                                     </Button>
                                 </Link>
-                                <p className="text-muted-foreground/60 text-[9px] mt-3 uppercase tracking-widest font-bold">
+                                <p className="text-muted-foreground/60 text-[9px] mt-3 uppercase tracking-widest font-normal">
                                     * Valid for one attempt per user.
                                 </p>
                             </div>
@@ -84,7 +84,7 @@ export function AiFunnelSection() {
                                     <div className="h-8 w-8 bg-blue-50 text-blue-600 rounded-sm flex items-center justify-center">
                                         <BrainCircuit className="h-5 w-5" />
                                     </div>
-                                    <p className="text-[9px] font-bold text-primary uppercase tracking-tighter">AI Ready</p>
+                                    <p className="text-[9px] font-normal text-primary uppercase tracking-tighter">AI Ready</p>
                                 </div>
 
                                 <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-sm shadow-xl z-20 hidden md:flex items-center gap-3 border border-gray-50">
@@ -92,7 +92,7 @@ export function AiFunnelSection() {
                                         <Sparkles className="h-5 w-5" />
                                     </div>
                                     <div>
-                                        <p className="text-xs font-bold text-primary">Personalized</p>
+                                        <p className="text-xs font-normal text-primary">Personalized</p>
                                         <p className="text-[9px] text-muted-foreground">Tailored Feedback</p>
                                     </div>
                                 </div>

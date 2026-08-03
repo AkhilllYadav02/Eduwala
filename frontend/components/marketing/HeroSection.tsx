@@ -103,7 +103,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
   }, [initialSettings?.LANDING_LOGO_URL]);
 
   return (
-    <section className="relative pt-10 pb-0 overflow-hidden bg-[#f4f4fb]">
+    <section className="banner-container relative pt-10 pb-0 overflow-hidden bg-[#f4f4fb]">
       {/* Soft background blobs */}
       <motion.div
         variants={fadeIn}
@@ -122,13 +122,13 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="container w-full relative z-10 grid gap-8 lg:grid-cols-2 lg:items-start"
+        className="container w-full relative z-10 grid gap-8 lg:grid-cols-2 lg:items-stretch"
       >
         {/* ── LEFT COLUMN ── */}
         <div className="space-y-5 pt-6 pb-10 text-left max-w-xl w-full min-w-0">
           {/* Heading */}
           <motion.div variants={fadeInUp}>
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl md:text-6xl leading-[1.1] text-gray-900">
+            <h1 className="text-4xl font-normal tracking-tight sm:text-5xl md:text-6xl leading-[1.1] text-gray-900">
               Career Confusion
               <br />
               <span className="text-primary">Ends Here</span>
@@ -184,7 +184,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
               }}
               className="rounded-xl w-full sm:w-fit"
             >
-              <Button onClick={() => setShowCareerForm(true)} className="w-full rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/30 flex items-center justify-center gap-2 relative overflow-hidden group">
+              <Button onClick={() => setShowCareerForm(true)} className="w-full rounded-xl px-7 h-13 bg-primary hover:bg-primary/90 text-white font-normal text-sm shadow-lg shadow-primary/30 flex items-center justify-center gap-2 relative overflow-hidden group">
                 <Search size={16} className="relative z-10" />
                 <span className="relative z-10">Click to Career Guidance</span>
                 <svg className="relative z-10 ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -197,7 +197,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             <Link href="/courses" className="w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="w-full rounded-xl px-7 h-13 font-bold text-sm border-2 border-gray-200 bg-white hover:border-primary/20 hover:bg-primary/5 text-gray-700 hover:text-primary flex items-center justify-center gap-2 transition-all shadow-sm"
+                className="w-full rounded-xl px-7 h-13 font-normal text-sm border-2 border-gray-200 bg-white hover:border-primary/20 hover:bg-primary/5 text-gray-700 hover:text-primary flex items-center justify-center gap-2 transition-all shadow-sm"
               >
                 <BookOpen size={16} />
                 Explore Courses
@@ -225,7 +225,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                     }
                   }}
                   placeholder="Search Careers, courses or skills..."
-                  className="w-full h-13 pl-11 pr-28 rounded-2xl bg-white border border-gray-200 focus:border-primary/40 focus:ring-4 focus:ring-primary/8 shadow-sm text-sm text-gray-600 placeholder:text-gray-400 transition-all"
+                  className="w-full h-13 pl-11 pr-28 rounded-xl bg-white border border-gray-200 focus:border-primary/40 focus:ring-4 focus:ring-primary/8 shadow-sm text-sm text-gray-600 placeholder:text-gray-400 transition-all"
                 />
                 <Button
                   onClick={() => {
@@ -233,7 +233,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                       router.push(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
                     }
                   }}
-                  className="absolute right-2 top-2 bottom-2 px-5 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-sm transition-all"
+                  className="absolute right-2 top-2 bottom-2 px-5 rounded-xl bg-primary hover:bg-primary/90 text-white font-normal text-sm transition-all"
                 >
                   Search
                 </Button>
@@ -271,7 +271,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             <p className="text-xs text-gray-400 mb-3">
               Trusted by leading organizations
             </p>
-            <div className="bg-white rounded-2xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden relative w-full max-w-full">
+            <div className="bg-white rounded-xl border border-gray-100 py-4 px-4 shadow-sm overflow-hidden relative w-full max-w-full">
               <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
               <div className="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
@@ -302,54 +302,14 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
         </div>
 
         {/* ── RIGHT COLUMN ── */}
-        <div className="relative hidden lg:flex flex-col items-center pt-6 min-h-[620px]">
-          {/* Career Matches Card — top right */}
-          {/* <motion.div
-            variants={fadeInUp}
-            className="absolute top-0 right-0 w-[420px] bg-white rounded-3xl shadow-2xl p-6 z-20"
-          > */}
-          {/* <div className="flex items-center justify-between mb-5">
-              <h3 className="text-base font-bold text-gray-900">
-                Top Career Matches For You
-              </h3>
-              <Link href="/careers" className="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
-                View All Careers
-                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </div> */}
-
-          {/* <div className="divide-y divide-gray-50">
-              {CAREER_MATCHES.map((career) => (
-                <div
-                  key={career.title}
-                  className="flex items-center gap-4 py-4 first:pt-0 last:pb-0 cursor-pointer hover:bg-gray-50/60 rounded-xl px-2 -mx-2 transition-colors"
-                >
-                  <div className={`flex-shrink-0 h-12 w-12 rounded-xl ${career.bgColor} flex items-center justify-center`}>
-                    {career.icon}
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-bold text-sm text-gray-900">{career.title}</p>
-                    <p className={`text-xs font-semibold mt-0.5 ${career.badgeColor}`}>{career.badge}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-black text-primary">{career.salary}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">Avg. Salary</p>
-                  </div>
-                </div>
-              ))}
-            </div> */}
-          {/* </motion.div> */}
-
+        <div className="relative flex flex-col items-center pt-6 min-h-[350px] lg:min-h-0 h-full">
           {/* Large purple blob behind students */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full bg-primary/10 blur-0" style={{ borderRadius: '60% 40% 70% 30% / 50% 60% 40% 60%' }} />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[300px] h-[300px] lg:w-[480px] lg:h-[480px] rounded-full bg-primary/10 blur-0" style={{ borderRadius: '60% 40% 70% 30% / 50% 60% 40% 60%' }} />
 
           {/* Students image — large, bleeding bottom */}
           <motion.div
             variants={fadeInUp}
-            className="absolute bottom-0 left-0 right-0 flex justify-center z-10"
-            style={{ height: '520px' }}
+            className="absolute bottom-0 left-0 right-0 flex justify-center z-10 h-[300px] lg:h-full lg:max-h-[520px]"
           >
             <div className="relative w-full h-full">
               <Image
@@ -359,7 +319,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                 className="object-contain object-bottom"
                 loading="eager"
                 priority
-                sizes="50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </motion.div>
@@ -373,10 +333,10 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8"
+            className="bg-white rounded-xl shadow-2xl max-w-md w-full p-8"
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">Book Career Guidance</h2>
+              <h2 className="text-2xl font-normal text-gray-900">Book Career Guidance</h2>
               <button
                 onClick={() => setShowCareerForm(false)}
                 className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -465,7 +425,7 @@ export function HeroSection({ initialSettings }: { initialSettings?: any }) {
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 h-11 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold"
+                  className="flex-1 h-11 rounded-lg bg-primary hover:bg-primary/90 text-white font-normal"
                 >
                   Book Now
                 </Button>

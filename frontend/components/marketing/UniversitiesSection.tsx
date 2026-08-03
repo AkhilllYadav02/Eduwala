@@ -59,7 +59,7 @@ export function UniversitiesSection() {
                                 ) : (
                                     <div className="flex flex-col items-center text-slate-300">
                                         <Building2 size={24} />
-                                        <span className="text-[10px] mt-1 font-bold text-center">{inst.instituteName}</span>
+                                        <span className="text-[10px] mt-1 font-normal text-center">{inst.instituteName}</span>
                                     </div>
                                 )}
                             </div>

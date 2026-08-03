@@ -35,7 +35,7 @@ export function HorizontalScroll({
                     {onViewAll && (
                         <Button
                             variant="ghost"
-                            className="text-[var(--color-ed-blue-primary)] hover:text-[var(--color-ed-blue-hover)] font-bold gap-2"
+                            className="text-[var(--color-ed-blue-primary)] hover:text-[var(--color-ed-blue-hover)] font-normal gap-2"
                             onClick={onViewAll}
                         >
                             View All <ArrowRight className="h-4 w-4" />

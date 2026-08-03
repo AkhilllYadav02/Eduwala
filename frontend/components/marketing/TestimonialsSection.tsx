@@ -18,7 +18,7 @@ export function TestimonialsSection() {
                     <div ref={leftRef} className="space-y-4">
                         <div>
                             <p className="text-accent font-medium mb-1 uppercase tracking-wider text-xs">Early Access</p>
-                            <h2 className="text-xl md:text-2xl font-bold text-primary tracking-tight">Be Among Our First Learners</h2>
+                            <h2 className="text-xl md:text-2xl font-normal text-primary tracking-tight">Be Among Our First Learners</h2>
                         </div>
 
                         <p className="text-muted-foreground text-xs max-w-sm">
@@ -26,7 +26,7 @@ export function TestimonialsSection() {
                         </p>
 
                         {/* Early Access Card */}
-                        <div className="relative rounded-2xl overflow-hidden border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-accent/5 shadow-lg shadow-primary/5 p-5 space-y-4">
+                        <div className="relative rounded-xl overflow-hidden border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-accent/5 shadow-lg shadow-primary/5 p-5 space-y-4">
                             {/* Glow */}
                             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-2xl -z-0" />
 
@@ -39,7 +39,7 @@ export function TestimonialsSection() {
 
                                 {/* Body */}
                                 <div className="space-y-2">
-                                    <p className="text-sm font-bold text-primary leading-snug">
+                                    <p className="text-sm font-normal text-primary leading-snug">
                                         Join India&apos;s first industry-validated career clarity platform.
                                     </p>
                                     <div className="flex items-center gap-2 text-accent text-xs font-black">
@@ -108,10 +108,10 @@ export function TestimonialsSection() {
                         <div className="flex-1 space-y-4 z-10">
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white rounded-sm shadow-sm">
                                 <Sparkles className="h-3 w-3 text-yellow-500" />
-                                <span className="text-[10px] font-bold uppercase tracking-wider">Service of Innovation</span>
+                                <span className="text-[10px] font-normal uppercase tracking-wider">Service of Innovation</span>
                             </div>
-                            <h3 className="text-lg md:text-xl font-bold text-primary leading-tight">Unlocking potential through innovative learning</h3>
-                            <Button size="sm" className="rounded-sm px-6 bg-yellow-500 hover:bg-yellow-600 text-white border-none shadow-lg shadow-yellow-500/20 text-xs font-bold">
+                            <h3 className="text-lg md:text-xl font-normal text-primary leading-tight">Unlocking potential through innovative learning</h3>
+                            <Button size="sm" className="rounded-sm px-6 bg-yellow-500 hover:bg-yellow-600 text-white border-none shadow-lg shadow-yellow-500/20 text-xs font-normal">
                                 Learn More
                             </Button>
                         </div>
@@ -131,10 +131,10 @@ export function TestimonialsSection() {
                         <div className="flex-1 space-y-4 z-10">
                             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white rounded-sm shadow-sm">
                                 <Trophy className="h-3 w-3 text-purple-500" />
-                                <span className="text-[10px] font-bold uppercase tracking-wider">Service of Excellence</span>
+                                <span className="text-[10px] font-normal uppercase tracking-wider">Service of Excellence</span>
                             </div>
-                            <h3 className="text-lg md:text-xl font-bold text-primary leading-tight">Excellence in every course and community support</h3>
-                            <Button size="sm" className="rounded-sm px-6 bg-purple-600 hover:bg-purple-700 text-white border-none shadow-lg shadow-purple-500/20 text-xs font-bold">
+                            <h3 className="text-lg md:text-xl font-normal text-primary leading-tight">Excellence in every course and community support</h3>
+                            <Button size="sm" className="rounded-sm px-6 bg-purple-600 hover:bg-purple-700 text-white border-none shadow-lg shadow-purple-500/20 text-xs font-normal">
                                 Learn More
                             </Button>
                         </div>

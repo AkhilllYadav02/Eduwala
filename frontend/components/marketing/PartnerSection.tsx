@@ -54,7 +54,7 @@ export function PartnerSection() {
                 >
                     <motion.div
                         variants={fadeInUp}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-6"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-normal mb-6"
                         style={{
                             backgroundColor: "rgba(0, 208, 132, 0.12)",
                             borderColor: "rgba(0, 208, 132, 0.35)"
@@ -89,12 +89,12 @@ export function PartnerSection() {
                                 <Card className="bg-[#050B1F] border border-[rgba(255,255,255,0.08)] transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl h-full">
                                     <CardContent className="p-8">
                                         <div
-                                            className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+                                            className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
                                             style={{ backgroundColor: feature.bgColor }}
                                         >
                                             <Icon className="h-7 w-7" style={{ color: feature.iconColor }} />
                                         </div>
-                                        <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                                        <h3 className="text-xl font-normal text-white mb-3">{feature.title}</h3>
                                         <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
                                     </CardContent>
                                 </Card>
@@ -127,7 +127,7 @@ export function PartnerSection() {
 
                         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
                             <Link href="/institution/login" className="w-full sm:w-auto">
-                                <Button className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-accent hover:bg-accent-hover text-white font-bold text-lg gap-2 shadow-[0_25px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]">
+                                <Button className="w-full sm:w-auto h-14 px-8 rounded-xl bg-accent hover:bg-accent-hover text-white font-normal text-lg gap-2 shadow-[0_25px_60px_rgba(0,208,132,0.35)] transition-all hover:scale-[1.02]">
                                     Become a Partner <ArrowRight size={20} className="text-white" />
                                 </Button>
                             </Link>

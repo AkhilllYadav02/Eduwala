@@ -88,15 +88,26 @@ export default function AdminLeadsPage() {
                 adminService.getContactMessages()
             ]);
 
-            const formattedContacts = contactsData.map((c: any) => ({
-                ...c,
-                source: 'CAREER_GUIDANCE',
-                // Ensure compatibility with existing lead structure
-                course: null,
-                institution: null,
-                eligibilityStatus: null,
-                status: 'NEW', // Or map from a contact status if available
-            }));
+            const formattedContacts = contactsData.map((c: any) => {
+                // Extract phone from the message if we passed it in that format
+                let extractedPhone = null;
+                if (c.message && c.message.includes("Phone:")) {
+                    const match = c.message.match(/Phone:\s*([^\n]+)/);
+                    if (match) extractedPhone = match[1];
+                }
+
+                return {
+                    ...c,
+                    phone: extractedPhone || c.phone,
+                    remarks: c.message, // display the message (including Counsellor name) in the remarks column
+                    source: c.subject === "Counselling Booking Request" ? 'INSTITUTION_COUNSELLING' : 'CAREER_GUIDANCE',
+                    // Ensure compatibility with existing lead structure
+                    course: null,
+                    institution: null,
+                    eligibilityStatus: null,
+                    status: c.status || 'NEW',
+                };
+            });
 
             const combinedData = [...leadsData, ...formattedContacts];
             // Sort by creation date, newest first

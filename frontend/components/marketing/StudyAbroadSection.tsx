@@ -63,7 +63,7 @@ export function StudyAbroadSection() {
                                         <feature.icon className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 mb-1">{feature.title}</h3>
+                                        <h3 className="font-normal text-slate-900 mb-1">{feature.title}</h3>
                                         <p className="text-sm text-slate-600 leading-snug">{feature.description}</p>
                                     </div>
                                 </div>
@@ -72,12 +72,12 @@ export function StudyAbroadSection() {
 
                         <motion.div variants={fadeInUp} className="flex flex-wrap gap-4 pt-2">
                             <Link href="/global-education">
-                                <Button size="lg" className="rounded-full px-8 font-bold h-12 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1">
+                                <Button size="lg" className="rounded-full px-8 font-normal h-12 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-1">
                                     Explore Destinations <ArrowRight className="ml-2 h-4 w-4" />
                                 </Button>
                             </Link>
                             <Link href="/contact">
-                                <Button variant="outline" size="lg" className="rounded-full px-8 font-bold h-12 border-2 hover:bg-white">
+                                <Button variant="outline" size="lg" className="rounded-full px-8 font-normal h-12 border-2 hover:bg-white">
                                     Talk to Expert
                                 </Button>
                             </Link>
@@ -89,7 +89,7 @@ export function StudyAbroadSection() {
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-3xl -z-10" />
 
                         {/* Main Image */}
-                        <div className="relative z-10 w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <div className="relative z-10 w-full h-full rounded-xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
                                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1740&auto=format&fit=crop"
                                 alt="Students discussing on campus"
@@ -131,7 +131,7 @@ export function StudyAbroadSection() {
                                 </div>
                                 <div>
                                     <p className="text-xs text-slate-500 font-semibold uppercase">Partner</p>
-                                    <p className="text-lg font-bold text-slate-900 leading-none">50+</p>
+                                    <p className="text-lg font-normal text-slate-900 leading-none">50+</p>
                                 </div>
                             </div>
                             <p className="text-xs text-slate-600 font-medium">Universities Worldwide</p>

@@ -46,6 +46,8 @@ model User {
   managedCourses    Course[]           @relation("InstitutionCourses")
   receivedLeads     Lead[]             @relation("InstitutionLeads")
   intelligenceProfile StudentIntelligenceProfile?
+  conversationSummaries AiConversationSummary[]
+  aiRecommendations     AiRecommendation[]
 }
 
 model OtpCode {
@@ -679,4 +681,27 @@ model StudentIntelligenceProfile {
   confidenceScore Float    @default(0.0)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+model AiConversationSummary {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     String
+  summary   String
+  createdAt DateTime @default(now())
+}
+
+model AiRecommendation {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeName    String
+  courseName     String
+  matchScore     Float
+  reasons        String[]
+  fees           String?
+  location       String?
+  placementInfo  String?
+  createdAt      DateTime @default(now())
 }

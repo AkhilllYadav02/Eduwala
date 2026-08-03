@@ -49,7 +49,7 @@ export function PartnersSection({ initialPartners }: { initialPartners?: any[] }
         <section className="py-6 bg-muted/30 border-y border-border overflow-hidden">
             <div ref={headerRef} className="container mb-4">
                 <div className="flex flex-col items-center text-center space-y-2">
-                    <h2 className="text-lg md:text-xl font-bold text-foreground">Institutional Partnerships</h2>
+                    <h2 className="text-lg md:text-xl font-normal text-foreground">Institutional Partnerships</h2>
                     <div className="h-1 w-10 bg-accent rounded-sm" />
                     <p className="text-muted-foreground text-xs max-w-md">
                         Step into a future-ready career with EduWala, where industry-aligned courses bridge the gap between learning and real-world tech opportunities. Build in-demand skills for top companies like Google, Microsoft, and Amazon with career-focused, globally relevant training. Start learning. Get skilled. Get hired.

@@ -54,21 +54,21 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
     return content.split("\n").map((paragraph, index) => {
       if (paragraph.startsWith("# ")) {
         return (
-          <h1 key={index} className="mb-4 mt-8 text-3xl font-black text-primary">
+          <h1 key={index} className="mb-4 mt-8 text-3xl font-normal text-primary">
             {paragraph.substring(2)}
           </h1>
         );
       }
       if (paragraph.startsWith("## ")) {
         return (
-          <h2 key={index} className="mb-4 mt-8 text-2xl font-black text-primary">
+          <h2 key={index} className="mb-4 mt-8 text-2xl font-normal text-primary">
             {paragraph.substring(3)}
           </h2>
         );
       }
       if (paragraph.startsWith("### ")) {
         return (
-          <h3 key={index} className="mb-3 mt-6 text-xl font-bold text-primary">
+          <h3 key={index} className="mb-3 mt-6 text-xl font-normal text-primary">
             {paragraph.substring(4)}
           </h3>
         );
@@ -95,7 +95,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
         return (
           <p key={index} className="mb-4 leading-relaxed text-gray-600">
             {parts.map((part, i) =>
-              i % 2 === 0 ? part : <strong key={i} className="font-bold text-primary">{part}</strong>,
+              i % 2 === 0 ? part : <strong key={i} className="font-normal text-primary">{part}</strong>,
             )}
           </p>
         );
@@ -121,7 +121,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
       <div className="container relative px-4 py-12 md:px-6">
         <Link
           href="/blog"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-gray-500 transition-colors hover:text-primary"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-normal text-gray-500 transition-colors hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to all posts
@@ -130,15 +130,15 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
           <div className="space-y-12 lg:pr-4">
             <div className="max-w-4xl">
-              <div className="mb-6 inline-block rounded-sm border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+              <div className="mb-6 inline-block rounded-sm border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-normal uppercase tracking-widest text-accent">
                 {blog.category}
               </div>
 
-              <h1 className="mb-6 text-3xl font-black leading-tight tracking-tight text-primary md:text-5xl">
+              <h1 className="mb-6 text-3xl font-normal leading-tight tracking-tight text-primary md:text-5xl">
                 {blog.title}
               </h1>
 
-              <div className="mb-8 flex items-center gap-6 text-xs font-bold text-gray-400 md:text-sm">
+              <div className="mb-8 flex items-center gap-6 text-xs font-normal text-gray-400 md:text-sm">
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-accent" />
                   {blog.author}
@@ -168,7 +168,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900">
-                    <div className="text-6xl font-black italic tracking-tighter text-white/10 opacity-20">
+                    <div className="text-6xl font-normal italic tracking-tighter text-white/10 opacity-20">
                       EDUWALA
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
 
             {relatedBlogs.length > 0 && (
               <div className="max-w-4xl">
-                <h2 className="mb-8 text-2xl font-black text-primary">Continue Reading</h2>
+                <h2 className="mb-8 text-2xl font-normal text-primary">Continue Reading</h2>
                 <div className="grid gap-6 md:grid-cols-2">
                   {relatedBlogs.map((relatedPost) => (
                     <Link href={`/blog/${relatedPost.slug}`} key={relatedPost.id}>
@@ -216,17 +216,17 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                             />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900">
-                              <div className="text-3xl font-black italic tracking-tighter text-white/10 opacity-20">
+                              <div className="text-3xl font-normal italic tracking-tighter text-white/10 opacity-20">
                                 EDUWALA
                               </div>
                             </div>
                           )}
                         </div>
                         <CardContent className="flex flex-1 flex-col p-6">
-                          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">
+                          <div className="mb-2 text-xs font-normal uppercase tracking-widest text-accent">
                             {relatedPost.category}
                           </div>
-                          <h3 className="mb-2 text-xl font-black text-primary transition-colors group-hover:text-accent">
+                          <h3 className="mb-2 text-xl font-normal text-primary transition-colors group-hover:text-accent">
                             {relatedPost.title}
                           </h3>
                           <p className="mt-auto line-clamp-2 text-sm text-gray-500">
@@ -254,10 +254,10 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
               <Card className="overflow-hidden rounded-[2rem] border-none bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)]">
                 <CardContent className="p-6">
                   <div className="mb-5">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-primary">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-3 py-1 text-[10px] font-normal uppercase tracking-[0.22em] text-primary">
                       Course List
                     </div>
-                    <h2 className="mt-4 text-xl font-black tracking-tight text-primary">
+                    <h2 className="mt-4 text-xl font-normal tracking-tight text-primary">
                       Explore courses
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -278,7 +278,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                     <div className="max-h-[760px] space-y-3 overflow-y-auto pr-1">
                       {curatedCourses.map((course, index) => (
                         <Link href={`/courses/${course.id}`} key={course.id} className="group block">
-                          <div className="flex gap-4 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_30px_-18px_rgba(15,23,42,0.35)]">
+                          <div className="flex gap-4 rounded-xl border border-slate-100 bg-slate-50/80 p-3 transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_30px_-18px_rgba(15,23,42,0.35)]">
                             <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-slate-200">
                               {course.thumbnail ? (
                                 <Image
@@ -292,20 +292,20 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                                   <BookOpen className="h-8 w-8" />
                                 </div>
                               )}
-                              <div className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-primary">
+                              <div className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-normal uppercase tracking-[0.2em] text-primary">
                                 #{index + 1}
                               </div>
                             </div>
 
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                              <div className="flex items-center gap-2 text-[10px] font-normal uppercase tracking-[0.2em] text-muted-foreground">
                                 <span>{course.category || "General"}</span>
                                 <span className="flex items-center gap-1 text-accent">
                                   <Star className="h-3 w-3 fill-current" />
                                   {course.rating || 4.5}
                                 </span>
                               </div>
-                              <h3 className="mt-2 line-clamp-2 text-sm font-black leading-snug text-primary group-hover:text-accent">
+                              <h3 className="mt-2 line-clamp-2 text-sm font-normal leading-snug text-primary group-hover:text-accent">
                                 {course.title}
                               </h3>
                               <div className="mt-3 flex items-center gap-3 text-[11px] text-muted-foreground">
@@ -313,7 +313,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                                   <Clock className="h-3.5 w-3.5 text-accent" />
                                   {course.duration || "Self-paced"}
                                 </span>
-                                <span className="font-black text-primary">₹{course.price}</span>
+                                <span className="font-normal text-primary">₹{course.price}</span>
                               </div>
                             </div>
                           </div>

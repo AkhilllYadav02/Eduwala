@@ -86,11 +86,11 @@ export function ValueProposition() {
         <div className="container text-center">
           <div ref={headerRef}>
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-[10px] font-bold uppercase tracking-widest mb-5">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-[10px] font-normal uppercase tracking-widest mb-5">
               <span className="text-base">🛡️</span>
               WHY EDUWALA?
             </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-indigo-900 tracking-tight mb-4">
+            <h2 className="text-3xl md:text-4xl font-normal text-indigo-900 tracking-tight mb-4">
               The Ultimate Toolkit for Career Growth
             </h2>
             <p className="text-gray-500 max-w-xl mx-auto mb-12 text-base leading-relaxed">
@@ -107,7 +107,7 @@ export function ValueProposition() {
             {features.map((f, idx) => (
               <div
                 key={idx}
-                className="flex flex-col items-center px-6 pt-8 pb-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 group relative overflow-hidden"
+                className="flex flex-col items-center px-6 pt-8 pb-6 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 group relative overflow-hidden"
               >
                 {/* Icon circle */}
                 <div
@@ -116,7 +116,7 @@ export function ValueProposition() {
                   <f.icon className={`h-7 w-7 ${f.iconColor}`} />
                 </div>
 
-                <h3 className="text-base font-extrabold text-gray-900 mb-3 text-center">
+                <h3 className="text-base font-normal text-gray-900 mb-3 text-center">
                   {f.title}
                 </h3>
                 <p className="text-sm text-gray-500 leading-relaxed text-center flex-1">
@@ -132,7 +132,7 @@ export function ValueProposition() {
       </section>
 
       {/* ── Section 2: Dark navy stats banner ── */}
-      <section className="bg-indigo-900 py-14 mx-4 md:mx-8 rounded-3xl my-6 relative overflow-hidden">
+      <section className="bg-indigo-900 py-14 mx-4 md:mx-8 rounded-xl my-6 relative overflow-hidden">
         {/* Subtle radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_120%,rgba(99,102,241,0.25),transparent)] pointer-events-none" />
 
@@ -140,11 +140,11 @@ export function ValueProposition() {
           <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-12 items-center">
             {/* Left: text + CTA */}
             <div className="max-w-sm">
-              <div className="inline-flex items-center gap-2 text-emerald-400 text-[10px] font-bold uppercase tracking-widest mb-4">
+              <div className="inline-flex items-center gap-2 text-emerald-400 text-[10px] font-normal uppercase tracking-widest mb-4">
                 <Zap className="h-3.5 w-3.5 fill-emerald-400" />
                 ACHIEVE MORE
               </div>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white leading-tight mb-4">
+              <h3 className="text-2xl md:text-3xl font-normal text-white leading-tight mb-4">
                 Achieve Your Dreams with EduWala
               </h3>
               <p className="text-indigo-200 text-sm leading-relaxed mb-8">
@@ -153,7 +153,7 @@ export function ValueProposition() {
                 that build real-world, career-ready skills.
               </p>
               <Link href="/courses">
-                <Button className="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-6 h-12 text-sm flex items-center gap-2 shadow-lg">
+                <Button className="rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-normal px-6 h-12 text-sm flex items-center gap-2 shadow-lg">
                   Explore Courses →
                 </Button>
               </Link>
@@ -170,12 +170,12 @@ export function ValueProposition() {
                     {s.icon}
                   </div>
                   {/* Number */}
-                  <div className="text-4xl font-extrabold text-white mb-1">
+                  <div className="text-4xl font-normal text-white mb-1">
                     {s.number}
                   </div>
                   {/* Label */}
                   <div
-                    className={`text-[10px] font-bold uppercase tracking-widest mb-2 ${s.labelColor}`}
+                    className={`text-[10px] font-normal uppercase tracking-widest mb-2 ${s.labelColor}`}
                   >
                     {s.label}
                   </div>

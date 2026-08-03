@@ -69,11 +69,11 @@ export function StatsBanner({ initialStats }: { initialStats?: any }) {
           >
             <div className="inline-flex items-center gap-1.5 mb-2">
               <Zap className="h-4 w-4 text-accent fill-current" />
-              <span className="text-white/80 text-[10px] font-bold uppercase tracking-widest">
+              <span className="text-white/80 text-[10px] font-normal uppercase tracking-widest">
                 Achieve More
               </span>
             </div>
-            <h2 className="text-xl font-bold mb-2 text-white leading-tight">
+            <h2 className="text-xl font-normal mb-2 text-white leading-tight">
               Achieve Your Dreams with EduWala
             </h2>
             <p className="text-white/60 text-xs leading-relaxed">
@@ -93,10 +93,10 @@ export function StatsBanner({ initialStats }: { initialStats?: any }) {
                 key={idx}
                 className="flex flex-col items-center p-4 rounded-sm bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors"
               >
-                <span className="text-xl font-bold text-white mb-1">
+                <span className="text-xl font-normal text-white mb-1">
                   {stat.value}
                 </span>
-                <span className="text-[10px] text-white/60 font-bold uppercase tracking-widest text-center leading-tight">
+                <span className="text-[10px] text-white/60 font-normal uppercase tracking-widest text-center leading-tight">
                   {stat.label}
                 </span>
               </div>

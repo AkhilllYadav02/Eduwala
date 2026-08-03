@@ -46,10 +46,10 @@ export default function BlogListingPage() {
 
       <div className="container relative px-4 py-20 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.28em] text-accent">
+          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.28em] text-accent">
             Education & News
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-primary md:text-5xl">
+          <h1 className="text-3xl font-normal tracking-tight text-primary md:text-5xl">
             Latest <span className="text-accent">Insights</span>
           </h1>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -83,7 +83,7 @@ export default function BlogListingPage() {
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary via-slate-900 to-slate-950">
-                          <div className="text-center text-4xl font-black tracking-tight text-white/10 md:text-6xl">
+                          <div className="text-center text-4xl font-normal tracking-tight text-white/10 md:text-6xl">
                             EDUWALA BLOG
                           </div>
                         </div>
@@ -93,13 +93,13 @@ export default function BlogListingPage() {
 
                     <div className="relative flex min-h-[560px] flex-col justify-between p-6 md:p-10 lg:pr-[410px]">
                       <div className="max-w-2xl">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white backdrop-blur-sm">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-white backdrop-blur-sm">
                           Featured Blog
                         </div>
-                        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white shadow-lg shadow-accent/30">
+                        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-white shadow-lg shadow-accent/30">
                           {featuredBlog.category}
                         </div>
-                        <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight text-white md:text-5xl">
+                        <h2 className="mt-5 text-3xl font-normal leading-tight tracking-tight text-white md:text-5xl">
                           {featuredBlog.title}
                         </h2>
                         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
@@ -108,7 +108,7 @@ export default function BlogListingPage() {
                       </div>
 
                       <div className="flex flex-col gap-5 border-t border-white/15 pt-6 text-white/80 md:flex-row md:items-center md:justify-between">
-                        <div className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.2em]">
+                        <div className="flex items-center gap-5 text-xs font-normal uppercase tracking-[0.2em]">
                           <span>{featuredBlog.author}</span>
                           <span className="flex items-center gap-2">
                             <Calendar className="h-3.5 w-3.5 text-accent" />
@@ -119,7 +119,7 @@ export default function BlogListingPage() {
                             })}
                           </span>
                         </div>
-                        <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-3 text-sm font-black uppercase tracking-[0.2em] text-white transition-colors group-hover:bg-white/15">
+                        <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-3 text-sm font-normal uppercase tracking-[0.2em] text-white transition-colors group-hover:bg-white/15">
                           Read Full Story
                           <span className="ml-3 rounded-full bg-white/15 p-2">
                             <ArrowRight className="h-4 w-4" />
@@ -144,10 +144,10 @@ export default function BlogListingPage() {
               <section className="mt-16">
                 <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-primary">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-primary">
                       More Stories
                     </div>
-                    <h2 className="mt-4 text-2xl font-black tracking-tight text-primary md:text-3xl">
+                    <h2 className="mt-4 text-2xl font-normal tracking-tight text-primary md:text-3xl">
                       Other blogs you might like
                     </h2>
                   </div>
@@ -170,18 +170,18 @@ export default function BlogListingPage() {
                               unoptimized={post.thumbnail?.endsWith(".svg")}
                             />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900 text-3xl font-black tracking-tight text-white/10">
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900 text-3xl font-normal tracking-tight text-white/10">
                               EDUWALA
                             </div>
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                          <div className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-primary shadow-lg backdrop-blur">
+                          <div className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-normal uppercase tracking-[0.22em] text-primary shadow-lg backdrop-blur">
                             {post.category || "General"}
                           </div>
                         </div>
 
                         <CardContent className="flex flex-1 flex-col p-6">
-                          <div className="mb-4 flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">
+                          <div className="mb-4 flex items-center gap-4 text-[11px] font-normal uppercase tracking-[0.18em] text-slate-400">
                             <span>{post.author || "Admin"}</span>
                             <span className="flex items-center gap-1.5">
                               <Calendar className="h-3.5 w-3.5 text-accent" />
@@ -192,7 +192,7 @@ export default function BlogListingPage() {
                               })}
                             </span>
                           </div>
-                          <h3 className="text-xl font-black leading-tight text-primary transition-colors group-hover:text-accent">
+                          <h3 className="text-xl font-normal leading-tight text-primary transition-colors group-hover:text-accent">
                             {post.title}
                           </h3>
                           <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -201,7 +201,7 @@ export default function BlogListingPage() {
                         </CardContent>
 
                         <CardFooter className="px-6 pb-6 pt-0">
-                          <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] text-primary">
+                          <span className="inline-flex items-center gap-2 text-xs font-normal uppercase tracking-[0.22em] text-primary">
                             Read Article
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </span>
@@ -216,10 +216,10 @@ export default function BlogListingPage() {
             <section className="mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-r from-slate-950 via-slate-900 to-primary text-white shadow-[0_24px_70px_-35px_rgba(15,23,42,0.45)]">
               <div className="flex flex-col gap-8 p-8 md:p-10 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.24em] text-white/90">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-white/90">
                     Follow Us
                   </div>
-                  <h2 className="mt-5 text-2xl font-black tracking-tight md:text-3xl">
+                  <h2 className="mt-5 text-2xl font-normal tracking-tight md:text-3xl">
                     Keep up with more stories, updates, and student-focused content.
                   </h2>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
@@ -235,7 +235,7 @@ export default function BlogListingPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={label}
-                      className="group inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-950"
+                      className="group inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-white hover:text-slate-950"
                     >
                       <Icon className="h-5 w-5 transition-transform group-hover:scale-110" />
                     </a>

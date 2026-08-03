@@ -172,10 +172,10 @@ export function Footer() {
 
       {/* ── TOP: Brand + 4 link columns ── */}
       <div className="container max-w-7xl mx-auto px-4 md:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-x-4 gap-y-10 md:gap-10">
 
           {/* Brand */}
-          <div className="md:col-span-2 flex flex-col gap-5">
+          <div className="col-span-2 md:col-span-2 flex flex-col gap-5">
             <Link href="/" className="flex items-center">
               <div className="relative h-9 w-32">
                 <Image src={logo} alt="EduWala Logo" fill className="object-contain object-left" />
@@ -192,7 +192,7 @@ export function Footer() {
                     {s.icon}
                   </div>
                   <div>
-                    <p className={`text-sm font-bold leading-tight ${s.highlight ? 'text-indigo-600' : 'text-indigo-600'}`}>{s.value}</p>
+                    <p className={`text-sm font-normal leading-tight ${s.highlight ? 'text-indigo-600' : 'text-indigo-600'}`}>{s.value}</p>
                     <p className="text-xs text-gray-400">{s.label}</p>
                   </div>
                 </div>
@@ -215,25 +215,25 @@ export function Footer() {
 
           {/* Platform */}
           <div>
-            <h3 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest mb-5">Platform</h3>
+            <h3 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest mb-5">Platform</h3>
             <ul className="space-y-2.5">{platformLinks.map(l => <NavLinkItem key={l.href} {...l} />)}</ul>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest mb-5">Services</h3>
+            <h3 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest mb-5">Services</h3>
             <ul className="space-y-2.5">{servicesLinks.map(l => <NavLinkItem key={l.href} {...l} />)}</ul>
           </div>
 
           {/* Company */}
           <div>
-            <h3 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest mb-5">Company</h3>
+            <h3 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest mb-5">Company</h3>
             <ul className="space-y-2.5">{companyLinks.map(l => <NavLinkItem key={l.href} {...l} />)}</ul>
           </div>
 
           {/* Resources */}
           <div>
-            <h3 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest mb-5">Resources</h3>
+            <h3 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest mb-5">Resources</h3>
             <ul className="space-y-2.5">{resourcesLinks.map(l => <NavLinkItem key={l.href} {...l} />)}</ul>
           </div>
 
@@ -251,7 +251,7 @@ export function Footer() {
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0">
                   <Mail className="w-5 h-5 text-indigo-500" />
                 </div>
-                <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest leading-tight">Get Career Insights Weekly</h4>
+                <h4 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest leading-tight">Get Career Insights Weekly</h4>
               </div>
               <p className="text-sm text-gray-500 mb-4 leading-relaxed">
                 Receive the latest updates on career trends, scholarships, study abroad opportunities, and industry insights.
@@ -269,7 +269,7 @@ export function Footer() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-4 py-2.5 text-white text-sm font-semibold rounded-lg transition-opacity hover:opacity-90 disabled:opacity-50 whitespace-nowrap flex-shrink-0"
+                    className="px-4 py-2.5 text-white text-sm font-normal rounded-lg transition-opacity hover:opacity-90 disabled:opacity-50 whitespace-nowrap flex-shrink-0"
                     style={{ background: '#4f46e5' }}
                   >
                     {loading ? '...' : 'Subscribe'}
@@ -292,7 +292,7 @@ export function Footer() {
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0">
                   <Phone className="w-5 h-5 text-indigo-500" />
                 </div>
-                <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Contact Us</h4>
+                <h4 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest">Contact Us</h4>
               </div>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
@@ -319,7 +319,7 @@ export function Footer() {
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Popular Courses</h4>
+                <h4 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest">Popular Courses</h4>
               </div>
               <ul className="space-y-2.5">
                 {popularCourses.map(course => (
@@ -342,7 +342,7 @@ export function Footer() {
                     <path d="M9 12l2 2 4-4" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h4 className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Trusted By</h4>
+                <h4 className="text-[11px] font-normal text-indigo-600 uppercase tracking-widest">Trusted By</h4>
               </div>
               <div className="space-y-3">
                 {trustedItems.map((t, i) => (
@@ -351,7 +351,7 @@ export function Footer() {
                       {t.icon}
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-gray-800">{t.title}</p>
+                      <p className="text-sm font-normal text-gray-800">{t.title}</p>
                       <p className="text-xs text-gray-400">{t.sub}</p>
                     </div>
                   </div>
@@ -365,7 +365,7 @@ export function Footer() {
                 </svg>
                 <div>
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-gray-800 text-sm">4.8/5</span>
+                    <span className="font-normal text-gray-800 text-sm">4.8/5</span>
                     <div className="flex">
                       {[1, 2, 3, 4, 5].map(i => (
                         <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="none">
@@ -385,7 +385,7 @@ export function Footer() {
 
       {/* ── BOTTOM BAR ── */}
       <div style={{ background: '#0f172a' }}>
-        <div className="container max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="container max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <p className="text-xs text-gray-400">© {new Date().getFullYear()} EduWala. All rights reserved.</p>
           <div className="flex items-center gap-3 text-xs text-gray-400 flex-wrap justify-center">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>

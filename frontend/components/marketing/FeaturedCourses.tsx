@@ -76,7 +76,7 @@ export function FeaturedCourses({
             FEATURED COURSES
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-normal text-gray-900 tracking-tight">
             Your Path to Mastery Starts Here
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto text-sm leading-relaxed">
@@ -114,7 +114,7 @@ export function FeaturedCourses({
           {loading ? (
             [...Array(3)].map((_, i) => (
               <div key={i} className="flex flex-col space-y-3">
-                <Skeleton className="h-52 w-full rounded-2xl" />
+                <Skeleton className="h-52 w-full rounded-xl" />
                 <div className="space-y-2 px-1">
                   <Skeleton className="h-5 w-3/4" />
                   <Skeleton className="h-4 w-1/2" />
@@ -126,19 +126,19 @@ export function FeaturedCourses({
               <div className="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-gray-400">
                 <BookOpen className="h-8 w-8" />
               </div>
-              <h3 className="text-lg font-bold text-gray-800">No courses found</h3>
+              <h3 className="text-lg font-normal text-gray-800">No courses found</h3>
               <p className="text-gray-400 text-sm">Try selecting a different category.</p>
             </div>
           ) : (
             filteredCourses.slice(0, 8).map((course) => (
               <Card
                 key={course.id}
-                className="group border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 rounded-2xl overflow-hidden bg-white flex flex-col h-full"
+                className="group border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 rounded-xl overflow-hidden bg-white flex flex-col h-full"
               >
                 {/* Thumbnail */}
                 <div className="relative aspect-video overflow-hidden bg-gray-100">
                   {/* SELF-PACED badge */}
-                  <div className="absolute top-3 left-3 z-10 bg-indigo-600 text-white px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">
+                  <div className="absolute top-3 left-3 z-10 bg-indigo-600 text-white px-2.5 py-1 rounded-md text-[10px] font-normal uppercase tracking-wider">
                     SELF-PACED
                   </div>
 
@@ -158,7 +158,7 @@ export function FeaturedCourses({
                 <CardContent className="p-5 flex-1 flex flex-col gap-4">
                   {/* Title */}
                   <Link href={`/courses/${course.id}`} className="block">
-                    <h3 className="font-bold text-gray-900 text-lg leading-snug line-clamp-2 hover:text-indigo-600 transition-colors">
+                    <h3 className="font-normal text-gray-900 text-lg leading-snug line-clamp-2 hover:text-indigo-600 transition-colors">
                       {course.title}
                     </h3>
                   </Link>
@@ -174,7 +174,7 @@ export function FeaturedCourses({
 
                 {/* Card Footer */}
                 <CardFooter className="px-5 pb-5 pt-0 flex items-center justify-between">
-                  <div className="font-extrabold text-xl text-indigo-600">
+                  <div className="font-normal text-xl text-indigo-600">
                     ₹{course.price}
                   </div>
                   <Link href={`/courses/${course.id}`}>

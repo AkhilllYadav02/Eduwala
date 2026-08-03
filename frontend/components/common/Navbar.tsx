@@ -65,6 +65,7 @@ export function Navbar() {
     return null;
   });
   const [searchQuery, setSearchQuery] = useState('');
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   const isAuthPage =
     pathname?.startsWith('/login') ||
@@ -218,8 +219,17 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Mobile hamburger */}
-          <div className="md:hidden ml-auto">
+          {/* Mobile hamburger & search */}
+          <div className="md:hidden ml-auto flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Search"
+              className="text-gray-700 hover:bg-gray-100 rounded-xl"
+              onClick={() => setShowMobileSearch(!showMobileSearch)}
+            >
+              <Search className="h-5 w-5" />
+            </Button>
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -357,6 +367,23 @@ export function Navbar() {
             </Sheet>
           </div>
         </div>
+
+        {/* Mobile Search Bar Dropdown */}
+        {showMobileSearch && (
+          <div className="md:hidden pb-3">
+            <form onSubmit={(e) => { handleSearch(e); setShowMobileSearch(false); }} className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search courses, careers..."
+                className="pl-10 pr-4 h-11 w-full bg-gray-50 border border-gray-200 focus:bg-white focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition-all rounded-full text-sm"
+                autoFocus
+              />
+            </form>
+          </div>
+        )}
 
         {/* Quick category chips row — desktop, below main navbar */}
         {/* <div className="hidden md:flex items-center gap-2 pb-2.5">

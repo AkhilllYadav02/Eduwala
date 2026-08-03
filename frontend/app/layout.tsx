@@ -3,7 +3,6 @@ import { Inter, Poppins, Sora, Outfit, Roboto_Mono, Plus_Jakarta_Sans } from "ne
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers";
-import { AiChatWidget } from "@/components/ai/AiChatWidget";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
 
@@ -153,7 +152,6 @@ export default function RootLayout({
         </Script>
         <Providers>
           {children}
-          <AiChatWidget />
           <Toaster />
         </Providers>
       </body>

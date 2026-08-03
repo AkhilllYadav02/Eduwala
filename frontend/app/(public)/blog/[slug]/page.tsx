@@ -50,7 +50,7 @@ export default async function BlogDetailPage({ params }: Props) {
             return (
                 <div className="min-h-screen bg-muted flex items-center justify-center">
                     <div className="text-center">
-                        <h1 className="text-4xl font-bold text-primary mb-4">Post Not Found</h1>
+                        <h1 className="text-4xl font-normal text-primary mb-4">Post Not Found</h1>
                         <p className="text-gray-500 mb-8">We couldn't find the article you're looking for.</p>
                         <Link href="/blog">
                             <Button>Back to all posts</Button>
@@ -75,7 +75,7 @@ export default async function BlogDetailPage({ params }: Props) {
         return (
             <div className="min-h-screen bg-muted flex items-center justify-center">
                 <div className="text-center">
-                    <h1 className="text-4xl font-bold text-primary mb-4">Post Not Found</h1>
+                    <h1 className="text-4xl font-normal text-primary mb-4">Post Not Found</h1>
                     <p className="text-gray-500">There was an error loading this post. Please try again later.</p>
                 </div>
             </div>

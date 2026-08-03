@@ -219,7 +219,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                     <p className="text-green-500 font-semibold uppercase tracking-widest text-xs">
                         Still have questions?
                     </p>
-                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+                    <h2 className="text-3xl md:text-4xl font-normal tracking-tight">
                         <span className="text-gray-900">Your Questions, </span>
                         <span style={{ color: "#6366f1" }}>Answered</span>
                     </h2>
@@ -245,7 +245,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
 
                     {/* Left: Stats card */}
                     <div ref={leftRef} className="lg:w-[280px] w-full flex-shrink-0">
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 space-y-5">
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 space-y-5">
                             {stats.map((stat, i) => (
                                 <div key={i} className="flex items-center gap-4">
                                     <div
@@ -255,7 +255,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                                         {stat.icon}
                                     </div>
                                     <div>
-                                        <p className="text-base font-extrabold leading-tight" style={{ color: stat.valueColor }}>
+                                        <p className="text-base font-normal leading-tight" style={{ color: stat.valueColor }}>
                                             {stat.value}
                                         </p>
                                         <p className="text-xs text-gray-500">{stat.label}</p>
@@ -283,7 +283,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                 </div>
 
                 {/* Bottom CTA bar */}
-                <div className="mt-10 rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden">
+                <div className="mt-10 rounded-xl bg-white border border-gray-100 shadow-sm overflow-hidden">
                     <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
                         {/* Left: headline */}
                         <div className="flex items-center gap-4 px-6 py-5">
@@ -291,7 +291,7 @@ export function FAQSection({ initialFaqs }: { initialFaqs?: any[] }) {
                                 <Headphones className="w-6 h-6 text-white" />
                             </div>
                             <div>
-                                <p className="font-bold text-sm text-gray-900">Still have questions?</p>
+                                <p className="font-normal text-sm text-gray-900">Still have questions?</p>
                                 <p className="text-xs text-gray-500">We&apos;re here to help you 7 days a week.</p>
                             </div>
                         </div>

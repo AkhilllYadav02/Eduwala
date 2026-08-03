@@ -25,7 +25,7 @@ export function CoFounderVideoBubble() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.8, y: 50 }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
-                        className="fixed bottom-6 right-24 z-40 w-44 h-60 md:w-48 md:h-64 rounded-[2rem] border-[6px] border-[var(--color-ed-blue-primary)] bg-black shadow-2xl overflow-hidden cursor-pointer group select-none"
+                        className="fixed bottom-6 right-24 z-40 w-32 h-44 md:w-36 md:h-48 rounded-[1.5rem] border-[3px] border-[var(--color-ed-blue-primary)] bg-black shadow-2xl overflow-hidden cursor-pointer group select-none"
                         onClick={() => setIsOpen(true)}
                     >
                         {/* Video preview iframe */}
@@ -104,7 +104,7 @@ export function CoFounderVideoBubble() {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.9, y: 30 }}
                             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-                            className="relative w-full max-w-[500px] bg-black rounded-3xl overflow-hidden shadow-2xl z-10 border border-white/10 flex flex-col"
+                            className="relative w-full max-w-[500px] bg-black rounded-xl overflow-hidden shadow-2xl z-10 border border-white/10 flex flex-col"
                         >
                             {/* Close icon */}
                             <button
@@ -138,7 +138,7 @@ export function CoFounderVideoBubble() {
                                             bookingBtn?.scrollIntoView({ behavior: "smooth" });
                                         }
                                     }}
-                                    className="w-full py-4 rounded-2xl bg-[var(--color-ed-blue-primary)] hover:bg-[var(--color-ed-blue-hover)] text-white font-black text-base shadow-lg shadow-[var(--color-ed-blue-primary)]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                    className="w-full py-4 rounded-xl bg-[var(--color-ed-blue-primary)] hover:bg-[var(--color-ed-blue-hover)] text-white font-black text-base shadow-lg shadow-[var(--color-ed-blue-primary)]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                                 >
                                     Find My University in 2 mins
                                 </button>

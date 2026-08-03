@@ -10,9 +10,11 @@ export function AiChatWidget() {
     const router = useRouter();
     const [isExpanding, setIsExpanding] = useState(false);
 
-    const allowedPaths = ["/"];
-    if (!allowedPaths.includes(pathname || "")) return null;
-
+    // Hide AI widget on course details page as it may conflict with course-specific sticky CTAs
+    const isCourseDetailsPage = pathname?.startsWith('/courses/') && pathname !== '/courses';
+    if (isCourseDetailsPage) {
+        return null;
+    }
     const handleClick = () => {
         setIsExpanding(true);
         setTimeout(() => {

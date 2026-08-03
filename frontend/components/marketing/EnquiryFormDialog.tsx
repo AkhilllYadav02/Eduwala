@@ -142,11 +142,11 @@ export function EnquiryFormDialog({
                         <div className="space-y-2">
                             <h3 className="text-2xl font-black text-slate-900">Enquiry Submitted!</h3>
                             <p className="text-slate-500 font-medium leading-relaxed">
-                                Thank you for your interest in <span className="text-primary font-bold">{institutionName}</span>.
+                                Thank you for your interest in <span className="text-primary font-normal">{institutionName}</span>.
                                 Our counsellor will contact you shortly.
                             </p>
                         </div>
-                        <Button onClick={onClose} className="rounded-2xl h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-bold">
+                        <Button onClick={onClose} className="rounded-xl h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-normal">
                             Got it, thanks!
                         </Button>
                     </div>
@@ -286,7 +286,7 @@ export function EnquiryFormDialog({
 
                             <DialogFooter className="px-8 pb-8">
                                 <Button type="submit" disabled={loading}
-                                    className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 text-white font-black text-xs uppercase tracking-[0.2em] gap-2 transition-all hover:scale-[1.02] active:scale-95">
+                                    className="w-full h-14 rounded-xl bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 text-white font-black text-xs uppercase tracking-[0.2em] gap-2 transition-all hover:scale-[1.02] active:scale-95">
                                     {loading ? <Loader2 className="animate-spin" /> : "Submit Enquiry"}
                                 </Button>
                             </DialogFooter>

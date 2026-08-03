@@ -104,7 +104,7 @@ export function BlogLeadForm({
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your name"
-                  className="h-12 rounded-2xl border-slate-200 bg-slate-50/80 pl-11"
+                  className="h-12 rounded-xl border-slate-200 bg-slate-50/80 pl-11"
                   required
                 />
               </div>
@@ -122,7 +122,7 @@ export function BlogLeadForm({
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="h-12 rounded-2xl border-slate-200 bg-slate-50/80 pl-11"
+                  className="h-12 rounded-xl border-slate-200 bg-slate-50/80 pl-11"
                   required
                 />
               </div>
@@ -139,7 +139,7 @@ export function BlogLeadForm({
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
-                  className="h-12 rounded-2xl border-slate-200 bg-slate-50/80 pl-11"
+                  className="h-12 rounded-xl border-slate-200 bg-slate-50/80 pl-11"
                   required
                 />
               </div>
@@ -156,7 +156,7 @@ export function BlogLeadForm({
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us what you want to learn next."
-                  className="min-h-[110px] rounded-2xl border-slate-200 bg-slate-50/80 pl-11 pt-3"
+                  className="min-h-[110px] rounded-xl border-slate-200 bg-slate-50/80 pl-11 pt-3"
                 />
               </div>
             </div>
@@ -164,7 +164,7 @@ export function BlogLeadForm({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-12 w-full rounded-2xl bg-primary text-sm font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20"
+              className="h-12 w-full rounded-xl bg-primary text-sm font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20"
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

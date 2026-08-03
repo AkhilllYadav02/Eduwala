@@ -21,13 +21,19 @@ import {
   ExternalLink,
   Lock,
   Loader2,
-  Play
+  Play,
+  ArrowRight,
+  TrendingUp,
+  Target,
+  Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import adminService from "@/services/admin.service";
 import paymentService from "@/services/payment.service";
 import { studentService } from "@/services/student.service";
-import { CoFounderVideoBubble } from "@/components/marketing/CoFounderVideoBubble";
+
+import { useGsapFadeUp, useGsapStagger } from "@/hooks/useGsapAnimation";
+
 
 // Video Embed Helper Functions
 function resolveGDriveImageUrl(url: string): string {
@@ -283,7 +289,10 @@ function ClarityLandingContent() {
 
   const courseTemplate = COURSE_TEMPLATES[activeCourseKey] || COURSE_TEMPLATES.ai;
 
-  // 1. Fetch courses to match IDs and prices
+  const heroRef = useGsapFadeUp();
+  const selectorRef = useGsapFadeUp(0.1);
+  const contentRef = useGsapFadeUp(0.2);
+
   useEffect(() => {
     const fetchCourses = async () => {
       try {
@@ -296,7 +305,6 @@ function ClarityLandingContent() {
     fetchCourses();
   }, []);
 
-  // 2. Switch course key based on query parameter ?course=
   useEffect(() => {
     const qCourse = searchParams?.get("course");
     if (qCourse && COURSE_TEMPLATES[qCourse.toLowerCase()]) {
@@ -304,22 +312,13 @@ function ClarityLandingContent() {
     }
   }, [searchParams]);
 
-  // 3. Find matching database course and check enrollment status
   useEffect(() => {
     if (!courseList.length) return;
-
-    // Find a course that matches the key
     const match = courseList.find(c => {
       const title = c.title.toLowerCase();
-      if (activeCourseKey === "ai") {
-        return title.includes("ai") || title.includes("ml") || title.includes("data science");
-      }
-      if (activeCourseKey === "mba") {
-        return title.includes("mba") || title.includes("business") || title.includes("management");
-      }
-      if (activeCourseKey === "fs") {
-        return title.includes("full stack") || title.includes("fullstack") || title.includes("developer") || title.includes("engineering");
-      }
+      if (activeCourseKey === "ai") return title.includes("ai") || title.includes("ml") || title.includes("data science");
+      if (activeCourseKey === "mba") return title.includes("mba") || title.includes("business") || title.includes("management");
+      if (activeCourseKey === "fs") return title.includes("full stack") || title.includes("fullstack") || title.includes("developer") || title.includes("engineering");
       return false;
     });
 
@@ -328,27 +327,22 @@ function ClarityLandingContent() {
       setCurrentPrice(match.price || 149);
       setMatchedCourse(match);
     } else {
-      // Fallback fallback id
       setCurrentCourseId("");
       setCurrentPrice(149);
       setMatchedCourse(null);
     }
   }, [activeCourseKey, courseList]);
 
-  // 4. Check if user is already enrolled
   useEffect(() => {
     if (status !== "authenticated" || !session?.user?.id || !currentCourseId) {
       setIsEnrolled(false);
       return;
     }
     studentService.getEnrolledCourses(session.user.id)
-      .then((enrollments) => {
-        setIsEnrolled(enrollments.some((e) => e.courseId === currentCourseId));
-      })
+      .then((enrollments) => setIsEnrolled(enrollments.some((e) => e.courseId === currentCourseId)))
       .catch(() => { });
   }, [status, session, currentCourseId]);
 
-  // Razorpay helper script loader
   const loadRazorpayScript = (): Promise<boolean> =>
     new Promise((resolve) => {
       if ((window as any).Razorpay) { resolve(true); return; }
@@ -359,18 +353,15 @@ function ClarityLandingContent() {
       document.body.appendChild(script);
     });
 
-  // Handle enrollment / payment flow
   const handleEnroll = async () => {
     if (!currentCourseId) {
-      toast.error("This course is currently undergoing maintenance. Please select another course or try again later.");
+      toast.error("This course is currently undergoing maintenance. Please try again later.");
       return;
     }
 
     if (status !== "authenticated" || !session?.user?.id) {
       toast.error("Please login or create an account to enroll");
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("pendingEnrollCourseId", currentCourseId);
-      }
+      if (typeof window !== "undefined") sessionStorage.setItem("pendingEnrollCourseId", currentCourseId);
       router.push(`/login?callbackUrl=${encodeURIComponent(`/clarity?course=${activeCourseKey}`)}`);
       return;
     }
@@ -382,7 +373,6 @@ function ClarityLandingContent() {
 
     setIsEnrolling(true);
 
-    // Free course enrollment
     if (!currentPrice || currentPrice === 0) {
       try {
         await studentService.enrollCourse(session.user.id, currentCourseId);
@@ -396,7 +386,6 @@ function ClarityLandingContent() {
       return;
     }
 
-    // Razorpay Integration
     const scriptLoaded = await loadRazorpayScript();
     if (!scriptLoaded) {
       toast.error("Payment gateway could not be loaded. Please try again.");
@@ -407,7 +396,6 @@ function ClarityLandingContent() {
     try {
       const order = await paymentService.createOrder(currentPrice, currentCourseId);
       const courseName = encodeURIComponent(courseTemplate.title);
-
       const rzp = new (window as any).Razorpay({
         key: order.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
@@ -429,285 +417,167 @@ function ClarityLandingContent() {
             router.push(`/payment/failure?courseId=${currentCourseId}&courseName=${courseName}`);
           }
         },
-        prefill: {
-          name: session.user.name || "",
-          email: session.user.email || "",
-        },
+        prefill: { name: session.user.name || "", email: session.user.email || "" },
         theme: { color: "#4635B1" },
-        modal: {
-          ondismiss: () => {
-            setIsEnrolling(false);
-            toast.error("Payment was cancelled.");
-          },
-        },
+        modal: { ondismiss: () => { setIsEnrolling(false); toast.error("Payment was cancelled."); } },
       });
-
       rzp.on("payment.failed", () => {
         setIsEnrolling(false);
         router.push(`/payment/failure?courseId=${currentCourseId}&courseName=${courseName}`);
       });
-
       rzp.open();
     } catch (err) {
-      console.error(err);
       toast.error("Could not initiate payment. Please try again.");
       setIsEnrolling(false);
     }
   };
 
-  const filteredModules = moduleFilter === "all"
-    ? courseTemplate.modules
-    : courseTemplate.modules.filter((m: any) => m.tag === moduleFilter);
+  const filteredModules = moduleFilter === "all" ? courseTemplate.modules : courseTemplate.modules.filter((m: any) => m.tag === moduleFilter);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] font-sans antialiased selection:bg-[#4635B1] selection:text-white pb-20">
+    <div className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-white pb-32">
 
-      {/* Universal Standalone Ad Header */}
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-screen-md mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="EduWala Logo" width={150} height={150} className="rounded-md object-contain" />
-          </div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>Secure checkout · ₹{currentPrice} one-time</span>
+      <header className="border-b border-border bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <Link href="/" aria-label="Go to homepage" className="flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer">
+            <Image src="/logo.png" alt="EduWala Logo" width={130} height={40} className="rounded-md object-contain cursor-pointer" />
+          </Link>
+          <div className="flex items-center gap-2 text-xs text-foreground font-normal bg-muted px-3 py-1.5 rounded-full border border-border">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            <span>Secure Checkout · ₹{currentPrice}</span>
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
-      <main className="max-w-[680px] mx-auto px-4 py-6">
-
-        {/* Ad Selector Section */}
-        <div className="bg-white rounded-2xl border border-slate-100 p-4 mb-6 shadow-sm">
-          <p className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Choose your program path:</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              onClick={() => { setActiveCourseKey("ai"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "ai"
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-                }`}
-            >
-              MS in AI / ML
-            </button>
-            <button
-              onClick={() => { setActiveCourseKey("mba"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "mba"
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-                }`}
-            >
-              MBA Clarity
-            </button>
-            <button
-              onClick={() => { setActiveCourseKey("fs"); setOpenModuleIndex(null); }}
-              className={`py-2.5 px-2 text-xs font-semibold rounded-xl transition-all border ${activeCourseKey === "fs"
-                  ? "bg-[#4635B1] text-white border-[#4635B1] shadow-md shadow-indigo-100"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-                }`}
-            >
-              Full Stack
-            </button>
+      {/* Hero Section */}
+      <section className="relative bg-slate-950 text-white overflow-hidden py-16 md:py-24 border-b border-slate-900">
+        <div ref={heroRef} className="max-w-6xl mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col">
+            <div className="flex gap-2 mb-6 flex-wrap">
+              <span className="bg-slate-800 text-slate-300 text-[10px] font-normal px-3 py-1.5 rounded-full uppercase tracking-widest border border-slate-700">
+                {courseTemplate.badge1}
+              </span>
+              <span className="bg-slate-800 text-slate-300 text-[10px] font-normal px-3 py-1.5 rounded-full uppercase tracking-widest border border-slate-700">
+                {courseTemplate.badge2}
+              </span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight mb-6 leading-[1.15]">
+              {courseTemplate.title}
+            </h1>
+            <p className="text-base md:text-lg text-slate-400 leading-relaxed max-w-xl mb-8">
+              {courseTemplate.desc}
+            </p>
+            <div className="flex flex-wrap gap-4 text-xs font-normal text-slate-400 mb-8">
+              <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><Users className="h-4 w-4 text-muted-foreground" /> Expert Led</span>
+              <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><Clock className="h-4 w-4 text-muted-foreground" /> 50 Mins</span>
+              <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800"><Check className="h-4 w-4 text-muted-foreground" /> Verified</span>
+            </div>
+            <Button onClick={handleEnroll} disabled={isEnrolling} className="w-full md:w-auto bg-card text-foreground hover:bg-muted font-normal py-7 px-10 rounded-xl transition-all flex items-center justify-center gap-3 text-lg">
+              {isEnrolling ? <><Loader2 className="h-5 w-5 animate-spin" /> Secure Checkout...</> : isEnrolled ? <><BookOpen className="h-5 w-5" /> Continue Learning</> : courseTemplate.enroll}
+            </Button>
+          </div>
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-black group">
+            {matchedCourse?.videoUrl ? (
+              <CourseVideoPlayer url={matchedCourse.videoUrl} thumbnail={matchedCourse.thumbnail} title={courseTemplate.title} />
+            ) : matchedCourse?.thumbnail ? (
+              <div className="w-full h-full relative flex items-center justify-center">
+                <Image src={matchedCourse.thumbnail} alt={courseTemplate.title} fill className="object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-black/40" />
+                <div className="relative z-10 h-16 w-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <Play className="h-8 w-8 text-white fill-white ml-1" />
+                </div>
+              </div>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground bg-slate-900">
+                <Video className="h-10 w-10 mb-2 opacity-30" />
+                <p className="text-sm font-normal">Preview Loading...</p>
+              </div>
+            )}
           </div>
         </div>
+      </section>
 
-        {/* Hero Section */}
-        <section className="mb-6">
-          <div className="flex gap-2 mb-3 flex-wrap">
-            <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-emerald-100">
-              {courseTemplate.badge1}
-            </span>
-            <span className="bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-indigo-100">
-              {courseTemplate.badge2}
-            </span>
-          </div>
+      {/* Path Selector */}
+      <section ref={selectorRef} className="max-w-4xl mx-auto px-4 -mt-8 relative z-20">
+        <div className="bg-card rounded-xl shadow-xl shadow-slate-200/50 border border-border flex flex-col md:flex-row p-1.5 gap-1.5">
+          <button onClick={() => { setActiveCourseKey("ai"); setOpenModuleIndex(null); }} className={`flex-1 py-3.5 px-4 text-sm font-normal rounded-lg transition-all flex items-center justify-center gap-2 ${activeCourseKey === "ai" ? "bg-slate-900 text-white shadow-sm" : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+            MS in AI / ML
+          </button>
+          <button onClick={() => { setActiveCourseKey("mba"); setOpenModuleIndex(null); }} className={`flex-1 py-3.5 px-4 text-sm font-normal rounded-lg transition-all flex items-center justify-center gap-2 ${activeCourseKey === "mba" ? "bg-slate-900 text-white shadow-sm" : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+            MBA Clarity
+          </button>
+          <button onClick={() => { setActiveCourseKey("fs"); setOpenModuleIndex(null); }} className={`flex-1 py-3.5 px-4 text-sm font-normal rounded-lg transition-all flex items-center justify-center gap-2 ${activeCourseKey === "fs" ? "bg-slate-900 text-white shadow-sm" : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+            Full Stack
+          </button>
+        </div>
+      </section>
 
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1E293B] mb-3 leading-snug font-heading">
-            {courseTemplate.title}
-          </h1>
-
-          <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-[580px] mb-4">
-            {courseTemplate.desc}
-          </p>
-
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400 font-medium">
-            <span className="flex items-center gap-1"><Users className="h-3.5 w-3.5 text-indigo-500" /> Led by industry experts</span>
-            <span className="flex items-center gap-1">🌐 English language</span>
-            <span className="flex items-center gap-1">📅 Updated June 2026</span>
-          </div>
-        </section>
-
-        {/* Preview Video of the Course */}
-        {matchedCourse?.videoUrl ? (
-          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-black aspect-video mb-6 shadow-sm">
-            <CourseVideoPlayer url={matchedCourse.videoUrl} thumbnail={matchedCourse.thumbnail} title={courseTemplate.title} />
-          </div>
-        ) : matchedCourse?.thumbnail ? (
-          <div className="rounded-2xl overflow-hidden border border-slate-200 relative aspect-video mb-6 bg-slate-900 flex items-center justify-center">
-            <Image src={matchedCourse.thumbnail} alt={courseTemplate.title} fill className="object-cover opacity-80" />
-            <div className="absolute inset-0 bg-black/30" />
-            <div className="relative z-10 flex flex-col items-center gap-2">
-              <div className="h-16 w-16 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center border border-white/35 shadow-2xl">
-                <Play className="h-8 w-8 text-white fill-white ml-0.5" />
-              </div>
-            </div>
-          </div>
-        ) : null}
-
-        {/* Price & CTA Conversion Hook */}
-        <section className="bg-white border border-slate-200 rounded-2xl p-5 mb-8 shadow-sm">
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl font-extrabold text-slate-900 tracking-tight">₹{currentPrice}</span>
-            <span className="text-xs text-slate-400 font-semibold border-l border-slate-200 pl-2">one-time payment · lifetime access</span>
-          </div>
-
-          <Button
-            onClick={handleEnroll}
-            disabled={isEnrolling}
-            className="w-full py-6 text-sm md:text-base font-bold bg-[#4635B1] hover:bg-[#372a8e] text-white rounded-xl shadow-lg shadow-indigo-100 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
-          >
-            {isEnrolling ? (
-              <>
-                <Loader2 className="h-5 w-5 animate-spin" />
-                Initiating Secure Checkout...
-              </>
-            ) : isEnrolled ? (
-              <>
-                <BookOpen className="h-5 w-5" />
-                Continue Learning (Already Enrolled)
-              </>
-            ) : (
-              courseTemplate.enroll
-            )}
-          </Button>
-
-          <p className="text-[11px] text-slate-400 text-center font-medium mt-3.5">
-            {courseTemplate.micro}
-          </p>
-
-          <hr className="border-slate-100 my-4" />
-
-          <div className="space-y-2.5">
-            <div className="flex items-start gap-2.5 text-xs text-slate-500">
-              <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span>10 practical modules matching current industry reality</span>
-            </div>
-            <div className="flex items-start gap-2.5 text-xs text-slate-500">
-              <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span>Industry verified decision-making tool checklist</span>
-            </div>
-            <div className="flex items-start gap-2.5 text-xs text-slate-500">
-              <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span>Exclusive verified student clarity network access</span>
-            </div>
-          </div>
-        </section>
-
-        {/* What You'll Learn Section */}
-        <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4 font-heading">
-            <ListTodo className="h-5 w-5 text-[#4635B1]" /> What you will learn
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {courseTemplate.learn.map((item: string, i: number) => (
-              <div key={i} className="bg-white border border-slate-100 rounded-xl p-3 flex items-start gap-2.5 shadow-sm">
-                <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-600 leading-relaxed">{item}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Who This Is For Section */}
-        <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4 font-heading">
-            <Users className="h-5 w-5 text-[#4635B1]" /> Who this is for
-          </h2>
-          <div className="space-y-3">
-            <div className="grid grid-cols-1 gap-2.5">
-              {courseTemplate.forYes.map((item: string, i: number) => (
-                <div key={i} className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl p-3 flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="text-xs text-emerald-800 leading-relaxed font-medium">{item}</span>
+      {/* Content */}
+      <main ref={contentRef} className="max-w-5xl mx-auto px-4 py-16 space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* What You'll Learn */}
+          <section className="lg:col-span-7 bg-card rounded-2xl p-8 border border-border shadow-sm">
+            <h2 className="text-2xl font-normal text-foreground mb-6 flex items-center gap-2"><ListTodo className="h-6 w-6 text-slate-400" /> What you will learn</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {courseTemplate.learn.map((item: string, i: number) => (
+                <div key={i} className="flex items-start gap-3">
+                  <div className="mt-1 h-5 w-5 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
+                    <Check className="h-3 w-3 text-foreground" />
+                  </div>
+                  <span className="text-sm text-muted-foreground leading-relaxed font-medium">{item}</span>
                 </div>
               ))}
             </div>
-            <div className="bg-slate-50 border border-slate-200/60 rounded-xl p-3.5 flex items-start gap-2.5">
-              <X className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
-              <span className="text-xs text-slate-500 leading-relaxed">{courseTemplate.forNo}</span>
+          </section>
+
+          {/* Who It's For */}
+          <section className="lg:col-span-5 flex flex-col gap-6">
+            <div className="bg-muted rounded-2xl p-8 border border-border shadow-sm flex-1">
+              <h3 className="text-lg font-normal text-foreground mb-4 flex items-center gap-2"><Check className="h-5 w-5 text-muted-foreground" /> Perfect for you if...</h3>
+              <ul className="space-y-3">
+                {courseTemplate.forYes.map((item: string, i: number) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <div className="h-1.5 w-1.5 rounded-full bg-slate-400 mt-2 shrink-0" />
+                    <span className="text-sm text-foreground font-medium leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </section>
+            <div className="bg-card rounded-2xl p-8 border border-border shadow-sm">
+              <h3 className="text-lg font-normal text-foreground mb-3 flex items-center gap-2"><X className="h-5 w-5 text-muted-foreground" /> Not for you if...</h3>
+              <p className="text-sm text-muted-foreground font-medium leading-relaxed pl-7">{courseTemplate.forNo}</p>
+            </div>
+          </section>
+        </div>
 
-        {/* Program Structure (Curriculum) */}
-        <section className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 font-heading">
-              <BookOpen className="h-5 w-5 text-[#4635B1]" /> Program structure
-            </h2>
-            <span className="text-xs text-slate-400 font-semibold bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
-              10 practical lessons
-            </span>
+        {/* Curriculum Section */}
+        <section className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-normal text-foreground mb-2">Program Curriculum</h2>
+            <p className="text-muted-foreground font-medium">10 modules designed for instant clarity.</p>
           </div>
-
-          {/* Sub Tabs */}
-          <div className="flex p-1 bg-slate-100 rounded-xl border border-slate-200/50 mb-4">
-            <button
-              onClick={() => setModuleFilter("all")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "all"
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
-                  : "text-slate-500 hover:text-slate-700"
-                }`}
-            >
-              All modules
-            </button>
-            <button
-              onClick={() => setModuleFilter("core")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "core"
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
-                  : "text-slate-500 hover:text-slate-700"
-                }`}
-            >
-              Core concepts
-            </button>
-            <button
-              onClick={() => setModuleFilter("career")}
-              className={`flex-1 text-center py-2 text-xs font-semibold rounded-lg transition-all ${moduleFilter === "career"
-                  ? "bg-white text-slate-800 shadow-sm border border-slate-200/40"
-                  : "text-slate-500 hover:text-slate-700"
-                }`}
-            >
-              Career & money
-            </button>
+          <div className="flex p-1 bg-muted rounded-xl mb-8 max-w-lg mx-auto border border-border">
+            <button onClick={() => setModuleFilter("all")} className={`flex-1 py-2 text-xs font-normal uppercase tracking-wider rounded-lg transition-all ${moduleFilter === "all" ? "bg-card text-foreground shadow-sm border border-border/50" : "text-muted-foreground hover:text-foreground"}`}>All</button>
+            <button onClick={() => setModuleFilter("core")} className={`flex-1 py-2 text-xs font-normal uppercase tracking-wider rounded-lg transition-all ${moduleFilter === "core" ? "bg-card text-foreground shadow-sm border border-border/50" : "text-muted-foreground hover:text-foreground"}`}>Core</button>
+            <button onClick={() => setModuleFilter("career")} className={`flex-1 py-2 text-xs font-normal uppercase tracking-wider rounded-lg transition-all ${moduleFilter === "career" ? "bg-card text-foreground shadow-sm border border-border/50" : "text-muted-foreground hover:text-foreground"}`}>Career</button>
           </div>
-
-          {/* Modules List */}
-          <div className="space-y-2">
+          <div className="space-y-3">
             {filteredModules.map((mod: any, idx: number) => {
               const isOpen = openModuleIndex === idx;
               return (
-                <div key={idx} className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-all">
-                  <button
-                    onClick={() => setOpenModuleIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between p-3.5 text-left hover:bg-slate-50/50 transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="h-6 w-6 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">
+                <div key={idx} className="bg-card border border-border rounded-xl overflow-hidden shadow-sm transition-all hover:border-slate-300">
+                  <button onClick={() => setOpenModuleIndex(isOpen ? null : idx)} className="w-full flex items-center justify-between p-5 text-left bg-muted/50 hover:bg-muted transition-colors">
+                    <div className="flex items-center gap-4">
+                      <div className={`h-8 w-8 rounded-lg flex items-center justify-center font-normal text-xs shrink-0 border ${isOpen ? 'bg-primary text-white border-primary' : 'bg-card text-muted-foreground border-border'}`}>
                         {mod.num}
                       </div>
-                      <span className="text-xs md:text-sm font-semibold text-slate-800 leading-tight pr-4">
-                        {mod.title}
-                      </span>
+                      <span className="text-sm md:text-base font-normal text-foreground pr-4">{mod.title}</span>
                     </div>
-                    <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`h-5 w-5 text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-foreground" : ""}`} />
                   </button>
-
-                  <div className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] border-t border-slate-100" : "grid-rows-[0fr]"}`}>
-                    <div className="overflow-hidden bg-slate-50/30">
-                      <p className="p-3.5 text-xs md:text-sm text-slate-500 leading-relaxed">
-                        {mod.hook}
-                      </p>
+                  <div className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] border-t border-border bg-card" : "grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden">
+                      <p className="p-5 pl-17 text-sm text-muted-foreground leading-relaxed font-medium">{mod.hook}</p>
                     </div>
                   </div>
                 </div>
@@ -717,37 +587,33 @@ function ClarityLandingContent() {
         </section>
 
         {/* Why Trust Section */}
-        <section className="bg-indigo-50/40 border border-indigo-100 rounded-2xl p-5 mb-8">
-          <h2 className="text-base font-bold text-[#4635B1] flex items-center gap-2 mb-2 font-heading">
-            <ShieldCheck className="h-5 w-5" /> Why trust this course?
-          </h2>
-          <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
-            {courseTemplate.trust}
-          </p>
+        <section className="max-w-4xl mx-auto bg-muted border border-border rounded-2xl p-8 md:p-10 shadow-sm">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+            <div className="h-14 w-14 rounded-full bg-slate-200 flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-7 w-7 text-muted-foreground" />
+            </div>
+            <div className="text-center md:text-left">
+              <h2 className="text-xl font-normal text-foreground mb-2">Why trust this course?</h2>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{courseTemplate.trust}</p>
+            </div>
+          </div>
         </section>
 
-        {/* FAQs Section */}
-        <section className="mb-8">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4 font-heading">
-            <HelpCircle className="h-5 w-5 text-[#4635B1]" /> Frequently asked questions
-          </h2>
-          <div className="space-y-1">
+        {/* FAQs */}
+        <section className="max-w-3xl mx-auto mb-20">
+          <h2 className="text-2xl font-normal text-foreground flex items-center justify-center gap-2 mb-8"><HelpCircle className="h-5 w-5 text-slate-400" /> FAQ</h2>
+          <div className="space-y-3">
             {courseTemplate.faqs.map((faq: any, i: number) => {
               const isOpen = openFaqIndex === i;
               return (
-                <div key={i} className="border-b border-slate-100 pb-3 pt-2">
-                  <button
-                    onClick={() => setOpenFaqIndex(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between text-left py-2 hover:text-[#4635B1] transition-colors"
-                  >
-                    <span className="text-xs md:text-sm font-semibold text-slate-800 pr-4">{faq.q}</span>
+                <div key={i} className="bg-card border border-border rounded-xl shadow-sm">
+                  <button onClick={() => setOpenFaqIndex(isOpen ? null : i)} className="w-full flex items-center justify-between text-left p-4 hover:bg-muted transition-colors rounded-xl">
+                    <span className="text-sm font-normal text-foreground pr-4">{faq.q}</span>
                     <ChevronDown className={`h-4 w-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
-                  <div className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] mt-1.5" : "grid-rows-[0fr]"}`}>
-                    <div className="overflow-hidden">
-                      <p className="text-xs md:text-sm text-slate-500 leading-relaxed pb-1">
-                        {faq.a}
-                      </p>
+                  <div className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] border-t border-border/50" : "grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden bg-muted/50 rounded-b-xl">
+                      <p className="text-sm text-muted-foreground leading-relaxed p-4">{faq.a}</p>
                     </div>
                   </div>
                 </div>
@@ -755,28 +621,36 @@ function ClarityLandingContent() {
             })}
           </div>
         </section>
-
-        {/* Final CTA Banner */}
-        <section className="bg-[#4635B1] text-white rounded-2xl p-6 text-center shadow-lg shadow-indigo-100">
-          <h3 className="text-lg md:text-xl font-bold mb-2 font-heading">Stop guessing about your career.</h3>
-          <p className="text-xs text-indigo-100/90 leading-relaxed mb-5 max-w-[480px] mx-auto">
-            {courseTemplate.cta}
-          </p>
-          <Button
-            onClick={handleEnroll}
-            disabled={isEnrolling}
-            className="bg-white text-[#4635B1] hover:bg-slate-50 font-bold px-6 py-5 rounded-xl text-xs md:text-sm shadow-md transition-all hover:scale-[1.02] cursor-pointer"
-          >
-            {isEnrolling ? (
-              <span className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Processing...</span>
-            ) : (
-              courseTemplate.ctabtn
-            )}
-          </Button>
-        </section>
-
       </main>
-      <CoFounderVideoBubble />
+
+      {/* Sticky Bottom CTA */}
+      <div className="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-border p-4 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col items-start w-full sm:w-auto">
+            <label htmlFor="course-switcher" className="text-[10px] font-normal text-muted-foreground uppercase tracking-widest mb-1">Courses (Tap to change)</label>
+            <select 
+              id="course-switcher"
+              value={activeCourseKey} 
+              onChange={(e) => { setActiveCourseKey(e.target.value); setOpenModuleIndex(null); }}
+              className="w-full sm:w-auto bg-muted border border-border text-foreground text-sm font-normal rounded-lg py-2 px-3 outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            >
+              <option value="ai">MS in AI / ML</option>
+              <option value="mba">MBA Clarity</option>
+              <option value="fs">Full Stack</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-4 w-full sm:w-auto justify-end">
+            <div className="text-right hidden sm:block">
+              <p className="text-2xl font-normal text-foreground">₹{currentPrice}</p>
+              <p className="text-[10px] font-normal text-slate-400 uppercase tracking-wider">One-time payment</p>
+            </div>
+            <Button onClick={handleEnroll} disabled={isEnrolling} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-normal py-6 px-10 rounded-xl shadow-md text-sm transition-transform hover:scale-105">
+              {isEnrolling ? <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Processing...</> : <>{courseTemplate.ctabtn.split("—")[0]} <ArrowRight className="h-4 w-4 ml-2"/></>}
+            </Button>
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 }
@@ -784,8 +658,8 @@ function ClarityLandingContent() {
 export default function ClarityLandingPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <Loader2 className="h-8 w-8 text-[#4635B1] animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-muted">
+        <Loader2 className="h-8 w-8 text-primary animate-spin" />
       </div>
     }>
       <ClarityLandingContent />

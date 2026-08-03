@@ -279,7 +279,7 @@ function FormView({
                         </p>
                     </div>
 
-                    <div className="rounded-2xl bg-white/100 border border-white/20 px-4 py-3 overflow-hidden backdrop-blur-sm">
+                    <div className="rounded-xl bg-white/100 border border-white/20 px-4 py-3 overflow-hidden backdrop-blur-sm">
                         <p className="mb-3 text-center text-[10px] font-black uppercase tracking-[0.24em] text-white/75">
                             Trusted by leading universities
                         </p>
@@ -339,7 +339,7 @@ function SuccessView({ name, onClose }: { name: string; onClose: () => void }) {
                     confirmation has been sent to your email.
                 </p>
             </div>
-            <Button onClick={onClose} className="rounded-xl h-11 px-8 bg-green-600 hover:bg-green-700 text-white font-bold">
+            <Button onClick={onClose} className="rounded-xl h-11 px-8 bg-green-600 hover:bg-green-700 text-white font-normal">
                 Got it, thanks!
             </Button>
         </div>

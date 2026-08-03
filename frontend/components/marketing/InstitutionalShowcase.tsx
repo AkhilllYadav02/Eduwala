@@ -117,9 +117,9 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                         <Skeleton className="h-[500px] w-full rounded-[3rem]" />
                         <div className="space-y-6">
-                            <Skeleton className="h-[120px] w-full rounded-2xl" />
-                            <Skeleton className="h-[120px] w-full rounded-2xl" />
-                            <Skeleton className="h-[120px] w-full rounded-2xl" />
+                            <Skeleton className="h-[120px] w-full rounded-xl" />
+                            <Skeleton className="h-[120px] w-full rounded-xl" />
+                            <Skeleton className="h-[120px] w-full rounded-xl" />
                         </div>
                     </div>
                 </div>
@@ -196,7 +196,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                                     <div className="h-48 bg-slate-900 relative overflow-hidden px-10 pt-10">
                                         <div className="absolute inset-0 bg-gradient-to-br from-primary/40 to-accent/40 opacity-50 mix-blend-overlay" />
                                         <div className="relative z-10 flex items-start justify-between">
-                                            <div className="relative h-24 w-24 rounded-3xl bg-white border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
+                                            <div className="relative h-24 w-24 rounded-xl bg-white border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
                                                 {currentInst.logo ? (
                                                     <Image
                                                         src={currentInst.logo.startsWith('http') ? currentInst.logo : `${process.env.NEXT_PUBLIC_API_URL}${currentInst.logo}`}
@@ -241,7 +241,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                                         </div>
 
                                         <div className="flex items-center gap-4 pt-4">
-                                            <Button className="flex-1 h-12 rounded-2xl bg-primary hover:bg-primary-hover shadow-lg shadow-primary/20 text-white font-black text-[10px] uppercase tracking-widest gap-2">
+                                            <Button className="flex-1 h-12 rounded-xl bg-primary hover:bg-primary-hover shadow-lg shadow-primary/20 text-white font-black text-[10px] uppercase tracking-widest gap-2">
                                                 Explore Campus <ExternalLink size={14} />
                                             </Button>
                                             <div className="flex items-center gap-2">
@@ -249,7 +249,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                                                     onClick={prev}
                                                     size="icon"
                                                     variant="outline"
-                                                    className="h-12 w-12 rounded-2xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
+                                                    className="h-12 w-12 rounded-xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
                                                 >
                                                     <ChevronLeft size={20} />
                                                 </Button>
@@ -257,7 +257,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                                                     onClick={next}
                                                     size="icon"
                                                     variant="outline"
-                                                    className="h-12 w-12 rounded-2xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
+                                                    className="h-12 w-12 rounded-xl border-slate-100 text-slate-400 hover:text-primary transition-all active:scale-95"
                                                 >
                                                     <ChevronRight size={20} />
                                                 </Button>
@@ -287,7 +287,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
                                         <Link key={program.id} href={`/courses/${program.id}`}>
                                             <Card className="border border-slate-100 bg-white hover:border-primary/20 hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 rounded-[2rem] group/card">
                                                 <CardContent className="p-6 md:p-8 flex items-center gap-6">
-                                                    <div className="relative h-20 w-20 md:h-24 md:w-24 rounded-2xl bg-slate-50 overflow-hidden flex-shrink-0 border border-slate-50 group-hover/card:scale-105 transition-transform duration-700">
+                                                    <div className="relative h-20 w-20 md:h-24 md:w-24 rounded-xl bg-slate-50 overflow-hidden flex-shrink-0 border border-slate-50 group-hover/card:scale-105 transition-transform duration-700">
                                                         {program.thumbnail ? (
                                                             <Image
                                                                 src={program.thumbnail.startsWith('http') ? program.thumbnail : `${process.env.NEXT_PUBLIC_API_URL}${program.thumbnail}`}
@@ -341,7 +341,7 @@ export function InstitutionalShowcase({ initialPrograms }: { initialPrograms?: a
 
                         <div className="pt-4 flex justify-center lg:justify-start">
                             <Link href="/courses">
-                                <Button variant="ghost" className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 hover:bg-primary/10 h-12 px-8 rounded-2xl gap-3">
+                                <Button variant="ghost" className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 hover:bg-primary/10 h-12 px-8 rounded-xl gap-3">
                                     Discover All Programs <ChevronRight size={16} />
                                 </Button>
                             </Link>

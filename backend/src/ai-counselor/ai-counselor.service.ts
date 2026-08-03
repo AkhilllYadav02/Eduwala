@@ -5,6 +5,8 @@ import { PrismaService } from '../prisma.service';
 export class AiCounselorService {
   constructor(private prisma: PrismaService) {}
 
+  // ── Profile ──────────────────────────────────────────────
+
   async getProfile(email: string) {
     const user = await this.prisma.user.findUnique({ where: { email } });
     if (!user) return null;
@@ -66,5 +68,85 @@ export class AiCounselorService {
         confidenceScore: data.confidenceScore || 0.0,
       },
     });
+  }
+
+  // ── Conversation History ─────────────────────────────────
+
+  async getConversationHistory(email: string) {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user) return [];
+
+    return this.prisma.aiConversationSummary.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async saveConversationSummary(email: string, data: { topic: string; summary: string }) {
+    let user = await this.prisma.user.findUnique({ where: { email } });
+
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          email,
+          name: 'Guest Student',
+          role: 'STUDENT',
+        },
+      });
+    }
+
+    return this.prisma.aiConversationSummary.create({
+      data: {
+        userId: user.id,
+        topic: data.topic,
+        summary: data.summary,
+      },
+    });
+  }
+
+  // ── Recommendations ──────────────────────────────────────
+
+  async getRecommendations(email: string) {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user) return [];
+
+    return this.prisma.aiRecommendation.findMany({
+      where: { userId: user.id },
+      orderBy: { matchScore: 'desc' },
+    });
+  }
+
+  async saveRecommendations(email: string, recommendations: any[]) {
+    let user = await this.prisma.user.findUnique({ where: { email } });
+
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          email,
+          name: 'Guest Student',
+          role: 'STUDENT',
+        },
+      });
+    }
+
+    // Delete old recommendations and replace with new ones
+    await this.prisma.aiRecommendation.deleteMany({
+      where: { userId: user.id },
+    });
+
+    const created = await this.prisma.aiRecommendation.createMany({
+      data: recommendations.map((rec) => ({
+        userId: user.id,
+        collegeName: rec.collegeName,
+        courseName: rec.courseName,
+        matchScore: rec.matchScore,
+        reasons: rec.reasons || [],
+        fees: rec.fees,
+        location: rec.location,
+        placementInfo: rec.placementInfo,
+      })),
+    });
+
+    return { count: created.count };
   }
 }

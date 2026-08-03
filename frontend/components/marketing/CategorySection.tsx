@@ -99,10 +99,10 @@ export function CategorySection() {
                     variants={fadeInUp}
                     className="text-center mb-8"
                 >
-                    <div className="inline-block px-3 py-1 rounded-sm bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest mb-3 border border-accent/20">
+                    <div className="inline-block px-3 py-1 rounded-sm bg-accent/10 text-accent text-[10px] font-normal uppercase tracking-widest mb-3 border border-accent/20">
                         Top Categories
                     </div>
-                    <h2 className="text-xl md:text-2xl font-bold text-primary tracking-tight">Browse Top Categories</h2>
+                    <h2 className="text-xl md:text-2xl font-normal text-primary tracking-tight">Browse Top Categories</h2>
                 </motion.div>
 
                 <motion.div
@@ -125,9 +125,9 @@ export function CategorySection() {
                             const IconElement = style.icon;
                             return (
                                 <motion.div key={typeof cat === "string" ? cat : cat.id} variants={fadeInUp}>
-                                    <Card className="border border-[rgba(70,53,177,0.15)] bg-white shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col items-center justify-center p-6 gap-4 group cursor-pointer hover:-translate-y-1.5 rounded-3xl h-full">
+                                    <Card className="border border-[rgba(70,53,177,0.15)] bg-white shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col items-center justify-center p-6 gap-4 group cursor-pointer hover:-translate-y-1.5 rounded-xl h-full">
                                         <div
-                                            className="h-12 w-12 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110"
+                                            className="h-12 w-12 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:scale-110"
                                             style={{ backgroundColor: style.bgColor }}
                                         >
                                             <IconElement className="h-6 w-6" style={{ color: style.iconColor }} />

@@ -19,7 +19,6 @@ export function StickyEnrollmentCard({
     discount = "50% OFF",
     features = [
         "Full Lifetime Access",
-        "Certificate of Completion",
         "Access on Mobile and TV",
         "Assignments & Quizzes",
         "Premium Support"
@@ -53,7 +52,7 @@ export function StickyEnrollmentCard({
                             <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[18px] border-l-white border-b-[10px] border-b-transparent ml-1" />
                         </div>
                     </div>
-                    <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-white">
+                    <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur px-3 py-1 rounded-lg text-xs font-normal text-white">
                         Preview Course
                     </div>
                 </div>
@@ -62,8 +61,8 @@ export function StickyEnrollmentCard({
                     <div className="flex items-center gap-3">
                         <span className="text-4xl font-black text-primary">{price}</span>
                         <div className="flex flex-col">
-                            <span className="text-sm line-through text-gray-400 font-bold">{originalPrice}</span>
-                            <span className="text-xs font-bold text-[var(--color-ed-green-growth)]">{discount}</span>
+                            <span className="text-sm line-through text-gray-400 font-normal">{originalPrice}</span>
+                            <span className="text-xs font-normal text-[var(--color-ed-green-growth)]">{discount}</span>
                         </div>
                     </div>
 
@@ -71,10 +70,10 @@ export function StickyEnrollmentCard({
                         Enroll Now
                     </Button>
 
-                    <p className="text-center text-xs text-gray-400 font-bold">30-Day Money-Back Guarantee</p>
+                    <p className="text-center text-xs text-gray-400 font-normal">30-Day Money-Back Guarantee</p>
 
                     <div className="space-y-4 pt-4 border-t border-gray-50">
-                        <h4 className="font-bold text-primary">This course includes:</h4>
+                        <h4 className="font-normal text-primary">This course includes:</h4>
                         <ul className="space-y-3">
                             {features.map((feature, i) => (
                                 <li key={i} className="flex items-start gap-3 text-sm font-medium text-gray-600">
@@ -85,7 +84,7 @@ export function StickyEnrollmentCard({
                         </ul>
                     </div>
 
-                    <div className="flex items-center justify-center gap-2 pt-2 text-xs font-bold text-gray-400">
+                    <div className="flex items-center justify-center gap-2 pt-2 text-xs font-normal text-gray-400">
                         <ShieldCheck className="h-4 w-4" /> Secure Payment
                     </div>
                 </div>

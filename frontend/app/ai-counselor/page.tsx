@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
+import ReactMarkdown from 'react-markdown';
 import api from '@/lib/api';
 
 const AiWaveIcon = ({ isAnimating = false, className = "w-[1.75rem] h-[1.75rem]" }: { isAnimating?: boolean, className?: string }) => (
@@ -39,7 +40,7 @@ const AiWaveIcon = ({ isAnimating = false, className = "w-[1.75rem] h-[1.75rem]"
 );
 
 export default function AiCounselorPage() {
-  const [messages, setMessages] = useState<{role: string, content: string}[]>([]);
+  const [messages, setMessages] = useState<{role: string, content: string, recommendations?: any[]}[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [profile, setProfile] = useState<any>(null);
@@ -113,22 +114,36 @@ export default function AiCounselorPage() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
+      const AI_AGENT_URL = process.env.NEXT_PUBLIC_AI_AGENT_URL || 'http://localhost:8000';
+      const response = await fetch(`${AI_AGENT_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          student_id: email, // Use email as student_id
+          student_id: email,
           message: userMessage
         })
       });
 
       const data = await response.json();
       
-      setMessages(prev => [...prev, { role: 'ai', content: data.response }]);
+      setMessages(prev => [...prev, { role: 'ai', content: data.response, recommendations: data.recommended_colleges }]);
       setProfile(data.profile);
       
       // Save the updated profile to backend
-      await api.post('/ai-counselor/profile', { ...data.profile, email });
+      await api.post('/ai-counselor/profile', { ...data.profile, email, confidenceScore: data.confidence_score });
+      
+      // Save conversation summary when confidence is meaningful
+      if (data.confidence_score > 0.3) {
+        try {
+          await api.post('/ai-counselor/history', {
+            email,
+            topic: userMessage.slice(0, 80) + (userMessage.length > 80 ? '...' : ''),
+            summary: `Student: ${userMessage}\n\nAI Counselor: ${data.response.slice(0, 300)}${data.response.length > 300 ? '...' : ''}`,
+          });
+        } catch (historyError) {
+          console.error('Failed to save conversation summary:', historyError);
+        }
+      }
       
     } catch (error) {
       console.error('Error sending message:', error);
@@ -309,28 +324,94 @@ export default function AiCounselorPage() {
           {messages.map((msg, index) => (
             <div key={index} className={`flex w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
               {msg.role !== 'user' && (
-                <div className="mr-3 mt-0.5">
+                <div className="mr-3 mt-0.5 shrink-0">
                   <AiWaveIcon />
                 </div>
               )}
-              <div className={`flex max-w-[85%] md:max-w-[75%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                {msg.role === 'user' && (
-                  <div className="ml-3 mt-0.5 shrink-0">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gray-200 to-gray-100 flex items-center justify-center shadow-sm border border-white">
-                      <svg className="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              
+              <div className={`flex flex-col gap-3 w-full max-w-[95%] md:max-w-[85%] ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+                
+                {/* Text Bubble */}
+                <div className={`flex ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                  {msg.role === 'user' && (
+                    <div className="ml-3 mt-0.5 shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gray-200 to-gray-100 flex items-center justify-center shadow-sm border border-white">
+                        <svg className="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                      </div>
                     </div>
+                  )}
+                  <div 
+                    className={`relative px-5 py-3.5 text-sm font-medium leading-relaxed shadow-sm ${
+                      msg.role === 'user' 
+                        ? 'text-gray-800 rounded-[1.25rem] rounded-tr-sm shadow-[0_4px_15px_-5px_rgba(22,82,240,0.15)] border-2 border-transparent' 
+                        : 'bg-white text-gray-800 rounded-[1.25rem] rounded-tl-sm border border-gray-100 shadow-[0_3px_10px_-3px_rgba(0,0,0,0.05)]'
+                    }`}
+                    style={msg.role === 'user' ? { background: 'linear-gradient(white, white) padding-box, linear-gradient(135deg, #4f8dfd, #1652f0) border-box' } : undefined}
+                  >
+                    {msg.role === 'user' ? (
+                      msg.content
+                    ) : (
+                      <ReactMarkdown
+                        components={{
+                          p: ({node, ...props}) => <p className="mb-3 last:mb-0 leading-relaxed" {...props} />,
+                          ul: ({node, ...props}) => <ul className="list-disc pl-5 mb-3 space-y-1" {...props} />,
+                          ol: ({node, ...props}) => <ol className="list-decimal pl-5 mb-3 space-y-1" {...props} />,
+                          li: ({node, ...props}) => <li className="text-gray-700" {...props} />,
+                          strong: ({node, ...props}) => <strong className="font-bold text-gray-900" {...props} />,
+                          h1: ({node, ...props}) => <h1 className="text-xl font-bold mb-2 mt-4 text-gray-900" {...props} />,
+                          h2: ({node, ...props}) => <h2 className="text-lg font-bold mb-2 mt-3 text-gray-900" {...props} />,
+                          h3: ({node, ...props}) => <h3 className="text-base font-bold mb-2 mt-2 text-gray-900" {...props} />,
+                          table: ({node, ...props}) => <div className="overflow-x-auto mb-4 border rounded-lg"><table className="min-w-full divide-y divide-gray-200" {...props} /></div>,
+                          thead: ({node, ...props}) => <thead className="bg-gray-50" {...props} />,
+                          th: ({node, ...props}) => <th className="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider border-b" {...props} />,
+                          td: ({node, ...props}) => <td className="px-4 py-3 text-sm text-gray-700 border-b border-gray-100" {...props} />,
+                          a: ({node, ...props}) => <a className="text-ed-blue-primary hover:underline font-medium" target="_blank" rel="noopener noreferrer" {...props} />
+                        }}
+                      >
+                        {msg.content}
+                      </ReactMarkdown>
+                    )}
+                  </div>
+                </div>
+
+                {/* College Recommendations Cards */}
+                {msg.recommendations && msg.recommendations.length > 0 && (
+                  <div className="flex w-full overflow-x-auto pb-4 gap-4 scroll-smooth no-scrollbar" style={{ scrollSnapType: 'x mandatory' }}>
+                    {msg.recommendations.map((college: any, idx: number) => (
+                      <div key={idx} className="shrink-0 w-[280px] bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col snap-start hover:shadow-lg transition-all hover:-translate-y-1">
+                        <div className="h-24 bg-gradient-to-br from-ed-blue-primary/10 to-ed-accent-vibrant/10 flex items-center justify-center p-4">
+                          <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                             <span className="text-xl font-bold text-ed-blue-primary">{college.title?.[0] || '🎓'}</span>
+                          </div>
+                        </div>
+                        <div className="p-4 flex-1 flex flex-col">
+                          <h4 className="font-bold text-gray-900 text-base leading-tight mb-1 line-clamp-2">{college.title || college.name}</h4>
+                          <p className="text-xs font-medium text-gray-500 mb-3 line-clamp-1">{college.institution || 'Top Institution'}</p>
+                          
+                          <div className="space-y-1.5 mb-4">
+                            {(college.fees || college.price) && (
+                              <div className="flex justify-between items-center text-xs">
+                                <span className="text-gray-400 font-medium">Fees</span>
+                                <span className="font-semibold text-gray-700">₹{Number(college.fees || college.price || 0).toLocaleString()}</span>
+                              </div>
+                            )}
+                            {(college.duration || college.level) && (
+                              <div className="flex justify-between items-center text-xs">
+                                <span className="text-gray-400 font-medium">Details</span>
+                                <span className="font-semibold text-gray-700 capitalize">{college.duration || college.level}</span>
+                              </div>
+                            )}
+                          </div>
+                          
+                          <div className="mt-auto pt-3 border-t border-gray-100 flex gap-2">
+                            <a href={`/courses/${college.id}`} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 text-center bg-ed-blue-primary text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors">Apply</a>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
-                <div 
-                  className={`relative px-5 py-3.5 text-sm font-medium leading-relaxed shadow-sm ${
-                    msg.role === 'user' 
-                      ? 'text-gray-800 rounded-[1.25rem] rounded-tr-sm shadow-[0_4px_15px_-5px_rgba(22,82,240,0.15)] border-2 border-transparent' 
-                      : 'bg-white text-gray-800 rounded-[1.25rem] rounded-tl-sm border border-gray-100 shadow-[0_3px_10px_-3px_rgba(0,0,0,0.05)]'
-                  }`}
-                  style={msg.role === 'user' ? { background: 'linear-gradient(white, white) padding-box, linear-gradient(135deg, #4f8dfd, #1652f0) border-box' } : undefined}
-                >
-                  {msg.content}
-                </div>
+                
               </div>
             </div>
           ))}

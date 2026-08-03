@@ -89,11 +89,11 @@ export function LeadFormDialog({ isOpen, onClose, courseId, courseTitle, initial
                         <div className="space-y-2">
                             <h3 className="text-2xl font-black text-slate-900">Application Sent!</h3>
                             <p className="text-slate-500 font-medium leading-relaxed">
-                                Thank you for your interest in <span className="text-primary font-bold">{courseTitle}</span>.
+                                Thank you for your interest in <span className="text-primary font-normal">{courseTitle}</span>.
                                 Our academic counsellor will get in touch with you shortly.
                             </p>
                         </div>
-                        <Button onClick={onClose} className="rounded-2xl h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-bold">
+                        <Button onClick={onClose} className="rounded-xl h-12 px-8 bg-green-600 hover:bg-green-700 text-white font-normal">
                             Got it, thanks!
                         </Button>
                     </div>
@@ -107,7 +107,7 @@ export function LeadFormDialog({ isOpen, onClose, courseId, courseTitle, initial
                                 </div>
                                 <DialogTitle className="text-2xl font-black text-slate-900 leading-tight">Apply for Admissions</DialogTitle>
                                 <DialogDescription className="text-slate-500 font-medium">
-                                    Fill in your details for <span className="text-primary font-bold">{courseTitle}</span>.
+                                    Fill in your details for <span className="text-primary font-normal">{courseTitle}</span>.
                                 </DialogDescription>
                             </DialogHeader>
                         </div>
@@ -216,7 +216,7 @@ export function LeadFormDialog({ isOpen, onClose, courseId, courseTitle, initial
 
                             <DialogFooter className="px-8 pb-8">
                                 <Button type="submit" disabled={isLoading}
-                                    className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 text-white font-black text-xs uppercase tracking-[0.2em] gap-2 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70">
+                                    className="w-full h-14 rounded-xl bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 text-white font-black text-xs uppercase tracking-[0.2em] gap-2 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70">
                                     {isLoading ? <Loader2 className="animate-spin" /> : <>Submit Application <ArrowRight size={16} /></>}
                                 </Button>
                             </DialogFooter>
