@@ -82,6 +82,7 @@ export default withAuth(
           nextUrl.pathname.startsWith("/terms") ||
           nextUrl.pathname.startsWith("/assets") ||
           nextUrl.pathname.startsWith("/partners") ||
+          nextUrl.pathname.startsWith("/innovation-grant") ||
           nextUrl.pathname.startsWith("/api/marketing") ||
           nextUrl.pathname.startsWith("/next-api/openai");
 
