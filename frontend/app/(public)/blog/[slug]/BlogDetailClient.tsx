@@ -11,6 +11,7 @@ import { type ICourse } from "@/types/course";
 import { Card, CardContent } from "@/components/ui/card";
 import { BlogLeadForm } from "@/components/marketing/BlogLeadForm";
 import { CallbackDialog } from "@/components/marketing/CallbackDialog";
+import { counsellors } from "@/components/marketing/CounsellorsSection";
 
 interface BlogDetailClientProps {
   blog: Blog;
@@ -129,7 +130,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
           Back to all posts
         </Link>
 
-        <div className="grid gap-8 lg:grid-cols-[4fr_1fr] lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-[3fr_1fr] xl:grid-cols-[4fr_1fr] lg:items-start">
           <div className="space-y-12 lg:pr-4">
             <div className="w-full">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-medium uppercase tracking-widest text-accent">
@@ -224,19 +225,21 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                     Get personalized advice on career paths and course selections from our experts.
                   </p>
                 </div>
-                <div className="space-y-5 mt-6">
-                  <div className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
-                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <User className="h-6 w-6 text-primary" />
+                <div className="space-y-4 mt-6">
+                  {counsellors.slice(0, 2).map((counsellor, idx) => (
+                    <div key={idx} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                      <div className="relative h-11 w-11 rounded-full overflow-hidden shrink-0 border border-slate-200 bg-white">
+                        <Image src={counsellor.imageUrl} alt={counsellor.name} fill className="object-cover" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900">{counsellor.name}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1" title={counsellor.title.split('•')[0].trim()}>{counsellor.title.split('•')[0].trim()}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">Senior Counsellor</p>
-                      <p className="text-xs text-slate-500 mt-0.5">Available Mon-Sat</p>
-                    </div>
-                  </div>
+                  ))}
                   <button 
                     onClick={() => setIsCallbackDialogOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-ed-blue-primary)] px-4 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#5a46e5] shadow-lg shadow-[var(--color-ed-blue-primary)]/20"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-ed-blue-primary)] px-4 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#5a46e5] shadow-lg shadow-[var(--color-ed-blue-primary)]/20 mt-2"
                   >
                     Request Call Back
                   </button>

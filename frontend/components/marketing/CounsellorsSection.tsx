@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import api from "@/lib/api";
 
-const counsellors = [
+export const counsellors = [
   {
     name: "Sparsh Keshari",
     title: "Senior Career Counsellor • 6+ Years of Experience",
