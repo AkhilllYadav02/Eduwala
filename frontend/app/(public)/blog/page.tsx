@@ -68,10 +68,10 @@ export default function BlogListingPage() {
           </div>
         ) : (
           <>
-            <section className="relative mt-14">
+            <section className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-stretch">
               {featuredBlog && (
-                <Link href={`/blog/${featuredBlog.slug}`} className="group block">
-                  <Card className="relative min-h-[560px] overflow-hidden border-none bg-white shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-35px_rgba(15,23,42,0.45)]">
+                <Link href={`/blog/${featuredBlog.slug}`} className="group block h-full">
+                  <Card className="relative h-full min-h-[500px] overflow-hidden border-none bg-white shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-35px_rgba(15,23,42,0.45)] rounded-2xl">
                     <div className="absolute inset-0">
                       {featuredBlog.thumbnail ? (
                         <Image
@@ -88,27 +88,29 @@ export default function BlogListingPage() {
                           </div>
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/10" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/10" />
                     </div>
 
-                    <div className="relative flex min-h-[560px] flex-col justify-between p-6 md:p-10 lg:pr-[410px]">
+                    <div className="relative flex h-full flex-col justify-between p-6 md:p-10">
                       <div className="max-w-2xl">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-white backdrop-blur-sm">
-                          Featured Blog
+                        <div className="flex flex-wrap gap-2">
+                          <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur-sm border border-white/10">
+                            Featured Blog
+                          </div>
+                          <div className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[10px] font-medium uppercase tracking-wider text-white shadow-lg shadow-accent/30 border border-accent/20">
+                            {featuredBlog.category}
+                          </div>
                         </div>
-                        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.24em] text-white shadow-lg shadow-accent/30">
-                          {featuredBlog.category}
-                        </div>
-                        <h2 className="mt-5 text-3xl font-normal leading-tight tracking-tight text-white md:text-5xl">
+                        <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl drop-shadow-md">
                           {featuredBlog.title}
                         </h2>
-                        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
+                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 md:text-base drop-shadow-sm">
                           {featuredBlog.excerpt}
                         </p>
                       </div>
 
-                      <div className="flex flex-col gap-5 border-t border-white/15 pt-6 text-white/80 md:flex-row md:items-center md:justify-between">
-                        <div className="flex items-center gap-5 text-xs font-normal uppercase tracking-[0.2em]">
+                      <div className="flex flex-col gap-5 border-t border-white/20 pt-6 text-slate-200 md:flex-row md:items-center md:justify-between mt-8">
+                        <div className="flex items-center gap-5 text-xs font-medium uppercase tracking-wider">
                           <span>{featuredBlog.author}</span>
                           <span className="flex items-center gap-2">
                             <Calendar className="h-3.5 w-3.5 text-accent" />
@@ -119,10 +121,10 @@ export default function BlogListingPage() {
                             })}
                           </span>
                         </div>
-                        <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-4 py-3 text-sm font-normal uppercase tracking-[0.2em] text-white transition-colors group-hover:bg-white/15">
+                        <span className="inline-flex w-fit items-center rounded-full bg-white/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all group-hover:bg-white/20 group-hover:shadow-md border border-white/10">
                           Read Full Story
-                          <span className="ml-3 rounded-full bg-white/15 p-2">
-                            <ArrowRight className="h-4 w-4" />
+                          <span className="ml-3 rounded-full bg-white/20 p-1.5 transition-transform group-hover:translate-x-1">
+                            <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </span>
                       </div>
@@ -131,12 +133,14 @@ export default function BlogListingPage() {
                 </Link>
               )}
 
-              <div className="mt-8 lg:absolute lg:right-6 lg:top-6 lg:mt-0 lg:w-[380px]">
-                <BlogLeadForm
-                  title="Share your details"
-                  description="Leave your basic information and we will send relevant blog updates and helpful resources."
-                  sourceLabel="Blog Sidebar Lead"
-                />
+              <div className="flex flex-col">
+                <div className="sticky top-24">
+                  <BlogLeadForm
+                    title="Subscribe to Insights"
+                    description="Get the latest articles, resources, and updates delivered straight to your inbox."
+                    sourceLabel="Blog Sidebar Lead"
+                  />
+                </div>
               </div>
             </section>
 

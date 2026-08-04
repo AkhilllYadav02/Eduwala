@@ -130,15 +130,15 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
           <div className="space-y-12 lg:pr-4">
             <div className="max-w-4xl">
-              <div className="mb-6 inline-block rounded-sm border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-normal uppercase tracking-widest text-accent">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-medium uppercase tracking-widest text-accent">
                 {blog.category}
               </div>
 
-              <h1 className="mb-6 text-3xl font-normal leading-tight tracking-tight text-primary md:text-5xl">
+              <h1 className="mb-6 text-3xl font-semibold leading-tight tracking-tight text-primary md:text-5xl lg:text-[56px]">
                 {blog.title}
               </h1>
 
-              <div className="mb-8 flex items-center gap-6 text-xs font-normal text-gray-400 md:text-sm">
+              <div className="mb-8 flex flex-wrap items-center gap-6 text-xs font-medium text-muted-foreground md:text-sm">
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-accent" />
                   {blog.author}
@@ -157,7 +157,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                 </button>
               </div>
 
-              <div className="relative mb-12 aspect-[21/9] overflow-hidden rounded-sm">
+              <div className="relative mb-12 aspect-[21/9] overflow-hidden rounded-2xl shadow-sm">
                 {blog.thumbnail ? (
                   <Image
                     src={resolveImageUrl(blog.thumbnail)}
@@ -176,7 +176,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
               </div>
             </div>
 
-            <Card className="max-w-4xl rounded-sm border-none bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)]">
+            <Card className="max-w-4xl rounded-2xl border-none bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)]">
               <CardContent className="p-8 md:p-12">
                 <div className="prose prose-lg max-w-none">
                   {renderContent(blog.content)}
