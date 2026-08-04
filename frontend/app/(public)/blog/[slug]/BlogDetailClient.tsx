@@ -10,6 +10,7 @@ import { resolveImageUrl } from "@/utils/image";
 import { type ICourse } from "@/types/course";
 import { Card, CardContent } from "@/components/ui/card";
 import { BlogLeadForm } from "@/components/marketing/BlogLeadForm";
+import { CallbackDialog } from "@/components/marketing/CallbackDialog";
 
 interface BlogDetailClientProps {
   blog: Blog;
@@ -19,6 +20,7 @@ interface BlogDetailClientProps {
 export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClientProps) {
   const [courses, setCourses] = useState<ICourse[]>([]);
   const [coursesLoading, setCoursesLoading] = useState(true);
+  const [isCallbackDialogOpen, setIsCallbackDialogOpen] = useState(false);
 
   useEffect(() => {
     const loadCourses = async () => {
@@ -198,50 +200,9 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                 )}
               </CardContent>
             </Card>
-
-            {relatedBlogs.length > 0 && (
-              <div className="max-w-4xl">
-                <h2 className="mb-8 text-2xl font-normal text-primary">Continue Reading</h2>
-                <div className="grid gap-6 md:grid-cols-2">
-                  {relatedBlogs.map((relatedPost) => (
-                    <Link href={`/blog/${relatedPost.slug}`} key={relatedPost.id}>
-                      <Card className="group flex h-full flex-col overflow-hidden rounded-sm border-none bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)] transition-all duration-300 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)]">
-                        <div className="relative aspect-[16/9]">
-                          {relatedPost.thumbnail ? (
-                            <Image
-                              src={resolveImageUrl(relatedPost.thumbnail)}
-                              alt={relatedPost.title}
-                              fill
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900">
-                              <div className="text-3xl font-normal italic tracking-tighter text-white/10 opacity-20">
-                                EDUWALA
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                        <CardContent className="flex flex-1 flex-col p-6">
-                          <div className="mb-2 text-xs font-normal uppercase tracking-widest text-accent">
-                            {relatedPost.category}
-                          </div>
-                          <h3 className="mb-2 text-xl font-normal text-primary transition-colors group-hover:text-accent">
-                            {relatedPost.title}
-                          </h3>
-                          <p className="mt-auto line-clamp-2 text-sm text-gray-500">
-                            {relatedPost.excerpt}
-                          </p>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
-          <aside className="space-y-6">
+          <aside className="space-y-6 sticky top-24">
             <div>
               <BlogLeadForm
                 title="Share your details"
@@ -250,83 +211,157 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
               />
             </div>
 
-            <div>
-              <Card className="overflow-hidden rounded-[2rem] border-none bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)]">
-                <CardContent className="p-6">
-                  <div className="mb-5">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-3 py-1 text-[10px] font-normal uppercase tracking-[0.22em] text-primary">
-                      Course List
-                    </div>
-                    <h2 className="mt-4 text-xl font-normal tracking-tight text-primary">
-                      Explore courses
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      A vertical list of recommended courses, arranged top to bottom.
-                    </p>
+            <Card className="overflow-hidden rounded-[2rem] border-none bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)]">
+              <CardContent className="p-6">
+                <div className="mb-5">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(70,53,177,0.08)] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-primary">
+                    Expert Guidance
                   </div>
-
-                  {coursesLoading ? (
-                    <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-                      <Loader2 className="h-4 w-4 animate-spin text-accent" />
-                      Loading courses...
+                  <h2 className="mt-4 text-xl font-medium tracking-tight text-primary">
+                    Our Counsellors
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Get personalized advice on career paths and course selections from our experts.
+                  </p>
+                </div>
+                <div className="space-y-5 mt-6">
+                  <div className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <User className="h-6 w-6 text-primary" />
                     </div>
-                  ) : curatedCourses.length === 0 ? (
-                    <p className="py-4 text-sm text-muted-foreground">
-                      Courses will appear here soon.
-                    </p>
-                  ) : (
-                    <div className="max-h-[760px] space-y-3 overflow-y-auto pr-1">
-                      {curatedCourses.map((course, index) => (
-                        <Link href={`/courses/${course.id}`} key={course.id} className="group block">
-                          <div className="flex gap-4 rounded-xl border border-slate-100 bg-slate-50/80 p-3 transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_30px_-18px_rgba(15,23,42,0.35)]">
-                            <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-slate-200">
-                              {course.thumbnail ? (
-                                <Image
-                                  src={resolveImageUrl(course.thumbnail)}
-                                  alt={course.title}
-                                  fill
-                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900 text-white/20">
-                                  <BookOpen className="h-8 w-8" />
-                                </div>
-                              )}
-                              <div className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-normal uppercase tracking-[0.2em] text-primary">
-                                #{index + 1}
-                              </div>
-                            </div>
-
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2 text-[10px] font-normal uppercase tracking-[0.2em] text-muted-foreground">
-                                <span>{course.category || "General"}</span>
-                                <span className="flex items-center gap-1 text-accent">
-                                  <Star className="h-3 w-3 fill-current" />
-                                  {course.rating || 4.5}
-                                </span>
-                              </div>
-                              <h3 className="mt-2 line-clamp-2 text-sm font-normal leading-snug text-primary group-hover:text-accent">
-                                {course.title}
-                              </h3>
-                              <div className="mt-3 flex items-center gap-3 text-[11px] text-muted-foreground">
-                                <span className="flex items-center gap-1">
-                                  <Clock className="h-3.5 w-3.5 text-accent" />
-                                  {course.duration || "Self-paced"}
-                                </span>
-                                <span className="font-normal text-primary">₹{course.price}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </Link>
-                      ))}
+                    <div>
+                      <p className="text-sm font-semibold text-slate-900">Senior Counsellor</p>
+                      <p className="text-xs text-slate-500 mt-0.5">Available Mon-Sat</p>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
+                  </div>
+                  <button 
+                    onClick={() => setIsCallbackDialogOpen(true)}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-ed-blue-primary)] px-4 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#5a46e5] shadow-lg shadow-[var(--color-ed-blue-primary)]/20"
+                  >
+                    Request Call Back
+                  </button>
+                </div>
+              </CardContent>
+            </Card>
           </aside>
         </div>
+
+        {/* Slidable Courses */}
+        <div className="mt-24 border-t border-slate-200/60 pt-16">
+          <div className="mb-10 flex items-center justify-between">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              Recommended Courses
+            </h2>
+            <Link href="/courses" className="text-sm font-medium text-[var(--color-ed-blue-primary)] hover:underline hidden sm:block">
+              View all courses
+            </Link>
+          </div>
+          {coursesLoading ? (
+            <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+              <Loader2 className="h-5 w-5 animate-spin text-accent" />
+              Loading courses...
+            </div>
+          ) : curatedCourses.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">
+              Courses will appear here soon.
+            </p>
+          ) : (
+            <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+              {curatedCourses.map((course) => (
+                <Link href={`/courses/${course.id}`} key={course.id} className="group block min-w-[300px] max-w-[300px] sm:min-w-[340px] sm:max-w-[340px] snap-start">
+                  <Card className="flex h-full flex-col overflow-hidden rounded-3xl border-none bg-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-1">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                      {course.thumbnail ? (
+                        <Image
+                          src={resolveImageUrl(course.thumbnail)}
+                          alt={course.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900 text-white/20">
+                          <BookOpen className="h-8 w-8" />
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="flex flex-1 flex-col p-6">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+                          {course.category || "General"}
+                        </span>
+                        <span className="flex items-center gap-1 text-xs font-medium text-accent">
+                          <Star className="h-3.5 w-3.5 fill-current" />
+                          {course.rating || 4.5}
+                        </span>
+                      </div>
+                      <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-slate-900 group-hover:text-[var(--color-ed-blue-primary)] transition-colors">
+                        {course.title}
+                      </h3>
+                      <div className="mt-auto pt-5 flex items-center justify-between border-t border-slate-100/80">
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                          <Clock className="h-3.5 w-3.5 text-accent" />
+                          {course.duration || "Self-paced"}
+                        </span>
+                        <span className="font-bold text-slate-900 text-lg">₹{course.price}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Other Blogs */}
+        {relatedBlogs.length > 0 && (
+          <div className="mt-16 border-t border-slate-200/60 pt-16">
+            <h2 className="mb-10 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              Continue Reading
+            </h2>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedBlogs.map((relatedPost) => (
+                <Link href={`/blog/${relatedPost.slug}`} key={relatedPost.id} className="group block h-full">
+                  <Card className="flex h-full flex-col overflow-hidden rounded-3xl border-none bg-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.08)] transition-all duration-300 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] hover:-translate-y-1">
+                    <div className="relative aspect-[16/10]">
+                      {relatedPost.thumbnail ? (
+                        <Image
+                          src={resolveImageUrl(relatedPost.thumbnail)}
+                          alt={relatedPost.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-slate-900">
+                          <div className="text-3xl font-normal italic tracking-tighter text-white/10 opacity-20">
+                            EDUWALA
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <CardContent className="flex flex-1 flex-col p-6">
+                      <div className="mb-3 text-[10px] font-medium uppercase tracking-wider text-accent">
+                        {relatedPost.category}
+                      </div>
+                      <h3 className="mb-3 text-xl font-semibold text-slate-900 transition-colors group-hover:text-[var(--color-ed-blue-primary)]">
+                        {relatedPost.title}
+                      </h3>
+                      <p className="mt-auto line-clamp-2 text-sm leading-relaxed text-slate-600">
+                        {relatedPost.excerpt}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      <CallbackDialog 
+        isOpen={isCallbackDialogOpen} 
+        onClose={() => setIsCallbackDialogOpen(false)} 
+        courseId={courses.length > 0 ? courses[0].id : undefined}
+      />
     </div>
   );
 }
