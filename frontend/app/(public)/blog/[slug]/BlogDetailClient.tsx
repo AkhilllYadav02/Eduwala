@@ -129,9 +129,9 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
           Back to all posts
         </Link>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-[4fr_1fr] lg:items-start">
           <div className="space-y-12 lg:pr-4">
-            <div className="max-w-4xl">
+            <div className="w-full">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-medium uppercase tracking-widest text-accent">
                 {blog.category}
               </div>
@@ -178,7 +178,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
               </div>
             </div>
 
-            <Card className="max-w-4xl rounded-3xl border-none bg-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.12)]">
+            <Card className="w-full rounded-3xl border-none bg-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.12)]">
               <CardContent className="p-8 md:p-14 lg:p-16">
                 <div className="prose prose-lg max-w-none">
                   {renderContent(blog.content)}
