@@ -41,23 +41,33 @@ export default function BlogListingPage() {
 
   return (
     <div className="min-h-screen bg-muted relative overflow-hidden">
-      <div className="absolute top-0 left-0 h-[500px] w-[500px] rounded-full bg-[rgba(0,208,132,0.05)] blur-[120px] -z-10" />
-      <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-[rgba(70,53,177,0.05)] blur-[120px] -z-10" />
+      {/* Premium Hero Section */}
+      <div className="pt-24 pb-16 relative overflow-hidden text-white" style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #312e81 100%)' }}>
+          <div className="absolute inset-0 mesh-bg opacity-30 mix-blend-overlay" />
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-ed-green-growth)]/20 rounded-full blur-[100px] -z-10 animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[var(--color-ed-accent-vibrant)]/20 rounded-full blur-[100px] -z-10" />
 
-      <div className="container relative px-4 py-20 md:px-6 md:py-24">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-slate-900 to-slate-950 px-6 py-16 text-center shadow-2xl md:px-12 md:py-20 lg:py-24">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-          
-          <div className="relative z-10 mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-white backdrop-blur-sm">
-            Education & News
+          <div className="container px-4 md:px-6 relative z-10">
+              <div className="max-w-4xl mx-auto text-center space-y-10 py-10">
+                  <div className="space-y-6 flex flex-col items-center">
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_4px_20px_rgba(255,255,255,0.1)]">
+                          <span className="text-xs font-normal uppercase tracking-wider text-white">
+                              Eduwala Blog
+                          </span>
+                      </div>
+                      <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.1] max-w-3xl mx-auto">
+                          Latest <br className="md:hidden" />
+                          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-ed-green-growth)] to-emerald-300">Insights & News</span>
+                      </h1>
+                      <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-medium leading-relaxed">
+                          Expert perspectives on career growth, exam strategies, and the future of AI-driven education.
+                      </p>
+                  </div>
+              </div>
           </div>
-          <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-white md:text-5xl lg:text-6xl">
-            Latest <span className="text-accent">Insights</span>
-          </h1>
-          <p className="relative z-10 mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
-            Expert perspectives on career growth, exam strategies, and the future of AI-driven education.
-          </p>
-        </div>
+      </div>
+
+      <div className="container relative px-4 pb-20 md:px-6 md:pb-24 pt-10">
 
         {loading ? (
           <div className="flex items-center justify-center py-24 text-muted-foreground">

@@ -54,21 +54,21 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
     return content.split("\n").map((paragraph, index) => {
       if (paragraph.startsWith("# ")) {
         return (
-          <h1 key={index} className="mb-4 mt-8 text-3xl font-normal text-primary">
+          <h1 key={index} className="mb-6 mt-12 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
             {paragraph.substring(2)}
           </h1>
         );
       }
       if (paragraph.startsWith("## ")) {
         return (
-          <h2 key={index} className="mb-4 mt-8 text-2xl font-normal text-primary">
+          <h2 key={index} className="mb-5 mt-10 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
             {paragraph.substring(3)}
           </h2>
         );
       }
       if (paragraph.startsWith("### ")) {
         return (
-          <h3 key={index} className="mb-3 mt-6 text-xl font-normal text-primary">
+          <h3 key={index} className="mb-4 mt-8 text-xl font-semibold tracking-tight text-slate-900 md:text-2xl">
             {paragraph.substring(4)}
           </h3>
         );
@@ -76,14 +76,14 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
 
       if (paragraph.startsWith("- ")) {
         return (
-          <li key={index} className="mb-2 ml-4 text-gray-600">
+          <li key={index} className="mb-3 ml-6 list-disc text-base leading-relaxed text-slate-600 md:text-lg md:leading-loose">
             {paragraph.substring(2)}
           </li>
         );
       }
       if (/^\d+\./.test(paragraph)) {
         return (
-          <li key={index} className="mb-2 ml-4 text-gray-600">
+          <li key={index} className="mb-3 ml-6 list-decimal text-base leading-relaxed text-slate-600 md:text-lg md:leading-loose">
             {paragraph.substring(paragraph.indexOf(".") + 2)}
           </li>
         );
@@ -93,9 +93,9 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
       if (boldRegex.test(paragraph)) {
         const parts = paragraph.split(boldRegex);
         return (
-          <p key={index} className="mb-4 leading-relaxed text-gray-600">
+          <p key={index} className="mb-6 text-base leading-relaxed text-slate-600 md:text-lg md:leading-loose">
             {parts.map((part, i) =>
-              i % 2 === 0 ? part : <strong key={i} className="font-normal text-primary">{part}</strong>,
+              i % 2 === 0 ? part : <strong key={i} className="font-semibold text-slate-900">{part}</strong>,
             )}
           </p>
         );
@@ -103,7 +103,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
 
       if (paragraph.trim()) {
         return (
-          <p key={index} className="mb-4 leading-relaxed text-gray-600">
+          <p key={index} className="mb-6 text-base leading-relaxed text-slate-600 md:text-lg md:leading-loose">
             {paragraph}
           </p>
         );
@@ -176,8 +176,8 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
               </div>
             </div>
 
-            <Card className="max-w-4xl rounded-2xl border-none bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.08)]">
-              <CardContent className="p-8 md:p-12">
+            <Card className="max-w-4xl rounded-3xl border-none bg-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.12)]">
+              <CardContent className="p-8 md:p-14 lg:p-16">
                 <div className="prose prose-lg max-w-none">
                   {renderContent(blog.content)}
                 </div>
