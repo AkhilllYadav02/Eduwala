@@ -42,22 +42,22 @@ export function BlogLeadForm({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.phone) {
-      toast.error("Please complete your name, email, and phone number.");
+    if (!formData.email) {
+      toast.error("Please enter your email address.");
       return;
     }
 
     setIsSubmitting(true);
     try {
       await contactService.submitMessage({
-        name: formData.name,
+        name: "Blog Subscriber",
         email: formData.email,
         subject: sourceLabel,
-        message: `${formData.message || "I would like to connect about the latest blog updates."}\n\nPhone: ${formData.phone}`,
+        message: "I would like to connect about the latest blog updates.",
       });
 
       setIsSuccess(true);
-      toast.success("Thanks for sharing your details. We will be in touch.");
+      toast.success("Thanks for subscribing!");
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {
       console.error("Failed to submit blog lead form:", error);
@@ -95,23 +95,6 @@ export function BlogLeadForm({
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
-                Full Name
-              </Label>
-              <div className="relative">
-                <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <Input
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  className="h-12 rounded-xl border-slate-200 bg-slate-50/80 pl-11"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
                 Email Address
               </Label>
               <div className="relative">
@@ -128,39 +111,6 @@ export function BlogLeadForm({
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
-                Phone Number
-              </Label>
-              <div className="relative">
-                <Phone className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <Input
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+91 98765 43210"
-                  className="h-12 rounded-xl border-slate-200 bg-slate-50/80 pl-11"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-[0.24em] text-slate-400">
-                Message
-              </Label>
-              <div className="relative">
-                <MessageSquare className="absolute left-4 top-4 h-4 w-4 text-slate-400" />
-                <Textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell us what you want to learn next."
-                  className="min-h-[110px] rounded-xl border-slate-200 bg-slate-50/80 pl-11 pt-3"
-                />
-              </div>
-            </div>
-
             <Button
               type="submit"
               disabled={isSubmitting}
@@ -169,7 +119,7 @@ export function BlogLeadForm({
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Send Details"
+                "Subscribe Now"
               )}
             </Button>
           </form>

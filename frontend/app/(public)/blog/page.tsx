@@ -45,14 +45,16 @@ export default function BlogListingPage() {
       <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-[rgba(70,53,177,0.05)] blur-[120px] -z-10" />
 
       <div className="container relative px-4 py-20 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(0,208,132,0.2)] bg-[rgba(0,208,132,0.1)] px-4 py-1.5 text-[10px] font-normal uppercase tracking-[0.28em] text-accent">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-slate-900 to-slate-950 px-6 py-16 text-center shadow-2xl md:px-12 md:py-20 lg:py-24">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+          
+          <div className="relative z-10 mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-white backdrop-blur-sm">
             Education & News
           </div>
-          <h1 className="text-3xl font-normal tracking-tight text-primary md:text-5xl">
+          <h1 className="relative z-10 text-3xl font-semibold tracking-tight text-white md:text-5xl lg:text-6xl">
             Latest <span className="text-accent">Insights</span>
           </h1>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+          <p className="relative z-10 mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
             Expert perspectives on career growth, exam strategies, and the future of AI-driven education.
           </p>
         </div>
