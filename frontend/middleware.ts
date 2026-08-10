@@ -71,6 +71,7 @@ export default withAuth(
           nextUrl.pathname === "/" ||
           nextUrl.pathname.startsWith("/clarity") ||
           nextUrl.pathname.startsWith("/courses") ||
+          nextUrl.pathname.startsWith("/online-courses") ||
           nextUrl.pathname.startsWith("/institutions") ||
           nextUrl.pathname.startsWith("/mock-test") ||
           nextUrl.pathname.startsWith("/about") ||

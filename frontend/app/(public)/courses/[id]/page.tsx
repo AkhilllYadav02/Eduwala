@@ -19,7 +19,9 @@ import {
     Trophy,
     GraduationCap,
     TrendingUp,
-    Briefcase
+    Briefcase,
+    Users,
+    Timer
 } from "lucide-react";
 import { LeadFormDialog } from "@/components/marketing/LeadFormDialog";
 import { CallbackDialog } from "@/components/marketing/CallbackDialog";
@@ -435,8 +437,8 @@ export default function CourseDetailsPage() {
     const [activeOverviewTab, setActiveOverviewTab] = useState<"highlights" | "feeling" | "learn" | "after" | "who">("highlights");
     const [isCallbackDialogOpen, setIsCallbackDialogOpen] = useState(false);
 
-    // Offer Timer State (e.g., 2 hours)
-    const [timeLeft, setTimeLeft] = useState(7200);
+    // Offer Timer State (15 mins)
+    const [timeLeft, setTimeLeft] = useState(900);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -839,16 +841,27 @@ export default function CourseDetailsPage() {
 
                             <div className="pt-2 space-y-6">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-blue-900/30 p-4 rounded-xl border border-blue-800/50 max-w-xl">
-                                    <div className="flex flex-col">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-3xl lg:text-4xl font-normal text-white tracking-tight">₹{course.price}</span>
-                                            {course.price > 0 && <span className="text-sm lg:text-base font-normal text-slate-500 line-through">₹{Math.round(course.price * 1.5)}</span>}
+                                    <div className="flex flex-col gap-2">
+                                        <div className="flex items-end gap-3">
+                                            <span className="text-3xl lg:text-4xl font-normal text-white tracking-tight leading-none">₹{course.price}</span>
+                                            {course.price > 0 && <span className="text-sm lg:text-base font-normal text-slate-500 line-through mb-1">₹{Math.round(course.price * 1.5)}</span>}
                                         </div>
-                                        <p className="text-[10px] sm:text-xs font-medium text-emerald-400 uppercase tracking-wider mt-1">
-                                            One-time payment
-                                        </p>
+                                        <div className="flex flex-col gap-1.5">
+                                            <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-xs">
+                                                <span className="font-medium text-emerald-400 uppercase tracking-wider">One-time payment</span>
+                                                <span className="text-slate-600 hidden sm:inline">•</span>
+                                                <span className="text-slate-300 font-medium flex items-center gap-1">
+                                                    <Users className="h-3 w-3" />
+                                                    1,240+ already enrolled
+                                                </span>
+                                            </div>
+                                            <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-medium text-rose-400 bg-rose-500/10 w-fit px-2 py-1 rounded-md border border-rose-500/20">
+                                                <Timer className="h-3.5 w-3.5" />
+                                                <span>Limited spots! Offer ends in {formatTime(timeLeft)}</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="flex-1 shrink-0">
+                                    <div className="flex-1 shrink-0 sm:flex sm:justify-end">
                                         {renderCTAButtons("w-full sm:w-auto")}
                                     </div>
                                 </div>
