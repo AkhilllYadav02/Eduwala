@@ -435,6 +435,23 @@ export default function CourseDetailsPage() {
     const [activeOverviewTab, setActiveOverviewTab] = useState<"highlights" | "feeling" | "learn" | "after" | "who">("highlights");
     const [isCallbackDialogOpen, setIsCallbackDialogOpen] = useState(false);
 
+    // Offer Timer State (e.g., 2 hours)
+    const [timeLeft, setTimeLeft] = useState(7200);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+        }, 1000);
+        return () => clearInterval(timer);
+    }, []);
+
+    const formatTime = (seconds: number) => {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    };
+
     const previewLessonUrl = course?.curriculum
         ?.flatMap((mod: any) => mod.lessons || [])
         ?.find((lesson: any) => lesson.isPreview && lesson.url)?.url || "";
@@ -1519,13 +1536,19 @@ export default function CourseDetailsPage() {
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
                         </span>
                         <span className="text-[10px] font-normal text-red-500 uppercase tracking-[0.2em]">Limited Spots</span>
+                        <div className="flex items-center gap-1 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">
+                            <Clock className="h-3 w-3 text-rose-500" />
+                            <span className="text-[10px] font-medium text-rose-600">Ends in {formatTime(timeLeft)}</span>
+                        </div>
                     </div>
                     
-                    <div className="flex items-baseline gap-1.5">
+                    <div className="flex flex-col">
                         {course.price > 0 ? (
                             <>
-                                <span className="text-3xl font-normal text-slate-900 tracking-tight">₹{course.price}</span>
-                                <span className="text-xs text-muted-foreground line-through font-normal">₹{Math.round(course.price * 1.5)}</span>
+                                <div className="flex items-baseline gap-1.5">
+                                    <span className="text-3xl font-normal text-slate-900 tracking-tight">₹{course.price}</span>
+                                </div>
+                                <span className="text-xs text-muted-foreground line-through font-normal">Actual cost ₹999</span>
                             </>
                         ) : (
                             <span className="text-3xl font-normal text-[var(--color-ed-green-growth)] tracking-tight">Free</span>
