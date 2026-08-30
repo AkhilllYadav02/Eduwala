@@ -178,6 +178,7 @@ const navSections: NavSection[] = [
                 ],
             },
             { icon: Mail, label: "Email Campaigns", href: "/admin/newsletter", permission: "manage:campaigns" },
+            { icon: Users, label: "Referrals & Partners", href: "/admin/referrals", permission: "manage:marketing" },
             { icon: MessageSquareQuote, label: "User Reviews", href: "/admin/testimonials" },
             { icon: Headphones, label: "Support Inbox", href: "/admin/contact-messages", permission: "view:contact_messages" },
         ],

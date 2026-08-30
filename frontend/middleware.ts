@@ -43,18 +43,30 @@ export default withAuth(
       }
     }
 
+    let response = NextResponse.next();
+
     // If the user is logged in and tries to access an auth page,
     // redirect them to their appropriate dashboard.
     if (token && isAuthRoute) {
       // For student/admin auth pages: redirect logged-in users to their dashboard
       if (role && ADMIN_ROLES.includes(role)) {
-        return NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
+        response = NextResponse.redirect(new URL("/admin/dashboard", nextUrl));
+      } else {
+        response = NextResponse.redirect(new URL("/dashboard", nextUrl));
       }
-      return NextResponse.redirect(new URL("/dashboard", nextUrl));
     }
 
-    // Let the request proceed normally
-    return NextResponse.next();
+    // Capture referral code if present
+    const ref = nextUrl.searchParams.get('ref');
+    if (ref) {
+      response.cookies.set('eduwala_ref', ref, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 90, // 90 days
+        sameSite: 'lax',
+      });
+    }
+
+    return response;
   },
   {
     callbacks: {

@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
+import { Suspense } from "react";
+import { ReferralTracker } from "@/components/referrals/ReferralTracker";
 
 const fontInter = Inter({
   variable: "--font-inter",
@@ -151,6 +153,9 @@ export default function RootLayout({
           `}
         </Script>
         <Providers>
+          <Suspense fallback={null}>
+            <ReferralTracker />
+          </Suspense>
           {children}
           <Toaster />
         </Providers>

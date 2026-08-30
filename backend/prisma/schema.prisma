@@ -48,6 +48,10 @@ model User {
   intelligenceProfile StudentIntelligenceProfile?
   conversationSummaries AiConversationSummary[]
   aiRecommendations     AiRecommendation[]
+  influencerProfile     InfluencerProfile?
+  referralCodes         ReferralCode[]
+  commissions           Commission[]
+  payouts               Payout[]
 }
 
 model OtpCode {
@@ -133,6 +137,7 @@ model Course {
   pageConfig    Json?
   leads              Lead[]
   moduleCompletions  ModuleCompletion[]
+  commissionAmount   Float            @default(0)
 }
 
 model InstitutionProfile {
@@ -191,10 +196,13 @@ model Lead {
   message           String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
+  referralCodeId    String?
+  referralCode      ReferralCode? @relation(fields: [referralCodeId], references: [id], onDelete: SetNull)
 
   @@index([courseId])
   @@index([institutionId])
   @@index([status])
+  @@index([referralCodeId])
 }
 
 model Module {
@@ -661,6 +669,7 @@ enum Role {
   ADMIN
   MARKETING_MANAGER
   INSTITUTION
+  INFLUENCER
 }
 
 enum TestimonialStatus {
@@ -704,4 +713,62 @@ model AiRecommendation {
   location       String?
   placementInfo  String?
   createdAt      DateTime @default(now())
+}
+
+model InfluencerProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  upiId         String?
+  bankDetails   String?
+  socialLinks   Json?
+  status        String   @default("PENDING") // PENDING, ACTIVE, SUSPENDED, REJECTED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ReferralCode {
+  id           String          @id @default(uuid())
+  code         String          @unique
+  campaign     String?
+  influencerId String
+  influencer   User            @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  isActive     Boolean         @default(true)
+  clicks       ReferralClick[]
+  leads        Lead[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model ReferralClick {
+  id             String       @id @default(uuid())
+  referralCodeId String
+  referralCode   ReferralCode @relation(fields: [referralCodeId], references: [id], onDelete: Cascade)
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime     @default(now())
+}
+
+model Commission {
+  id           String   @id @default(uuid())
+  influencerId String
+  influencer   User     @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  leadId       String   @unique
+  amount       Float
+  status       String   @default("PENDING") // PENDING, AVAILABLE, PAID, CANCELLED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Payout {
+  id             String   @id @default(uuid())
+  influencerId   String
+  influencer     User     @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  amount         Float
+  status         String   @default("REQUESTED") // REQUESTED, UNDER_REVIEW, APPROVED, PROCESSING, PAID, REJECTED
+  transactionId  String?
+  paymentMethod  String?
+  adminNote      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }

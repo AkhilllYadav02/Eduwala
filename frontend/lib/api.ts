@@ -26,6 +26,21 @@ api.interceptors.request.use(
             // Session not yet available — proceed without auth header.
             // Public endpoints will still work; protected ones will get a 401.
         }
+
+        // Attach referral code to payload if available
+        if (
+            typeof document !== 'undefined' &&
+            config.data &&
+            typeof config.data === 'object' &&
+            !(config.data instanceof FormData) &&
+            ['post', 'put', 'patch'].includes(config.method?.toLowerCase() || '')
+        ) {
+            const match = document.cookie.match(new RegExp('(^| )eduwala_ref=([^;]+)'));
+            if (match && match[2]) {
+                config.data.referralCode = match[2];
+            }
+        }
+
         return config;
     },
     (error) => Promise.reject(error),

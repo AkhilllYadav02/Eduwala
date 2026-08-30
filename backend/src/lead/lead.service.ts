@@ -59,7 +59,15 @@ export class LeadService {
       courseId = existingCourse.id;
     }
 
-    const { name, phone, email, message, source, city, qualification, budget, workExperience } = data;
+    const { name, phone, email, message, source, city, qualification, budget, workExperience, referralCode } = data;
+
+    let referralCodeId: string | null = null;
+    if (referralCode) {
+      const ref = await this.prisma.referralCode.findUnique({ where: { code: referralCode } });
+      if (ref && ref.isActive) {
+        referralCodeId = ref.id;
+      }
+    }
 
     return this.prisma.lead.create({
       data: {
@@ -74,6 +82,7 @@ export class LeadService {
         qualification,
         budget,
         workExperience,
+        referralCodeId,
       },
     });
   }
@@ -115,9 +124,30 @@ export class LeadService {
   }
 
   async updateStatusByAdmin(id: string, status: string) {
-    const lead = await this.prisma.lead.findUnique({ where: { id } });
+    const lead = await this.prisma.lead.findUnique({ 
+      where: { id },
+      include: { referralCode: true, course: true }
+    });
     if (!lead) throw new NotFoundException('Lead not found');
-    return this.prisma.lead.update({ where: { id }, data: { status } });
+    
+    const updated = await this.prisma.lead.update({ where: { id }, data: { status } });
+
+    // Auto-generate commission if marked as admission completed
+    if (status === 'ADMISSION_COMPLETED' && lead.referralCodeId && lead.referralCode) {
+       const existingComm = await this.prisma.commission.findUnique({ where: { leadId: id } });
+       if (!existingComm) {
+         await this.prisma.commission.create({
+           data: {
+             influencerId: lead.referralCode.influencerId,
+             leadId: id,
+             amount: lead.course?.commissionAmount || 1000, // Default to 1000 if not set
+             status: 'PENDING'
+           }
+         });
+       }
+    }
+    
+    return updated;
   }
 
   async updateEligibility(id: string, eligibilityStatus: string) {

@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { MockTestModule } from './mock-test/mock-test.module';
+import { ReferralsModule } from './referrals/referrals.module';
 import { AdminModule } from './admin/admin.module';
 import { CourseModule } from './course/course.module';
 import { AiConfigModule } from './ai-config/ai-config.module';
@@ -46,6 +47,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 1000 }]),
     MockTestModule,
+    ReferralsModule,
     AdminModule,
     CourseModule,
     AiConfigModule,
