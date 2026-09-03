@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import {
     Search, GraduationCap, MapPin, BookOpen,
     ChevronDown, ChevronUp, Building2, Award,
-    X, SlidersHorizontal, IndianRupee
+    X, SlidersHorizontal, IndianRupee, Info, ReceiptText, CalendarDays
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -175,9 +175,10 @@ function CollegeCard({ college, searchTerm }: { college: College; searchTerm: st
                                 <div className="text-right shrink-0">
                                     {displayFee ? (
                                         <>
+                                            <div className="text-[9px] uppercase tracking-wide text-gray-400">One-time fee</div>
                                             <div className="text-xs font-bold text-gray-900">{formatINR(displayFee)}</div>
                                             {hasDiscount && originalFee && (
-                                                <div className="text-[10px] text-gray-400 line-through">{formatINR(originalFee)}</div>
+                                                <div className="text-[10px] text-gray-400 line-through">Retail {formatINR(originalFee)}</div>
                                             )}
                                             {course.perSemFee && !course.totalFee && (
                                                 <div className="text-[10px] text-gray-400">per sem</div>
@@ -239,7 +240,7 @@ export default function FeeStructurePage() {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+            <div className="bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
                 <div className="px-6 py-8">
                     <div className="flex items-start justify-between flex-wrap gap-4">
                         <div>
@@ -307,6 +308,32 @@ export default function FeeStructurePage() {
                             </SelectContent>
                         </Select>
                         <div className="ml-auto text-xs text-gray-500 font-medium">{filteredColleges.length} of {COLLEGES.length} universities</div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="px-6 pt-5">
+                <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3.5">
+                    <div className="flex items-start gap-2.5">
+                        <Info className="h-4 w-4 text-blue-600 mt-0.5 shrink-0" />
+                        <div className="min-w-0">
+                            <h2 className="text-xs font-bold text-blue-950">How to read these fees</h2>
+                            <p className="text-[11px] text-blue-900/70 mt-0.5">Figures are taken from the July 2026 general fee structure. Confirm the final payable amount with the university before enrollment.</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+                                <div className="flex items-start gap-2">
+                                    <ReceiptText className="h-3.5 w-3.5 text-blue-600 mt-0.5 shrink-0" />
+                                    <div><p className="text-[10px] font-bold text-blue-950">One-time fee</p><p className="text-[10px] text-blue-900/65">Displayed as the main payable figure for each program.</p></div>
+                                </div>
+                                <div className="flex items-start gap-2">
+                                    <IndianRupee className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                                    <div><p className="text-[10px] font-bold text-blue-950">Retail price</p><p className="text-[10px] text-blue-900/65">Shown with a strike-through when an OT discount is available.</p></div>
+                                </div>
+                                <div className="flex items-start gap-2">
+                                    <CalendarDays className="h-3.5 w-3.5 text-amber-600 mt-0.5 shrink-0" />
+                                    <div><p className="text-[10px] font-bold text-blue-950">Installments</p><p className="text-[10px] text-blue-900/65">A “per sem” label means the source lists a semester amount.</p></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
