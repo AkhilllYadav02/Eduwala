@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
     Select, SelectContent, SelectItem, SelectTrigger, SelectValue
 } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import collegesRaw from "./colleges_data.json";
 
 interface Course {
@@ -120,9 +121,75 @@ function CourseTypeBadge({ type }: { type: string }) {
     );
 }
 
+function CourseDetailsDialog({ course, college, sourceSheet, sheetStructure, open, onOpenChange }: {
+    course: Course | null;
+    college: College;
+    sourceSheet: string;
+    sheetStructure: string;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}) {
+    if (!course) return null;
+
+    const hasDiscount = course.discountedFee != null && course.totalFee != null && course.discountedFee !== course.totalFee;
+    const discountAmount = hasDiscount ? (course.totalFee as number) - (course.discountedFee as number) : null;
+    const primaryFee = course.discountedFee ?? course.totalFee ?? course.perSemFee;
+    const primaryLabel = course.discountedFee != null ? "Discounted fee" : course.totalFee != null ? "Published fee" : "Semester fee";
+
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-155">
+                <DialogHeader>
+                    <div className="flex items-center gap-2 mb-1">
+                        <CourseTypeBadge type={course.type} />
+                        <span className="text-[10px] text-gray-500">{college.name}</span>
+                    </div>
+                    <DialogTitle className="text-lg leading-tight">{course.name}</DialogTitle>
+                    <DialogDescription className="text-xs">Detailed fee view from the {sourceSheet} workbook sheet.</DialogDescription>
+                </DialogHeader>
+
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-3">
+                        <p className="text-[9px] uppercase tracking-wide text-emerald-700">{primaryLabel}</p>
+                        <p className="mt-1 text-sm font-extrabold text-emerald-900">{formatINR(primaryFee)}</p>
+                    </div>
+                    <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                        <p className="text-[9px] uppercase tracking-wide text-gray-500">Retail / total</p>
+                        <p className="mt-1 text-sm font-extrabold text-gray-900">{formatINR(course.totalFee)}</p>
+                    </div>
+                    <div className="rounded-lg border border-blue-100 bg-blue-50 p-3">
+                        <p className="text-[9px] uppercase tracking-wide text-blue-700">Per semester</p>
+                        <p className="mt-1 text-sm font-extrabold text-blue-900">{formatINR(course.perSemFee)}</p>
+                    </div>
+                    <div className="rounded-lg border border-pink-100 bg-pink-50 p-3">
+                        <p className="text-[9px] uppercase tracking-wide text-pink-700">Discount saved</p>
+                        <p className="mt-1 text-sm font-extrabold text-pink-900">{formatINR(discountAmount)}</p>
+                    </div>
+                </div>
+
+                <section className="rounded-lg border border-gray-200 p-4">
+                    <h3 className="text-xs font-bold text-gray-900">Course details</h3>
+                    <dl className="mt-3 grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2">
+                        <div><dt className="text-gray-400">Program level</dt><dd className="font-semibold text-gray-800">{course.type}</dd></div>
+                        <div><dt className="text-gray-400">Duration</dt><dd className="font-semibold text-gray-800">{course.duration ?? "Not listed"}</dd></div>
+                        <div className="sm:col-span-2"><dt className="text-gray-400">Specialization / electives</dt><dd className="font-semibold text-gray-800">{course.electives ?? "Not separately listed"}</dd></div>
+                    </dl>
+                </section>
+
+                <section className="rounded-lg border border-blue-100 bg-blue-50/60 p-4">
+                    <h3 className="text-xs font-bold text-blue-950">How this sheet records fees</h3>
+                    <p className="mt-1 text-[11px] leading-relaxed text-blue-900/75">{sheetStructure}</p>
+                    <p className="mt-3 text-[10px] leading-relaxed text-blue-900/60">Only the normalized amounts shown above are available for this course in the admin dataset. Registration, examination, loan, yearly, scholarship or other component fees are shown here only when captured in the course record.</p>
+                </section>
+            </DialogContent>
+        </Dialog>
+    );
+}
+
 function CollegeCard({ college, searchTerm, sourceSheet, sheetStructure }: { college: College; searchTerm: string; sourceSheet: string; sheetStructure: string }) {
     const [expanded, setExpanded] = useState(false);
     const [courseFilter, setCourseFilter] = useState<"ALL" | "UG" | "PG">("ALL");
+    const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
     const types = useMemo(() => [...new Set(college.courses.map((c) => c.type))], [college.courses]);
 
@@ -206,7 +273,7 @@ function CollegeCard({ college, searchTerm, sourceSheet, sheetStructure }: { col
                         const hasDiscount = course.discountedFee && course.totalFee && course.discountedFee !== course.totalFee;
 
                         return (
-                            <div key={idx} className="flex items-start justify-between gap-2 py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors border border-transparent hover:border-gray-200">
+                            <button type="button" key={idx} onClick={() => setSelectedCourse(course)} className="w-full text-left flex items-start justify-between gap-2 py-2 px-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors border border-transparent hover:border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-300">
                                 <div className="flex items-start gap-2 min-w-0">
                                     <CourseTypeBadge type={course.type} />
                                     <div className="min-w-0">
@@ -222,7 +289,7 @@ function CollegeCard({ college, searchTerm, sourceSheet, sheetStructure }: { col
                                 <div className="text-right shrink-0">
                                     {displayFee ? (
                                         <>
-                                            <div className="text-[9px] uppercase tracking-wide text-gray-400">One-time fee</div>
+                                            <div className="text-[9px] uppercase tracking-wide text-gray-400">{course.discountedFee != null ? "Discounted fee" : course.totalFee != null ? "Total fee" : "Semester fee"}</div>
                                             <div className="text-xs font-bold text-gray-900">{formatINR(displayFee)}</div>
                                             {hasDiscount && originalFee && (
                                                 <div className="text-[10px] text-gray-400 line-through">Retail {formatINR(originalFee)}</div>
@@ -235,10 +302,12 @@ function CollegeCard({ college, searchTerm, sourceSheet, sheetStructure }: { col
                                         <span className="text-[10px] text-gray-400">Contact us</span>
                                     )}
                                 </div>
-                            </div>
+                            </button>
                         );
                     })}
                 </div>
+
+                <CourseDetailsDialog course={selectedCourse} college={college} sourceSheet={sourceSheet} sheetStructure={sheetStructure} open={selectedCourse !== null} onOpenChange={(open) => { if (!open) setSelectedCourse(null); }} />
 
                 {filteredCourses.length > SHOW && (
                     <button onClick={() => setExpanded(!expanded)}
