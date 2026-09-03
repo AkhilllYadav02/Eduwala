@@ -92,6 +92,30 @@ function formatINR(amount?: number | string | null): string {
     return `Rs.${(num as number).toLocaleString("en-IN")}`;
 }
 
+interface SheetFeeDetails {
+    registrationFee?: number;
+    applicationFee?: number;
+    examFee?: number;
+    yearlyFee?: number;
+    note: string;
+}
+
+function getSheetFeeDetails(sourceSheet: string): SheetFeeDetails {
+    const details: Record<string, SheetFeeDetails> = {
+        "CCU Meerut": { registrationFee: 200, note: "Registration fee is listed in the CCU ODL fee table." },
+        "Bharti Vidyapeeth Online": { registrationFee: 1000, applicationFee: 1000, note: "Registration and application fees are included in the first-semester fee." },
+        "Dy patil Pune": { registrationFee: 1500, note: "Registration fee is listed once for the D.Y. Patil Pune fee structure." },
+        "Sikkim Manipal (SMU)": { applicationFee: 500, note: "Application fee is listed separately from the full, annual and semester plans." },
+        "Manipal Jaipur (MUJ)": { registrationFee: 500, note: "Registration fee is listed for Indian students." },
+        "VIT Vellore": { applicationFee: 1200, note: "Application fee is listed separately from semester and yearly fees." },
+        "Galgotias (GGU)": { registrationFee: 1200, examFee: 8000, note: "Registration, examination and alumni fees are separate components in the sheet." },
+        "Jaypee Online": { registrationFee: 1000, examFee: 1500, note: "Registration fee is one-time; examination fee is charged per semester." },
+        "IIIT Varodra": { registrationFee: 6000, note: "Registration is separate; the sheet also lists caution deposit, ID, immersion, alumni, convocation and insurance." },
+        "Certifications Hero Vired": { note: "Program cost includes GST; the sheet does not list a registration or examination fee." },
+    };
+    return details[sourceSheet] ?? { note: "This source sheet does not provide a separate normalized registration or examination amount in the admin course record." };
+}
+
 function getMinFee(college: College): number {
     const fees = college.courses
         .map((c) => c.discountedFee ?? c.totalFee ?? c.perSemFee)
@@ -135,6 +159,7 @@ function CourseDetailsDialog({ course, college, sourceSheet, sheetStructure, ope
     const discountAmount = hasDiscount ? (course.totalFee as number) - (course.discountedFee as number) : null;
     const primaryFee = course.discountedFee ?? course.totalFee ?? course.perSemFee;
     const primaryLabel = course.discountedFee != null ? "Discounted fee" : course.totalFee != null ? "Published fee" : "Semester fee";
+    const sheetFees = getSheetFeeDetails(sourceSheet);
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -166,6 +191,17 @@ function CourseDetailsDialog({ course, college, sourceSheet, sheetStructure, ope
                         <p className="mt-1 text-sm font-extrabold text-pink-900">{formatINR(discountAmount)}</p>
                     </div>
                 </div>
+
+                <section className="rounded-lg border border-gray-200 p-4">
+                    <h3 className="text-xs font-bold text-gray-900">Fee components from this sheet</h3>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-[11px] sm:grid-cols-4">
+                        <div><dt className="text-gray-400">Registration fee</dt><dd className="font-semibold text-gray-800">{formatINR(sheetFees.registrationFee)}</dd></div>
+                        <div><dt className="text-gray-400">Application fee</dt><dd className="font-semibold text-gray-800">{formatINR(sheetFees.applicationFee)}</dd></div>
+                        <div><dt className="text-gray-400">Exam fee</dt><dd className="font-semibold text-gray-800">{formatINR(sheetFees.examFee)}</dd></div>
+                        <div><dt className="text-gray-400">Yearly fee</dt><dd className="font-semibold text-gray-800">{formatINR(sheetFees.yearlyFee)}</dd></div>
+                    </dl>
+                    <p className="mt-3 text-[10px] leading-relaxed text-gray-500">{sheetFees.note}</p>
+                </section>
 
                 <section className="rounded-lg border border-gray-200 p-4">
                     <h3 className="text-xs font-bold text-gray-900">Course details</h3>
