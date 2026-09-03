@@ -38,6 +38,52 @@ interface College {
 
 const COLLEGES = collegesRaw as College[];
 
+const SOURCE_SHEETS = [
+    "Amity Online", "CCU Meerut", "Bharti Vidyapeeth Online", "GLA Online",
+    "Dy patil Pune", "Sikkim Manipal (SMU)", "Manipal Jaipur (MUJ)", "VIT Vellore",
+    "Galgotias (GGU)", "Jaypee Online", "Shoolini Online", "LPU Online", "IIIT Varodra",
+    "DDU Deendayal Upadhyaya", "Chandighar University Online", "Jamia University Online",
+    "Andhra University", "Jain University", "Allianace university", "Uttranchal University",
+    "NIIMS", "Certifications Hero Vired",
+];
+
+const SHEET_STRUCTURES = [
+    "Retail, OT discount, one-time fee, 6 semester fees, yearly discount and 3 yearly fees; eligibility included.",
+    "ODL terms, registration fee, semester 1/2 fee, course and apprenticeship fees, annual plan and eligibility.",
+    "Program specializations, total and semester fees, registration/application fees, documents and no-cost EMI details.",
+    "Semester-mode tuition, examination and alumni fees, registration fee, electives and total fee across 6 semesters.",
+    "Program type, duration, semester count, fee per semester, registration fee, MBA specializations and eligibility.",
+    "Full, annual and per-semester fee plans, instant discounts, application fee and scholarship/refund notes.",
+    "Old/new domestic, NRI, international and African fee plans, registration fee and loan options.",
+    "Retail semester fee, application fee, semester/year totals, loan availability, partners, processing fee and tenure.",
+    "Total fee split into registration, yearly tuition, examination and alumni fees, specialization, duration and eligibility.",
+    "Registration, semester, yearly, tuition-total and examination fees with duration.",
+    "Application, semester, annual and lump-sum plans, PAP fee, loan amount, specialization, eligibility and mode.",
+    "Actual fee, semester count, PG loan plans, student grants, no-cost-EMI semester and complete-program fees.",
+    "Tuition plus refundable caution deposit, ID, immersion, registration, alumni, convocation, insurance and semester fees.",
+    "Registration, prospectus, apprenticeship, examination, course and total fees with semester/year breakdowns.",
+    "Registration, prospectus, study material, examination, course and total fees, discounts and apprenticeship plans.",
+    "Registration, examination, course and total fees with semester and yearly breakdowns.",
+    "Yearly course, registration, apprenticeship, examination, partner and total fees with eligibility.",
+    "Domestic and international semester/total plans, registration and examination fees, electives and eligibility.",
+    "Yearly and semester offers, original/discounted/partner fees, one-time offer, duration and eligibility.",
+    "Specializations, total/annual/semester/application fees, eligibility and loan providers/tenures.",
+    "Program cost including GST, minimum selling price, duration, live/total learning hours, certificates and career assistance.",
+];
+
+const REFERENCE_SHEETS = [
+    {
+        name: "Specilsation for all University",
+        label: "Shared specialization reference",
+        detail: "MCA, MA, BCA, BBA and BA online specialization options across Amity, Shoolini, VIT, Shobhit, Galgotias and Jagan Nath universities.",
+    },
+    {
+        name: "Certifications Hero Vired",
+        label: "Tech certification details",
+        detail: "Postgraduate Multi Cloud Architecture and DevOps program: INR 1,47,500 including GST, minimum selling price INR 1,06,200, 8 months, 200+ live learning hours and 3 certificates.",
+    },
+];
+
 function formatINR(amount?: number | string | null): string {
     if (amount == null) return "—";
     const num = typeof amount === "string" ? parseFloat(String(amount).replace(/,/g, "")) : amount;
@@ -74,7 +120,7 @@ function CourseTypeBadge({ type }: { type: string }) {
     );
 }
 
-function CollegeCard({ college, searchTerm }: { college: College; searchTerm: string }) {
+function CollegeCard({ college, searchTerm, sourceSheet, sheetStructure }: { college: College; searchTerm: string; sourceSheet: string; sheetStructure: string }) {
     const [expanded, setExpanded] = useState(false);
     const [courseFilter, setCourseFilter] = useState<"ALL" | "UG" | "PG">("ALL");
 
@@ -109,7 +155,8 @@ function CollegeCard({ college, searchTerm }: { college: College; searchTerm: st
                             <MapPin className="h-3 w-3 text-gray-400 shrink-0" />
                             <span className="text-[11px] text-gray-500 truncate">{college.location}</span>
                         </div>
-                        <span className="text-[10px] text-gray-400 mt-0.5 block">{college.type}</span>
+                        <span className="text-[10px] text-gray-400 mt-0.5 block">{college.type} · Source: {sourceSheet}</span>
+                        <p className="text-[10px] leading-snug text-gray-500 mt-2"><span className="font-semibold text-gray-700">Sheet structure:</span> {sheetStructure}</p>
                     </div>
                     <Badge className={`shrink-0 text-[10px] font-bold px-2 py-0.5 border ${getGradeColor(college.naacGrade)}`}>
                         NAAC {college.naacGrade}
@@ -251,7 +298,7 @@ export default function FeeStructurePage() {
                                 <span className="text-[11px] font-bold text-pink-400 uppercase tracking-widest">General Fee Structure</span>
                             </div>
                             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">College and Course Fee Structure</h1>
-                            <p className="text-gray-400 text-sm mt-1">Complete fee data for {COLLEGES.length} partner universities — July 2026 batch</p>
+                            <p className="text-gray-400 text-sm mt-1">Complete fee data from {SOURCE_SHEETS.length + REFERENCE_SHEETS.length} workbook sheets — July 2026 batch</p>
                         </div>
                         <div className="flex items-center gap-2 text-xs text-gray-400 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5">
                             <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -347,11 +394,37 @@ export default function FeeStructurePage() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                        {filteredColleges.map((college) => (<CollegeCard key={college.id} college={college} searchTerm={search} />))}
+                        {filteredColleges.map((college) => {
+                            const sourceIndex = COLLEGES.findIndex((item) => item.id === college.id);
+                            return <CollegeCard key={college.id} college={college} searchTerm={search} sourceSheet={SOURCE_SHEETS[sourceIndex] ?? "Workbook source"} sheetStructure={SHEET_STRUCTURES[sourceIndex] ?? "Program and fee details from the workbook source sheet."} />;
+                        })}
                     </div>
                 )}
+                <section className="mt-8" aria-labelledby="reference-sheets-heading">
+                    <div className="flex items-end justify-between gap-3 mb-3">
+                        <div>
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-pink-600">Workbook references</p>
+                            <h2 id="reference-sheets-heading" className="text-lg font-extrabold text-gray-900">Additional sheet details</h2>
+                        </div>
+                        <span className="text-[10px] text-gray-400">{REFERENCE_SHEETS.length} reference sheets</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {REFERENCE_SHEETS.map((sheet) => (
+                            <div key={sheet.name} className="border border-gray-200 bg-white rounded-xl p-4">
+                                <div className="flex items-start justify-between gap-3">
+                                    <div>
+                                        <h3 className="text-xs font-bold text-gray-900">{sheet.label}</h3>
+                                        <p className="text-[10px] text-gray-400 mt-1">Source sheet: {sheet.name}</p>
+                                    </div>
+                                    <BookOpen className="h-4 w-4 text-pink-500 shrink-0" />
+                                </div>
+                                <p className="text-[11px] leading-relaxed text-gray-600 mt-3">{sheet.detail}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
                 <p className="mt-8 text-center text-[11px] text-gray-400">
-                    * Fee structures are subject to change. Please verify directly with the university before enrollment. All fees are in Indian Rupees (INR) and valid for the July 2026 session.
+                    * Fee structures are subject to change. Please verify directly with the university before enrollment. All fees are in Indian Rupees (INR) and valid for the July 2026 session. Source: General Fee Structure workbook.
                 </p>
             </div>
         </div>
