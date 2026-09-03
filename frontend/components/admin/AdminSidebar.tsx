@@ -30,6 +30,7 @@ import {
     Eye,
     MessageCircle,
     MessageSquareQuote,
+    IndianRupee,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -118,6 +119,7 @@ const navSections: NavSection[] = [
         label: "Lead Management",
         items: [
             { icon: Users, label: "Centralized Leads", href: "/admin/leads", permission: "manage:leads" },
+            { icon: IndianRupee, label: "Fee Structure", href: "/admin/fee-structure", permission: "manage:leads" },
         ],
     },
     {

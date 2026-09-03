@@ -1,0 +1,1656 @@
+[
+  {
+    "id": "amity",
+    "name": "Amity Online University",
+    "short": "Amity",
+    "location": "Noida, Uttar Pradesh",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#7C3AED",
+    "courses": [
+      {
+        "name": "BACHELOR OF ARTS (BA)",
+        "type": "UG",
+        "totalFee": 115000,
+        "discountedFee": 101200
+      },
+      {
+        "name": "BACHELORS OF ARTS (GENERAL) HINDI MEDIUM",
+        "type": "UG",
+        "totalFee": 90000,
+        "discountedFee": 90000
+      },
+      {
+        "name": "BACHELOR OF ARTS (BA) JOURNALISM AND MASS COMMUNICATION",
+        "type": "UG",
+        "totalFee": 190000,
+        "discountedFee": 167200
+      },
+      {
+        "name": "BACHELOR OF BUSINESS ADMINISTRATION (BBA)",
+        "type": "UG",
+        "totalFee": 199000,
+        "discountedFee": 175120
+      },
+      {
+        "name": "BBA WITH SPECIALIZATION IN DATA ANALYTICS",
+        "type": "UG",
+        "totalFee": 250000,
+        "discountedFee": 220000
+      },
+      {
+        "name": "BACHELOR OF BUSINESS ADMINISTRATION (BBA) WITH  PROFESSIONAL CERTIFICATE IN BUSINESS ANALYTICS",
+        "type": "UG",
+        "totalFee": 230000,
+        "discountedFee": 202400
+      },
+      {
+        "name": "BACHELOR OF COMMERCE (B.COM)",
+        "type": "UG",
+        "totalFee": 115000,
+        "discountedFee": 101200
+      },
+      {
+        "name": "BACHELOR OF COMMERCE (B.COM) WITH SPECIALIZATION  IN INTERNATIONAL FINANCE & ACCOUNTING",
+        "type": "UG",
+        "totalFee": 275000,
+        "discountedFee": 242000
+      },
+      {
+        "name": "BACHELOR OF COMMERCE (B.COM) HONOURS",
+        "type": "UG",
+        "totalFee": 175000,
+        "discountedFee": 154000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA)",
+        "type": "UG",
+        "totalFee": 175000,
+        "discountedFee": 154000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA) WITH  SPECIALIZATION IN DATA ENGINEERING",
+        "type": "UG",
+        "totalFee": 250000,
+        "discountedFee": 220000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA) WITH  SPECIALIZATION IN SOFTWARE ENGINEERING",
+        "type": "UG",
+        "totalFee": 250000,
+        "discountedFee": 220000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA) WITH SP ECIALIZATION IN CLOUD AND SECURITY",
+        "type": "UG",
+        "totalFee": 250000,
+        "discountedFee": 220000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA) WITH  SPECIALIZATION IN DATA ANALYTICS",
+        "type": "UG",
+        "totalFee": 250000,
+        "discountedFee": 220000
+      },
+      {
+        "name": "BACHELOR OF COMPUTER APPLICATIONS (BCA) WITH  PROFESSIONAL CERTIFICATE IN APPLIED DATA ENGINEERING",
+        "type": "UG",
+        "totalFee": 230000,
+        "discountedFee": 202400
+      },
+      {
+        "name": "BCA WITH SPECIALIZATION IN FINANCIAL TECHNOLOGY AND AI",
+        "type": "UG",
+        "totalFee": 275000,
+        "discountedFee": 242000
+      },
+      {
+        "name": "MASTER OF ARTS (MA) IN JOURNALISM AND MASS COMMUNICATION",
+        "type": "PG",
+        "totalFee": 190000,
+        "discountedFee": 174800
+      },
+      {
+        "name": "MASTER OF ARTS (MA) IN PUBLIC POLICY & GOVERNANCE",
+        "type": "PG",
+        "totalFee": 150000,
+        "discountedFee": 138000
+      },
+      {
+        "name": "MASTER OF BUSINESS ADMINISTRATION",
+        "type": "PG",
+        "totalFee": 225000,
+        "discountedFee": 207000
+      },
+      {
+        "name": "MASTER OF BUSINESS ADMINISTRATION (MBA)  WITH SPECIALIZATION IN INTERNATIONAL FINANCE",
+        "type": "PG",
+        "totalFee": 329000,
+        "discountedFee": 302680
+      },
+      {
+        "name": "MASTER OF BUSINESS ADMINISTRATION (MBA) WITH  DUAL SPECIALIZATION",
+        "type": "PG",
+        "totalFee": 329000,
+        "discountedFee": 302680
+      },
+      {
+        "name": "MASTER OF BUSINESS ADMINISTRATION (MBA) IN  HOSPITAL AND HEALTHCARE MANAGEMENT",
+        "type": "PG",
+        "totalFee": 329000,
+        "discountedFee": 302680
+      },
+      {
+        "name": "MASTER OF COMMERCE (M.COM) IN FINANCIAL MANAGEMENT",
+        "type": "PG",
+        "totalFee": 150000,
+        "discountedFee": 138000
+      },
+      {
+        "name": "MASTER OF COMPUTER APPLICATIONS (MCA)",
+        "type": "PG",
+        "totalFee": 199000,
+        "discountedFee": 183080
+      },
+      {
+        "name": "MASTER OF COMPUTER APPLICATIONS (MCA) WITH  SPECIALIZATION IN CYBER SECURITY",
+        "type": "PG",
+        "totalFee": 275000,
+        "discountedFee": 253000
+      },
+      {
+        "name": "MASTER OF COMPUTER APPLICATIONS (MCA) WITH  SPECIALIZATION IN SOFTWARE ENGINEERING",
+        "type": "PG",
+        "totalFee": 275000,
+        "discountedFee": 253000
+      },
+      {
+        "name": "MASTER OF COMPUTER APPLICATIONS (MCA) WITH  SPECIALIZATION IN MACHINE LEARNING AND ARTIFICIAL INTELLIGENCE",
+        "type": "PG",
+        "totalFee": 275000,
+        "discountedFee": 253000
+      },
+      {
+        "name": "MCA WITH SPECIALIZATION IN FINANCIAL TECHNOLOGY AND AI",
+        "type": "PG",
+        "totalFee": 275000,
+        "discountedFee": 253000
+      },
+      {
+        "name": "MASTER OF SCIENCE (M.SC) DATA SCIENCE",
+        "type": "PG",
+        "totalFee": 275000,
+        "discountedFee": 253000
+      }
+    ]
+  },
+  {
+    "id": "ccu",
+    "name": "CCS University (Online)",
+    "short": "CCS Univ",
+    "location": "Meerut, Uttar Pradesh",
+    "naacGrade": "A",
+    "type": "State Government",
+    "logoColor": "#0F766E",
+    "courses": [
+      {
+        "name": "Bachelor of Business Administration (Honours)",
+        "type": "UG",
+        "totalFee": 102455
+      },
+      {
+        "name": "Bachelor of Business Administration (Honours) - Work Linked Program",
+        "type": "UG",
+        "totalFee": 28200
+      },
+      {
+        "name": "Bachelor of Business Administration",
+        "type": "UG",
+        "totalFee": 102455
+      },
+      {
+        "name": "Bachelor of Business Administration - Work Linked Programs",
+        "type": "UG",
+        "totalFee": 28200
+      },
+      {
+        "name": "Master of Arts (Economics)",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Arts (Economics) - Work Linked Programs",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Arts (English)",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Arts (English) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Arts (Political Science)",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Arts (Political Science) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Arts (Sociology)",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Arts (Sociology) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Arts Education",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Arts Education - Work Linked Program",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Business Administration (Finance)",
+        "type": "PG",
+        "totalFee": 22200
+      },
+      {
+        "name": "Master of Business Administration (Finance) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 32200
+      },
+      {
+        "name": "Master of Business Administration (Human Resources)",
+        "type": "PG",
+        "totalFee": 22200
+      },
+      {
+        "name": "Master of Business Administration (Human Resources) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 32200
+      },
+      {
+        "name": "Master of Business Administration (Marketing)",
+        "type": "PG",
+        "totalFee": 22200
+      },
+      {
+        "name": "Master of Business Administration (Marketing) - Work Linked Program",
+        "type": "PG",
+        "totalFee": 32200
+      },
+      {
+        "name": "Master of Commerce",
+        "type": "PG",
+        "totalFee": 11200
+      },
+      {
+        "name": "Master of Commerce - Work Linked Program",
+        "type": "PG",
+        "totalFee": 21200
+      },
+      {
+        "name": "Master of Computer Applications",
+        "type": "PG",
+        "totalFee": 26200
+      },
+      {
+        "name": "Master of Computer Applications - Work Linked Program",
+        "type": "PG",
+        "totalFee": 36200
+      }
+    ]
+  },
+  {
+    "id": "bvu",
+    "name": "Bharati Vidyapeeth (Deemed) University",
+    "short": "BVU",
+    "location": "Pune, Maharashtra",
+    "naacGrade": "A",
+    "type": "Private (Deemed)",
+    "logoColor": "#D97706",
+    "courses": [
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": 178000,
+        "electives": "1. Business Analytics\t 2. Financial Management\t 3. HR\t 4. International Business Management\t 5. Production & Operations\t 6. IT\t 7. Agribusiness\t 8. Re"
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "totalFee": 148000,
+        "electives": "Data Science\t Mobile Computing\t Open-Source Technologies\t Big Data\t Information Systems\t Data Management\t IOT\t Cloud Computing\t Dot Net Technologies\t "
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 131000,
+        "electives": "1. Business Analytics\t 2. Financial Management\t 3. HR\t 4. International Business Management\t 5. Production & Operations\t 6. IT\t 7. Agribusiness\t 8. Re"
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": 131000,
+        "electives": "Data Analysis  Information System Information secuirity  Data Science"
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": "Honours"
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": "Honours"
+      }
+    ]
+  },
+  {
+    "id": "gla",
+    "name": "GLA University (Online)",
+    "short": "GLA",
+    "location": "Mathura, Uttar Pradesh",
+    "naacGrade": "A",
+    "type": "Private",
+    "logoColor": "#059669",
+    "courses": [
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 99800,
+        "electives": "Financial Management Human Resource Management Marketing Management Business Logistics & Supply Chain Management"
+      },
+      {
+        "name": "B.Com",
+        "type": "UG",
+        "totalFee": 71300,
+        "electives": "Accounting & Finance Business Administration & Laws International Business Applied Business Economics Banking & Insurance"
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": 99800,
+        "electives": null
+      },
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": 105300,
+        "electives": "Banking and Financial Services Business Analytics Operations Management Supply Chain Management Finance Management Human Resource Management Information Technology Management Marketing Management"
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "totalFee": 94300,
+        "electives": null
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "B.Com",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "B.Com",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": null,
+        "electives": null
+      },
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": null,
+        "electives": null
+      }
+    ]
+  },
+  {
+    "id": "dypatil",
+    "name": "Dr. D.Y. Patil University, Pune",
+    "short": "DY Patil",
+    "location": "Pune, Maharashtra",
+    "naacGrade": "A",
+    "type": "Private",
+    "logoColor": "#B45309",
+    "courses": [
+      {
+        "name": "Online MBA",
+        "type": "PG",
+        "duration": "2 Years",
+        "totalFee": 189400
+      },
+      {
+        "name": "Online BBA",
+        "type": "UG",
+        "duration": "3 Years",
+        "totalFee": 145400
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "duration": "2 Years",
+        "totalFee": 140000
+      },
+      {
+        "name": "Online MBA for Working Professionals",
+        "type": "PG",
+        "duration": "2 Years",
+        "totalFee": 250000
+      },
+      {
+        "name": "Certification",
+        "type": "UG",
+        "duration": "6 Month",
+        "totalFee": null
+      }
+    ]
+  },
+  {
+    "id": "smu",
+    "name": "Sikkim Manipal University (Online)",
+    "short": "SMU",
+    "location": "Gangtok, Sikkim",
+    "naacGrade": "A",
+    "type": "Private (Deemed)",
+    "logoColor": "#9333EA",
+    "courses": [
+      {
+        "name": "Master of Arts (MA)",
+        "type": "PG",
+        "totalFee": 75000
+      },
+      {
+        "name": "Bachelor of Arts (BA)",
+        "type": "UG",
+        "totalFee": 75000
+      },
+      {
+        "name": "Bachelor of Business Administration (BBA)",
+        "type": "UG",
+        "totalFee": 90000
+      },
+      {
+        "name": "Bachelor of Computer Applications (BCA)",
+        "type": "UG",
+        "totalFee": 90000
+      },
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 110000
+      },
+      {
+        "name": "Master of Computer Applications (MCA)",
+        "type": "PG",
+        "totalFee": 100000
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com)",
+        "type": "UG",
+        "totalFee": 75000
+      },
+      {
+        "name": "Master of Commerce (M.Com)",
+        "type": "PG",
+        "totalFee": 85000
+      }
+    ]
+  },
+  {
+    "id": "muj",
+    "name": "Manipal University Jaipur (Online)",
+    "short": "MUJ",
+    "location": "Jaipur, Rajasthan",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#6D28D9",
+    "courses": [
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 180000
+      },
+      {
+        "name": "Master of Computer Applications (MCA)",
+        "type": "PG",
+        "totalFee": 158000
+      },
+      {
+        "name": "Master of Commerce (M.Com)",
+        "type": "PG",
+        "totalFee": 108000
+      },
+      {
+        "name": "MA - Journalism & Mass Communication",
+        "type": "PG",
+        "totalFee": 80000
+      },
+      {
+        "name": "MA - Economics",
+        "type": "PG",
+        "totalFee": 80000
+      },
+      {
+        "name": "MSc - Mathematics",
+        "type": "PG",
+        "totalFee": 80000
+      },
+      {
+        "name": "Bachelor of Business Administration (BBA)",
+        "type": "UG",
+        "totalFee": 139500
+      },
+      {
+        "name": "Bachelor of Computer Applications (BCA)",
+        "type": "UG",
+        "totalFee": 139500
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com)",
+        "type": "UG",
+        "totalFee": 99000
+      }
+    ]
+  },
+  {
+    "id": "vit",
+    "name": "VIT Vellore (Online)",
+    "short": "VIT",
+    "location": "Vellore, Tamil Nadu",
+    "naacGrade": "A++",
+    "type": "Private (Deemed)",
+    "logoColor": "#B45309",
+    "courses": [
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": 180000
+      },
+      {
+        "name": "Master of Computer Applications (MCA)",
+        "type": "PG",
+        "totalFee": 160000
+      },
+      {
+        "name": "MSc - Data Science",
+        "type": "PG",
+        "totalFee": 170000
+      }
+    ]
+  },
+  {
+    "id": "ggu",
+    "name": "Galgotias University (Online)",
+    "short": "GGU",
+    "location": "Greater Noida, UP",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#DC2626",
+    "courses": [
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 80200,
+        "electives": "HR,Finacne ,Marketing  Operation,Health care ,Busniess anaytics ,Internation Business"
+      },
+      {
+        "name": "Master of Computer Applications (MCA)",
+        "type": "PG",
+        "totalFee": 84200,
+        "electives": null
+      },
+      {
+        "name": "Master of Commerce (M.Com)",
+        "type": "PG",
+        "totalFee": 50200,
+        "electives": null
+      },
+      {
+        "name": "Master of Arts (English)",
+        "type": "PG",
+        "totalFee": 40200,
+        "electives": null
+      },
+      {
+        "name": "Master of Arts (Economics)",
+        "type": "PG",
+        "totalFee": 40200,
+        "electives": null
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 77200,
+        "electives": "Marketing ,Finacne ,HR and Operations"
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": 83200,
+        "electives": null
+      },
+      {
+        "name": "MA Political Science",
+        "type": "PG",
+        "totalFee": 40200,
+        "electives": null
+      }
+    ]
+  },
+  {
+    "id": "jaypee",
+    "name": "Jaypee University (Online)",
+    "short": "Jaypee",
+    "location": "Solan, Himachal Pradesh",
+    "naacGrade": "A",
+    "type": "Private",
+    "logoColor": "#0369A1",
+    "courses": [
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 168000,
+        "perSemFee": 42000
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 129000,
+        "perSemFee": 21500
+      }
+    ]
+  },
+  {
+    "id": "shoolini",
+    "name": "Shoolini University (Online)",
+    "short": "Shoolini",
+    "location": "Solan, Himachal Pradesh",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#EA580C",
+    "courses": [
+      {
+        "name": "Bachelor of Business Administration (BBA)",
+        "type": "UG",
+        "totalFee": 14200,
+        "electives": "1. Human Resource Management, 2. Financial Management, 3. Marketing Management, 5. Computer Science, 6. Digital Marketin"
+      },
+      {
+        "name": "Bachelor of Computer Applications (BCA)",
+        "type": "UG",
+        "totalFee": 14200,
+        "electives": "Artificial Intelligence and Machine Learning, Cyber Security, Full-Stack Development, Data Science"
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com)",
+        "type": "UG",
+        "totalFee": 85002,
+        "electives": null
+      },
+      {
+        "name": "Executive MBA",
+        "type": "PG",
+        "totalFee": 180000,
+        "electives": null
+      },
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 30000,
+        "electives": "Marketing Mgt, Human resource Mgt, Financial Mgt, Digital Marketing , Retail Mgt, Banking and Insurance Mgt, Operation a"
+      },
+      {
+        "name": "Master of Computer Applications (MCA)",
+        "type": "PG",
+        "totalFee": 30000,
+        "electives": "Data Science, Data Analytics use in Python, Data Science, Digital Media Analytics, IOT and Data Science, Full-Stack Deve"
+      },
+      {
+        "name": "MSc - Data Science",
+        "type": "PG",
+        "totalFee": 120000,
+        "electives": null
+      },
+      {
+        "name": "MA - Journalism & Mass Communication",
+        "type": "PG",
+        "totalFee": 100000,
+        "electives": null
+      },
+      {
+        "name": "MA - English",
+        "type": "PG",
+        "totalFee": 42000,
+        "electives": "English "
+      }
+    ]
+  },
+  {
+    "id": "lpu",
+    "name": "Lovely Professional University (Online)",
+    "short": "LPU",
+    "location": "Phagwara, Punjab",
+    "naacGrade": "A++",
+    "type": "Private",
+    "logoColor": "#DC2626",
+    "courses": [
+      {
+        "name": "Master of Science (Economics)",
+        "type": "PG",
+        "totalFee": 100000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Master of Arts (English)",
+        "type": "PG",
+        "totalFee": 80000,
+        "perSemFee": 20000
+      },
+      {
+        "name": "Master of Arts (History)",
+        "type": "PG",
+        "totalFee": 80000,
+        "perSemFee": 20000
+      },
+      {
+        "name": "Master of Science (Mathematics)",
+        "type": "PG",
+        "totalFee": 100000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Master of Arts (Political Science)",
+        "type": "PG",
+        "totalFee": 80000,
+        "perSemFee": 20000
+      },
+      {
+        "name": "Master of Arts (Sociology)",
+        "type": "PG",
+        "totalFee": 80000,
+        "perSemFee": 20000
+      },
+      {
+        "name": "Master of Commerce",
+        "type": "PG",
+        "totalFee": 100000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Master of Computer Applications",
+        "type": "PG",
+        "totalFee": 160000,
+        "perSemFee": 40000
+      },
+      {
+        "name": "Master of Business Administration",
+        "type": "PG",
+        "totalFee": 200000,
+        "perSemFee": 50000
+      },
+      {
+        "name": "Bachelor of Arts",
+        "type": "UG",
+        "totalFee": 120000,
+        "perSemFee": 20000
+      },
+      {
+        "name": "Bachelor of Computer Applications",
+        "type": "UG",
+        "totalFee": 150000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Bachelor of Business Administration",
+        "type": "UG",
+        "totalFee": 150000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Diploma in Business Administration",
+        "type": "PG",
+        "totalFee": 50000,
+        "perSemFee": 25000
+      },
+      {
+        "name": "Diploma in Computer Applications",
+        "type": "PG",
+        "totalFee": 50000,
+        "perSemFee": 25000
+      }
+    ]
+  },
+  {
+    "id": "iiit",
+    "name": "IIIT Vadodara (Online)",
+    "short": "IIIT-V",
+    "location": "Vadodara, Gujarat",
+    "naacGrade": "A",
+    "type": "Government",
+    "logoColor": "#047857",
+    "courses": [
+      {
+        "name": "B.Sc. in Artificial Intelligence and Machine Learning",
+        "type": "UG",
+        "totalFee": 270600,
+        "duration": "3 years"
+      },
+      {
+        "name": "B.Sc. in Computer Science",
+        "type": "UG",
+        "totalFee": 270600,
+        "duration": "3 years"
+      },
+      {
+        "name": "B.Sc. in Data Science and Data analytics",
+        "type": "UG",
+        "totalFee": 270600,
+        "duration": "3 years"
+      }
+    ]
+  },
+  {
+    "id": "ddu",
+    "name": "DDU Gorakhpur University (Online)",
+    "short": "DDU",
+    "location": "Gorakhpur, Uttar Pradesh",
+    "naacGrade": "A++",
+    "type": "State Government",
+    "logoColor": "#7C2D12",
+    "courses": [
+      {
+        "name": "Bachelor of Commerce Hons",
+        "type": "UG",
+        "totalFee": 56500,
+        "duration": "4 years"
+      },
+      {
+        "name": "Bachelor of Business Administration",
+        "type": "UG",
+        "totalFee": 57500,
+        "duration": "3 years"
+      },
+      {
+        "name": "Bachelor of Commerce Hons - (With Apprenticeship)",
+        "type": "UG",
+        "totalFee": 76500,
+        "duration": "4 years"
+      },
+      {
+        "name": "Bachelor of Business Administration - (With Apprenticeship)",
+        "type": "UG",
+        "totalFee": 72500,
+        "duration": "3 years"
+      },
+      {
+        "name": "MA English",
+        "type": "PG",
+        "totalFee": 30500,
+        "duration": "2 years"
+      },
+      {
+        "name": "MBA- Business Analyst\\ Marketing\\ Financial\\ Human Resource\\ Operations",
+        "type": "PG",
+        "totalFee": 52500,
+        "duration": "2 years"
+      },
+      {
+        "name": "Master of Commerce Hons",
+        "type": "PG",
+        "totalFee": 32500,
+        "duration": "2 years"
+      },
+      {
+        "name": "MA English  - (With Apprenticeship)",
+        "type": "PG",
+        "totalFee": 40500,
+        "duration": "2 years"
+      },
+      {
+        "name": "MBA- Business Analyst\\ Marketing\\ Financial\\ Human Resource\\ Operations-  (With Apprenticeship)",
+        "type": "PG",
+        "totalFee": 62500,
+        "duration": "2 years"
+      },
+      {
+        "name": "Master of Commerce Hons  - (With Apprenticeship)",
+        "type": "PG",
+        "totalFee": 42500,
+        "duration": "2 years"
+      },
+      {
+        "name": "Bachelor of Commerce Hons- ODL",
+        "type": "UG",
+        "totalFee": 36500,
+        "duration": "4 years"
+      },
+      {
+        "name": "Bachelor of Business Administration- ODL",
+        "type": "UG",
+        "totalFee": 36500,
+        "duration": "3 years"
+      },
+      {
+        "name": "MA English - ODL",
+        "type": "PG",
+        "totalFee": 24500,
+        "duration": "2 years"
+      },
+      {
+        "name": "MBA- Business Analyst\\ Marketing\\ Financial\\ Human Resource\\ Operations - ODL",
+        "type": "PG",
+        "totalFee": 42500,
+        "duration": "2 years"
+      },
+      {
+        "name": "Master of Commerce Hons- ODL",
+        "type": "PG",
+        "totalFee": 24500,
+        "duration": "2 years"
+      }
+    ]
+  },
+  {
+    "id": "cu",
+    "name": "Chandigarh University (Online)",
+    "short": "CU Online",
+    "location": "Mohali, Punjab",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#2563EB",
+    "courses": [
+      {
+        "name": "Bachelor of Arts-Journalism & Mass Communication - (With Apprenticeship)",
+        "type": "UG",
+        "discountedFee": 125000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Business Administration - (With Apprenticeship)",
+        "type": "UG",
+        "discountedFee": 126000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Computer Applications  - (With Apprenticeship)",
+        "type": "UG",
+        "discountedFee": 128000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Business Administration (Business Analytics)  - (With Apprenticeship)",
+        "type": "UG",
+        "discountedFee": 165300,
+        "duration": "3years"
+      },
+      {
+        "name": "Master of Science (Data Science)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 110000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Business Administration (Business Analytics)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 158001,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Arts - Journalism & Mass Communication  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 90000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Science (Mathematics)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 75000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Arts (English)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 75000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Arts (Economics)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 75000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Computer Applications  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 105000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Business Administration (Business Analytics)  - (With Apprenticeship)",
+        "type": "PG",
+        "discountedFee": 180000,
+        "duration": "2years"
+      },
+      {
+        "name": "BBA- ODL",
+        "type": "UG",
+        "discountedFee": 89600,
+        "duration": "3years"
+      },
+      {
+        "name": "BA General- ODL",
+        "type": "UG",
+        "discountedFee": 75200,
+        "duration": "3years"
+      },
+      {
+        "name": "B Com- ODL",
+        "type": "UG",
+        "discountedFee": 75201,
+        "duration": "3years"
+      },
+      {
+        "name": "BCA- ODL",
+        "type": "UG",
+        "discountedFee": 89602,
+        "duration": "3years"
+      },
+      {
+        "name": "MA English- ODL",
+        "type": "PG",
+        "discountedFee": 67703,
+        "duration": "2years"
+      },
+      {
+        "name": "MBA- ODL",
+        "type": "PG",
+        "discountedFee": 83665,
+        "duration": "2years"
+      },
+      {
+        "name": "M Com- ODL",
+        "type": "UG",
+        "discountedFee": 63706,
+        "duration": "2years"
+      }
+    ]
+  },
+  {
+    "id": "jamia",
+    "name": "Jamia Hamdard University (Online)",
+    "short": "Jamia",
+    "location": "New Delhi",
+    "naacGrade": "A",
+    "type": "Deemed",
+    "logoColor": "#166534",
+    "courses": [
+      {
+        "name": "Bachelor of Commerce",
+        "type": "UG",
+        "totalFee": 54500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Business Administration",
+        "type": "UG",
+        "totalFee": 84500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Computer Applications - Data Science (BCA - Data Science)",
+        "type": "UG",
+        "totalFee": 96500,
+        "duration": "3years"
+      },
+      {
+        "name": "Masters of Ishlamic Study",
+        "type": "PG",
+        "totalFee": 28500,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Business Administration (MBA Marketing, Finance, HR, Operation Management)",
+        "type": "PG",
+        "totalFee": 103500,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Computer Application (MCA)",
+        "type": "PG",
+        "totalFee": 87500,
+        "duration": "2years"
+      },
+      {
+        "name": "MA - Political Science",
+        "type": "PG",
+        "totalFee": 26500,
+        "duration": "2years"
+      },
+      {
+        "name": "Certificate in Modern Persian Language (CMPL)",
+        "type": "UG",
+        "totalFee": 6900,
+        "duration": "2years"
+      },
+      {
+        "name": "Online Diploma in Professional Arabic (DPA)",
+        "type": "PG",
+        "totalFee": 9500,
+        "duration": "2years"
+      },
+      {
+        "name": "Online Diploma in Bakery and Confectionery Technology -DBCT",
+        "type": "PG",
+        "totalFee": 12500,
+        "duration": "2years"
+      },
+      {
+        "name": "Advanced Diploma in Dietetics and Therapeutics Nutrition (ADDTN)",
+        "type": "PG",
+        "totalFee": 16500,
+        "duration": "2years"
+      },
+      {
+        "name": "Advanced Diploma in Drug Regulatory Affairs (ADDRA)",
+        "type": "PG",
+        "totalFee": 24500,
+        "duration": "2years"
+      },
+      {
+        "name": "Advanced Diploma in Medical Record Technology",
+        "type": "PG",
+        "totalFee": 19500,
+        "duration": "2years"
+      },
+      {
+        "name": "Bachelor of Business Administration (BBA)- ODL",
+        "type": "UG",
+        "totalFee": 84500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Computer Applications (BCA)- ODL",
+        "type": "UG",
+        "totalFee": 96500,
+        "duration": "3years"
+      }
+    ]
+  },
+  {
+    "id": "au",
+    "name": "Andhra University (Online)",
+    "short": "AU",
+    "location": "Visakhapatnam, Andhra Pradesh",
+    "naacGrade": "A++",
+    "type": "State Government",
+    "logoColor": "#1D4ED8",
+    "courses": [
+      {
+        "name": "BA (History, Economics, Politics)",
+        "type": "UG",
+        "totalFee": 22000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com)",
+        "type": "UG",
+        "totalFee": 22000,
+        "duration": "3years"
+      },
+      {
+        "name": "BA (History, Economics, Politics) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 25000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 25000,
+        "duration": "3years"
+      },
+      {
+        "name": "Master of Commerce (M.Com)",
+        "type": "PG",
+        "totalFee": 19000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. Political Science",
+        "type": "UG",
+        "totalFee": 19000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (Economics)",
+        "type": "UG",
+        "totalFee": 19000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (English)",
+        "type": "UG",
+        "totalFee": 19000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (Human Resource Management)",
+        "type": "UG",
+        "totalFee": 27000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (Journalism and Mass Communication)",
+        "type": "UG",
+        "totalFee": 21000,
+        "duration": "2years"
+      },
+      {
+        "name": "Master of Commerce (M.Com) with Apprenticeship",
+        "type": "PG",
+        "totalFee": 22000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. Political Science with Apprenticeship",
+        "type": "UG",
+        "totalFee": 22000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (Economics) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 22000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (English) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 22000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (HR Management) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 30000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.A. (Journalism and Mass Comm) with Apprenticeship",
+        "type": "UG",
+        "totalFee": 24000,
+        "duration": "2years"
+      },
+      {
+        "name": "M.Sc. (Psychology) with Apprenticeship",
+        "type": "PG",
+        "totalFee": 42000,
+        "duration": "2years"
+      }
+    ]
+  },
+  {
+    "id": "jain",
+    "name": "Jain University (Online)",
+    "short": "Jain",
+    "location": "Bangalore, Karnataka",
+    "naacGrade": "A++",
+    "type": "Private (Deemed)",
+    "logoColor": "#0891B2",
+    "courses": [
+      {
+        "name": "Bachelor of Business Administration",
+        "type": "UG",
+        "totalFee": 50000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Business Administration Work Linked Degree Program",
+        "type": "UG",
+        "totalFee": 65000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor in Computer Applications",
+        "type": "UG",
+        "totalFee": 51500,
+        "duration": "3years"
+      },
+      {
+        "name": "BCA Work Linked Degree Program",
+        "type": "UG",
+        "totalFee": 66500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Commerce",
+        "type": "UG",
+        "totalFee": 39500,
+        "duration": "3years"
+      },
+      {
+        "name": "B.com Work Linked Degree Program",
+        "type": "UG",
+        "totalFee": 54500,
+        "duration": "3years"
+      },
+      {
+        "name": "B.Com (Honours) Accounting and Finance",
+        "type": "UG",
+        "totalFee": 54500,
+        "duration": "3years"
+      },
+      {
+        "name": "B.Com (Honours) Logistics and Supply Chain Management",
+        "type": "UG",
+        "totalFee": 54500,
+        "duration": "3years"
+      },
+      {
+        "name": "BSc (Data Science and Analytics) Program",
+        "type": "UG",
+        "totalFee": 59000,
+        "duration": "3years"
+      },
+      {
+        "name": "BSc (Physics, Mathematics and Computer Science) Program",
+        "type": "UG",
+        "totalFee": 44000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Management Studies – Tourism and Hospitality",
+        "type": "UG",
+        "totalFee": 54500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Arts (Psychology, Sociology, Economics)",
+        "type": "UG",
+        "totalFee": 36500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Arts (Psychology, Sociology, Economics) - Work Linked Degree",
+        "type": "UG",
+        "totalFee": 51500,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Arts - Economics, Sociology, Political Science",
+        "type": "UG",
+        "totalFee": 47000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Arts - Optional English, Psychology, and Journalism",
+        "type": "UG",
+        "totalFee": 47000,
+        "duration": "3years"
+      },
+      {
+        "name": "Bachelor of Arts - History, Economics, Political Science",
+        "type": "UG",
+        "totalFee": 47000,
+        "duration": "3years"
+      },
+      {
+        "name": "Msc Psychology Distance Learning Education",
+        "type": "PG",
+        "totalFee": 34500,
+        "duration": "2years"
+      },
+      {
+        "name": "MBA Distance Education",
+        "type": "PG",
+        "totalFee": 86500,
+        "duration": "2years"
+      },
+      {
+        "name": "MBA Work Linked Degree Program",
+        "type": "PG",
+        "totalFee": 96500,
+        "duration": "2years"
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "totalFee": 56500,
+        "duration": "2years"
+      },
+      {
+        "name": "MCA - Work Linked Degree",
+        "type": "PG",
+        "totalFee": 66500,
+        "duration": "2years"
+      },
+      {
+        "name": "MSW Work Linked Degree Program",
+        "type": "PG",
+        "totalFee": 35500,
+        "duration": "2years"
+      },
+      {
+        "name": "MSW",
+        "type": "PG",
+        "totalFee": 25500,
+        "duration": "2years"
+      },
+      {
+        "name": "MCOM",
+        "type": "PG",
+        "totalFee": 25500,
+        "duration": "2years"
+      },
+      {
+        "name": "MCOM - Work Linked Degree",
+        "type": "PG",
+        "totalFee": 35501,
+        "duration": "2years"
+      },
+      {
+        "name": "MA - Political Science",
+        "type": "PG",
+        "totalFee": 26500,
+        "duration": "2years"
+      },
+      {
+        "name": "MA - English",
+        "type": "PG",
+        "totalFee": 26500,
+        "duration": "2years"
+      },
+      {
+        "name": "MA - Kannada",
+        "type": "PG",
+        "totalFee": 26500,
+        "duration": "2years"
+      },
+      {
+        "name": "MA - Hindi",
+        "type": "PG",
+        "totalFee": 26500,
+        "duration": "2years"
+      },
+      {
+        "name": "MA in Economics",
+        "type": "PG",
+        "totalFee": 25500,
+        "duration": "2years"
+      }
+    ]
+  },
+  {
+    "id": "alliance",
+    "name": "Alliance University (Online)",
+    "short": "Alliance",
+    "location": "Bangalore, Karnataka",
+    "naacGrade": "A",
+    "type": "Private",
+    "logoColor": "#BE185D",
+    "courses": [
+      {
+        "name": "Master of Business Administration (MBA)",
+        "type": "PG",
+        "totalFee": 40000
+      },
+      {
+        "name": "Bachelor of Business Administration (BBA)",
+        "type": "UG",
+        "totalFee": 21000
+      },
+      {
+        "name": "Bachelor of Commerce (B.Com)",
+        "type": "UG",
+        "totalFee": 12667
+      }
+    ]
+  },
+  {
+    "id": "uu",
+    "name": "Uttaranchal University (Online)",
+    "short": "UU Online",
+    "location": "Dehradun, Uttarakhand",
+    "naacGrade": "A+",
+    "type": "Private",
+    "logoColor": "#16A34A",
+    "courses": [
+      {
+        "name": "BA",
+        "type": "UG",
+        "totalFee": 72000,
+        "duration": "3years"
+      },
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 120000,
+        "duration": "3years"
+      },
+      {
+        "name": "BCA",
+        "type": "UG",
+        "totalFee": 120000,
+        "duration": "3years"
+      },
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": 140000,
+        "duration": "2years"
+      },
+      {
+        "name": "MCA",
+        "type": "PG",
+        "totalFee": 120000,
+        "duration": "2years"
+      }
+    ]
+  },
+  {
+    "id": "niims",
+    "name": "NIIMS University (Online)",
+    "short": "NIIMS",
+    "location": "Jaipur, Rajasthan",
+    "naacGrade": "A",
+    "type": "Private",
+    "logoColor": "#7C3AED",
+    "courses": [
+      {
+        "name": "BBA",
+        "type": "UG",
+        "totalFee": 10,
+        "electives": "Marketing ,Finance  , Business Ayal.",
+        "duration": "3 Years"
+      },
+      {
+        "name": "BCom",
+        "type": "UG",
+        "totalFee": 10,
+        "electives": "No",
+        "duration": "3 Years"
+      },
+      {
+        "name": "MBA",
+        "type": "PG",
+        "totalFee": 50,
+        "electives": "Business Management Finance Management Marketing Management Operations and Data Science Management Human Resource Management Business Analytics Information Technology Management",
+        "duration": "2 Years"
+      }
+    ]
+  },
+  {
+    "id": "herovired",
+    "name": "Hero Vired (Certifications)",
+    "short": "Hero Vired",
+    "location": "Online (Pan India)",
+    "naacGrade": "N/A",
+    "type": "EdTech",
+    "logoColor": "#F59E0B",
+    "courses": [
+      {
+        "name": "Postgraduate Program in Multi Cloud Architecture & DevOps- (Career Assistance Only)",
+        "type": "Certification",
+        "totalFee": 106200
+      },
+      {
+        "name": "Executive Program in Strategy, Innovation & Leadership (SIL) - INSEAD",
+        "type": "Certification",
+        "totalFee": 383500
+      }
+    ]
+  }
+]
