@@ -2,21 +2,35 @@ import api from './../lib/api';
 
 const publicService = {
     getFeaturedCourses: async () => {
-        const response = await api.get('/course?publishedOnly=true&isFeatured=true');
-        const data = response.data;
-        return Array.isArray(data) ? data : [];
+        try {
+            const response = await api.get('/course?publishedOnly=true&isFeatured=true');
+            const data = response.data;
+            if (Array.isArray(data) && data.length > 0) return data;
+            const fallbackRes = await api.get('/course?publishedOnly=true');
+            return Array.isArray(fallbackRes.data) ? fallbackRes.data : [];
+        } catch {
+            return [];
+        }
     },
 
     getAllCourses: async () => {
-        const response = await api.get('/course?publishedOnly=true');
-        const data = response.data;
-        return Array.isArray(data) ? data : [];
+        try {
+            const response = await api.get('/course?publishedOnly=true');
+            const data = response.data;
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
     },
 
     getInstitutionalPrograms: async () => {
-        const response = await api.get('/course/public/showcase');
-        const data = response.data;
-        return Array.isArray(data) ? data : [];
+        try {
+            const response = await api.get('/course/public/showcase');
+            const data = response.data;
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
     },
 
     getLandingSettings: async () => {

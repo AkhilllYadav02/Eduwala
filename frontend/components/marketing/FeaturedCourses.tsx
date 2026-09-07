@@ -17,8 +17,12 @@ export function FeaturedCourses({
 }: {
   initialCourses?: ICourse[];
 }) {
-  const [courses, setCourses] = useState<ICourse[]>(initialCourses?.filter(c => c.title !== 'General Inquiry / Institutional Programs') || []);
-  const [loading, setLoading] = useState(!initialCourses);
+  const initialFiltered = useMemo(
+    () => initialCourses?.filter(c => c.title !== 'General Inquiry / Institutional Programs') || [],
+    [initialCourses]
+  );
+  const [courses, setCourses] = useState<ICourse[]>(initialFiltered);
+  const [loading, setLoading] = useState<boolean>(initialFiltered.length === 0);
   const [activeTab, setActiveTab] = useState('All Courses');
   const [categoryNames, setCategoryNames] = useState<string[]>([]);
 
@@ -27,14 +31,29 @@ export function FeaturedCourses({
   const gridRef = useGsapStagger(0.1);
 
   useEffect(() => {
+    if (initialCourses && initialCourses.length > 0) {
+      const filtered = initialCourses.filter(
+        c => c.title !== 'General Inquiry / Institutional Programs'
+      );
+      setCourses(filtered);
+      setLoading(false);
+    }
+  }, [initialCourses]);
+
+  useEffect(() => {
     publicService.getCategories()
       .then((data) => {
         if (Array.isArray(data)) setCategoryNames(data.map((c: any) => c.name));
       })
       .catch(() => {});
 
-    if (initialCourses && initialCourses.length > 0) return;
+    if (initialCourses && initialCourses.length > 0) {
+      setLoading(false);
+      return;
+    }
+
     const fetchCourses = async () => {
+      setLoading(true);
       try {
         const data = await publicService.getFeaturedCourses();
         if (Array.isArray(data)) {
@@ -54,10 +73,13 @@ export function FeaturedCourses({
   }, []);
 
   const categories = useMemo(() => {
-    if (courses.length === 0) return ['All Courses', ...categoryNames];
-    const courseCategories = new Set(courses.map((c) => c.category).filter(Boolean));
-    const populated = categoryNames.filter((name) => courseCategories.has(name));
-    return ['All Courses', ...populated];
+    const courseCategories = Array.from(new Set(courses.map((c) => c.category).filter(Boolean)));
+    if (categoryNames.length === 0) {
+      return ['All Courses', ...courseCategories];
+    }
+    const populated = categoryNames.filter((name) => courseCategories.includes(name));
+    const extra = courseCategories.filter((name) => !categoryNames.includes(name));
+    return ['All Courses', ...populated, ...extra];
   }, [courses, categoryNames]);
 
   const filteredCourses = useMemo(() => {

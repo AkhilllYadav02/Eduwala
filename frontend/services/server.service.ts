@@ -53,7 +53,9 @@ const serverService = {
 
     getFeaturedCourses: async () => {
         const data = await fetchServer('/course?publishedOnly=true&isFeatured=true');
-        return Array.isArray(data) ? data : [];
+        if (Array.isArray(data) && data.length > 0) return data;
+        const fallbackData = await fetchServer('/course?publishedOnly=true');
+        return Array.isArray(fallbackData) ? fallbackData : [];
     },
 
     getInstitutionalPrograms: async () => {
