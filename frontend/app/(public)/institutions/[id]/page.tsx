@@ -215,12 +215,12 @@ export default function InstitutionDetailPage() {
                                     {institution.rankings.filter((r: any) => r?.imageUrl || r?.image || r?.logo || r?.badgeUrl).map((ranking: any, index: number) => {
                                         const imageSrc = ranking.imageUrl || ranking.image || ranking.logo || ranking.badgeUrl;
                                         return (
-                                        <div key={index} className="inline-flex items-center gap-2 px-3 py-1 rounded-xl border border-slate-100 bg-white/80 backdrop-blur-sm shadow-sm text-xs font-extrabold text-slate-700" title={`${ranking.source}: ${ranking.rank}`}>
-                                            <div className="relative h-5 w-5 flex-shrink-0">
-                                                <Image src={resolveImageUrl(imageSrc)} alt={ranking.source} fill className="object-contain" />
+                                            <div key={index} className="inline-flex items-center gap-2 px-3 py-1 rounded-xl border border-slate-100 bg-white/80 backdrop-blur-sm shadow-sm text-xs font-extrabold text-slate-700" title={`${ranking.source}: ${ranking.rank}`}>
+                                                <div className="relative h-5 w-5 flex-shrink-0">
+                                                    <Image src={resolveImageUrl(imageSrc)} alt={ranking.source} fill className="object-contain" />
+                                                </div>
+                                                <span className="text-slate-800">{ranking.source} {ranking.rank}</span>
                                             </div>
-                                            <span className="text-slate-800">{ranking.source} {ranking.rank}</span>
-                                        </div>
                                         );
                                     })}
                                 </div>

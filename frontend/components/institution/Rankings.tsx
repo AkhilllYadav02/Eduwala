@@ -53,7 +53,7 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                                 <div className="relative h-12 w-12 flex-shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-slate-50 border border-slate-100">
                                     <Image
                                         src={resolveImageUrl(imageSrc)}
-                                        alt={ranking.source}
+                                        alt={ranking.source || "Accreditation / Ranking"}
                                         fill
                                         className="object-contain p-1"
                                     />
@@ -63,16 +63,16 @@ export function Rankings({ rankings, accreditation, id }: RankingsProps) {
                                     <Award size={20} className="text-accent" />
                                 </div>
                             )}
-                            <div>
-                                <p className="font-bold text-slate-800">{ranking.source}</p>
-                                <p className="text-sm text-slate-500">Rank: {ranking.rank} ({ranking.year})</p>
-                            </div>
+                            {ranking.source && (
+                                <div>
+                                    <p className="font-bold text-slate-800">{ranking.source}</p>
+                                </div>
+                            )}
                         </div>
                         );
                     })}
                 </div>
             )}
-
             {!hasRankings && !hasAccreditation && (
                 <div className="p-6 rounded-2xl border border-slate-100 bg-slate-50/50 text-center">
                     <p className="text-slate-400 font-bold text-sm">No rankings or accreditations added yet.</p>
