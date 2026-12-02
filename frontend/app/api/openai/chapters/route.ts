@@ -79,7 +79,7 @@ Return ONLY the JSON array. Example: ["Some Basic Concepts of Chemistry", "Struc
       prompt = `get the ${board} board class ${className} , ${subject} chapters. Return ONLY a JSON array of strings representing the chapter names. Do not include any other text or formatting like markdown blocks. Example: ["Number System", "Triangles", "Algebra"]`;
     }
 
-    const apiKey = process.env.OPENROUTER_API_KEY || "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";
+    const apiKey = process.env.OPENROUTER_API_KEY;
 
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
